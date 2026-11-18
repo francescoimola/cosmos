@@ -1,63 +1,51 @@
-import json, sys
+"""Build the COSMOS audience and competitor research workbook.
+
+Usage: python3 build_research.py OUT.xlsx RESEARCH_DIR
+RESEARCH_DIR holds audit.json and voc.json.
+"""
+import json, os, sys
 from openpyxl import Workbook
-from openpyxl.styles import Font, Alignment, Border, Side
+from openpyxl.styles import Alignment
 from openpyxl.utils import get_column_letter
 
-SRC = "/home/claude/cosmos-research"
-OUT = sys.argv[1]
-a = json.load(open(f"{SRC}/audit.json"))
-v = json.load(open(f"{SRC}/voc.json"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sheet_style as st
 
-BLUE = "0039A6"
-INK = "0A0A0A"
-GREY = "6B6B6B"
-FACE = "Arial"
-F_TITLE = Font(name=FACE, size=20, color=BLUE)
-F_SUB = Font(name=FACE, size=10, color=GREY)
-F_HEAD = Font(name=FACE, size=10, bold=True, color=INK)
-F_BODY = Font(name=FACE, size=10, color=INK)
-F_LINK = Font(name=FACE, size=10, color=BLUE, underline="single")
-HEAD_RULE = Border(bottom=Side(style="medium", color=BLUE))
-ROW_RULE = Border(bottom=Side(style="hair", color="BFBFBF"))
-WRAP = Alignment(wrap_text=True, vertical="top", horizontal="left")
+OUT, SRC = sys.argv[1], sys.argv[2]
+with open(os.path.join(SRC, "audit.json")) as f:
+    audit = json.load(f)
+with open(os.path.join(SRC, "voc.json")) as f:
+    voc = json.load(f)
 
 HEADER_ROW = 4
 
 
-def clean(s):
-    if s is None:
+def clean(text):
+    if text is None:
         return ""
-    if isinstance(s, list):
-        s = "\n".join(clean(x) for x in s)
-    return str(s).replace(" — ", ", ").replace("—", ", ").strip()
+    if isinstance(text, list):
+        text = "\n".join(clean(x) for x in text)
+    return str(text).replace(" \u2014 ", ", ").replace("\u2014", ", ").strip()
 
 
-def sheet(wb, title, subtitle, headers, widths, rows, first=False):
+def add_tab(wb, title, subtitle, headers, widths, rows, first=False):
+    """One research tab: title, one-line subtitle, header rule, then rows.
+    A (text, url) tuple in a row becomes a link."""
     ws = wb.active if first else wb.create_sheet()
     ws.title = title
     ws.sheet_view.showGridLines = False
-    ws["A1"] = title
-    ws["A1"].font = F_TITLE
-    ws["A2"] = subtitle
-    ws["A2"].font = F_SUB
+    ws["A1"], ws["A1"].font = title, st.TITLE
+    ws["A2"], ws["A2"].font = subtitle, st.BODY
     ws["A2"].alignment = Alignment(wrap_text=False, vertical="top")
-    for i, h in enumerate(headers, 1):
-        c = ws.cell(HEADER_ROW, i, h)
-        c.font = F_HEAD
-        c.border = HEAD_RULE
-        c.alignment = WRAP
+    st.write_header(ws, HEADER_ROW, headers)
     for r, row in enumerate(rows, HEADER_ROW + 1):
         for i, val in enumerate(row, 1):
             c = ws.cell(r, i)
-            if isinstance(val, tuple):  # (text, url)
-                c.value = val[0]
-                c.hyperlink = val[1]
-                c.font = F_LINK
+            st.style_body(c)
+            if isinstance(val, tuple):
+                c.value, c.hyperlink, c.font = val[0], val[1], st.LINK
             else:
                 c.value = clean(val)
-                c.font = F_BODY
-            c.alignment = WRAP
-            c.border = ROW_RULE
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.row_dimensions[1].height = 30
@@ -66,34 +54,36 @@ def sheet(wb, title, subtitle, headers, widths, rows, first=False):
 
 
 # ---------------- IDs ----------------
-offers = a["offers"]
+offers = audit["offers"]
 cid = {o["name"]: f"C{i:02d}" for i, o in enumerate(offers, 1)}
-s = a["synthesis"]
+synth = audit["synthesis"]
 
 # Phrases tab rows with IDs
-prow = []
+phrase_rows = []
 n = 0
-for p in s["industry_phrases"]:
+for p in synth["industry_phrases"]:
     n += 1
-    prow.append([f"P{n:02d}", "Shared industry language", p["phrase"], "", str(p["count"]), ", ".join(p["offers"])])
-for p in s["cosmos_overlaps"]:
+    phrase_rows.append([f"P{n:02d}", "Shared industry language", p["phrase"], "", str(p["count"]), ", ".join(p["offers"])])
+for p in synth["cosmos_overlaps"]:
     n += 1
-    prow.append([f"P{n:02d}", "Cosmos overlaps a competitor", p["phrase"], p["cosmos_line"], "", ""])
-for p in s["cosmos_distinct"]:
+    phrase_rows.append([f"P{n:02d}", "Cosmos overlaps a competitor", p["phrase"], p["cosmos_line"], "", ""])
+for p in synth["cosmos_distinct"]:
     n += 1
-    prow.append([f"P{n:02d}", "Only Cosmos says this", p, "", "0", "None of the 8 offers"])
-for p in s["unbacked_claims"]:
+    phrase_rows.append([f"P{n:02d}", "Only Cosmos says this", p, "", "0", "None of the 8 offers"])
+for p in synth["unbacked_claims"]:
     n += 1
-    prow.append([f"P{n:02d}", "Cosmos claim with nothing behind it yet", p["why"], p["cosmos_line"], "", ""])
+    phrase_rows.append([f"P{n:02d}", "Cosmos claim with nothing behind it yet", p["why"], p["cosmos_line"], "", ""])
 
 def pids(kind):
-    return [r[0] for r in prow if r[1] == kind]
+    return [r[0] for r in phrase_rows if r[1] == kind]
 
 DISTINCT = pids("Only Cosmos says this")
 UNBACKED = pids("Cosmos claim with nothing behind it yet")
 OVERLAP = pids("Cosmos overlaps a competitor")
 
-def rng(ids):
+def id_range(ids):
+    if not ids:
+        return ""
     return f"{ids[0]} to {ids[-1]}" if len(ids) > 1 else ids[0]
 
 # ---------------- Summary findings ----------------
@@ -105,15 +95,15 @@ F = [
  ("The benchmark shares the definition",
   "thefeels.center (in person, Stockholm, same Authentic Flow lineage) defines somatics as the body from within, not something to fix or optimise. That is very close to the Cosmos definition and \"We're not here to fix you\".",
   "Keep the definition, but let the ideas only Cosmos says lead.",
-  f"C01, {OVERLAP[0]}", "Competitor audit"),
+  ", ".join(["C01"] + OVERLAP[:1]), "Competitor audit"),
  ("What only Cosmos says",
   "Politics, feeling more rather than calmer, permission to ignore the teacher, the anti-guru line, humour, not therapy, several identities named together, rest as practice, people who left a training or studio, and the cat walking through.",
   "These are the strongest lines. Protect them when editing.",
-  rng(DISTINCT), "Competitor audit"),
+  id_range(DISTINCT), "Competitor audit"),
  ("Inclusion claims need specifics",
   "\"Inclusion is how our sessions are built\" has nothing behind it in the draft. Competitors back similar claims with house rules, named adaptations, cameras-off rules and teacher disclosure. The best backed line found: \"No weight loss or diet talk, no body shaming\" (Light Yoga Space).",
   "Turn claims into rules a visitor can check, for example no body or weight talk, no hands-on corrections, cameras off is normal.",
-  f"{rng(UNBACKED)}, C03", "Competitor audit"),
+  f"{id_range(UNBACKED)}, C03", "Competitor audit"),
  ("Say who teaches, early",
   "Every competitor names its teacher. People Google teachers and check their training before booking.",
   "Names, faces and training next to \"neither of them your guru\".",
@@ -122,7 +112,7 @@ F = [
   "Participants say safe, choice, no pressure, no judgement and people like me. They rarely say inclusive or body neutral.",
   "Use choice, pressure and judgement in their words. The kickoff rules out calling the space safe, so that word stays out of the copy.",
   "Q09, Q21, Q05, Q18", "What people say"),
- ("Spiritual talk puts people off more than wellness cliches",
+ ("Spiritual talk puts people off more than wellness clichés",
   "Chanting, auras and energy, and communities that felt cultish came up more often than generic wellness language.",
   "In the roots section and FAQ, say plainly whether there is chanting, that nobody has to believe anything, and that there is no guru.",
   "Q28, Q40", "What people say"),
@@ -179,64 +169,62 @@ F = [
 summary_rows = [[f"F{i:02d}", t, f, c, e, src] for i, (t, f, c, e, src) in enumerate(F, 1)]
 
 wb = Workbook()
-sheet(wb, "Summary",
+add_tab(wb, "Summary",
       "Audience and competitor research for the Cosmos homepage copy. Gathered 18 November 2026. IDs in the Evidence column refer to rows on the other tabs.",
       ["ID", "Finding", "What we found", "What it means for the copy", "Evidence", "Source"],
       [6, 26, 52, 46, 20, 22], summary_rows, first=True)
 
 # Competitors
-crow = []
+competitor_rows = []
 for o in offers:
     claims = []
     for cl in o.get("inclusion_access_claims") or []:
         tag = "backed: " + clean(cl.get("specific")) if cl.get("backed_by_specific") else "not backed"
         claims.append(f"{clean(cl['claim'])} ({tag})")
-    crow.append([cid[o["name"]], o["name"], (o["url"], o["url"]), o["country"], o["format"],
+    competitor_rows.append([cid[o["name"]], o["name"], (o["url"], o["url"]), o["country"], o["format"],
                  o["price_as_shown"] or "Not shown", "Yes" if o["price_on_homepage"] else "No",
                  o["hero_line"], "; ".join(o.get("recurring_phrases") or []), "\n".join(claims),
                  o.get("first_seen"), o.get("tone"), o.get("learn_from")])
-sheet(wb, "Competitors",
+add_tab(wb, "Competitors",
       "Eight offers read on 18 November 2026. Phrases were read through a page-summarising tool, so check them on the live page before quoting.",
       ["ID", "Offer", "URL", "Country", "Format", "Price as shown", "Price on homepage", "Hero line",
        "Recurring phrases", "Inclusion and access claims", "What a visitor sees first", "Tone", "Worth learning from"],
-      [6, 22, 28, 18, 30, 26, 10, 24, 30, 44, 34, 28, 40], crow)
+      [6, 22, 28, 18, 30, 26, 10, 24, 30, 44, 34, 28, 40], competitor_rows)
 
 # Phrases
-sheet(wb, "Phrases",
+add_tab(wb, "Phrases",
       "Language shared across the eight offers, and how the Cosmos draft compares.",
       ["ID", "Type", "Phrase, idea or finding", "Cosmos line", "Offers using it", "Which offers"],
-      [6, 26, 52, 46, 10, 40], prow)
+      [6, 26, 52, 46, 10, 40], phrase_rows)
 
 # What people say
-qrow = []
-for q in v["snippets"]:
-    qrow.append([f"Q{q['id']:02d}", q["quote"], q.get("who"), q.get("platform") or q.get("source_type"),
+quote_rows = []
+for q in voc["snippets"]:
+    quote_rows.append([f"Q{q['id']:02d}", q["quote"], q.get("who"), q.get("platform") or q.get("source_type"),
                  q.get("date") or "", q["theme"].replace("_", " "), q.get("confirms_or_challenges"),
-                 (q["url"], q["url"]), ""])
-sheet(wb, "What people say",
+                 (q["url"], q["url"]), "Check before public use"])
+add_tab(wb, "What people say",
       "Short quotes from people like Vera, found in public. Quotes came through a page-summarising tool: check each against the live page before any public use.",
       ["ID", "Quote", "Who", "Where", "Date", "Theme", "Confirms or challenges", "URL", "Checked"],
-      [6, 48, 30, 18, 12, 20, 40, 30, 10], qrow)
+      [6, 48, 30, 18, 12, 20, 40, 30, 10], quote_rows)
 
 # Assumptions check
-grow = [[f"G{i:02d}", g["guess"], g["verdict"].capitalize(), g["why"]] for i, g in enumerate(v["synthesis"]["guesses_check"], 1)]
-sheet(wb, "Assumptions check",
+assumption_rows = [[f"G{i:02d}", g["guess"], g["verdict"].capitalize(), g["why"]] for i, g in enumerate(voc["synthesis"]["guesses_check"], 1)]
+add_tab(wb, "Assumptions check",
       "How the kickoff's picture of Vera held up against what people say in public.",
       ["ID", "Kickoff assumption", "Verdict", "Why"],
-      [6, 50, 14, 70], grow)
+      [6, 50, 14, 70], assumption_rows)
 
 # Search terms
-srow = []
-for i, t in enumerate(a["searches"], 1):
-    st = next((x["finding"] for x in s["search_terms"] if x["term"] == t["term"]), "")
+search_rows = []
+for i, t in enumerate(audit["searches"], 1):
+    finding = next((x["finding"] for x in synth["search_terms"] if x["term"] == t["term"]), "")
     notable = "\n".join(f"{r['title']} ({r.get('country','')}): {r['url']}" for r in t.get("notable_results", []))
-    srow.append([f"S{i:02d}", t["term"], t["summary"], st, notable])
-sheet(wb, "Search terms",
+    search_rows.append([f"S{i:02d}", t["term"], t["summary"], finding, notable])
+add_tab(wb, "Search terms",
       "What Vera's own search terms return. Searched 18 November 2026.",
       ["ID", "Search term", "What came up", "What it suggests", "Notable results"],
-      [6, 30, 50, 50, 70], srow)
+      [6, 30, 50, 50, 70], search_rows)
 
 wb.save(OUT)
-json.dump({"summary_rows": {r[0]: HEADER_ROW + 1 + i for i, r in enumerate(summary_rows)}},
-          open("/home/claude/cosmos-build/research_index.json", "w"))
-print("ok", len(summary_rows), len(crow), len(prow), len(qrow), len(grow), len(srow))
+print("ok", len(summary_rows), len(competitor_rows), len(phrase_rows), len(quote_rows), len(assumption_rows), len(search_rows))

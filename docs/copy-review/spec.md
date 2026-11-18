@@ -1,6 +1,6 @@
 # Cosmos copy review: spec
 
-Status: built 18 November 2026. Both sheets are in the Cosmos Drive folder.
+Status: built 18 November 2026 and corrected after review the same day. Both sheets are in the Cosmos Drive folder; the first versions are renamed "(superseded 18 Nov)".
 Written 18 November 2026. Owner: Francesco Imola.
 
 ## Problem statement
@@ -78,16 +78,16 @@ Francesco does the reordering, merging and splitting of sections himself in the 
 - **Two files, both Google Sheets** in Francesco's Cosmos Drive folder (the folder containing the customer journey map report). Copy sheet name: "COSMOS | copy edits". Research sheet name: "COSMOS | audience and competitor research".
 - **Build order: research sheet first,** so its ID and tab IDs exist for the links from the copy sheet.
 - **Copy sheet, one tab, columns in this order:** Order, Section, Element, Lauren and Ami, Content map, My version, Change, Notes, Research, Status. The snapshot date (18 Nov 2026, 13:00) is recorded in a note on the "Lauren and Ami" header rather than in its own column.
-- **Section values:** Hero, Who it's for, What's on, Testimonials, Who's holding this, How this is different, What actually happens, Price and access, Our roots, FAQ, Microcopy. Lauren's sections map onto these. Price and access are split out of "What to expect" as their own rows but keep their original order numbers; Francesco does any reordering himself.
+- **Section values:** Hero, Who it's for, What's on, Testimonials, Who's holding this, How this is different, What actually happens, Price and access, Our roots, FAQ, Microcopy, Footer (for the music playlist block in the content map). Lauren's sections map onto these. Price and access are split out of "What to expect" as their own rows but keep their original order numbers; Francesco does any reordering himself.
 - **Change values:** Cut, Tighten, Clarify, Show don't tell, New, Gap, Expand. Blank means unchanged.
 - **Status values:** Open, Agreed, Rejected. Default is Open for Gap, New and edited rows, blank otherwise.
-- **Chips:** implemented as data validation dropdowns from a list, in chip style if the connector supports it. If they arrive as plain dropdowns, Francesco switches the display to chips in Sheets (Data validation, Advanced options).
-- **Prefilled by Claude:** Order, Section, Element, Lauren and Ami, Content map, and Gap rows for every placeholder in the doc. Research links are prefilled only where a research finding plainly bears on a row. My version, Change (except Gap) and Notes are left empty for Francesco. No edits are pre-written unless asked.
+- **Chips:** implemented as data validation dropdowns from a list, with no colours. Francesco can switch the display to chips, and add muted colours to Change and Status, in Sheets (Data validation, Advanced options).
+- **Prefilled by Claude:** Order, Section, Element, Lauren and Ami (verbatim, curly quotes and italics kept), Content map, and Gap rows for every placeholder in the doc, for the pricing explanation Lauren asked for on 12 Nov, and for the kickoff must-haves with no copy yet (FAQ, free first session button, email sign-up consent, organisations contact line). These Gap rows are empty: they name what is missing, not what it should say. Research links are prefilled only where a research finding plainly bears on a row. My version, Change (except Gap) and Notes are left empty for Francesco. No edits are pre-written unless asked.
 - **Content map matching:** a content map line goes on the same row as Lauren's line only where they clearly cover the same point. Content map lines with no match go in as their own rows with blank "Lauren and Ami".
 - **Order numbering:** integers in steps of 10 (10, 20, 30) so Francesco can insert rows without decimals for a while.
 - **Research sheet tabs:** Summary, Competitors, Phrases, What people say, Assumptions check, Search terms. Each row has a stable ID (F01, C01, P01, Q01, G01, S01). Copy sheet Research cells show the Summary IDs (F01 and so on) and link to the research sheet, which opens on Summary. Links don't jump to the row, because the connector can't read tab IDs.
 - **Research data sources:** the competitor audit and voice-of-customer files produced on 18 November, plus the content map captured from Octopus the same day. No new research is added at build time.
-- **Research styling (Vignelli Canon):** one sans typeface, at most three sizes (title, header, body), black text on white, one accent colour for tab titles and header rules only, hairline borders under headers and between groups, flush left, wrapped text, frozen header row, generous column widths, no fills, no emoji, no bold except headers. Copy in British English, plain, with no em dashes.
+- **Research styling (Vignelli Canon):** one sans typeface (Arial, the Helvetica-metric face Sheets has), two sizes (20 for tab titles, 10 for everything else), black text on white, one accent colour for tab titles and header rules only, links in black underlined, a thin blue rule under headers and hairline grey rules between rows, flush left, wrapped text, frozen header row, generous column widths, no fills, no emoji, no bold except headers. Copy in British English, plain, with no em dashes.
 - **Copy sheet styling:** the same restraint, with chip colours kept muted and limited to the Change and Status columns.
 - **Sync workflow:** Lauren's doc stays live. When Francesco asks, Claude reads the doc, compares it line by line with the "Lauren and Ami" column, and appends new or changed lines as rows with Notes set to "changed since snapshot" and the new snapshot date. Existing rows are never overwritten.
 - **Sharing:** both sheets start private to Francesco. Sharing is his call and done by him.
@@ -97,13 +97,13 @@ Francesco does the reordering, merging and splitting of sections himself in the 
 
 There is no code here, so "tests" are checks on the delivered sheets, made at the highest level: what Francesco and Lauren actually see.
 
-- **Completeness:** every element in Lauren's doc as of the snapshot appears exactly once in the "Lauren and Ami" column. Checked by comparing the doc text with the column text.
-- **Content map coverage:** every content map line appears once, either matched to a Lauren row or on its own row.
+- **Completeness:** every line of copy in Lauren's doc as of the snapshot appears exactly once in the "Lauren and Ami" column, line by line, not as a substring.
+- **Content map coverage:** every content map line, section titles included, appears exactly once.
 - **Gaps:** every placeholder in square brackets in the doc has a Gap row.
-- **Sort safety:** sorting by Order and then by Section keeps every row intact (no orphaned cells).
+- **Sort safety:** Order values are numeric and unique, and there are no merged cells, so sorting keeps rows intact.
 - **Chips:** each dropdown column accepts only its listed values, and the values render as chips or dropdowns.
-- **Links:** every Research link opens the research sheet at the intended tab and row.
-- **Research integrity:** every quote row has a URL, and the row count matches the source files.
+- **Links:** every Research cell links to the current research sheet. (Links open the sheet on Summary; they can't jump to a row.)
+- **Research integrity:** every quote row has a URL and a "Check before public use" status, the row count matches voc.json, and every ID cited in Summary or the copy sheet exists.
 - **Style:** a visual check of the research sheet against the styling rules above, with a screenshot of each tab reviewed before handover.
 - **Prior art:** the source-tagged evidence approach mirrors the customer journey map report, which also marked guesses and gaps explicitly.
 
