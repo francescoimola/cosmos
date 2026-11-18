@@ -1,0 +1,301 @@
+{
+  "date": "2026-11-18",
+  "method_note": "Searches via WebSearch (results are links and titles only, no ranking certainty). Pages read via WebFetch, which returns a model summary of the page, so 'verbatim' quotes are as reported by that tool and should be spot-checked on the live page before quoting publicly. Photos could not be viewed; only alt text was available.",
+  "searches": [
+    {
+      "term": "inclusive online yoga UK",
+      "summary": "Mostly one-off institutional or charity listings (universities, Disability Sheffield, NHS service directory, care charities) and chair yoga, plus a BWY article; very few independent studios.",
+      "notable_results": [
+        {"title": "Online Yoga Class For All Bodies (NHS service directory, via Netmums)", "url": "https://www.nhs.uk/services/service-directory/online-yoga-class-for-all-bodies/N11061323", "type": "directory", "country": "UK"},
+        {"title": "Yoga for all: how one teacher is reshaping what inclusion looks like", "url": "https://bwy.org.uk/yoga-for-all-how-one-teacher-is-reshaping-what-inclusion-looks-like-in-real-life/", "type": "article", "country": "UK"},
+        {"title": "Yoga for Bigger Bodies (University of London campus event)", "url": "https://campuslife.london.ac.uk/event/12243513/yoga-for-bigger-bodies/2026-05-11", "type": "event listing", "country": "UK"},
+        {"title": "Yoga 4 All inclusive exercise class (Disability Sheffield)", "url": "https://disabilitysheffield.org.uk/event/2021-05-04-yoga-4-all-inclusive-exercise-class-7pm?zoom=1", "type": "charity event", "country": "UK"},
+        {"title": "Live Classes (Shiha Yoga)", "url": "https://shihayoga.com/online-yoga-classes-uk.php", "type": "studio", "country": "UK"}
+      ]
+    },
+    {
+      "term": "queer friendly somatic movement online",
+      "summary": "Almost entirely US or international individual practitioners and one-off events (Meetup, Luma, Substack, Gumroad), plus academic and blog pieces; no UK studio surfaced.",
+      "notable_results": [
+        {"title": "Soft Animal Bodies (Coral Short)", "url": "https://www.coralshort.com/soft-animal-bodies", "type": "programme", "country": "international (prices in USD/CAD/GBP/EUR)"},
+        {"title": "Liberation Healing Arts", "url": "https://liberationhealingarts.punchpass.com/series/11000", "type": "studio booking page (redirected, not read)", "country": "unknown"},
+        {"title": "queer mens somatic circle", "url": "https://www.meetup.com/queer-mens-somatic-circle/", "type": "meetup group", "country": "not checked"},
+        {"title": "queer trans somatics (Somatic Philly blog)", "url": "https://somaticphilly.squarespace.com/blog/queer-trans-somatics", "type": "article", "country": "US"},
+        {"title": "Monthly Free Workshop (Queer Joy Therapy)", "url": "https://queerjoytherapy.com/workshops", "type": "therapy practice workshop", "country": "not checked"}
+      ]
+    },
+    {
+      "term": "fat positive yoga online UK",
+      "summary": "Dominated by a Canadian Eventbrite series (Fat+Happy) and articles; one genuine UK online offer (Light Yoga Space) and coverage of Donna Noble (Curvesome Yoga) rather than her own site.",
+      "notable_results": [
+        {"title": "Join our fat positive yoga membership (Light Yoga Space)", "url": "https://janice-fisher-656a.squarespace.com/about-our-fat-positive-membership", "type": "studio", "country": "UK"},
+        {"title": "Fat+Happy: Yin Yoga (6 week series)", "url": "https://www.eventbrite.ca/e/fathappy-yin-yoga-6-week-series-tickets-1975868417626", "type": "event listing", "country": "Canada"},
+        {"title": "Donna Noble Curvesome Yoga (Superfit Hero)", "url": "https://superfithero.com/blogs/body-positive-and-size-inclusive-fitness-trainers/donna-noble-curvesome-yoga", "type": "article", "country": "UK subject"},
+        {"title": "every body is a yoga body (triyoga)", "url": "https://triyoga.co.uk/?p=6156", "type": "studio blog", "country": "UK"},
+        {"title": "Plus Size Yoga - Diversity on the Yoga Mat (HuffPost UK)", "url": "https://huffingtonpost.co.uk/entry/plus-size-yoga_b_9572172", "type": "article", "country": "UK"}
+      ]
+    },
+    {
+      "term": "online movement class chronic illness UK",
+      "summary": "Condition charities (MS-UK, Versus Arthritis, Parkinson's UK), council pages and social-prescribing directories offering seated or chair exercise; framed medically, not as a community practice.",
+      "notable_results": [
+        {"title": "Multiple sclerosis exercise classes (MS-UK)", "url": "https://ms-uk.org/multiple-sclerosis-exercise-classes/", "type": "charity", "country": "UK"},
+        {"title": "Exercise for long term health conditions (Camden Council)", "url": "https://www.camden.gov.uk/exercise-for-long-term-health-conditions", "type": "council", "country": "UK"},
+        {"title": "Online - Seated Dancing Class (Joy app)", "url": "https://services.thejoyapp.com/en/listings/25442", "type": "directory", "country": "UK"},
+        {"title": "Online chair yoga (Yanar Mind & Movement)", "url": "https://semicircle-oriole-xncr.squarespace.com/classes-and-sessions/p/online-chair-yoga", "type": "studio", "country": "UK"},
+        {"title": "Chronically Awesome (Pain UK)", "url": "https://painuk.org/members/charities/chronically-awesome/", "type": "charity", "country": "UK"}
+      ]
+    },
+    {
+      "term": "trauma aware somatic class online UK",
+      "summary": "Almost all professional training and CPD (PESI UK, Cademy, Somatic Experiencing), plus therapy directories; very little aimed at the public as a class.",
+      "notable_results": [
+        {"title": "Cademy somatic courses (professional development)", "url": "https://cademy.io/courses/delivered-live-online?q=somatic", "type": "course directory", "country": "UK"},
+        {"title": "PESI UK somatic tag", "url": "https://www.pesi.co.uk/tag/somatic/", "type": "CPD provider", "country": "UK"},
+        {"title": "Somatic Therapy Resources In The UK (BetterHelp)", "url": "https://betterhelp.com/advice/therapy/stress-and-trauma-relief-with-somatic-therapy-uk-therapy-resources", "type": "article", "country": "US company, UK page"},
+        {"title": "Somatic Wellness Hub", "url": "https://somatic-wellness.heymarvelous.com/", "type": "online platform", "country": "not checked"},
+        {"title": "somatic foundations (Trauma & Co)", "url": "https://traumaandco.squarespace.com/somatic-foundations", "type": "course", "country": "not checked"}
+      ]
+    },
+    {
+      "term": "online ecstatic dance class UK",
+      "summary": "Mostly in-person London events (Eventbrite, Meetup, ecstaticdance.org listings) and facilitator trainings; online sessions found were donation-based and not clearly UK.",
+      "notable_results": [
+        {"title": "Ecstatic Soul Sessions ONLINE", "url": "https://ecstaticdance.org/?p=8089", "type": "event listing", "country": "not stated (USD donation)"},
+        {"title": "london ecstatic dance (Meetup)", "url": "https://meetup.com/london-ecstatic-dance", "type": "meetup group", "country": "UK"},
+        {"title": "The Evening Sessions, Ecstatic Dance UK (London)", "url": "https://ecstaticdance.org/?p=15262", "type": "event listing", "country": "UK"},
+        {"title": "Body Song - For Wom*n", "url": "https://www.eventbrite.co.uk/e/body-song-for-womn-1st-sept-tickets-1458036158399", "type": "event listing", "country": "UK"},
+        {"title": "DanceDesire (5Rhythms)", "url": "https://5rhythms.com/workshops/DanceDesire-294099", "type": "workshop listing", "country": "not checked"}
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "name": "The Feels Center",
+      "url": "https://thefeels.center",
+      "country": "Sweden (Stockholm, Hammarby allé 53)",
+      "format": "In-person studio; online not mentioned. Run by/linked to Authentic Flow Tribe. Classes plus trainings and gatherings.",
+      "price_as_shown": null,
+      "price_on_homepage": false,
+      "how_found": "Named benchmark",
+      "hero_line": "SomaticS DANCE YOGA SHAKE THE DUST",
+      "recurring_phrases": ["somatic intelligence", "embodied movement", "non-dual philosophy", "a cosmology of interconnection", "you are already whole, already connected"],
+      "inclusion_access_claims": [
+        {"claim": "This 5 day gathering is for absolutely everyone interested in a meditation practice and non-dual philosophy.", "backed_by_specific": false, "specific": null},
+        {"claim": "trauma-sensitive, nervous-system-literate practice AND cosmology, lineage, and belonging in the same room (What is Somatics page)", "backed_by_specific": false, "specific": null},
+        {"claim": "explicitly decolonial stance naming ancestral and indigenous roots (paraphrased by fetch tool)", "backed_by_specific": false, "specific": null}
+      ],
+      "first_seen": "Hero image of interior, format words, address, tagline on somatics and non-dual philosophy, Book a class button, then upcoming events and trainings. No prices or testimonials.",
+      "tone": "Spare and confident, leads with formats and philosophy rather than benefits or reassurance.",
+      "learn_from": "Defines somatics against the 'body as an object to be analyzed, fixed, or optimized' and names its lineage openly; formats as the hero headline makes it instantly clear what you can do there. Note its somatics definition is very close to COSMOS's own.",
+      "fetch_notes": "Class bundles page failed to load, so prices not seen. Teachers not named on homepage."
+    },
+    {
+      "name": "The Class",
+      "url": "https://theclass.com",
+      "country": "US (NYC, LA, Montauk studios plus Digital Studio)",
+      "format": "Daily live and on-demand online classes plus in-person studios",
+      "price_as_shown": "$40/month billed monthly; annual regular $33.33/month, sale $23.33/month; 30% off sale banner",
+      "price_on_homepage": true,
+      "how_found": "Named as disliked comparator",
+      "hero_line": "Exercise the body.",
+      "recurring_phrases": ["Exercise the body", "Practice Anywhere", "Start Free Trial", "music-driven practice", "engage the mind"],
+      "inclusion_access_claims": [
+        {"claim": "14-day free trial and unlimited access", "backed_by_specific": true, "specific": "Stated trial length and plan prices"}
+      ],
+      "first_seen": "Sale banner, location navigation, hero line, method pillars (Physical, Mental, Emotional), Digital Studio, then pricing.",
+      "tone": "Polished, terse, product-led fitness brand with no social or access language at all.",
+      "learn_from": "Price and trial are unmissable and the offer is explained in plain units (live daily, 15 to 90 minutes, any device). Teachers are named and tied to class types.",
+      "fetch_notes": null
+    },
+    {
+      "name": "Light Yoga Space (Janice Kate)",
+      "url": "https://janice-fisher-656a.squarespace.com/",
+      "country": "UK (St Leonards-on-Sea; inferred from £, .co.uk and +44)",
+      "format": "Live online 6-week courses, recorded library membership, daily online body-doubling, in-person Sunday courses, 1:1",
+      "price_as_shown": "Fat Positive Membership £59/month or £39/month sliding scale, cancel any time (membership page)",
+      "price_on_homepage": false,
+      "how_found": "Search: fat positive yoga online UK",
+      "hero_line": "Welcome to Light Yoga Space, not your typical yoga home…",
+      "recurring_phrases": ["fat positive", "fat-accepting, gentle community", "Yoga for EVERY BODY", "grounding presence", "body-doubling"],
+      "inclusion_access_claims": [
+        {"claim": "No weight loss or diet talk, no body shaming", "backed_by_specific": true, "specific": "A concrete rule about what will not happen in class"},
+        {"claim": "Sliding scale for accessible prices", "backed_by_specific": true, "specific": "Two named tiers, £39 and £59"},
+        {"claim": "We are all on mute, cameras are optional, only stay as long as you are able (body-doubling)", "backed_by_specific": true, "specific": "Cameras-optional and leave-when-you-need stated"},
+        {"claim": "a particular leaning towards working with people who struggle to feel a sense of belonging", "backed_by_specific": true, "specific": "Teacher named, discloses fibromyalgia and they/their pronouns on membership page"},
+        {"claim": "welcoming experience for EVERY BODY", "backed_by_specific": false, "specific": "Image alt text is filenames only, so varied bodies not evidenced"}
+      ],
+      "first_seen": "Navigation, logo, a yoga haiku, welcome headline, teacher introduction, then what's on offer. No prices or testimonials on homepage.",
+      "tone": "Warm, personal and a little homespun, written in the teacher's own voice.",
+      "learn_from": "Backs 'fat positive' with a specific rule (no diet or weight-loss talk) and a two-tier sliding scale; offers body-doubling as a low-pressure entry point. The teacher's own disability disclosure does more than any 'all bodies' line.",
+      "fetch_notes": "Squarespace staging domain surfaced in search; live domain is .co.uk per page but not visited."
+    },
+    {
+      "name": "Yanar Mind & Movement",
+      "url": "https://semicircle-oriole-xncr.squarespace.com/",
+      "country": "UK (London/Wanstead; .uk domain)",
+      "format": "Online chair yoga, relaxation yoga and yoga nidra; in-person Parkinson's class; 1:1 yoga therapy",
+      "price_as_shown": "Online chair yoga £5 per class (class page); homepage says 'Accessible, flexible prices' without figures; checkout code for benefit recipients referred by a health professional or the Joy directory",
+      "price_on_homepage": false,
+      "how_found": "Search: online movement class chronic illness UK",
+      "hero_line": "Gentle, accessible and specialist yoga therapy",
+      "recurring_phrases": ["meets you where you are", "Move mindfully. Connect with yourself.", "gentle, restorative and mindful", "Whatever your capacity, there's always a way to move", "whether on the mat or in a chair"],
+      "inclusion_access_claims": [
+        {"claim": "for people with movement disorders, long-term health conditions and marginalised communities", "backed_by_specific": true, "specific": "Named conditions (Parkinson's, arthritis, heart problems), chair-based format, health questionnaire"},
+        {"claim": "Accessible, flexible prices", "backed_by_specific": true, "specific": "£5 class and a free code for referred benefit recipients"},
+        {"claim": "Suitable for all.", "backed_by_specific": false, "specific": null}
+      ],
+      "first_seen": "Logo, nav, Book now, hero headline, buttons for classes and testimonials, then class listings and testimonials.",
+      "tone": "Gentle, clinical-leaning and reassuring; positions itself as yoga therapy.",
+      "learn_from": "Names actual conditions and a concrete price mechanism for people on benefits; 'on the mat or in a chair' is a plain, physical access cue.",
+      "fetch_notes": "Online chair yoga on hold for October 2026 per class page."
+    },
+    {
+      "name": "Soft Animal Bodies (Coral Short)",
+      "url": "https://www.coralshort.com/soft-animal-bodies",
+      "country": "International (location not stated; prices in USD/CAD/GBP/EUR)",
+      "format": "7-month live online group programme, monthly, capped at 20",
+      "price_as_shown": "$425 USD/CAD/GBP/EUR, two instalments possible; early bird $375; no-questions-asked scholarship spots for BIPOC and trans femme folks",
+      "price_on_homepage": true,
+      "how_found": "Search: queer friendly somatic movement online",
+      "hero_line": "Soft Animal Bodies: A 7-Month Somatic Journey",
+      "recurring_phrases": ["soft animal wisdom", "felt sense", "safe place to land", "come home to yourself", "somatic sanctuary for trans and queer folks"],
+      "inclusion_access_claims": [
+        {"claim": "an international monthly online somatic sanctuary for trans and queer folks", "backed_by_specific": true, "specific": "Teacher is queer and uses they/them; group capped at 20"},
+        {"claim": "scholarship spots specifically for BIPOC and trans femme folks", "backed_by_specific": true, "specific": "Named no-questions-asked scholarship spots"}
+      ],
+      "first_seen": "Programme title and description, then price and structure on the same page.",
+      "tone": "Soft, therapeutic and sanctuary-framed, with Somatic Experiencing credentials up front.",
+      "learn_from": "Ties a specific identity promise to a specific money mechanism (no-questions-asked spots for named groups). Price is on the page, not hidden.",
+      "fetch_notes": "Fetch tool reported early bird deadline as 15 August 2027, which looks odd; verify on the live page."
+    },
+    {
+      "name": "Curvy Yoga",
+      "url": "https://www.curvyyoga.com/",
+      "country": "Not stated on homepage (understood to be US; not verified here)",
+      "format": "Online studio membership with free trial, local classes, 1:1, teacher certification",
+      "price_as_shown": null,
+      "price_on_homepage": false,
+      "how_found": "Search for body-positive yoga online (follow-up to fat positive search)",
+      "hero_line": "make yoga yours",
+      "recurring_phrases": ["body-affirming yoga", "meets you exactly where you are", "your body's wisdom", "people of all shapes and sizes", "Start Your Free Trial"],
+      "inclusion_access_claims": [
+        {"claim": "for people of all shapes and sizes, at all levels of experience", "backed_by_specific": true, "specific": "Hero photo alt text describes a person practising on a mat, smiling; body size not described in alt text"}
+      ],
+      "first_seen": "Logo and nav, hero photo, 'make yoga yours', intro, free trial button. No price.",
+      "tone": "Friendly, confident and simple, built around a free trial.",
+      "learn_from": "Short, ownable hero; leads with a person practising rather than an interior or abstract image.",
+      "fetch_notes": null
+    },
+    {
+      "name": "yogaembodied (Anja Brierley Lange)",
+      "url": "https://yogaembodied.squarespace.com/online-yoga-studio",
+      "country": "UK (Sussex coast; prices in £)",
+      "format": "Online membership: live Zoom twice a week plus nearly 400 recorded classes",
+      "price_as_shown": "From £25/month. Cancel anytime. Studio Member £25/month, Supporter Member £35/month (same access)",
+      "price_on_homepage": true,
+      "how_found": "Search: online yoga studio UK sliding scale access",
+      "hero_line": "Your yoga practice. Your schedule. Your pace.",
+      "recurring_phrases": ["Cancel anytime", "whenever your body calls for it", "Your schedule", "Always there, whenever you need it"],
+      "inclusion_access_claims": [
+        {"claim": "Every class recorded, join live or watch later", "backed_by_specific": true, "specific": "Recording policy and library size stated"},
+        {"claim": "Supporter tier", "backed_by_specific": true, "specific": "Pay-more tier with identical access, a light-touch solidarity pricing model"}
+      ],
+      "first_seen": "Price line in the header, then membership tiers.",
+      "tone": "Practical and calm, a small independent membership pitched on flexibility.",
+      "learn_from": "Price in the header line. A pay-it-forward tier with identical access is a simple model COSMOS could compare with its sliding scale. Not aimed at Vera specifically; included as a UK online membership benchmark.",
+      "fetch_notes": "Weak fit for Vera; flagged as such."
+    },
+    {
+      "name": "Wellness with Sally (Dr Sally Eccleston)",
+      "url": "https://violin-mango-wxeb.squarespace.com/",
+      "country": "UK (inferred from £ and HCPC registration)",
+      "format": "Online membership with live classes and circles plus recordings; in-person classes; retreats; schools work",
+      "price_as_shown": "£15/month, minimum three-month sign-up (online page)",
+      "price_on_homepage": false,
+      "how_found": "Search: Authentic Flow somatic yoga teacher online classes UK shake the dust. Online page lists 'Authentic Flow, Embodied Yin and Shake the Dust' among styles; AFT training itself not confirmed on the pages read (about page failed to load).",
+      "hero_line": "Trauma-informed wellbeing for individuals, groups, and schools. Helping people feel safer, steadier, and more themselves.",
+      "recurring_phrases": ["Trauma-informed wellbeing", "feel safer, steadier, and more themselves", "VIRTUAL WELLBEING STUDIO", "An inclusive, supportive and empowering community", "invest in yourself"],
+      "inclusion_access_claims": [
+        {"claim": "An inclusive, supportive and empowering community", "backed_by_specific": false, "specific": null},
+        {"claim": "Trauma-informed", "backed_by_specific": true, "specific": "HCPC registered psychologist, somatic trauma therapy training listed"}
+      ],
+      "first_seen": "Nav, trauma-informed hero line, name and credentials; testimonials further down mention 'safe space'.",
+      "tone": "Professional and therapeutic, credentials-first, with standard wellbeing vocabulary.",
+      "learn_from": "Shows how the same AFT formats (Shake the Dust, Authentic Flow) get packaged as trauma-informed wellbeing; a useful contrast for COSMOS's 'not therapy' line. Low price point (£15/month) is a reference for the UK market.",
+      "fetch_notes": "About page failed (client error)."
+    }
+  ],
+  "synthesis": {
+    "industry_phrases": [
+      {"phrase": "somatic / embodied / embodiment as the core label", "count": 4, "offers": ["The Feels Center", "Soft Animal Bodies", "Wellness with Sally", "yogaembodied (in name)"]},
+      {"phrase": "meets you (exactly) where you are", "count": 2, "offers": ["Yanar Mind & Movement", "Curvy Yoga"]},
+      {"phrase": "every body / all shapes and sizes / suitable for all", "count": 3, "offers": ["Light Yoga Space", "Curvy Yoga", "Yanar Mind & Movement"]},
+      {"phrase": "safe / safer / safe place to land", "count": 2, "offers": ["Soft Animal Bodies", "Wellness with Sally"]},
+      {"phrase": "trauma-informed / trauma-sensitive", "count": 2, "offers": ["Wellness with Sally", "The Feels Center"]},
+      {"phrase": "nervous system (nervous-system-literate)", "count": 1, "offers": ["The Feels Center"]},
+      {"phrase": "body's wisdom / body as intelligent", "count": 3, "offers": ["Curvy Yoga", "Soft Animal Bodies", "The Feels Center"]},
+      {"phrase": "come home to / connect with yourself", "count": 2, "offers": ["Soft Animal Bodies", "Yanar Mind & Movement"]},
+      {"phrase": "gentle", "count": 2, "offers": ["Light Yoga Space", "Yanar Mind & Movement"]},
+      {"phrase": "community (supportive / welcoming)", "count": 2, "offers": ["Light Yoga Space", "Wellness with Sally"]},
+      {"phrase": "whole / already whole / whole person", "count": 2, "offers": ["The Feels Center", "Wellness with Sally"]},
+      {"phrase": "non-dual philosophy", "count": 1, "offers": ["The Feels Center"]},
+      {"phrase": "sliding scale or accessible pricing mechanism", "count": 4, "offers": ["Light Yoga Space", "Yanar Mind & Movement", "Soft Animal Bodies", "yogaembodied (supporter tier)"]},
+      {"phrase": "free trial / first class free", "count": 2, "offers": ["The Class", "Curvy Yoga"]},
+      {"phrase": "cancel any time", "count": 2, "offers": ["Light Yoga Space", "yogaembodied"]},
+      {"phrase": "your pace / your schedule / whenever you need", "count": 2, "offers": ["yogaembodied", "Wellness with Sally"]}
+    ],
+    "phrases_not_seen": "Of the examples in the brief, 'hold space', 'embodiment journey', 'regulate' and 'reconnect with your body' were not seen on the eight offers read ('nervous system regulation' and 'Come as you are' appeared on a Queer Clinic event page found in search, not in the eight).",
+    "cosmos_overlaps": [
+      {"phrase": "somatics as the body from within, not an object to fix or optimise (The Feels Center)", "cosmos_line": "'Somatic' just means the body as you feel it from the inside... / your body is a project vs your body is where your life is happening / We're not here to fix you."},
+      {"phrase": "cameras optional, stay as long as you are able (Light Yoga Space)", "cosmos_line": "camera on or off; rest, leave, come back"},
+      {"phrase": "no body shaming / no diet talk (Light Yoga Space)", "cosmos_line": "You want to move without anyone having opinions about what your body should look like while it does."},
+      {"phrase": "non-dual philosophy and wholeness (The Feels Center)", "cosmos_line": "If nothing is left out of the whole, nobody gets left out of the room."},
+      {"phrase": "first class free / free trial (The Class, Curvy Yoga)", "cosmos_line": "first session free"},
+      {"phrase": "sliding scale", "cosmos_line": "Drop-in sliding scale £5/£8/£12"},
+      {"phrase": "every body welcome (Light Yoga Space, Curvy Yoga)", "cosmos_line": "COSMOS quotes it only to reject it: \"'All bodies welcome' on the poster\""}
+    ],
+    "cosmos_distinct": [
+      "Saying outright that practice and inclusion are political ('You think yoga was always political', 'who gets to be in the room is political'). No offer read does this.",
+      "Feeling more rather than calmer ('get better at feeling than feel better', 'goal is to feel more'). Competitors promise calm, safety or steadiness.",
+      "Explicit permission to ignore the teacher ('ignoring us is valid').",
+      "Anti-guru positioning ('neither of them your guru').",
+      "Humour as part of the offer ('You like your depth with jokes in it', 'Lovingly, but thoroughly').",
+      "Stating plainly it is not therapy. Two of the UK peers position themselves as therapy or trauma-informed wellbeing.",
+      "Naming several identities together (fat, queer, brown, disabled, chronically ill). Peers each name one axis.",
+      "Rest framed as practice rather than as the fallback when you cannot keep up.",
+      "Addressing people who have left a training, community or studio.",
+      "Domestic realism ('a cat or child walking through is also fine')."
+    ],
+    "unbacked_claims": [
+      {"cosmos_line": "inclusion is how sessions are built", "why": "No named adaptations, access statement or examples in the draft. Peers back this with chairs, named conditions, cameras-off rules and questionnaires."},
+      {"cosmos_line": "You've been the only fat, queer, brown, disabled or chronically ill person in the room, and you'd like a different room.", "why": "Draft does not say who teaches or who is in the room. Light Yoga Space and Coral Short back similar claims with teacher disclosure (pronouns, own condition). Photos and alt text are not yet specified."},
+      {"cosmos_line": "who gets to be in the room is political", "why": "The money mechanism that backs it (sliding scale, first session free) is not placed next to it. Coral Short pairs the claim with no-questions-asked spots for named groups."},
+      {"cosmos_line": "You want to move without anyone having opinions about what your body should look like while it does.", "why": "Light Yoga Space turns the same idea into a rule ('No weight loss or diet talk, no body shaming'). COSMOS has no equivalent house rule."},
+      {"cosmos_line": "Two people, both a bit strange, neither of them your guru.", "why": "Names, training and lived experience are not in the key lines supplied. Every peer names its teacher; Vera checks who teaches."},
+      {"cosmos_line": "This is practice, and while it can be therapeutic, it's not therapy.", "why": "Backed in principle, but no line on what happens if something comes up in a session, or on facilitators' training. Peers who use trauma language back it with credentials."}
+    ],
+    "search_terms": [
+      {"term": "inclusive online yoga UK", "finding": "Returns charities, universities and NHS directory listings; people do search it, but independents barely rank. Competing here means being listed on directories as much as ranking."},
+      {"term": "queer friendly somatic movement online", "finding": "Returns US and international individuals and one-off events; no UK studio. An open gap, but low volume of UK offers suggests UK people may not phrase it this way."},
+      {"term": "fat positive yoga online UK", "finding": "Returns one real UK online offer (Light Yoga Space) plus Canadian events and articles; the phrase is used by providers, so likely searched."},
+      {"term": "online movement class chronic illness UK", "finding": "Returns medicalised, condition-specific charity and council classes; the searcher is framed as a patient. COSMOS's language would stand out but will not rank on this term without condition-specific content."},
+      {"term": "trauma aware somatic class online UK", "finding": "Returns professional CPD and therapy; the public phrase 'trauma aware' maps to training markets, not classes. Probably not worth targeting given COSMOS says it is not therapy."},
+      {"term": "online ecstatic dance class UK", "finding": "Returns in-person London events and trainings; online ecstatic dance is thin and donation-based. 'The Dance' could own this space but the term itself skews in-person."}
+    ],
+    "lessons": [
+      "Turn the poster critique into rules. Light Yoga Space's 'No weight loss or diet talk, no body shaming' is the strongest backed line in the set. COSMOS could add two or three house rules (no body talk, no corrections by touch, cameras off is normal) so the comparison table is backed rather than asserted.",
+      "Put price next to the political claim. Coral Short pairs identity promises with no-questions-asked spots; yogaembodied puts 'From £25/month' in the header. COSMOS's £5/£8/£12 and free first session should sit close to 'who gets to be in the room is political', not only on a pricing section.",
+      "Say who the two people are early. Every peer names its teacher, and the most credible inclusion signals come from teacher disclosure (pronouns, own chronic illness). 'Neither of them your guru' needs names, faces and what each brings, beside it.",
+      "The benchmark already owns the somatics definition. thefeels.center says 'the body from within, not... analyzed, fixed, or optimized', which is close to COSMOS's definition and 'not here to fix you'. Keep it (shared lineage) but let the distinct ideas lead: feeling more not calmer, ignoring us is valid, politics, jokes.",
+      "Avoid 'trauma-informed' and 'safe space' entirely, and consider saying so. Two peers (both closest to therapy) rely on them, and the search shows 'trauma aware' maps to CPD and therapy. COSMOS's 'not therapy' line is a differentiator if it also says what support does exist."
+    ],
+    "limits": [
+      "Only 5 direct peers qualified and two are weak fits: yogaembodied is not aimed at Vera, and Curvy Yoga's country is not stated on its homepage. No UK online studio that explicitly serves queer, trans and fat people together was found.",
+      "The AFT-trained offer (Wellness with Sally) is inferred from listing Authentic Flow and Shake the Dust as styles; training was not confirmed because the about page failed.",
+      "Failed or unread: thefeels.center class bundles (prices unknown), Wellness with Sally about page, trans4mationyoga.com (blocked by robots), Liberation Healing Arts (redirected), postviral toolkit (redirected).",
+      "Photos could not be viewed; only alt text was checked, and most sites had filename or empty alt text.",
+      "Quotes come through a summarising fetch tool; verify before quoting publicly."
+    ]
+  }
+}

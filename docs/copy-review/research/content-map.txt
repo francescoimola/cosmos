@@ -1,0 +1,41 @@
+COSMOS content map (Octopus, Francesco's draft, captured 18 Nov 2026)
+Pages: Homepage, Frequently asked questions, Terms of Business, Privacy Policy
+
+HOMEPAGE
+1. Cosmos, in a nugget / Welcome message
+We are group of people who practice together weekly. We engage in movement, rest and conversations, without leaving any part of us at the door. The only aim is to feel more fully, not to fix, optimise or breathe away your feelings.
+Welcome in.
+CTA: See schedule
+
+2. Who is comos for
+COSMOS is for anyone who has felt excluded or underserved by mainstream wellness spaces.
+We are open to people with a somatic practice and to curious newcomers.
+We are a queer-friendly and fat-positive community.
+Sessions are held online by Ami and Lauren, on regular weekly basis.
+
+3. Class schedule
+Cards listing each type of regular class, when they happen (e.g. every thursday at 6pm) and short descriptions for each
+
+4. Testimonials or proof
+
+5. Who is behind cosmos / who are your teachers
+Plenty of space to talk about each of your backgrounds, ethos, qualifications, and interests.
+
+6. How is somatic movement different from traditional yoga
+
+7. What to expect
+Some tips on what classes are like, how to prepare (if at all), and how people might be feeling afterwards.
+
+8. Our roots
+Nothing about you needs to be fixed, hidden, or left outside.
+Your body is not a project.
+The focus of our classes is on feeling more fully, rather than weight loss, or getting fitter, calmer or more regulated.
+We as facilitators will guide you with curiosity and options instead of claiming to know your body better than you do.
+Emotions, rest, and all levels of intensity all belong: you can move, pause, feel the full extent of how you feel, turn the cameras off midway through, or and adapt each practice to where you are in that particular moment, regardless of the type of class.
+If you are queer, fat, disabled, chronically ill, and your body has been racialised, your presence is integral to this community. Your are not an afterthought.
+While COSMOS practice is non-dogmatic, it has its roots in nondual Śaiva tradition from Kashmir: every body, sensation, emotion and difference is an expression of consciousness. Difference is therefore honoured.
+
+9. Footer
+Music playlist /feature
+I love how you incorporate music into class and I want to find a way to feature either playlists (copied across all major streaming platforms) or an embedded music plugin/block that allows people to play music directly from within the site (might be tricky to implement but I will give it my best).
+This won't be placed after the footer. I simply placed this block here as it's a floating/secondary element that does not influence the flow of information.
