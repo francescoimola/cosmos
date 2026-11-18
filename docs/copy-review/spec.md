@@ -85,7 +85,8 @@ Francesco does the reordering, merging and splitting of sections himself in the 
 - **Prefilled by Claude:** Order, Section, Element, Lauren and Ami (verbatim, curly quotes and italics kept), Content map, and Gap rows for every placeholder in the doc, for the pricing explanation Lauren asked for on 12 Nov, and for the kickoff must-haves with no copy yet (FAQ, free first session button, email sign-up consent, organisations contact line). These Gap rows are empty: they name what is missing, not what it should say. Research links are prefilled only where a research finding plainly bears on a row. My version, Change (except Gap) and Notes are left empty for Francesco. No edits are pre-written unless asked.
 - **Content map matching:** a content map line goes on the same row as Lauren's line only where they clearly cover the same point. Content map lines with no match go in as their own rows with blank "Lauren and Ami".
 - **Order numbering:** integers in steps of 10 (10, 20, 30) so Francesco can insert rows without decimals for a while.
-- **Research sheet tabs:** Summary, Competitors, Phrases, What people say, Assumptions check, Search terms. Each row has a stable ID (F01, C01, P01, Q01, G01, S01). Copy sheet Research cells show the Summary IDs (F01 and so on) and link to the research sheet, which opens on Summary. Links don't jump to the row, because the connector can't read tab IDs.
+- **Research sheet tabs:** Summary, Groups, Competitors, Phrases, What people say, Search terms. Francesco removed the Assumptions check tab after round two. Each row has a stable ID (F01, GR01, C01, P01, Q001, S01). Row 1 of each tab is a subtitle, row 2 the header, and the IDs start on row 3.
+- **Links:** every ID row is a named range (`id_F01`, range ID `nr_f01`). The copy sheet's Research cells and the Summary tab's Evidence cells link to `#rangeid=nr_…`, so a link jumps to its row and keeps working after rows move. See methodology section 8.
 - **Research data sources:** the competitor audit and voice-of-customer files produced on 18 November, plus the content map captured from Octopus the same day. No new research is added at build time.
 - **Research styling (Vignelli Canon):** one sans typeface (Arial, the Helvetica-metric face Sheets has), two sizes (20 for tab titles, 10 for everything else), black text on white, one accent colour for tab titles and header rules only, links in black underlined, a thin blue rule under headers and hairline grey rules between rows, flush left, wrapped text, frozen header row, generous column widths, no fills, no emoji, no bold except headers. Copy in British English, plain, with no em dashes.
 - **Copy sheet styling:** the same restraint, with chip colours kept muted and limited to the Change and Status columns.
@@ -102,8 +103,8 @@ There is no code here, so "tests" are checks on the delivered sheets, made at th
 - **Gaps:** every placeholder in square brackets in the doc has a Gap row.
 - **Sort safety:** Order values are numeric and unique, and there are no merged cells, so sorting keeps rows intact.
 - **Chips:** each dropdown column accepts only its listed values, and the values render as chips or dropdowns.
-- **Links:** every Research cell links to the current research sheet. (Links open the sheet on Summary; they can't jump to a row.)
-- **Research integrity:** every quote row has a URL and a "Check before public use" status, the row count matches voc.json, and every ID cited in Summary or the copy sheet exists.
+- **Links:** every ID cited in a Research or Evidence cell has a named range, and the range sits on the row whose column A holds that ID. Checked on 18 November: all 263 ranges matched.
+- **Research integrity:** every quote row has a URL and a check status (verified, not verified, or wording differs), the row count matches `research/round2/final_quotes.json`, and every ID cited in Summary or the copy sheet exists.
 - **Style:** a visual check of the research sheet against the styling rules above, with a screenshot of each tab reviewed before handover.
 - **Prior art:** the source-tagged evidence approach mirrors the customer journey map report, which also marked guesses and gaps explicitly.
 
@@ -115,7 +116,7 @@ There is no code here, so "tests" are checks on the delivered sheets, made at th
 - Sharing either sheet with Lauren, Ami or Will.
 - Automatic, scheduled syncing with the doc (sync is on request only).
 - A standalone research report or presentation.
-- Validating the voice-of-customer quotes against their live pages (flagged for Francesco to spot-check).
+- Checking the 27 Reddit quotes and the 2 "wording differs" quotes against their pages (Francesco spot-checks these; Reddit was blocked for Claude).
 - Acknowledging in the copy that both founders are white (Francesco chose to leave this for now).
 
 ## Further notes

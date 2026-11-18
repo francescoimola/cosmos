@@ -112,7 +112,7 @@ Two passes were run by Claude research agents in about 15 minutes of searching e
 
 ## 7. What this changes in the current findings
 
-Until the re-run, treat the current findings (Summary tab, F01 to F19) as provisional. Those most at risk from the biases above:
+This section describes round one. Round two (section 8) re-checked these findings, and the Summary tab now holds F01 to F24 with a round-two status and a confidence level for each. Until then, round one treated the findings as provisional. Those most at risk from the biases above:
 
 - **F06** (the words people use) and **F07** (spiritual talk puts people off): based on a few articles and Mumsnet. Biases 1 and 3.
 - **F11** (not everyone wants company): a small number of trauma-related voices. Bias 4.
@@ -120,3 +120,40 @@ Until the re-run, treat the current findings (Summary tab, F01 to F19) as provis
 - **The competitor findings F01 to F04:** bias 9.
 
 The kickoff-based findings (F16, F17) describe the client's view, not the audience's. Keep them labelled that way.
+
+## 8. Round two (18 November)
+
+Round two ran the same day, inside a 25-minute time box set by Francesco. Several Sonnet and Haiku subagents did the searching, and Claude grouped and checked the results. It followed most of the proposed method in section 5. Where it did not, this section says so.
+
+### What was done
+
+- **Searches:** 56 new searches, logged as S07 to S62 on the Search terms tab with what each one found or failed to reach.
+- **Quotes:** 72 new quotes, plus 35 from round one that were reassessed and mixed in. Total: 107 (Q001 to Q107). Teachers and organisers are tagged in the "who" field (12 quotes) and have their own group (GR12).
+- **Groups:** Claude grouped the quotes without looking at Lauren's guesses first (step 6), then proposed names. Francesco chose or rewrote each name through multiple-choice questions. "Not another workout" was merged into GR10. The result is 13 groups, GR01 to GR13, including GR13 "Doesn't fit anywhere" (bias 11).
+- **Checking quotes:** every quote was compared word for word with the raw text of its live page in the built-in browser. A control test was run first: an invented quote returned no match and a reworded one returned only a partial match.
+- **Competitors:** 11 alternatives that Vera might use instead were added (C09 to C19), from Francesco's list and the step 11 categories, with no more than three minutes spent on each.
+- **Findings:** the Summary tab was rewritten as F01 to F24. Each finding has a round-two status and a confidence level.
+
+### Results of the quote check
+
+| Status | Quotes |
+|---|---|
+| Verified on live page | 78 |
+| Not verified: Reddit blocked | 27 |
+| Wording differs from page: check | 2 |
+
+Reddit could not be opened in the built-in browser, in Claude in Chrome or through mirror sites. Quotes taken from Reddit listing pages were dropped. Quotes from Reddit threads were kept but marked unverified, for Francesco to spot-check.
+
+### Where round two fell short of the method
+
+- **Source mix (step 3).** Mumsnet gave 35 quotes (33%), Reddit 27 (25%), blogs and Substacks 28 (26%), articles 8, other forums 8 and testimonials 1. No comments from YouTube, Instagram or TikTok made it in, against a target of about 25%. Bias 1 is still open for social platforms.
+- **Recency (step 4).** About 30 quotes are older than five years, and about 16 have no date. They were kept because the feelings they describe are not time-bound, but their dates are in the sheet. Filter on them if that matters.
+- **Second reader (step 7).** Francesco reviewed the group names but did not re-sort individual quotes, so the placements are still one reader's.
+- **When to stop (step 8).** The searching stopped when the time box ran out, not when the groups reached saturation.
+- **Country.** Most quotes don't say where the person lives. UK-specific findings rest mainly on Mumsnet.
+- **Still not done:** the check with Lauren and Ami (step 10) and first-hand data after launch (step 12).
+
+### Files
+
+- The raw data is in `research/round2/`: final quotes, findings, alternatives, and the blind grouping.
+- **Linking between the two sheets.** Every ID row on the research sheet is a named range (`id_F01` and so on, with range IDs `nr_f01`). Links point to `#rangeid=nr_…`, so they follow their row when rows are added, removed or reordered. The copy sheet's Research column and the Summary tab's Evidence column use these links. Renaming or deleting a named range breaks the links that use it.
