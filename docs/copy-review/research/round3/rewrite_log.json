@@ -1,0 +1,1100 @@
+[
+ {
+  "tab": "Groups",
+  "cell": "A1",
+  "before": "Grouped 107 quotes into topics/groups. \nQuote IDs refer to What people say.\n",
+  "after": "Grouped 187 quotes into 13 groups.\nQuote IDs refer to What people say.\n"
+ },
+ {
+  "tab": "What people say",
+  "cell": "A1",
+  "before": "Short quotes from similar customer personas found in public. \nSome quotes came through a page-summarising tool, so double check them.\n\nVerified = found word for word in the live page's raw text. Reddit could not be opened by any of Claude's browsers, so Reddit quotes are not verified: tick Checked when you have seen one yourself.\n",
+  "after": "Short quotes from similar customer personas found in public.\nSome quotes came through a page-summarising tool, so double-check them.\n\nVerified = found word for word in the live page's raw text, or on a page Francesco saved by hand. Claude's browsers could not open Reddit, so Reddit quotes are checked against saved pages only. Tick Checked by Francesco when you have seen one yourself.\n"
+ },
+ {
+  "tab": "Search terms",
+  "cell": "A1",
+  "before": "What is returned when searching online using potential search terms from Vera. \nSearched 18 November 2026.\n",
+  "after": "What came up when searching online with search terms Vera might use.\nSearched 18 November 2026.\n"
+ },
+ {
+  "tab": "Competitors",
+  "cell": "A1",
+  "before": "Offers froma. selection of key competitors. \nAccessed on 18 November 2026. \nPhrases were read through a page-summarising tool, so check them on the live page before quoting.\n",
+  "after": "Offers from a selection of key competitors.\nAccessed on 18 November 2026.\nPhrases were read through a page-summarising tool, so check them on the live page before quoting.\n"
+ },
+ {
+  "tab": "Phrases",
+  "cell": "A1",
+  "before": "Language shared across the offers in Competitors, and they comapry to Lauren's Cosmos content draft.\n",
+  "after": "Language shared across the offers in Competitors, and how it compares with Lauren's Cosmos content draft.\n"
+ },
+ {
+  "tab": "Summary",
+  "cell": "A1",
+  "before": "Audience and competitor research for the Cosmos homepage copy. \nGathered 18 November 2026. \nIDs in the Evidence column refer to rows on the other tabs.\nAny mention of Vera, they are our primary customer persona.\n",
+  "after": "Audience and competitor research for the Cosmos homepage copy.\nGathered 18 November 2026. Round 3 added quotes Q108 to Q206, competitors C20 to C23 and phrases P40 to P53.\nIDs in the Evidence column refer to rows on the other tabs.\nVera is our primary customer persona.\n"
+ },
+ {
+  "tab": "Competitors",
+  "cell": "M3",
+  "before": "Defines somatics against the 'body as an object to be analyzed, fixed, or optimized' and names its lineage openly; formats as the hero headline makes it instantly clear what you can do there. Note its somatics definition is very close to COSMOS's own.",
+  "after": "Defines somatics against the 'body as an object to be analyzed, fixed, or optimized' and names its lineage openly. Putting formats in the hero headline makes it clear what you can do there. Its definition of somatics is very close to Cosmos's own."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "M9",
+  "before": "Price in the header line. A pay-it-forward tier with identical access is a simple model COSMOS could compare with its sliding scale. Not aimed at Vera specifically; included as a UK online membership benchmark.",
+  "after": "Price in the header line. A pay-it-forward tier with identical access is a simple model Cosmos could compare with its sliding scale. Not aimed at Vera specifically; included as a UK online membership benchmark."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "M10",
+  "before": "Shows how the same AFT formats (Shake the Dust, Authentic Flow) get packaged as trauma-informed wellbeing; a useful contrast for COSMOS's 'not therapy' line. Low price point (£15/month) is a reference for the UK market.",
+  "after": "Shows how the same AFT formats (Shake the Dust, Authentic Flow) get packaged as trauma-informed wellbeing; a useful contrast for Cosmos's 'not therapy' line. Low price point (£15/month) is a reference for the UK market."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "L14",
+  "before": "Relaxed, spiritual and casual.",
+  "after": "Relaxed and casual, with a spiritual edge."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "L16",
+  "before": "Upbeat, warm and confident; heavy on social proof and convenience.",
+  "after": "Upbeat and confident; heavy on social proof and convenience."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "L18",
+  "before": "Hopeful, confident and promotional, with strong claims and testimonials.",
+  "after": "Hopeful and promotional, with strong claims and testimonials."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "L20",
+  "before": "Earnest, poetic and spiritual, invitational and community-minded.",
+  "after": "Earnest and poetic, spiritual, invitational and community-minded."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "L21",
+  "before": "Upbeat, casual and reassuring, aimed at reducing commitment worry.",
+  "after": "Upbeat and casual, aimed at reducing commitment worry."
+ },
+ {
+  "tab": "Competitors",
+  "cell": "J22",
+  "before": "Says it is for people with disabilities, chronic conditions and mobility issues. Backed by a list of about 15 conditions and the option to join from bed, a chair or the floor. Claims 89% of participants said their quality of life improved, with no sample size. Won ParalympicsGB's Every Body Moves Club of the Year 2025 by public vote.",
+  "after": "Says it is for people with disabilities and chronic conditions, including mobility issues. Backed by a list of about 15 conditions and the option to join from bed, a chair or the floor. Claims 89% of participants said their quality of life improved, with no sample size. Won ParalympicsGB's Every Body Moves Club of the Year 2025 by public vote."
+ },
+ {
+  "tab": "Phrases",
+  "cell": "D25",
+  "before": "COSMOS quotes it only to reject it: \"'All bodies welcome' on the poster\"",
+  "after": "Cosmos quotes it only to reject it: \"'All bodies welcome' on the poster\""
+ },
+ {
+  "tab": "Phrases",
+  "cell": "C39",
+  "before": "Light Yoga Space turns the same idea into a rule ('No weight loss or diet talk, no body shaming'). COSMOS has no equivalent house rule.",
+  "after": "Light Yoga Space turns the same idea into a rule ('No weight loss or diet talk, no body shaming'). Cosmos has no equivalent house rule."
+ },
+ {
+  "tab": "Search terms",
+  "cell": "D6",
+  "before": "Returns medicalised, condition-specific charity and council classes; the searcher is framed as a patient. COSMOS's language would stand out but will not rank on this term without condition-specific content.",
+  "after": "Returns medicalised, condition-specific charity and council classes; the searcher is framed as a patient. Cosmos's language would stand out but will not rank on this term without condition-specific content."
+ },
+ {
+  "tab": "Search terms",
+  "cell": "D7",
+  "before": "Returns professional CPD and therapy; the public phrase 'trauma aware' maps to training markets, not classes. Probably not worth targeting given COSMOS says it is not therapy.",
+  "after": "Returns professional CPD and therapy; the public phrase 'trauma aware' maps to training markets, not classes. Probably not worth targeting given Cosmos says it is not therapy."
+ },
+ {
+  "tab": "Search terms",
+  "cell": "D9",
+  "before": "Plenty of people in bigger bodies ask this outright. The answers mostly say the problem is how classes make them feel, not their size.",
+  "after": "Plenty of people in bigger bodies ask this outright. The answers mostly put the problem down to how classes make them feel."
+ },
+ {
+  "tab": "Search terms",
+  "cell": "D29",
+  "before": "Used for quotes Q108 to Q206, the Phrases P40 to P53, and alternatives C22 and C23.",
+  "after": "Source for quotes Q108 to Q206 and phrases P40 to P53. Also where alternatives C22 and C23 came up."
+ },
+ {
+  "tab": "What people say",
+  "cell": "C154",
+  "before": "Course buyer. considering practitioner training",
+  "after": "Course buyer, considering practitioner training"
+ },
+ {
+  "tab": "What people say",
+  "cell": "C156",
+  "before": "Course buyer. works with victims of narcissistic abuse, wants to coach",
+  "after": "Course buyer who works with victims of narcissistic abuse and wants to coach"
+ },
+ {
+  "tab": "What people say",
+  "cell": "C157",
+  "before": "Teacher. in the mind-body-healing industry for almost two decades",
+  "after": "Teacher in the mind-body-healing industry for almost two decades"
+ },
+ {
+  "tab": "What people say",
+  "cell": "C159",
+  "before": "Teacher. yoga teacher and author of the article",
+  "after": "Teacher: yoga teacher and author of the article"
+ },
+ {
+  "tab": "What people say",
+  "cell": "C181",
+  "before": "Teacher. practising since 1995, trained as teacher",
+  "after": "Teacher, practising since 1995, trained as teacher"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C3",
+  "before": "People are anxious about being seen, judged or compared, and many avoid or rehearse a first class for that reason. Self-consciousness is the most common reason given for staying away.",
+  "after": "People dread being watched and compared. Many put off a first class or rehearse it in their head (Q089, Q106). Worry about getting it wrong adds to it (Q120, Q199). Some are scared of what might come up in front of others (Q114, Q161). Self-consciousness is the most common reason given for staying away."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D3",
+  "before": "29",
+  "after": "37"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E3",
+  "before": "23",
+  "after": "37"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F3",
+  "before": "mumsnet 13, reddit 6",
+  "after": "reddit 14, mumsnet 13"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G3",
+  "before": "Some push harder with others watching (Q128) while others only phone it in or cannot try at all when watched (Q021, Q056). Some say they got past it by ceasing to care (Q075, Q074); others still hide (Q139).",
+  "after": "Some push harder with others watching (Q095); others phone it in or can't try at all (Q020, Q097). Some got past it by not caring (Q074, Q115); others still hide (Q147, Q151). Q075 is glad not to be there, while Q076 needs the accountability of a room."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H3",
+  "before": "Q005, Q019, Q020, Q032, Q039, Q040, Q041, Q043, Q047, Q048, Q058, Q060, Q068, Q070, Q071, Q074, Q075, Q076, Q077, Q078, Q079, Q083, Q088, Q089, Q093, Q094, Q097, Q100, Q106",
+  "after": "Q005, Q019, Q020, Q032, Q058, Q060, Q068, Q070, Q071, Q074, Q075, Q076, Q077, Q078, Q079, Q083, Q088, Q089, Q093, Q094, Q097, Q100, Q106, Q114, Q115, Q120, Q121, Q135, Q144, Q147, Q151, Q156, Q159, Q161, Q166, Q169, Q199"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C4",
+  "before": "Bigger bodies describe dreading being the only large person, comparing themselves with others and feeling judged, even by welcoming teachers. Some want a class of people like them; some want no special treatment.",
+  "after": "People in bigger bodies dread being the only large person in the room. They compare themselves with smaller people and feel judged, sometimes by teachers (Q133). Some want a class full of people like them (Q004, Q119). Others only want to be allowed to practise without changing their body (Q023)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D4",
+  "before": "23",
+  "after": "37"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E4",
+  "before": "17",
+  "after": "37"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F4",
+  "before": "mumsnet 10, reddit 6",
+  "after": "reddit 17, mumsnet 10"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G4",
+  "before": "Some want classes full of plus-size people (Q004); others hate the label 'fat yogi' (Q077) or say bigger bodies need nothing special (Q078). Some lost weight and treat that as a win (Q039); others want to be allowed to practise without changing their body (Q024).",
+  "after": "Some want a class full of plus-size people (Q004, Q119). Q204 goes anyway and goes for themselves. Some lost weight and count it as a win (Q037); others want to practise without changing their body (Q023, Q131). Q129 and Q206 show larger bodies doing yoga well, yet Q168 and Q179 say practice still makes them feel worse about their body. Nearly half of the 37 quotes date from before 2021 (Mumsnet 2015 to 2020, Elephant Journal 2013 and 2014, r/yoga 2016 and 2018), so some may not describe studios today."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H4",
+  "before": "Q001, Q002, Q004, Q022, Q023, Q036, Q037, Q038, Q050, Q051, Q052, Q058, Q059, Q060, Q061, Q062, Q078, Q079, Q080, Q088, Q097, Q098, Q099",
+  "after": "Q001, Q002, Q004, Q022, Q023, Q037, Q038, Q058, Q059, Q060, Q061, Q062, Q078, Q079, Q080, Q088, Q097, Q098, Q099, Q108, Q109, Q118, Q119, Q129, Q130, Q131, Q133, Q134, Q135, Q168, Q176, Q179, Q180, Q182, Q203, Q204, Q205"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C5",
+  "before": "People weigh doing it alone or online against being in the room, mostly for privacy, accountability or connection. Teachers also mourn what is lost on Zoom.",
+  "after": "People weigh doing it at home or online against being in the room. Privacy and no pressure pull one way (Q019, Q093). Accountability and company pull the other (Q076, Q082, Q154). For some, in person is not possible (Q112, Q175). Teachers mourn what is lost on Zoom (Q101, Q102)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D5",
+  "before": "19",
+  "after": "26"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E5",
+  "before": "17",
+  "after": "26"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F5",
+  "before": "mumsnet 7, substack 4",
+  "after": "reddit 9, mumsnet 7"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G5",
+  "before": "Home is freeing (Q020, Q126) or lonely and unmotivating (Q022, Q109, Q134). Online is a stepping stone (Q110) or not enough (Q134, Q135). Some resent people in real classes (Q108); others need them (Q115).",
+  "after": "Home is freeing (Q019, Q093) or lonely and unmotivating (Q021, Q076). Online is a stepping stone (Q077) or not enough (Q101, Q102). Some resent people in real classes (Q075); others want the room (Q082, Q154). Q151 has never been to an in-person class and doesn't feel ready. For Q112 and Q175 online is the only way in."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H5",
+  "before": "Q005, Q009, Q011, Q019, Q020, Q021, Q032, Q074, Q075, Q076, Q077, Q082, Q093, Q094, Q095, Q101, Q102, Q106, Q107",
+  "after": "Q005, Q019, Q020, Q021, Q032, Q074, Q075, Q076, Q077, Q082, Q093, Q094, Q095, Q101, Q102, Q106, Q107, Q112, Q130, Q145, Q146, Q151, Q152, Q154, Q158, Q175"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C6",
+  "before": "People are put off by chanting, spiritual language, philosophy, touch and anything cult-like, and some want a plain stretching or strength class. A few say the spiritual side is what they came for.",
+  "after": "People are put off by chanting, spiritual language, philosophy, touch and anything cult-like. Some want a plain stretching or strength class (Q065, Q081). Some say yoga needs none of it (Q165, Q177). For a few it echoes a cult they left or saw (Q167, Q196)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D6",
+  "before": "12",
+  "after": "20"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E6",
+  "before": "10",
+  "after": "20"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F6",
+  "before": "mumsnet 8, reddit 2",
+  "after": "reddit 10, mumsnet 8"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G6",
+  "before": "Some want no philosophy (Q097, Q114) while others stayed for the meditation (Q065) or newly embrace ideas they once scoffed at (Q086). Q095 loves chanting but not robes and humming.",
+  "after": "Some want no philosophy at all (Q065, Q081). Q063 loves a good chant but not white robes and vibrational humming, and Q064 would like 'sweary yoga'. Q072 left over chanting, while Q148 sits out the oms and stays. Q167 left a religious cult and finds yoga healing. Q170 thought they had to get spiritual and was glad they tried anyway. Half of the quotes are from Reddit (10 of 20), most of the rest from Mumsnet."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H6",
+  "before": "Q010, Q026, Q027, Q030, Q035, Q057, Q063, Q064, Q065, Q066, Q072, Q081",
+  "after": "Q026, Q027, Q030, Q035, Q063, Q064, Q065, Q066, Q072, Q081, Q148, Q149, Q150, Q165, Q167, Q170, Q177, Q178, Q184, Q196"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C7",
+  "before": "The teacher decides whether a class feels safe: choice and autonomy earn trust, pushing, touching, assuming and dismissing lose it. People also check a teacher's background before booking.",
+  "after": "The teacher decides whether a class feels safe. Choice earns trust (Q007, Q087). Pushing, assuming and dismissing lose it (Q008, Q017, Q035), and some people leave over touch (Q027). People check a teacher's background before booking (Q028, Q029), and some pick teachers who are not cheesy (Q149)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D7",
+  "before": "13",
+  "after": "22"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E7",
+  "before": "7",
+  "after": "22"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F7",
+  "before": "reddit 6, mumsnet 3",
+  "after": "reddit 15, mumsnet 3"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G7",
+  "before": "Some teachers who claim to be welcoming still judge (Q050). Some people like being pushed (Q128) while others need a teacher who will not (Q120). The same teacher style triggers one person and heals another (Q047 against Q009).",
+  "after": "Touch splits people: a teacher's touch in savasana broke Q143 open, while Q027 finds touchy-feely teachers uncomfortable. Q087 needs a teacher who won't push, and Q186 feels better after classes with a favourite teacher. Teachers who mean well can still miss: Q133 was offered nutritional counselling in front of the class, and Q144 was asked how everyone was feeling while sitting covered in self-harm wounds. Q206 says a fat teacher is much better than they are. The group now rests mostly on Reddit (15 of 22)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H7",
+  "before": "Q007, Q008, Q010, Q015, Q017, Q027, Q028, Q029, Q035, Q041, Q045, Q051, Q087",
+  "after": "Q007, Q008, Q015, Q017, Q027, Q028, Q029, Q035, Q045, Q087, Q110, Q111, Q132, Q133, Q143, Q144, Q149, Q150, Q181, Q186, Q202, Q206"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C8",
+  "before": "Disabled, ill, in pain or tired people describe unpredictable energy, needing rest and being told to just try yoga. Adapted, spoonie-friendly or online classes are praised.",
+  "after": "People who are disabled, ill, in pain or tired describe unpredictable energy, needing to rest and being told to just try yoga (Q006) or to exercise (Q125). Crashes mean starting again (Q127). Websites that imply you need to be fit (Q025) and access that only appears when someone asks (Q111) put them off. Where movement helps, they say so (Q113, Q189)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D8",
+  "before": "14",
+  "after": "30"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E8",
+  "before": "11",
+  "after": "29"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F8",
+  "before": "blog 3, substack 3",
+  "after": "reddit 18, blog 3"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G8",
+  "before": "People want classes that adapt (Q007, Q035) but also wish to be treated as ordinary (Q019). Some push through pain to attend (Q137) while others need permission to rest (Q003, Q136).",
+  "after": "Some push through pain to attend (Q104); others need permission to rest (Q003, Q103, Q126). Movement relieves pain for Q113 and Q189 but made things worse for Q096 and sometimes for Q192. Q180 had not thought to look for no-kneel yoga and had stuck to chair yoga. Q164 keeps yoga private to avoid toxic positivity. Q110 to Q113 come from an improv thread, not a yoga one. The group now rests mostly on Reddit (18 of 30)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H8",
+  "before": "Q001, Q003, Q006, Q011, Q017, Q018, Q024, Q025, Q053, Q086, Q087, Q096, Q103, Q104",
+  "after": "Q001, Q003, Q006, Q017, Q018, Q024, Q025, Q086, Q087, Q096, Q103, Q104, Q110, Q111, Q112, Q113, Q124, Q125, Q126, Q127, Q128, Q163, Q164, Q180, Q185, Q189, Q191, Q192, Q193, Q200"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C9",
+  "before": "Crying, anger, screaming and calm come up in classes, and some people use yoga in place of therapy. People want room for this and are also embarrassed by it.",
+  "after": "People cry in class, often without warning, and ask whether that is normal (Q137, Q139, Q141). Some are glad of the release (Q140, Q160). Some are scared of it in public (Q114) or avoid intense breathwork (Q046). Q159 worries that feeling more means going backwards."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D9",
+  "before": "13",
+  "after": "31"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E9",
+  "before": "6",
+  "after": "31"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F9",
+  "before": "reddit 7, mumsnet 4",
+  "after": "reddit 25, mumsnet 4"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G9",
+  "before": "Release is wanted (Q099, Q125) and also stifled (Q100). Intense breathwork is avoided (Q049) while somatic work is sought. Yoga replaces therapy for Q053 and sits alongside it for others.",
+  "after": "Release is wanted (Q140, Q141) and stifled (Q068, Q147). Q115 cries in class and doesn't care who sees, while Q114 is nervous about 'emotional releases' they cannot help. Q161 wonders where their releases are and is still so blocked, and Q183 says yoga used to release and now only stirs things up. Q121 was overwhelmed by a therapist who pushed and now holds back. The group now rests mostly on Reddit (25 of 31)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H9",
+  "before": "Q007, Q008, Q009, Q044, Q045, Q046, Q049, Q067, Q068, Q069, Q071, Q091, Q092",
+  "after": "Q007, Q008, Q045, Q046, Q067, Q068, Q069, Q071, Q091, Q092, Q114, Q115, Q116, Q117, Q121, Q124, Q137, Q138, Q139, Q140, Q141, Q143, Q145, Q147, Q159, Q160, Q161, Q183, Q188, Q191, Q193"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C10",
+  "before": "People look for spaces where they are not the odd one out because of gender, disability, race, size or social anxiety, and say they feel lighter when they find them. The sense that such spaces are scarce comes up often.",
+  "after": "People look for spaces where they are not the odd one out, whether for gender, disability, race, size or grief. They say they feel lighter when they find one (Q014, Q116, Q142). Such spaces are scarce (Q013, Q119, Q205)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D10",
+  "before": "14",
+  "after": "22"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E10",
+  "before": "12",
+  "after": "21"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F10",
+  "before": "article 4, forum 4",
+  "after": "reddit 8, article 4"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G10",
+  "before": "Some want a group of people like them (Q004, Q013) while Q034 wants to be an individual within the group. Q074 chose to stop caring about being the only man rather than find a space of men.",
+  "after": "Some want a group of people like them (Q004, Q119), while Q033 wants to be an individual within the group. Q082 wants community and accountability, and Q081 wants no philosophy with it. A group can also be a clique: Q196 describes a cult-like following around a studio owner. Q142 found comfort in 'people like us' and Q182 says you aren't alone."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H10",
+  "before": "Q004, Q012, Q013, Q014, Q015, Q016, Q018, Q023, Q033, Q047, Q080, Q081, Q082, Q085",
+  "after": "Q004, Q012, Q013, Q014, Q015, Q016, Q018, Q023, Q033, Q080, Q081, Q082, Q085, Q116, Q119, Q142, Q154, Q181, Q182, Q196, Q205, Q206"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C11",
+  "before": "People who once practised describe drifting, dreading classes or stopping because of burnout, effort or lost connection. Some started yoga in response to burnout.",
+  "after": "People who once practised describe drifting away, dreading classes or stopping altogether. Reasons include yoga no longer helping (Q090, Q194) or a training that took the magic away (Q073, Q198). Q174 burned out on the cost and hoops of getting licensed. Q195 misses feeling motivated."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D11",
+  "before": "5",
+  "after": "10"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E11",
+  "before": "4",
+  "after": "10"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F11",
+  "before": "mumsnet 2, substack 2",
+  "after": "reddit 6, mumsnet 2"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G11",
+  "before": "Yoga is a cure for burnout (Q076) and a source of it (Q051). Some want to keep strength and flexibility but cannot attend (Q054).",
+  "after": "Yoga stopped helping Q090 and Q194. Q197 does not want to know the reasoning behind a class in case it spoils the magic, while Q198 stopped teaching because it all felt tedious and fake. Q072 left over chanting, and Q127 keeps starting again after crashes. The group is small and now rests mostly on Reddit (6 of 10)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H11",
+  "before": "Q049, Q072, Q073, Q090, Q096",
+  "after": "Q072, Q073, Q090, Q096, Q127, Q174, Q194, Q195, Q197, Q198"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C12",
+  "before": "People who want movement but hate gyms and cardio culture, or find gym yoga too much like exercise. They want something that feels good rather than like failing. People want a deeper, bodily, connected practice than poses or a gym session, and some say they do not know how to find it. Somatic work, dance and meditation are named as what they are looking for.",
+  "after": "People want a practice through the body rather than poses or a gym session, and some don't know how to find it (Q084, Q105, Q162). Workout classes dressed up as yoga leave them feeling like they are failing (Q022, Q062, Q136). Somatic work, dance, pole and meditation come up as what they are after (Q055, Q107, Q155, Q157)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D12",
+  "before": "18",
+  "after": "29"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E12",
+  "before": "9",
+  "after": "28"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F12",
+  "before": "reddit 8, mumsnet 4",
+  "after": "reddit 19, mumsnet 4"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G12",
+  "before": "Some want a challenge (Q128) while others want a place with no pressure. Q114 wants strength training but a group. Some want more spiritual depth (Q065, Q086) while others want less (Q097). Some are happy to stay solo (Q140) and others want to find a home (Q073).",
+  "after": "Some want a plain class with no philosophy (Q065); others want to learn 'a way of thinking and knowing' through the body (Q084). Q155 wants somatic movement or dance alongside talk therapy, while Q123 can't afford therapy and wants exercises instead. Q022 found a workout that felt good, and Q195 misses feeling proud of half an hour on the elliptical. The group now rests mostly on Reddit (19 of 29)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H12",
+  "before": "Q022, Q031, Q039, Q042, Q044, Q048, Q054, Q055, Q056, Q057, Q062, Q064, Q065, Q084, Q090, Q104, Q105, Q107",
+  "after": "Q022, Q031, Q054, Q055, Q062, Q064, Q065, Q084, Q090, Q104, Q105, Q107, Q109, Q113, Q117, Q122, Q123, Q126, Q136, Q152, Q155, Q157, Q162, Q167, Q184, Q188, Q189, Q195, Q197"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C13",
+  "before": "People look at price, teacher background, website language, access details and online reviews before saying yes, and small unknowns can stop them. Cost and fairness (donation, licence, therapy price) come up.",
+  "after": "People check price, teacher background, website wording, access details and reviews before saying yes, and small unknowns can stop them (Q024). Cost and trust come up a lot. Is a $100 programme worth it (Q153)? Which providers are legit (Q162, Q173)? Free trials help (Q158)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D13",
+  "before": "8",
+  "after": "16"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E13",
+  "before": "6",
+  "after": "16"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F13",
+  "before": "mumsnet 3, article 2",
+  "after": "reddit 10, mumsnet 3"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G13",
+  "before": "Cheaper is a draw (Q053) but gym classes are twice the price for less (Q032). Teachers are checked for trauma training (Q029) and avoided after bad press (Q030). Organisers fear costs (Q061, Q088).",
+  "after": "Cheaper is a draw (Q136), and gym yoga is called twice the price for less (Q031). Teachers get googled and dropped over bad press (Q029) or questioned on trauma training (Q028). Q172 finds somatic experiencing out of reach and welcomes a cheaper option, while Q153 doubts a $100 programme is worth it. Reviews can put people off: Q134 read complaints about older and fatter participants before going. Q123 can't afford therapy. The group now rests mostly on Reddit (10 of 16), with prices in dollars."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H13",
+  "before": "Q016, Q024, Q025, Q028, Q029, Q031, Q052, Q056",
+  "after": "Q016, Q024, Q025, Q028, Q029, Q031, Q123, Q132, Q134, Q136, Q153, Q158, Q162, Q171, Q172, Q173"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C14",
+  "before": "Teachers and organisers describe fear, defeat, shame about their own bodies, workload and lost connection. They are also the ones who miss in-person gathering most.",
+  "after": "Teachers and trainees describe shame about not looking like a teacher (Q098, Q099) and workload or hoops that wore them out (Q073, Q174). Q198 stopped teaching altogether. Several also miss gathering in person (Q101, Q102)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D14",
+  "before": "5",
+  "after": "7"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E14",
+  "before": "5",
+  "after": "7"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F14",
+  "before": "substack 4, mumsnet 1",
+  "after": "substack 4, reddit 2"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G14",
+  "before": "Teachers love guiding (Q062) but burn out in training (Q106). Some find virtual practical (Q135) while others are weary of it (Q134).",
+  "after": "Q102 finds virtual practical and feels something is lost, while Q101 is weary of Zoom. Q098 and Q099 see the teacher's body as part of the problem, while Q174 and Q198 point at training and licensing. Only 7 quotes."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H14",
+  "before": "Q073, Q098, Q099, Q101, Q102",
+  "after": "Q073, Q098, Q099, Q101, Q102, Q174, Q198"
+ },
+ {
+  "tab": "Groups",
+  "cell": "C15",
+  "before": "Quotes that resist grouping because context is missing. Not forced.",
+  "after": "People who feel they don't fit anywhere: the wrong body (Q163, Q203) or the wrong background (Q120, Q169). Others say their mind or the world feels too much (Q187, Q190). Most also sit in another group. Q034 is a stray line with no better home."
+ },
+ {
+  "tab": "Groups",
+  "cell": "D15",
+  "before": "1",
+  "after": "17"
+ },
+ {
+  "tab": "Groups",
+  "cell": "E15",
+  "before": "1",
+  "after": "17"
+ },
+ {
+  "tab": "Groups",
+  "cell": "F15",
+  "before": "blog 1",
+  "after": "reddit 14, elephant 2"
+ },
+ {
+  "tab": "Groups",
+  "cell": "G15",
+  "before": "",
+  "after": "Some feel out of place and judged in studios (Q156, Q166), while Q146 was excited to be allowed in. Q142 feels like a minority in yoga communities. Q164 keeps yoga private rather than take the toxic positivity, and Q163 is told by a neurologist to keep going but feels too 'ugly' for most studios. Q201 says 'failing' at an asana came from knowing what they were supposed to be doing. The group now rests mostly on Reddit (14 of 17)."
+ },
+ {
+  "tab": "Groups",
+  "cell": "H15",
+  "before": "Q034",
+  "after": "Q034, Q118, Q120, Q131, Q142, Q146, Q156, Q163, Q164, Q166, Q169, Q176, Q179, Q187, Q190, Q201, Q203"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C3",
+  "before": "Found no UK-based online studio serving queer, fat and disabled people together. Searches using Vera's own terms mostly return charities, NHS and council listings, therapy training and one-off events. Round 2 added eleven alternatives Vera might use instead (YouTube teachers, apps, courses, ClassPass): none is a live online class for queer, fat and disabled people together, and most are US-based apps or recorded video.",
+  "after": "Found no UK-based online studio serving queer, fat and disabled people together. Searches using Vera's own terms mostly return charities, NHS and council listings, therapy training and one-off events. Round 2 added eleven alternatives Vera might use instead (YouTube teachers, apps, courses, ClassPass). None is a live online class for queer, fat and disabled people together, and most are US-based apps or recorded video. Round 3 added four more. Mobilates is the closest UK peer: live online classes for disabled and chronically ill people, but not somatic or queer-led. The other three are US-based, and recorded or free."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D3",
+  "before": "Cosmos' positioning works. Best to state it plainly and specifically instead of claiming to be unique in other ways.",
+  "after": "Cosmos' positioning works. State it plainly and specifically, and skip other claims to be unique. Mobilates is the nearest UK peer for disabled people, so be clear about what Cosmos adds."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G3",
+  "before": "Unchanged, more evidence",
+  "after": "Unchanged, more evidence in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C4",
+  "before": "thefeels.center (in person, Stockholm, same Authentic Flow lineage) defines somatics as the body from within, not something to fix or optimise. That is very close to the Cosmos definition and \"We're not here to fix you\".",
+  "after": "thefeels.center (in person, Stockholm, same Authentic Flow lineage) defines somatics as the body from within, with nothing to fix or optimise. That is very close to the Cosmos definition and \"We're not here to fix you\"."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D5",
+  "before": "These are the strongest lines. Protect them when editing.",
+  "after": "These are the strongest lines. Protect them when editing. The nervous system programmes added in round 3 (C21, C23) sell healing, so \"not therapy\" stands out even more."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G5",
+  "before": "Unchanged",
+  "after": "Changed: round 3 offers not checked line by line"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H5",
+  "before": "Strong for the first 8 offers; the 11 alternatives were not checked line by line",
+  "after": "Strong for the first 8 offers. The 15 later ones were not checked line by line"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C6",
+  "before": "\"Inclusion is how our sessions are built\" has nothing behind it in the draft. Competitors back similar claims with house rules, named adaptations and teacher disclosure. Disabled people say website language that implies you need to be fit puts them off, and small unknowns become big barriers.",
+  "after": "\"Inclusion is how our sessions are built\" has nothing behind it in the draft. Competitors back similar claims with house rules and named adaptations, and some with teacher disclosure. Disabled people say website language that implies you need to be fit puts them off, and small unknowns become big barriers. Round 3 adds that access often arrives only once someone asks (Q111). Mobilates shows the other way: a named list of conditions and several ways to join, including from bed."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D6",
+  "before": "Turn claims into rules a visitor can check, for example no body or weight talk, no hands-on corrections, cameras off is normal.",
+  "after": "Turn claims into rules a visitor can check, for example no body or weight talk and no hands-on corrections. Say that cameras off is normal. Build access in before anyone has to ask."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G6",
+  "before": "Changed: stronger",
+  "after": "Changed: stronger, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C7",
+  "before": "People check a teacher's training and Google them before buying. They praise teachers who give choice and autonomy, and leave teachers who push, touch or assume they know your body. Every competitor names its teacher.",
+  "after": "People check a teacher's training and Google them before buying. They praise teachers who give choice and autonomy. They leave teachers who push or assume they know your body, and some leave over touch (Q027). Touch cuts both ways: Q143 was broken open by a teacher's touch in savasana. Most competitors name their teacher."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G7",
+  "before": "Changed: merged with old F10",
+  "after": "Changed: merged with old F10, more evidence in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H7",
+  "before": "Strong (5 of 8 core quotes verified)",
+  "after": "Strong (all 22 quotes verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C8",
+  "before": "The commonest words are self-conscious, embarrassed, judged, pressure and accountability. People rarely say inclusive or body neutral.",
+  "after": "The commonest words are self-conscious, embarrassed, judged, pressure and accountability. People rarely say inclusive or body neutral. Round 3 adds \"woo woo\" and \"out of place\" for what puts them off, and \"legit\" for whether a provider can be trusted (P40, P43, P46)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D8",
+  "before": "Use their words: self-conscious, no pressure, nobody watching. The kickoff rules out calling the space safe, so that word stays out of the copy.",
+  "after": "Use their words: self-conscious, no pressure, nobody watching, out of place. People do say \"safe space\" (Q116, P49), but the kickoff rules out calling the space safe, so that word stays out of the copy."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G8",
+  "before": "Changed",
+  "after": "Changed: round 3 adds words (P40 to P53)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C9",
+  "before": "Chanting, robes, philosophy, touchy-feely teachers and cult-like communities put people off. Some only want a plain, philosophy-free class. Others love a chant, or would like \"sweary yoga\".",
+  "after": "Chanting, robes, philosophy, touchy-feely teachers and cult-like communities put people off. Some only want a plain, philosophy-free class. Others love a chant, or would like \"sweary yoga\". Round 3 adds atheists who want a good stretch and nothing more (Q165, Q177), and two who link it to a cult, one they left and one at a studio (Q167, Q196)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D9",
+  "before": "In the roots section and FAQ, say plainly whether there is chanting, that no one has to believe anything, and that there is no touch. The irreverent tone will land with some of these people.",
+  "after": "In the roots section and FAQ, say plainly whether there is chanting and that no one has to believe anything. Say there is no touch if that is true. The irreverent tone will land with some of these people."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G9",
+  "before": "Changed: stronger",
+  "after": "Changed: stronger, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H9",
+  "before": "Strong (10 of 12 verified)",
+  "after": "Strong (all 20 quotes verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C10",
+  "before": "UK voices call it a buzzword that just means \"of the body\".",
+  "after": "UK voices call it a buzzword that just means \"of the body\". Round 3 adds a different doubt: people ask which somatic providers are legit (see F25)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G10",
+  "before": "Unchanged",
+  "after": "Unchanged, see F25"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H10",
+  "before": "Single voice",
+  "after": "Single voice on the buzzword (Q030)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C11",
+  "before": "The largest group. People dread being watched, compared or making a fool of themselves, and some rehearse or skip a first class because of it. Being online helps: pyjamas, nobody watching, others can't see you, standing behind the bedroom door.",
+  "after": "Joint largest group (37 quotes). People dread being watched and compared, and some rehearse or skip a first class because of it. They worry about making a fool of themselves. Being online helps: pyjamas, nobody watching, others can't see you, standing behind the bedroom door. Round 3 adds fear of what might come up in front of others (Q114, Q161), and one person who has never been to a class in person (Q151)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D11",
+  "before": "Lead the practical section with privacy: cameras off is normal, nobody watches you, wear what you like. Say it before the timetable.",
+  "after": "Lead the practical section with privacy: cameras off is normal, and people can wear what they like. Say it before the timetable."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G11",
+  "before": "Changed: now the largest group",
+  "after": "Changed: joint largest group with F10"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H11",
+  "before": "Strong (23 of 29 verified)",
+  "after": "Strong (all 37 quotes verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C12",
+  "before": "The second largest group. Bigger people dread a class full of smaller people, compare themselves, hide to rest, and say they would go if everyone was \"plus size like me\". A fat writer found her first workout that made her feel good rather than like failing.",
+  "after": "Joint largest group (37 quotes). Bigger people dread a class full of smaller people, compare themselves, hide to rest, and say they would go if everyone was \"plus size like me\". A fat writer found her first workout that made her feel good rather than like failing. Round 3 adds being offered nutritional counselling in front of the class (Q133) and reading studio reviews that complained about fatter participants (Q134). Q205 asks why heavier people are not shown in videos."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D12",
+  "before": "Say plainly who is in the room, and show it in photos, but only what is true. The bullet about being the only fat person in the room is backed by this.",
+  "after": "Say plainly who is in the room, and show it in photos, but only what is true. The bullet about being the only fat person in the room is backed by this. People check reviews and photos before going."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G12",
+  "before": "New",
+  "after": "New in round 2, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H12",
+  "before": "Strong (17 of 23 verified)",
+  "after": "Strong (all 37 quotes verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C13",
+  "before": "People want privacy and also want company and accountability. Some see online as a step towards confidence for a real class. Teachers say something is lost on Zoom.",
+  "after": "People want privacy and also want company and accountability. Some see online as a step towards confidence for a real class. Teachers say something is lost on Zoom. For some, online is the only way in (Q112, Q175)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G13",
+  "before": "Changed",
+  "after": "Changed: online is the only option for some"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H13",
+  "before": "Strong (17 of 19 verified)",
+  "after": "Strong (all 26 quotes verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C14",
+  "before": "Gym yoga is called \"twice the price\" and more exercise than yoga. Visible app prices run $19.99 to $26 a month (The Underbelly, The Embody Lab). ClassPass shows $59 a month on a US page. The Mumsnet price range quoted in round 1 failed its check and was dropped.",
+  "after": "Gym yoga is called \"twice the price\" and more exercise than yoga. Visible app prices run $19.99 to $26 a month (The Underbelly, The Embody Lab). ClassPass shows $59 a month on a US page. The Mumsnet price range quoted in round 1 failed its check and was dropped. Round 3 adds a free default (Yoga with Adriene) and programmes from $29 (The Workout Witch shop) to $1,995 (Body First Healing). Q153 doubts a $100 programme is worth it, and Q136 feels most welcome at cheaper, plainer studios."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D14",
+  "before": "A Cosmos membership of £30 to £45 sits above the apps. Say what live, small and sliding-scale buys that an app doesn't.",
+  "after": "A Cosmos membership of £30 to £45 sits above the apps and far above free videos. Say what live, small and sliding-scale buys that an app or a free video doesn't."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G14",
+  "before": "Changed",
+  "after": "Changed: round 3 adds the free and high-price ends"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C15",
+  "before": "People with illness, pain or disability need to rest, can't always attend, and find website language that assumes fitness off-putting. Being told to just try yoga is \"ludicrous and dismissive\".",
+  "after": "People with illness, pain or disability need to rest, can't always attend, and find website language that assumes fitness off-putting. Being told to just try yoga is \"ludicrous and dismissive\". Round 3 adds crashes that mean starting again (Q127) and being pushed to exercise while exhausted (Q125). Movement helps some (Q113, Q189) and sets others back (Q096, Q192). Q110 to Q113 are about improv, not yoga."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D15",
+  "before": "Name rest and leaving as normal, say whether sessions are recorded, avoid fitness language and healing promises.",
+  "after": "Name rest and leaving as normal, and say whether sessions are recorded. Avoid fitness language and healing promises. Mobilates already runs adapted live classes for disabled people in the UK, so say what Cosmos adds."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G15",
+  "before": "Changed: merged old F13 and F15",
+  "after": "Changed: merged old F13 and F15, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H15",
+  "before": "Strong (11 of 14 verified)",
+  "after": "Strong (29 of 30 verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C16",
+  "before": "Trans, disabled and gender-fluid people describe the relief of a space where they are not the odd one out, and say such spaces are rare. Disabled practitioners refuse studios that don't support adaptive goals.",
+  "after": "Trans and gender-fluid people, and disabled people, describe the relief of a space where they are not the odd one out, and say such spaces are rare. Disabled practitioners refuse studios that don't support adaptive goals. Round 3 adds a person with CPTSD and grief who feels like a minority in yoga communities (Q142), and people who wish for more people like them in the room (Q119, Q205). Groups can also close: Q196 saw a clique around a studio owner."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G16",
+  "before": "Changed",
+  "after": "Changed: more in round 3, with a caution about cliques"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H16",
+  "before": "Strong",
+  "after": "Strong (21 of 22 verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C17",
+  "before": "Crying in class, wanting to scream or wail, and embarrassment about it. Some stifle tears in class.",
+  "after": "Crying in class, wanting to scream or wail, and embarrassment about it. Some stifle tears in class. Round 3 shows how common it is: people cry without warning and ask if it is normal (Q137, Q139, Q141). Some find it healing (Q140, Q141). Others are scared of it in front of people (Q114) or of what it means (Q159, Q161)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D17",
+  "before": "The \"fair warning\" paragraph is right. Say crying, lying down and leaving are all fine.",
+  "after": "The \"fair warning\" paragraph is right. Say crying, lying down and leaving are all fine. P39 notes the draft has no line on what happens if something big comes up, so add one."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G17",
+  "before": "New",
+  "after": "New in round 2, much more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H17",
+  "before": "Provisional (6 of 13 verified)",
+  "after": "Strong (all 31 quotes verified, mostly Reddit)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C18",
+  "before": "From the kickoff: she reads access statements, studies the photographs and checks prices before she looks at the timetable.",
+  "after": "From the kickoff: she reads the access statement and checks prices, and studies the photographs, before she looks at the timetable."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G18",
+  "before": "Unchanged",
+  "after": "Unchanged, and round 3 quotes point the same way"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H18",
+  "before": "Client view, not audience data",
+  "after": "Client view, with some audience support (Q024, Q025, Q134, Q153)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C20",
+  "before": "Likely echoes Albert Ellis, Feeling Better, Getting Better, Staying Better (2001). The Cosmos line reverses it rather than copying it, but it borrows therapy framing.",
+  "after": "Likely echoes Albert Ellis, Feeling Better, Getting Better, Staying Better (2001). The Cosmos line reverses the title, but it borrows therapy framing."
+ },
+ {
+  "tab": "Summary",
+  "cell": "C21",
+  "before": "Round 2 searches for queer movement classes, cameras off and ecstatic dance at home found little. Reddit was the richest source but cannot be verified (reddit.com is blocked to Claude's browsers).",
+  "after": "Round 2 searches for queer movement classes, cameras off and ecstatic dance at home found little. Round 3 added 30 pages saved by hand (S63), mostly Reddit. Quotes from them were checked against the saved files. Reddit is still blocked to Claude's browsers. S64 to S74 are not searched yet."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D21",
+  "before": "Use \"fat-positive\" and \"queer-friendly\" naturally in the page title and description. Avoid \"trauma-aware\".",
+  "after": "Use \"fat-positive\" and \"queer-friendly\" naturally in the page title and description. Avoid \"trauma-aware\". Terms from the threads to try next include \"something similar to yoga but without the bullshit\" (S65) and \"class where I can cry\" (S67)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G21",
+  "before": "Changed",
+  "after": "Changed: round 3 Reddit pages saved by hand"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H21",
+  "before": "Strong",
+  "after": "Strong for the terms searched; S64 to S74 not searched yet"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C22",
+  "before": "People want a practice through the body rather than poses or a gym session, and some don't know how to find it. Includes people who want movement but hate the gym.",
+  "after": "People want a practice through the body rather than poses or a gym session, and some don't know how to find it. Includes people who want movement but hate the gym. Round 3 adds a person who wants somatic movement or dance alongside talk therapy (Q155) and one who found relief in an online programme (Q152)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D22",
+  "before": "Supports \"get better at feeling\" and the somatic definition. Show what a session feels like, not what it fixes.",
+  "after": "Supports \"get better at feeling\" and the somatic definition. Describe what a session feels like and leave fixing out of it."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G22",
+  "before": "New",
+  "after": "New in round 2, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H22",
+  "before": "Provisional (9 of 18 verified)",
+  "after": "Strong (28 of 29 verified)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C23",
+  "before": "Teachers describe shame about not looking like a teacher, workload that took the magic away, and weariness with Zoom.",
+  "after": "Teachers describe shame about not looking like a teacher (Q098, Q099) and workload or licensing hoops that wore them out (Q073, Q174). One stopped teaching because it felt tedious and fake (Q198). Another is weary of Zoom (Q101)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G23",
+  "before": "New",
+  "after": "New in round 2, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H23",
+  "before": "Strong but few (5 quotes)",
+  "after": "Few quotes (7), all verified"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C24",
+  "before": "People drift away when practice stops helping or a training drains it.",
+  "after": "People drift away when practice stops helping or a training drains it. Round 3 adds people who stopped because yoga no longer helped or never felt good afterwards (Q090, Q194), and one who left over chanting (Q072)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G24",
+  "before": "New",
+  "after": "New in round 2, more in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H24",
+  "before": "Thin (5 quotes)",
+  "after": "Thin (10 quotes, 6 from Reddit)"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C25",
+  "before": "On two axes (teacher authority to self-led; outcome to feeling), most alternatives are teacher-led and outcome-led. The self-led and feeling corner holds only a free YouTube channel and 5Rhythms.",
+  "after": "On two axes (teacher authority to self-led; outcome to feeling), most alternatives are teacher-led and outcome-led. The self-led and feeling corner holds only a free YouTube channel and 5Rhythms. Round 3 adds four. Yoga with Adriene is free and close to that corner. The Workout Witch and Body First Healing sit at the outcome end. Mobilates is built around access."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D25",
+  "before": "That corner is Cosmos's: choice, feeling, community. Keep the copy there and away from outcome promises.",
+  "after": "That corner is Cosmos's. Keep the copy on choice and feeling, with community alongside, and away from outcome promises. Adriene is free, so say what live and together adds."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G25",
+  "before": "New",
+  "after": "Changed: round 3 adds four offers"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H25",
+  "before": "Reasoning from 11 quick reviews",
+  "after": "Reasoning from 15 quick reviews"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C26",
+  "before": "Low-commitment cues: free trials, \"cancel anytime\", a quiz that answers where to start, choosing length and level up front, a fixed weekly rhythm.",
+  "after": "Low-commitment cues: free trials, \"cancel anytime\", a quiz that answers where to start, choosing length and level up front, a fixed weekly rhythm. Mobilates offers a free 20-minute assessment, then a one-week free trial."
+ },
+ {
+  "tab": "Summary",
+  "cell": "G26",
+  "before": "New",
+  "after": "New in round 2, Mobilates added in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "A27",
+  "before": "",
+  "after": "F25"
+ },
+ {
+  "tab": "Summary",
+  "cell": "B27",
+  "before": "",
+  "after": "People ask which providers are legit"
+ },
+ {
+  "tab": "Summary",
+  "cell": "C27",
+  "before": "",
+  "after": "People ask which somatic providers are real. One says there are so many apps and descriptions that they don't know where to start or what is legit (Q162). Course buyers worry about accreditation and scams (Q171, Q173), and one doubts a $100 programme is worth it (Q153). The nervous system programmes in round 3 lean on results claims with no source (C21, C23)."
+ },
+ {
+  "tab": "Summary",
+  "cell": "D27",
+  "before": "",
+  "after": "Show who teaches, what training they have and what a session is, so a visitor can judge it quickly. Keep healing promises out."
+ },
+ {
+  "tab": "Summary",
+  "cell": "F27",
+  "before": "",
+  "after": "What people say, competitor audit"
+ },
+ {
+  "tab": "Summary",
+  "cell": "G27",
+  "before": "",
+  "after": "New in round 3"
+ },
+ {
+  "tab": "Summary",
+  "cell": "H27",
+  "before": "",
+  "after": "Provisional (4 quotes, all Reddit, mostly US)"
+ }
+]

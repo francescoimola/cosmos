@@ -157,3 +157,26 @@ Reddit could not be opened in the built-in browser, in Claude in Chrome or throu
 
 - The raw data is in `research/round2/`: final quotes, findings, alternatives, and the blind grouping.
 - **Linking between the two sheets.** Every ID row on the research sheet is a named range (`id_F01` and so on, with range IDs `nr_f01`). Links point to `#rangeid=nr_…`, so they follow their row when rows are added, removed or reordered. The copy sheet's Research column and the Summary tab's Evidence column use these links. Renaming or deleting a named range breaks the links that use it.
+
+## 9. Round three (18 November, evening)
+
+Francesco ran some of the search terms himself and saved 30 pages as HTML in the Cosmos folder, under "research webpages": 27 Reddit threads, 2 Elephant Journal articles and 1 Medium article. The Medium page saved as a bot check, not the article, so it isn't used. This folder is now the inbox for any pages saved later.
+
+### What was done
+
+- **Extracting the text:** a script pulled each page into plain text with the thread link, each comment's link and date, and an anonymous label per person. The files are in `research/round3/extracted/`. Usernames are not kept.
+- **Old Reddit quotes:** the 27 unverified Reddit quotes from round two were checked against the saved pages. 8 matched word for word and are now verified. The other 19 came from threads that weren't saved, so they were deleted.
+- **New quotes:** four Sonnet agents read the pages and took up to four quotes per thread, each from a different person. Every one of the 103 they returned was then checked by script against the saved file. 4 were dropped as too thin or too far from Vera (two "I'm an atheist and do yoga" posts, "I want this! Hahah", "I'm interested in free resources"). That left 99 new quotes, Q108 to Q206.
+- **Groups:** quotes went into the existing GR01 to GR13. The agents suggested a new group for "not knowing where to start, or feeling I'm doing it wrong". Francesco chose to keep to the existing groups, so those quotes sit in GR01, GR05 and GR13.
+- **Competitors:** C20 Mobilates and C21 Body First Healing were added at Francesco's request. C22 Yoga with Adriene and C23 The Workout Witch were added because they were the offers most often recommended in the threads that weren't already on the sheet. C15 now points to Rise Wellness Academy's own site instead of the FOLD Yoga Studio page.
+- **Phrases:** P40 to P53 group the words people use, with the threads they came from.
+- **Search terms:** rows that only reached blocked or mirror sites, or found nothing usable, were removed. S07, S11 and S15 now point to Francesco's saved pages. S63 records his hand search, and S64 to S74 list terms not searched yet, for later audience or SEO work. The tab is hidden.
+- **Findings:** a Sonnet agent recounted the groups, updated the findings and added F25 ("People ask which providers are legit"). It then rewrote all of Claude's prose in the sheet with the humanizer rules and gave it a light proofread. Quotes, hero lines and other verbatim text were not touched. Every change is logged in `research/round3/rewrite_log.json`.
+- **Simpler sheets:** columns that had become process history were removed (Source, Round 2 status, Verification, Checked by Francesco, Round, Verified, Mostly from, Quote IDs, Price on homepage, What a visitor sees first, Blocked or stopped). Content map is hidden in the copy sheet.
+
+### What this changes
+
+- **Source mix:** Reddit now supplies about half of the 187 quotes, and r/yoga and US voices dominate. UK-specific findings still rest mainly on Mumsnet. Bias 1 is worse than after round two.
+- **Recency:** many threads are from 2016 to 2020. Findings that rest mostly on older posts say so.
+- **Verification:** every quote in the sheet is now verified, either on the live page or on a page Francesco saved. "Checked by" a person is no longer tracked.
+- **Still open:** comments from YouTube, Instagram and TikTok; a second reader for quote placements; the check with Lauren and Ami; first-hand data after launch.
