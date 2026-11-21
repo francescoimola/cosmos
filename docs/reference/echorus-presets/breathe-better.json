@@ -1,0 +1,33 @@
+{
+  "name": "breathe (better)",
+  "settings": {
+    "bgColor": "#02386E",
+    "strokeColor": "#FED0B9",
+    "svgSize": 0.4,
+    "svgSmooth": 1,
+    "resolution": "1",
+    "textContent": "",
+    "fontFamily": "TASAOrbiter-ExtraBold",
+    "textSize": 143,
+    "textEchorus": true,
+    "letterSpeed": 0.8,
+    "letterYShift": 0.04,
+    "letterScale": 0.01,
+    "letterRotation": 0.01,
+    "letterPhaseSpread": 1.02,
+    "animate": true,
+    "animMode": "breathe",
+    "speed": 1.2,
+    "animIntensity": 1.7,
+    "strokeWeight": 2.5,
+    "circleSize": 689,
+    "circleCount": 12,
+    "echorusStrength": 6,
+    "contentEchorusStrength": 0.6,
+    "echorusThreshold": 175,
+    "contentThreshold": 43,
+    "edgeSoftness": 0.02,
+    "chaos": 3,
+    "attraction": 0.46
+  }
+}

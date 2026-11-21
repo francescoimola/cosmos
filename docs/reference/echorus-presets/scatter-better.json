@@ -1,0 +1,33 @@
+{
+  "name": "scatter (better)",
+  "settings": {
+    "bgColor": "#02386E",
+    "strokeColor": "#FED0B9",
+    "svgSize": 0.4,
+    "svgSmooth": 1,
+    "resolution": "1",
+    "textContent": "",
+    "fontFamily": "TASAOrbiter-ExtraBold",
+    "textSize": 143,
+    "textEchorus": true,
+    "letterSpeed": 0.5,
+    "letterYShift": 0.04,
+    "letterScale": 0.01,
+    "letterRotation": 0.01,
+    "letterPhaseSpread": 1.02,
+    "animate": true,
+    "animMode": "scatter",
+    "speed": 1.5,
+    "animIntensity": 2.2,
+    "strokeWeight": 2.5,
+    "circleSize": 689,
+    "circleCount": 12,
+    "echorusStrength": 5,
+    "contentEchorusStrength": 0.6,
+    "echorusThreshold": 210,
+    "contentThreshold": 66,
+    "edgeSoftness": 0,
+    "chaos": 3,
+    "attraction": 1
+  }
+}
