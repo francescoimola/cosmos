@@ -3,6 +3,11 @@
   "settings": {
     "bgColor": "#02386E",
     "strokeColor": "#FED0B9",
+    "bgColorCss": "var(--brand)",
+    "strokeColorCss": "var(--accent, #FED0B9)",
+    "svgAnchor": "bottom",
+    "textAnchor": "center",
+    "contentPadding": "5%",
     "svgSize": 0.5,
     "svgSmooth": 0.5,
     "resolution": "auto",
