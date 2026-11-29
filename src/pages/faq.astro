@@ -1,0 +1,146 @@
+---
+import { getCollection, render } from "astro:content";
+import Accordion from "../components/Accordion.astro";
+import Button from "../components/Button.astro";
+import Base from "../layouts/Base.astro";
+
+const groups = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.order);
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+const sections = await Promise.all(
+  groups.map(async (group) => ({
+    id: group.id,
+    title: group.data.title,
+    questions: group.data.questions.map((q) => ({ ...q, id: q.linkName || slugify(q.question) })),
+    Lead: group.body?.trim() ? (await render(group)).Content : undefined,
+  })),
+);
+const last = sections.length - 1;
+---
+
+<Base title="Frequently asked questions" description="Answers to common questions about cosmos sessions: what happens in a session, who it's for, prices and booking.">
+  <div class="page-title page-grid">
+    <h1>Frequently asked questions</h1>
+  </div>
+
+  {
+    sections.map((section, index) => (
+      <section class="section faq-group" aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`}>{section.title}</h2>
+        <div class="section__body faq-group__questions">
+          {section.Lead && (
+            <div class="faq-group__lead">
+              <section.Lead />
+            </div>
+          )}
+          {section.questions.map((q) => (
+            <Accordion id={q.id} label={q.question}>
+              {paragraphs(q.answer).map((p) => (
+                <p>{p}</p>
+              ))}
+            </Accordion>
+          ))}
+        </div>
+        {index === last && (
+          <>
+            <p class="faq-more">
+              Do you have a question we haven’t answered yet? Email us at{" "}
+              <a href="mailto:hello@wearecosmos.co.uk">hello@wearecosmos.co.uk</a>.
+            </p>
+            <div class="faq-links">
+              <Button href="/about/" class="faq-links__about">More about cosmos’ principles</Button>
+              <Button href="/access/" variant="primary" class="faq-links__access">Access information</Button>
+            </div>
+          </>
+        )}
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .page-title {
+    padding-block: var(--clearance-header) var(--space-3xl);
+  }
+
+  .page-title h1 {
+    grid-column: 1 / -1;
+  }
+
+  .faq-group__questions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  /* Heading, lead and questions sit L apart (S gap plus S margin). */
+  .faq-group__lead {
+    margin-block: var(--space-s);
+  }
+
+  .faq-group__lead :global(p) {
+    font-size: var(--step-0);
+  }
+
+  .faq-more {
+    margin-block-start: calc(var(--space-3xl) - var(--space-s));
+  }
+
+  .faq-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-block-start: calc(var(--space-3xl) - var(--space-s));
+  }
+
+  @media (min-width: 64em) {
+    .page-title h1 {
+      grid-column: 4 / span 5;
+    }
+
+    .faq-group__questions {
+      gap: var(--space-para);
+    }
+
+    .faq-group__lead {
+      margin-block: 0 calc(var(--space-l) - var(--space-para));
+    }
+
+    .faq-more,
+    .faq-links {
+      margin: 0;
+    }
+
+    .faq-more {
+      grid-column: 4 / span 6;
+    }
+
+    /* The buttons sit on the page columns: Access first on desktop (c4–6), About second (c7–9). */
+    .faq-links {
+      display: grid;
+      grid-column: 4 / span 6;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    .faq-links :global(.faq-links__access) {
+      grid-column: 1 / span 3;
+      grid-row: 1;
+    }
+
+    .faq-links :global(.faq-links__about) {
+      grid-column: 4 / span 3;
+      grid-row: 1;
+    }
+  }
+</style>

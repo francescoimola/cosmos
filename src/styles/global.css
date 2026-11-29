@@ -1,0 +1,89 @@
+/*
+	Entry stylesheet. Order: tokens, fonts, cu.css, then our global overrides and compositions.
+	Blocks live with their components. Desktop layout starts at 64em.
+*/
+@import "./tokens-fluid.css";
+@import "./tokens.css";
+@import "./fonts.css";
+@import "./vendor/cu.css";
+
+html {
+	color-scheme: light;
+	/* The header floats over the page, so anchored content lands below it. */
+	scroll-padding-top: var(--clearance-header);
+}
+
+body {
+	line-height: var(--line-height-base);
+}
+
+:is(h1, h2, h3) {
+	color: var(--color-heading);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* Links are underlined in the text colour, not cu.css's brand colour. */
+a {
+	color: currentColor;
+	text-decoration-thickness: var(--text-decoration-thickness);
+	text-underline-offset: 0.15em;
+}
+
+a:hover {
+	background-color: transparent;
+	color: currentColor;
+	text-decoration: underline;
+	text-decoration-thickness: calc(var(--text-decoration-thickness) * 2);
+}
+
+::selection {
+	background-color: var(--color-highlight);
+	color: var(--neutral-950);
+}
+
+/* Compositions */
+
+/* The page grid: 12 columns, gutter S, side margins S (ADR 4). Used only where items sit side by side. */
+.page-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+	column-gap: var(--gutter);
+	padding-inline: var(--space-s);
+}
+
+/* Running text: paragraphs one line apart (S on mobile, Para on desktop). Extends cu.css .flow. */
+.flow {
+	--flow-space: var(--space-s);
+}
+
+/* A page section: S at the sides, 3XL at the bottom (ADR 3). Mobile is a column; desktop is the page grid. */
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-s);
+	padding-inline: var(--space-s);
+	padding-block-end: var(--space-3xl);
+}
+
+@media (min-width: 64em) {
+	.flow {
+		--flow-space: var(--space-para);
+	}
+
+	.section {
+		display: grid;
+		grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+		column-gap: var(--gutter);
+		row-gap: var(--space-3xl);
+		align-items: start;
+		padding-block-start: var(--space-s);
+	}
+
+	.section > h2 {
+		grid-column: 1 / span 3;
+	}
+
+	.section__body {
+		grid-column: 4 / -1;
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+	"html": {
+		"experimentalFullSupportEnabled": true
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"domains": {
+			"astro": "recommended"
+		},
+		"rules": {
+			"preset": "recommended"
+		}
+	}
+}

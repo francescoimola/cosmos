@@ -1,0 +1,17 @@
+{
+	"name": "cosmos",
+	"defaultTitle": "cosmos: online somatic movement",
+	"defaultDescription": "cosmos is an online somatic movement studio run by Lauren O'Hara and Ami Robertson. Live sessions on Zoom on Tuesday evenings, UK time.",
+	"email": "hello@wearecosmos.co.uk",
+	"instagramUrl": "",
+	"termsUrl": "",
+	"designerUrl": "",
+	"navigation": [
+		{ "label": "What’s on", "href": "/#whats-on" },
+		{ "label": "Pricing", "href": "/#pricing" },
+		{ "label": "What to expect", "href": "/#what-to-expect" },
+		{ "label": "About", "href": "/about/" },
+		{ "label": "FAQs", "href": "/faq/" },
+		{ "label": "Access Information", "href": "/access/" }
+	]
+}

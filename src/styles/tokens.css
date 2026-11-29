@@ -1,0 +1,79 @@
+/*
+	Our design values on cu.css variable names (ADR 9). cu.css reads these; Graffiti, where used, maps onto them.
+	Values come from the Figma variables (light mode). Space and type steps are in tokens-fluid.css.
+*/
+:root {
+	/* Colour primitives */
+	--neutral-50: #f6f6ec;
+	--neutral-100: #e8e9de;
+	--neutral-800: #2e2e26;
+	--neutral-950: #0c0c05;
+	--lime-700: #358602;
+	--lime-1000: #082200;
+	--azure-500: #489eff;
+	--apricot-50: #fff7f4;
+
+	/* Colour, cu.css semantic names */
+	--color-text: var(--neutral-800);
+	--color-text-subtle: var(--neutral-800);
+	--color-text-invert: var(--neutral-50);
+	--color-heading: var(--neutral-950);
+	--color-canvas: var(--neutral-50);
+	--color-surface: var(--neutral-100);
+	--color-surface-raised: var(--neutral-100);
+	--color-border: var(--neutral-950);
+	--color-brand: var(--lime-700);
+	--color-accent: var(--azure-500);
+	--color-highlight: var(--azure-500);
+
+	/* Type, cu.css names */
+	--font-base: "Lora", Georgia, serif;
+	--font-display: "TASA Orbiter", system-ui, sans-serif;
+	--font-title: "Alte Haas Grotesk", "TASA Orbiter", system-ui, sans-serif;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	/* cu.css uses "bold" for headings; the design's strong weight is SemiBold. */
+	--font-weight-bold: var(--font-weight-semibold);
+	--font-size-base: var(--step-0);
+	--font-size-lede: var(--step-0);
+	--font-size-meta: var(--step--1);
+	/* cu.css sizes h1 to h6 from these. One Step per role (ADR 4): page title Step 3, section title Step 1. */
+	--font-size-2xl: var(--step-3);
+	--font-size-xl: var(--step-1);
+	--font-size-l: var(--step-0);
+	--font-size-m: var(--step-0);
+	--font-size-s: var(--step-0);
+	--font-size-xs: var(--step--1);
+	--line-height-flat: 1;
+	--line-height-compact: 1;
+	--line-height-base: 1.2;
+	--line-height-loose: 1.5;
+	--measure-compact: 35ch;
+	--measure-longform: 60ch;
+	--tracking: normal;
+	--tracking-compact: -0.01em;
+	--text-decoration-thickness: 1px;
+
+	/* UI, cu.css names */
+	--gutter: var(--space-s);
+	--focus-ring-width: 2px;
+	--focus-ring-color: currentColor;
+	--focus-ring-offset: 2px;
+	--focus-ring-style: solid;
+	--stroke-style: solid;
+	--stroke-width: 1px;
+	--stroke-color: var(--color-brand);
+	--radius: 0;
+	--shadow: none;
+
+	/* Sizes (not spacing) */
+	--size-logo-icon: clamp(1rem, 0.5913rem + 1.7964vw, 2.5rem);
+	--size-wordmark: clamp(6.5831rem, 5.8691rem + 3.1385vw, 9.2037rem);
+	--size-icon: 1.5rem;
+	--size-icon-s: 0.75rem;
+	--size-module: var(--space-3xl);
+
+	/* Page grid (ADR 4) */
+	--grid-columns: 12;
+}

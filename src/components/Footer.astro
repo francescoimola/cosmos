@@ -1,0 +1,220 @@
+---
+/**
+ * Footer and Post-footer credits. The scene (sky, wordmark, rocks) is decorative.
+ * Sky and rocks are flattened from the Figma layers, one crop per size, swapped with <picture> (ADR 5).
+ */
+import { getImage } from "astro:assets";
+import rocksDesktop from "../assets/footer/rocks-desktop.webp";
+import rocksMobile from "../assets/footer/rocks-mobile.webp";
+import skyDesktop from "../assets/footer/sky-desktop.webp";
+import skyMobile from "../assets/footer/sky-mobile.webp";
+import LogoIcon from "../assets/svg/logo-icon.svg";
+import Wordmark from "../assets/svg/wordmark-footer.svg";
+import site from "../data/site.json";
+
+const desktop = "(min-width: 64em)";
+
+async function artDirected(wide: ImageMetadata, narrow: ImageMetadata) {
+  const [w, n] = await Promise.all([
+    getImage({ src: wide, widths: [1024, 1700, 2560, 3400], format: "webp" }),
+    getImage({ src: narrow, widths: [364, 728], format: "webp" }),
+  ]);
+  return { wide: w, narrow: n };
+}
+
+const sky = await artDirected(skyDesktop, skyMobile);
+const rocks = await artDirected(rocksDesktop, rocksMobile);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__scene">
+    <div class="site-footer__art" aria-hidden="true">
+      <picture class="site-footer__layer">
+        <source media={desktop} srcset={sky.wide.srcSet.attribute} sizes="100vw" />
+        <img src={sky.narrow.src} srcset={sky.narrow.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
+      </picture>
+      <Wordmark class="site-footer__wordmark" />
+      <picture class="site-footer__layer">
+        <source media={desktop} srcset={rocks.wide.srcSet.attribute} sizes="100vw" />
+        <img src={rocks.narrow.src} srcset={rocks.narrow.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
+      </picture>
+      <div class="site-footer__layer site-footer__shade"></div>
+    </div>
+
+    <div class="site-footer__details">
+      <LogoIcon class="site-footer__icon" aria-hidden="true" />
+      <ul class="site-footer__contact" role="list">
+        <li>{site.instagramUrl ? <a href={site.instagramUrl}>Instagram</a> : "Instagram"}</li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+      <p class="site-footer__pitch">
+        <span class="site-footer__small">Bringing people together?</span>{" "}
+        We also run bespoke cosmos sessions for workplaces, charities, festivals and community groups.{" "}
+        <a class="site-footer__small" href={`mailto:${site.email}`}>Say hello</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="post-footer">
+    <p class="post-footer__terms">
+      {site.termsUrl ? <a href={site.termsUrl}>Terms of Business and Privacy notice</a> : "Terms of Business and Privacy notice"}
+    </p>
+    <p class="post-footer__cookies">We do not collect cookies</p>
+    <p class="post-footer__energy">This website is run on servers powered by 100% renewable energy</p>
+    <p class="post-footer__copyright">cosmos © {year}</p>
+    <p class="post-footer__credit">
+      Design and creative direction<br />
+      {site.designerUrl ? <a href={site.designerUrl}>Francesco Imola</a> : "Francesco Imola"}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    font-family: var(--font-display);
+    color: var(--neutral-50);
+  }
+
+  .site-footer a {
+    color: inherit;
+  }
+
+  .site-footer__scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 364 / 640;
+    max-block-size: 100svh;
+    min-block-size: min-content;
+    padding: var(--space-s);
+    background: var(--neutral-100);
+    overflow: clip;
+  }
+
+  .site-footer__art,
+  .site-footer__layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .site-footer__art img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  .site-footer__wordmark {
+    position: absolute;
+    inset-block-start: 45.8%;
+    inset-inline-start: var(--space-s);
+    inline-size: calc(100% - 2 * var(--space-s));
+    block-size: auto;
+    color: var(--apricot-50);
+  }
+
+  .site-footer__shade {
+    background: linear-gradient(to bottom, transparent 50%, rgb(12 12 5 / 0.25));
+  }
+
+  .site-footer__details {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    font-size: var(--step-0);
+    line-height: var(--line-height-base);
+  }
+
+  .site-footer__icon {
+    inline-size: calc(var(--size-logo-icon) * 2);
+    block-size: auto;
+    color: var(--neutral-100);
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .site-footer__small {
+    font-size: var(--step-0);
+    line-height: var(--line-height-flat);
+  }
+
+  .post-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-s) var(--space-s) var(--space-3xl);
+    background: var(--lime-1000);
+    color: var(--neutral-100);
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 64em) {
+    .site-footer__scene {
+      aspect-ratio: 1700 / 816;
+      max-block-size: none;
+    }
+
+    .site-footer__wordmark {
+      inset-block-start: 35.7%;
+      inset-inline-start: 9.4%;
+      inline-size: 81.2%;
+    }
+
+    .site-footer__shade {
+      background: linear-gradient(to bottom, transparent 50%, rgb(12 12 5 / 0.165));
+    }
+
+    .site-footer__details {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: var(--space-2xs);
+      align-items: start;
+    }
+
+    .site-footer__icon {
+      grid-column: 5;
+      grid-row: 1;
+      align-self: stretch;
+      inline-size: auto;
+      block-size: 100%;
+    }
+
+    .site-footer__contact {
+      grid-column: 1 / span 2;
+      grid-row: 1;
+      font-size: var(--step-0);
+    }
+
+    .site-footer__pitch {
+      grid-column: 3 / span 2;
+      grid-row: 1;
+      font-size: var(--step-0);
+    }
+
+    .site-footer__contact,
+    .site-footer__small {
+      font-size: var(--step--1);
+    }
+
+    .post-footer {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: var(--space-s);
+    }
+
+    .post-footer__terms { grid-area: 1 / 1 / 2 / 3; }
+    .post-footer__cookies { grid-area: 1 / 3 / 2 / 4; }
+    .post-footer__energy { grid-area: 2 / 3 / 3 / 4; }
+    .post-footer__copyright { grid-area: 1 / 5 / 2 / 7; }
+    .post-footer__credit { grid-area: 2 / 5 / 3 / 6; }
+  }
+</style>

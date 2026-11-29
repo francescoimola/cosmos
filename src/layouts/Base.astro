@@ -1,0 +1,52 @@
+---
+/**
+ * Every page: metadata with site-wide defaults, fonts, skip link, header, main and footer.
+ */
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import site from "../data/site.json";
+
+interface Props {
+  /** Page title. The site name is added after it. Leave empty on the homepage. */
+  title?: string;
+  description?: string;
+  /** Absolute or root-relative URL of a share image. */
+  image?: string;
+}
+
+const { title, description = site.defaultDescription, image } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.defaultTitle;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/tasa-orbiter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lora.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

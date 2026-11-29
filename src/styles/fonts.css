@@ -1,0 +1,24 @@
+/* Self-hosted subset WOFF2 (ADR 4). Alte Haas Grotesk lives in fonts-title.css and loads only on the Homepage and About. */
+@font-face {
+	font-family: "TASA Orbiter";
+	src: url("/fonts/tasa-orbiter.woff2") format("woff2");
+	font-weight: 400 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Lora";
+	src: url("/fonts/lora.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Lora";
+	src: url("/fonts/lora-italic.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}

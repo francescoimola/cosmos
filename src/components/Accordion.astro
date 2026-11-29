@@ -1,0 +1,90 @@
+---
+/**
+ * Accordion: a native <details>. Several can be open at once. The id lets people link to one question.
+ */
+interface Props {
+  id: string;
+  label: string;
+}
+const { id, label } = Astro.props;
+---
+
+<details class="accordion" id={id}>
+  <summary class="accordion__summary">
+    <span>{label}</span>
+    <span class="accordion__icon" aria-hidden="true"></span>
+  </summary>
+  <div class="accordion__content flow">
+    <slot />
+  </div>
+</details>
+
+<style>
+	/* Undo cu.css's boxed details: the design is a plain row. */
+	.accordion,
+	.accordion[open] {
+		background: none;
+		border-radius: 0;
+		padding: 0;
+	}
+
+	.accordion[open] .accordion__summary {
+		margin: 0;
+	}
+
+  .accordion__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding: 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-flat);
+    text-wrap: balance;
+  }
+
+  .accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion__summary:hover span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: var(--stroke-width);
+    text-underline-offset: 0.15em;
+  }
+
+  /* Plus, which becomes a minus when open. */
+  .accordion__icon {
+    position: relative;
+    flex-shrink: 0;
+    inline-size: var(--size-icon-s);
+    block-size: var(--size-icon-s);
+  }
+
+  .accordion__icon::before,
+  .accordion__icon::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--stroke-width);
+    background: var(--color-heading);
+  }
+
+  .accordion__icon::after {
+    rotate: 90deg;
+  }
+
+  .accordion[open] .accordion__icon::after {
+    display: none;
+  }
+
+  .accordion__content {
+    padding-block-start: var(--space-2xs);
+  }
+</style>

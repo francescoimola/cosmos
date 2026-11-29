@@ -1,17 +1,23 @@
 ---
-// Welcome to Astro! Everything between these triple-dash code fences
-// is your "component frontmatter". It never runs in the browser.
-console.log('This runs in your terminal, not the browser!');
+// Placeholder until the Homepage tickets build this page.
+import Base from "../layouts/Base.astro";
 ---
-<!-- Below is your "component template." It's just HTML, but with
-    some magic sprinkled in to help you build great templates. -->
-<html>
-  <body>
-    <h1>Hello, World!</h1>
-  </body>
-</html>
+
+<Base>
+  <div class="page-grid stub">
+    <h1>cosmos</h1>
+  </div>
+  <section class="section" id="whats-on" aria-label="What’s on"></section>
+  <section class="section" id="pricing" aria-label="Pricing"></section>
+  <section class="section" id="what-to-expect" aria-label="What to expect"></section>
+</Base>
+
 <style>
-  h1 {
-    color: orange;
+  .stub {
+    padding-block: var(--clearance-header) var(--space-3xl);
+  }
+
+  .stub > * {
+    grid-column: 1 / -1;
   }
 </style>
