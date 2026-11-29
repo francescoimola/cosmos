@@ -1,6 +1,6 @@
 # Homepage layout map
 
-Desktop 358:1568 · Mobile 430:1682 (original frames, which Francesco edited after harmonising; checked 29 November 2026. The "(harmonised)" homepage frames 456:2281 and 456:2543 are out of date: don't use them) · See [README](README.md) for rules and tokens.
+Desktop 456:2281 · Mobile 456:2543 (harmonised frames, checked 29 November 2026). **Exception:** for the changes Francesco made on 29 November 2026 (section order, Comparison, Testimonials, the image under Testimonials, and What to expect with Find support), the original frames Desktop 358:1568 · Mobile 430:1682 are the source. Everything else comes from the harmonised frames · See [README](README.md) for rules and tokens.
 
 Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 

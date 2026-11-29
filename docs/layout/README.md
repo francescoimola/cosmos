@@ -4,7 +4,7 @@ Source: Figma file COSMOS-website (key EI7D66i82mNne5zRHSD6w0), page V1. The ref
 
 | Page     | Desktop frame (1700, mode Max) | Mobile frame (364, mode Min) | Map                        |
 | -------- | ------------------------------ | ---------------------------- | -------------------------- |
-| Homepage | 358:1568 (original, not harmonised) | 430:1682 (original)  | [homepage.md](homepage.md) |
+| Homepage | 456:2281 (sections 5–9: 358:1568) | 456:2543 (sections 5–9: 430:1682) | [homepage.md](homepage.md) |
 | About    | 456:2846                       | 456:2996                     | [about.md](about.md)       |
 | FAQ      | 456:3140                       | 456:3360                     | [faq.md](faq.md)           |
 | Access   | 456:3574                       | 456:3695                     | [access.md](access.md)     |
