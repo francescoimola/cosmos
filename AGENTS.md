@@ -1,4 +1,50 @@
-## Development
+# Cosmos website
+
+Francesco is a freelance web designer building the website for Cosmos, an online somatic movement studio run by Lauren O'Hara and Ami Robertson. Four pages (Homepage, About, FAQ, Access), designed in Figma, built in Astro.
+
+## Writing
+
+- British English. Plain and direct. No em dashes.
+- Keep replies short. Ask questions in one batch per round, not one at a time.
+
+## Effort and token use
+
+- Work at moderate effort by default. Keep reasoning focused on the question in front of you.
+- Read only the files you need. Start with `docs/layout/README.md`, then the map for the page in question. Don't re-read files already read in the session.
+- Figma: prefer `get_metadata` on specific node IDs over `get_design_context` or full screenshots. Screenshot only when layout can't be checked from metadata.
+- Don't spawn subagents unless a task is clearly independent and large.
+- If a decision needs deeper reasoning (a trade-off that affects the architecture), say so and suggest a stronger model or higher effort before going further.
+
+## Where things are
+
+- `GLOSSARY.md`: project terms. Use them in issues, docs and code names.
+- `docs/layout/`: layout maps per page, at mobile (364) and desktop (1700), from the "(harmonised)" Figma frames. The README there has the Figma file key (`EI7D66i82mNne5zRHSD6w0`, page V1) and the frame IDs.
+- `docs/adr/`: decisions. Don't reopen an accepted ADR without saying so.
+- `archive/`: earlier prototypes. Not part of the site build, except where an ADR points at one as reference.
+
+## Constraints
+
+- Accessibility: WCAG 2.2 AA, checked before launch. Note any AAA criteria the site already meets, but don't chase AAA.
+- Browser support (browserslist): `>0.3%, baseline widely available with downstream`. Newer CSS is an enhancement, with small script fallbacks (ADR 9).
+- No analytics and no cookies for now.
+- Light mode only.
+- Hosting: Cloudflare Pages, deploying from `main`. See `docs/guides/cloudflare-pages-and-domain.md`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `francescoimola/cosmos`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root and ADRs in `docs/adr/`. See `docs/agents/domain.md`.
+
+## Astro: Development
 
 When starting the dev server, use background mode:
 
@@ -8,7 +54,7 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
-## Documentation
+## Astro: Documentation
 
 Full documentation: https://docs.astro.build
 

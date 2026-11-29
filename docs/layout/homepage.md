@@ -16,7 +16,7 @@ Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 |---|---|---|
 | Layout | Column, gap 3XL | Grid 12. Title c1–3, filters c4–12 |
 | Padding | Top 3XL (96), sides S, bottom 3XL | Top Hero clearance, sides S, bottom 3XL |
-| Content | Tagline (mobile only position), h2 "What's on", View selector, WhatsOnType (Mobile) | h2, then a column (gap 3XL) with View selector and WhatsOnType (Desktop) |
+| Content | Tagline (mobile only position), h2 "What's on", View selector (a styled `<select>`: Session types, the default, or Schedule, the next eight sessions; see docs/integrations/junocal.md), WhatsOnType (Mobile) | h2, then a column (gap 3XL) with View selector and WhatsOnType (Desktop) |
 
 ## 2. Your first session's on us
 
@@ -31,6 +31,7 @@ Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 
 - Stones component. Desktop `State=Compressed`, mobile `State=Expanded`.
 - **Collapse** the section wrapper: one decorative element (`aria-hidden`), with the section's padding (S top on desktop, 0 on mobile; 3XL bottom) on the element.
+- Each stone is a static SVG. At both sizes they start bunched together and spread out as the section scrolls past, ending at the State=Expanded positions (Figma 126:2395 and 442:2240). CSS scroll-driven animation, a small script for browsers without support, and the finished state for reduced motion (ADR 9).
 
 ## 4. Is this you?
 
@@ -74,6 +75,8 @@ The three 16:9 images exist only on mobile. See open questions.
 | Layout | Column, gap L | Grid 12, row gap 3XL |
 | Content | h2, Run-on (Mobile), Pagination (Mobile) | h2 c1–6; Run-on c1–12; Pagination c5–8 |
 | Fill | Yes | Yes |
+
+Testimonials come from the CMS (quote and initial each). Each page of the Run-on is one paragraph of inline testimonials, each followed by its styled initial. A fixed number per page, set in one place. Pages sit side by side in a scroll-snap strip, so the strip takes the tallest page's height; Pagination moves between them.
 
 ## 8. Pricing, Membership, Find support
 

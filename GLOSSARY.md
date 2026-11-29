@@ -5,8 +5,33 @@ Cosmos is an online somatic movement studio run by Lauren O'Hara and Ami Roberts
 ## The studio
 
 **Session**:
-A live online movement or rest gathering that people book. Shake the Dust, Community Circle and Rest Session are session types.
-_Avoid_: Class, event (in docs; marketing copy may still say "class")
+A live online movement or rest gathering that people book, at a set date and time.
+_Avoid_: Class, event (everywhere, including site copy)
+
+**Session type**:
+A kind of session the studio runs: Shake the Dust®, Community Circle, Rest Session. Each has its own description and images.
+_Avoid_: Class type, WhatsOnType
+
+**Schedule**:
+The list of upcoming sessions, with dates, times and booking links. Junocal owns it. What's on shows at most the next eight.
+_Avoid_: Timetable, calendar
+
+**Junocal**:
+The booking platform. All booking happens there; the site links out to it.
+
+**Session type panel**:
+The panel that opens from "About" on a session type in What's on, describing that session type.
+_Avoid_: Sidebar
+
+**Testimonial**:
+A quote from someone who has attended, signed with their initial.
+
+**Run-on**:
+Testimonials set as one continuous paragraph, each followed by its initial.
+
+**Moon mail**:
+The Cosmos newsletter.
+_Avoid_: Newsletter (in site copy)
 
 **Drop-in**:
 Paying for a single session without a membership.
@@ -29,6 +54,9 @@ _Avoid_: Wrapper, spacer
 
 ## Page structure
 
+**Stones**:
+The homepage artwork: a set of stones that spread out from a stack as the visitor scrolls past.
+
 **Section**:
 A top-level band of a page with its own heading, such as What's on, Pricing or Go deeper.
 
@@ -49,20 +77,29 @@ The order content appears in on a phone. The source order of every page.
 
 ## Header
 
+**Wordmark**:
+The word "cosmos" beside the logo.
+_Avoid_: Brand name
+
 **Tagline**:
 The homepage's main heading: "cosmos hosts movement and rest sessions…".
 _Avoid_: Brand statement, hero text
 
 **Expanded header**:
 The tall desktop header on the homepage, holding the logo, the tagline and the navigation.
+_Avoid_: Extended header
 
 **Compressed header**:
 The short desktop header. The homepage header becomes it on scroll; inner pages always show it.
 _Avoid_: Scrolled header
 
 **Mobile bar**:
-The thin header on phones (logo, "cosmos", Menu), the same on every page.
+The thin header on phones (logo, "cosmos", Menu), the same on every page. It is either closed or open.
 _Avoid_: MenuClosed
+
+**Mobile menu**:
+The Mobile bar in its open state: the navigation, opened downward by Menu.
+_Avoid_: MenuOpen, drawer
 
 ## Type
 
