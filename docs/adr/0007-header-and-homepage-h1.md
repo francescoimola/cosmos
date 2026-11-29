@@ -1,0 +1,21 @@
+# 7. Header states and the homepage h1
+
+Status: accepted, 29 November 2026
+
+## Context
+
+The homepage tagline ("cosmos hosts movement and rest sessions…") is the page's h1. On desktop it sits inside the expanded header, which compresses as the page scrolls. On mobile it is the first thing on the page, below the menu bar.
+
+## Decision
+
+- **One h1 at every width.** On the homepage, the tagline is passed into the Header component through a slot: `<Header expanded><h1 slot="tagline">…</h1></Header>`. In the HTML it comes after the logo and nav, inside `<header>`.
+- **Desktop, homepage only:** the header starts in the Expanded state with the tagline and compresses to the Scrolled state as the page scrolls. Hero clearance leaves fixed room for it, so nothing reflows.
+- **Desktop, inner pages:** the header is always the compressed (Scrolled) state, sticky. No tagline slot.
+- **Mobile, all pages:** only the bar (logo, "cosmos", Menu) floats. On the homepage the h1 sits in normal flow below it, as the first content on the page.
+- **Compressing hides the tagline visually only** (opacity, clip or height). Never `display: none` or `visibility: hidden`, which would remove the page's h1 from screen readers.
+- **Animation:** CSS scroll-driven animation (`animation-timeline: scroll()`) inside `@supports`. Browsers without support get a small script that switches to Scrolled at a scroll threshold, without scrubbing. With `prefers-reduced-motion: reduce`, the switch is instant.
+
+## Consequences
+
+- The h1 sits inside the banner landmark, so a "skip to content" link jumps past it. Accepted.
+- The Header component owns the scroll behaviour. Pages only choose `expanded` or not.
