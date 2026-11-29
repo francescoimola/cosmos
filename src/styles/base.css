@@ -93,7 +93,6 @@ body {
 	font-size: var(--step-0);
 	letter-spacing: var(--tracking);
 	line-height: var(--line-height-base);
-	text-rendering: optimizeSpeed;
 }
 
 /* One Step per role (ADR 4): page title Step 3, section title Step 1, card title Step 0. */
