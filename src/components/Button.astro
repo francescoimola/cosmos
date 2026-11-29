@@ -8,11 +8,11 @@ import ArrowRight from "../assets/svg/arrow-right.svg";
 interface Props {
   href: string;
   variant?: "primary" | "secondary";
-  /** Colour of the fill or outline. */
-  tone?: "lime" | "flamingo";
+  /** Colour of the fill or outline: the page theme's brand colour, or flamingo. */
+  tone?: "brand" | "flamingo";
   class?: string;
 }
-const { href, variant = "secondary", tone = "lime", class: className } = Astro.props;
+const { href, variant = "secondary", tone = "brand", class: className } = Astro.props;
 ---
 
 <a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} href={href}>

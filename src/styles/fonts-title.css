@@ -1,0 +1,8 @@
+/* Alte Haas Grotesk, for the display h1s on the Homepage and About only (ADR 4). Imported by those pages. */
+@font-face {
+	font-family: "Alte Haas Grotesk";
+	src: url("/fonts/alte-haas-grotesk-bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}

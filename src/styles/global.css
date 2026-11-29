@@ -47,6 +47,16 @@ a:hover {
 	color: var(--neutral-950);
 }
 
+/* A section on a dark fill: light text, for cu.css and Graffiti alike. */
+.surface-dark {
+	--color-text: var(--neutral-100);
+	--color-heading: var(--neutral-50);
+	--stroke-color: var(--neutral-100);
+	--fg: var(--color-heading);
+	--fg-7: var(--color-text);
+	color: var(--color-text);
+}
+
 /* Compositions */
 
 /* The page grid: 12 columns, gutter S, side margins S (ADR 4). Used only where items sit side by side. */

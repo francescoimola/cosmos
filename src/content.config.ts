@@ -51,4 +51,30 @@ const accessPage = defineCollection({
 	}),
 });
 
-export const collections = { faq, access, accessPage };
+const aboutPage = defineCollection({
+	loader: file("./src/content/pages/about.yaml"),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		lead: z.string(),
+		peopleTitle: z.string(),
+		peopleIntro: z.string(),
+		people: z.array(z.object({ name: z.string(), bio: z.string() })),
+		workTitle: z.string(),
+		work: z.string(),
+		workUpdated: z.string(),
+		/** A button with no link yet is left out. */
+		workButtons: z.array(z.object({ label: z.string(), href: z.string() })),
+		rootsTitle: z.string(),
+		roots: z.string(),
+		lineageLabel: z.string(),
+		lineage: z.array(z.object({ name: z.string(), note: z.string() })),
+		inspirationsLabel: z.string(),
+		inspirations: z.string(),
+		deeperTitle: z.string(),
+		deeperIntro: z.string(),
+		deeper: z.array(z.object({ question: z.string(), answer: z.string() })),
+	}),
+});
+
+export const collections = { faq, access, accessPage, aboutPage };

@@ -1,0 +1,84 @@
+# About page copy, edited in GitCMS (ADR 10).
+# Text fields: leave a blank line between paragraphs; email addresses become links.
+about:
+  title: "About"
+  description: "cosmos is a live online practice space for moving, resting and gathering, held over Zoom by Lauren O’Hara and Ami Robertson."
+  lead: "cosmos is a live online practice space for moving, resting and gathering, held over Zoom by Lauren and Ami. There are three regular sessions and a monthly membership, and your first session is free."
+  peopleTitle: "Who’s behind cosmos"
+  peopleIntro: "Your facilitators are two people with years of practising, teaching and living this stuff, and still just as bewildered by it all as you are."
+  people:
+    - name: "Ami Robertson"
+      bio: |
+        Ami (they/them) is a human, somatic therapist, movement guide and photographer who is head over heels in love with being alive. They are deeply devoted to cultivating more and more capacity to fully experience this brief moment of being themselves in this mystery we call life (however that shows up).
+
+        They live nomadically in a converted ambulance called Elsie, choosing a simpler life and wanting to seek a deeper relationship with land and the more than human world. That being said, they deeply love humanity which is why their work is more than just a way to make a living.
+
+        Ami first came into contact with nonduality and with living in a more embodied way in 2022, which was just before they met Lauren. Ami has since completed 600 hours worth of training with Authentic Flow Tribe in Somatics, Dance, Shake the Dust, and yes Yoga. cosmos has come into the picture because of their curiosity around life, consciousness and the body, but also from their friendship with Lauren.
+
+        Beyond teaching, practicing and sitting with people, you will find Ami either in the sea, a river, a forest, climbing a hill, reading a book or drinking coffee.
+    - name: "Lauren O’Hara"
+      bio: |
+        Lauren (she/they) is a somatic practitioner, movement facilitator and student of Trika, the nondual Śaiva tradition of Kashmir.
+
+        Lauren spent almost a decade in startups, getting very good at building things for other people. Then, in 2020, an Alan Watts video rearranged reality and set a new question in motion: how do we remember what we are? How do we live from that place? And how do we do that in a culture that keeps encouraging us to forget, especially those of us who can’t, don’t or won’t conform?
+
+        Lauren met the Authentic Flow Tribe community and practices through Ami first, and over recent months, Rise Wellness Academy has been her practice home: a place to train, teach, assist and keep being a student. She has over 500 hours of training across somatic movement, yoga and Trika philosophy. She is also a Focalizing practitioner, and weaves this precise form of somatic enquiry into her 1:1 work at HARA.
+
+        Away from teaching, Lauren is usually plotting ways to disrupt the wellness industry from within or spending far too long on a playlist.
+  workTitle: "Our work isn’t perfect"
+  work: |
+    We are both white and read as femme, and we benefit from the privileges that come with that, especially in wellness spaces built around around people who look like us. We’re also both neurodivergent, and we know what it’s like to be “too much” in rooms that want wante us to be easier to manage. That is part of why cosmos exists, but it doesn’t cancel out our privilege. Creating a different space, or room if you like, means listening, noticing who isn’t here yet, and asking why.
+
+    Nondual Tantra, the root of our practice, is not culturally ours. We’ve been taught it in good faith, but that doesn’t make it ours to package or sell without care. What we try to do is acknowledge where our practices come from, avoid flattening them into an aesthetic, or a toolkit for what matters, and we keep honouring their origins. We haven’t yet worked out how to give back financially to the tradition itself, but that is on the list.
+
+    Our access isn't where we want it to be yet. We don't offer live human captions or BSL, and our sessions lean heavily on spoken guidance, so they're not yet set up well for Deaf participants. If you'd like to talk about what might work for you, get in touch.
+
+    In 2027, we'll pay a disabled-led consultant to audit our sessions and website and tell us what we're missing. We'll also invite, and properly pay, guest facilitators from the Global Majority and from communities we don't belong to.
+
+    And on a practical note, we use Spotify for our playlists and we're not happy about it. Its co-founder has led major investment in military AI and drones, so we're looking for an alternative.
+
+    If you notice something we’ve missed, please tell us at hello@wearecosmos.co.uk. We’d genuinely like to know.
+  workUpdated: "Last updated: November 2026."
+  workButtons:
+    - label: "Our principles"
+      href: ""
+    - label: "Access Information"
+      href: "/access/"
+  rootsTitle: "Our roots"
+  roots: |
+    cosmos is rooted in Trika, the nondual Śaiva tradition of Kashmir, which points to the body not as something to rise above on the way to enlightenment, but as consciousness itself, feeling its way through being you.
+
+    Somatics usually means “listening to your body”, but even knowing that still splits you in two: there’s a you doing the listening and a body being listened to. Nondual somatics softens that gap, insofar as feeling isn’t something you do to your body, it’s the body aware of itself. In this practice, there’s nothing to fix and nothing to rush. There’s just sensing, moving and discovering the here and now that is always present.
+
+    You don’t need to know, understand or believe any of this to join in, your body already does.
+
+    We learned to practise this way with our teachers and through written teachings. We’ve shared more about our lineage below.
+  lineageLabel: "Our lineage"
+  lineage:
+    - name: "Satu Tuomela"
+      note: "Through practice"
+    - name: "Jenny Roche"
+      note: "Through practice"
+    - name: "Fanny Olsson"
+      note: "Through practice"
+    - name: "Bonnie Bainbridge Cohen"
+      note: "Through practice"
+    - name: "Linda Hartley"
+      note: "Through written teachings"
+    - name: "Shambhavi Sarasvati"
+      note: "Through written teachings"
+  inspirationsLabel: "Other people who’ve have inspired our work"
+  inspirations: "Robin Wall Kimmerer, Abigail Rose Clarke, Tyson Yunkaporta, Sophie Strand, Sally Kempton, Sophy Banks, Sonya Renee Taylor, Audre Lorde, bell hooks, Adyashanti, Sri Ramana Maharshi, Manchán Magan, Gabrielle Roth, The Forest, Mycellium, The Rivers, The Oceans."
+  deeperTitle: "Go deeper"
+  deeperIntro: "Nonduality often gets flattened into “it’s all one”, as if everything should melt into a calm, beige sameness. Trika says something richer than that:"
+  deeper:
+    - question: "Consciousness is alive, not still"
+      answer: "In Trika, the ground of everything isn’t a blank, peaceful void. It’s awareness that pulses, feels and knows itself, which the tradition calls spanda, a kind of vibration. Stillness is part of it, but so are intensity, desire, rage and laughter. That’s why we work towards feeling more, rather than feeling calmer."
+    - question: "The world is real"
+      answer: "Some nondual traditions treat the world as an illusion to see through. Trika doesn’t. Bodies, feelings and the mess of everyday life are consciousness showing up, not a veil hiding it. So your body isn’t an obstacle on the way to something higher, but where the practice happens."
+    - question: "Contraction isn’t failure"
+      answer: "In this view, consciousness freely makes itself small and forgets what it is. That’s how there come to be individual people with particular histories, bodies and wounds. The path isn’t escaping that smallness, but instead recognising, again and again, what’s moving through it. Tension, numbness, suffering and shutting down are part of the dance, and nothing you need to be ashamed of."
+    - question: "Freedom sits at the centre"
+      answer: "The tradition’s word for consciousness’s essential nature is svātantrya, its own freedom or autonomy. We take that seriously in a very ordinary way: you choose how to move, when to rest, and what to ignore. Nobody, including us, knows your body better than you."
+    - question: "Difference is held, not dissolved"
+      answer: "The name Trika means “triad”. One reading of it is three levels held together: everything as one, everything as distinct, and unity and difference at once. Oneness doesn’t cancel out who you are, where you come from, or what your body has lived through. If nothing is left out of the whole, nobody gets left out of the room, and nobody has to become the same to belong."

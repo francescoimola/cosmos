@@ -13,16 +13,18 @@ interface Props {
   description?: string;
   /** Absolute or root-relative URL of a share image. */
   image?: string;
+  /** Colour theme: the header, buttons and post-footer follow it. */
+  theme?: "lime" | "apricot";
 }
 
-const { title, description = site.defaultDescription, image } = Astro.props;
+const { title, description = site.defaultDescription, image, theme = "lime" } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.defaultTitle;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

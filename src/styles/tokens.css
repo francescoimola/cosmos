@@ -11,6 +11,10 @@
 	--lime-700: #358602;
 	--lime-1000: #082200;
 	--flamingo-600: #ff3b82;
+	--apricot-500: #fc7104;
+	--apricot-700: #bf5503;
+	--apricot-900: #602700;
+	--apricot-1000: #341201;
 	--azure-500: #489eff;
 	--apricot-50: #fff7f4;
 
@@ -24,6 +28,7 @@
 	--color-surface-raised: var(--neutral-100);
 	--color-border: var(--neutral-950);
 	--color-brand: var(--lime-700);
+	--color-brand-deep: var(--lime-1000);
 	--color-accent: var(--azure-500);
 	--color-highlight: var(--azure-500);
 
@@ -84,4 +89,14 @@
 
 	/* Page grid (ADR 4) */
 	--grid-columns: 12;
+}
+
+/*
+	Page themes. Each page picks one through the Base layout (data-theme on <html>).
+	Variables derived from --color-brand are declared again so they pick up the new value.
+*/
+:root[data-theme="apricot"] {
+	--color-brand: var(--apricot-500);
+	--color-brand-deep: var(--apricot-1000);
+	--stroke-color: var(--color-brand);
 }
