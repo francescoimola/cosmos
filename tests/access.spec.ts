@@ -47,3 +47,10 @@ test.describe("Access page", () => {
 		);
 	});
 });
+
+test("filled buttons have Neutral 50 text and arrow", async ({ page }) => {
+	await page.goto("/access/");
+	const button = page.locator(".button:not([data-variant])").first();
+	await expect(button).toHaveCSS("color", "rgb(246, 246, 236)");
+	await expect(button.locator("svg")).toHaveCSS("color", "rgb(246, 246, 236)");
+});

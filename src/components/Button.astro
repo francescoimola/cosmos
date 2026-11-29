@@ -36,6 +36,8 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 		line-height: var(--line-height-flat);
 		text-align: start;
 		text-wrap: balance;
+		/* Our global link colour is unlayered, so it beats cu.css's; set the button text again. */
+		color: var(--color-text-invert);
 	}
 
 	/* cu.css colours .button from --color-brand; the tone swaps it. */
