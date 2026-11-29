@@ -3,6 +3,7 @@ import { getEntry } from "astro:content";
 import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
+import ImageSlot from "../components/ImageSlot.astro";
 import Base from "../layouts/Base.astro";
 import { slugify } from "../lib/slugify";
 import "../styles/fonts-title.css";
@@ -10,7 +11,6 @@ import "../styles/fonts-title.css";
 const page = await getEntry("aboutPage", "about");
 if (!page) throw new Error("Missing src/content/pages/about.yaml");
 const copy = page.data;
-const buttons = copy.workButtons.filter((b) => b.href);
 ---
 
 <Base title={copy.title} description={copy.description} theme="apricot">
@@ -26,6 +26,7 @@ const buttons = copy.workButtons.filter((b) => b.href);
 			copy.people.map((person) => (
 				<article class="person" aria-labelledby={`person-${slugify(person.name)}`}>
 					<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
+					<ImageSlot class="person__portrait" ratio="3 / 2" sizes="(min-width: 64em) 50vw, 100vw" />
 					<div class="person__bio flow">
 						<AnswerText text={person.bio} />
 					</div>
@@ -34,22 +35,25 @@ const buttons = copy.workButtons.filter((b) => b.href);
 		}
 	</section>
 
+	<ImageSlot ratio="2 / 3" only="mobile" />
+
 	<section class="block work" id="our-work" aria-labelledby="work-title">
 		<h2 id="work-title">{copy.workTitle}</h2>
 		<div class="block__body flow">
 			<AnswerText text={copy.work} />
 			<p class="work__updated">{copy.workUpdated}</p>
 		</div>
-		{
-			buttons.length > 0 && (
-				<div class="work__buttons">
-					{buttons.map((b) => (
-						<Button href={b.href}>{b.label}</Button>
-					))}
-				</div>
-			)
-		}
+		<div class="work__images">
+			<ImageSlot ratio="3 / 2" only="desktop" sizes="50vw" />
+			<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
+			<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
+		</div>
+		<div class="work__buttons">
+			{copy.workButtons.map((b) => <Button href={b.href}>{b.label}</Button>)}
+		</div>
 	</section>
+
+	<ImageSlot ratio="9 / 16" only="mobile" />
 
 	<section class="block roots surface-dark" id="our-roots" aria-labelledby="roots-title">
 		<h2 id="roots-title">{copy.rootsTitle}</h2>
@@ -72,6 +76,8 @@ const buttons = copy.workButtons.filter((b) => b.href);
 		<h3 class="roots__label">{copy.inspirationsLabel}</h3>
 		<p class="roots__inspirations">{copy.inspirations}</p>
 	</section>
+
+	<ImageSlot ratio="16 / 9" only="mobile" />
 
 	<section class="block deeper surface-dark" id="go-deeper" aria-labelledby="deeper-title">
 		<h2 id="deeper-title">{copy.deeperTitle}</h2>
@@ -144,6 +150,10 @@ const buttons = copy.workButtons.filter((b) => b.href);
 
 	.work {
 		background: var(--color-surface);
+	}
+
+	.work__images {
+		display: none;
 	}
 
 	.work__buttons {
@@ -227,6 +237,11 @@ const buttons = copy.workButtons.filter((b) => b.href);
 			margin: 0;
 		}
 
+		/* Desktop puts the portrait above the name (ADR 1). */
+		.person :global(.person__portrait) {
+			order: -1;
+		}
+
 		.block {
 			display: grid;
 			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
@@ -247,6 +262,14 @@ const buttons = copy.workButtons.filter((b) => b.href);
 		.block__body {
 			grid-column: 4 / span 6;
 			margin: 0;
+		}
+
+		.work__images {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: 6fr 3fr 3fr;
+			column-gap: var(--gutter);
+			align-items: start;
 		}
 
 		.work__buttons {

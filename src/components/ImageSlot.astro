@@ -1,0 +1,71 @@
+---
+/**
+ * A decorative image at a fixed ratio (ADR 5): alt="", lazy. Until a photo is supplied it renders a
+ * placeholder box at the same ratio, marked data-todo="image" so the pre-launch check can find it.
+ * `only` shows it at one size; the hidden one is display: none, so a lazy image there is never fetched.
+ */
+import { Image } from "astro:assets";
+
+interface Props {
+	image?: ImageMetadata;
+	/** CSS aspect-ratio, for example "3 / 2". */
+	ratio: string;
+	/** A different ratio below 64em, if the crop changes on mobile. */
+	mobileRatio?: string;
+	only?: "desktop" | "mobile";
+	sizes?: string;
+	class?: string;
+}
+
+const { image, ratio, mobileRatio, only, sizes = "100vw", class: className } = Astro.props;
+const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}`;
+---
+
+{
+	image ? (
+		<Image
+			class:list={["image-slot", className]}
+			data-only={only}
+			src={image}
+			alt=""
+			loading="lazy"
+			widths={[480, 800, 1200, 1700]}
+			sizes={sizes}
+			style={style}
+		/>
+	) : (
+		<div class:list={["image-slot", className]} data-only={only} data-todo="image" style={style} aria-hidden="true" />
+	)
+}
+
+<style>
+	.image-slot {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: var(--ratio-mobile);
+		object-fit: cover;
+	}
+
+	div.image-slot {
+		background: var(--color-placeholder);
+	}
+
+	.image-slot[data-only="desktop"] {
+		display: none;
+	}
+
+	@media (min-width: 64em) {
+		.image-slot {
+			aspect-ratio: var(--ratio);
+		}
+
+		.image-slot[data-only="desktop"] {
+			display: block;
+		}
+
+		.image-slot[data-only="mobile"] {
+			display: none;
+		}
+	}
+</style>

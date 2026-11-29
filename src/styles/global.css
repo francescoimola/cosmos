@@ -28,6 +28,10 @@ body {
 	font-weight: var(--font-weight-semibold);
 }
 
+:is(h1, h2, h3, h4, h5, h6, p, li, blockquote, span, a, button) {
+	text-wrap: balance;
+}
+
 /* Links are underlined in the text colour, not cu.css's brand colour. */
 a {
 	color: currentColor;

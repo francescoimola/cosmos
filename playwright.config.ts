@@ -11,7 +11,7 @@ export default defineConfig({
 	retries: 0,
 	reporter: process.env.CI ? "line" : "dot",
 	use: {
-		baseURL: "http://localhost:4321",
+		baseURL: "http://localhost:4322",
 		trace: "off",
 		screenshot: "off",
 	},
@@ -20,8 +20,8 @@ export default defineConfig({
 		{ name: "desktop", use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1700, height: 1000 } } },
 	],
 	webServer: {
-		command: "pnpm build && pnpm preview --port 4321 --ignore-lock",
-		url: "http://localhost:4321",
+		command: "pnpm build && pnpm preview --port 4322 --ignore-lock",
+		url: "http://localhost:4322",
 		reuseExistingServer: false,
 		stdout: "ignore",
 		stderr: "pipe",

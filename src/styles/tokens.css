@@ -31,6 +31,8 @@
 	--color-brand-deep: var(--lime-1000);
 	--color-accent: var(--azure-500);
 	--color-highlight: var(--azure-500);
+	/* Stands in for photos not supplied yet. Works on light and dark surfaces. */
+	--color-placeholder: color-mix(in srgb, currentColor 15%, transparent);
 
 	/* Type, cu.css names */
 	--font-base: "Lora", Georgia, serif;

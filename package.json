@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "playwright test",
-    "test:a11y": "playwright test tests/a11y.spec.ts"
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "check:launch": "astro build && node scripts/check-launch.mjs"
   },
   "dependencies": {
     "@drop-in/graffiti": "^4.30.0",

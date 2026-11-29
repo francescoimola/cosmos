@@ -63,7 +63,7 @@ const aboutPage = defineCollection({
 		workTitle: z.string(),
 		work: z.string(),
 		workUpdated: z.string(),
-		/** A button with no link yet is left out. */
+		/** Leave href empty while the address is unknown: the button links to "#" until then. */
 		workButtons: z.array(z.object({ label: z.string(), href: z.string() })),
 		rootsTitle: z.string(),
 		roots: z.string(),

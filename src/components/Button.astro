@@ -4,8 +4,10 @@
  * Built on cu.css's .button: Primary is its filled default, Secondary its outline variant.
  */
 import ArrowRight from "../assets/svg/arrow-right.svg";
+import { todoLink } from "../lib/todo-link";
 
 interface Props {
+  /** Leave empty while the address is unknown: it renders with "#" and data-todo="link". */
   href: string;
   variant?: "primary" | "secondary";
   /** Colour of the fill or outline: the page theme's brand colour, or flamingo. */
@@ -15,7 +17,7 @@ interface Props {
 const { href, variant = "secondary", tone = "brand", class: className } = Astro.props;
 ---
 
-<a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} href={href}>
+<a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} {...todoLink(href)}>
   <span><slot /></span>
   <ArrowRight class="button__arrow" aria-hidden="true" />
 </a>

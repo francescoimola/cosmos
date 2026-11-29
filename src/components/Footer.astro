@@ -11,6 +11,7 @@ import skyMobile from "../assets/footer/sky-mobile.webp";
 import LogoIcon from "../assets/svg/logo-icon.svg";
 import Wordmark from "../assets/svg/wordmark-footer.svg";
 import site from "../data/site.json";
+import { todoLink } from "../lib/todo-link";
 
 const desktop = "(min-width: 64em)";
 
@@ -45,7 +46,7 @@ const year = new Date().getFullYear();
     <div class="site-footer__details">
       <LogoIcon class="site-footer__icon" aria-hidden="true" />
       <ul class="site-footer__contact" >
-        <li>{site.instagramUrl ? <a href={site.instagramUrl}>Instagram</a> : "Instagram"}</li>
+        <li><a {...todoLink(site.instagramUrl)}>Instagram</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
       <p class="site-footer__pitch">
@@ -56,14 +57,14 @@ const year = new Date().getFullYear();
 
   <div class="post-footer">
     <p class="post-footer__terms">
-      {site.termsUrl ? <a href={site.termsUrl}>Terms of Business and Privacy notice</a> : "Terms of Business and Privacy notice"}
+      <a {...todoLink(site.termsUrl)}>Terms of Business and Privacy notice</a>
     </p>
     <p class="post-footer__cookies">We do not collect cookies</p>
     <p class="post-footer__energy">This website is run on servers powered by 100% renewable energy</p>
     <p class="post-footer__copyright">cosmos © {year}</p>
     <p class="post-footer__credit">
       Design and creative direction<br />
-      {site.designerUrl ? <a href={site.designerUrl}>Francesco Imola</a> : "Francesco Imola"}
+      <a {...todoLink(site.designerUrl)}>Francesco Imola</a>
     </p>
   </div>
 </footer>

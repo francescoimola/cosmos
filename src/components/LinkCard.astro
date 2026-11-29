@@ -1,11 +1,12 @@
 ---
 /**
  * Link card (Wide, Image): a bordered card with a title, a short text and an up-right arrow, over a photo.
- * Desktop and mobile use their own crop of the photo (ADR 5). Without an href it renders as a plain card.
+ * Desktop and mobile use their own crop of the photo (ADR 5). Without an href it links to "#" (data-todo="link").
  * The title stays in the component at both sizes; a page may hide it on desktop (ADR 6).
  */
 import { getImage } from "astro:assets";
 import ArrowUpRight from "../assets/svg/arrow-up-right.svg";
+import { todoLink } from "../lib/todo-link";
 
 interface Props {
 	href?: string;
@@ -23,13 +24,12 @@ const [wide, narrow] = await Promise.all([
 	getImage({ src: desktopImage, widths: [1024, 1240, 2480], format: "webp" }),
 	getImage({ src: mobileImage, widths: [332, 664], format: "webp" }),
 ]);
-const Tag = href ? "a" : "div";
 ---
 
-<Tag
+<a
 	class="link-card"
 	data-title-on-desktop={titleOnDesktop ? undefined : "false"}
-	href={href}
+	{...todoLink(href)}
 	rel={external ? "noopener" : undefined}
 >
 	<picture class="link-card__image">
@@ -41,7 +41,7 @@ const Tag = href ? "a" : "div";
 		<p class="link-card__body"><slot /></p>
 	</div>
 	<ArrowUpRight class="link-card__arrow" aria-hidden="true" />
-</Tag>
+</a>
 
 <style>
 	.link-card {
@@ -81,7 +81,6 @@ const Tag = href ? "a" : "div";
 
 	.link-card__body {
 		font-size: var(--step-0);
-		text-wrap: pretty;
 	}
 
 	.link-card__arrow {
@@ -90,8 +89,8 @@ const Tag = href ? "a" : "div";
 		block-size: auto;
 	}
 
-	a.link-card:hover .link-card__title,
-	a.link-card:hover .link-card__body {
+	.link-card:hover .link-card__title,
+	.link-card:hover .link-card__body {
 		text-decoration: underline;
 		text-decoration-thickness: var(--stroke-width);
 	}
@@ -108,10 +107,6 @@ const Tag = href ? "a" : "div";
 
 		.link-card__text {
 			grid-column: 1 / span 3;
-		}
-
-		.link-card__body {
-			font-size: var(--step--1);
 		}
 
 		.link-card__arrow {
