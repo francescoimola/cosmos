@@ -1,5 +1,5 @@
 /*
-	Our design values on cu.css variable names (ADR 9). cu.css reads these; Graffiti, where used, maps onto them.
+	Our design values (ADR 9). base.css and the components read these; graffiti-map.css maps Graffiti onto them.
 	Values come from the Figma variables (light mode). Space and type steps are in tokens-fluid.css.
 */
 :root {
@@ -21,52 +21,37 @@
 	--azure-1000: #001c3d;
 	--apricot-50: #fff7f4;
 
-	/* Colour, cu.css semantic names */
+	/* Colour, semantic */
 	--color-text: var(--neutral-800);
-	--color-text-subtle: var(--neutral-800);
 	--color-text-invert: var(--neutral-50);
 	--color-heading: var(--neutral-950);
 	--color-canvas: var(--neutral-50);
 	--color-surface: var(--neutral-100);
-	--color-surface-raised: var(--neutral-100);
-	--color-border: var(--neutral-950);
 	--color-brand: var(--lime-700);
 	--color-brand-deep: var(--lime-1000);
-	--color-accent: var(--azure-500);
 	--color-highlight: var(--azure-500);
 	/* Stands in for photos not supplied yet. Works on light and dark surfaces. */
 	--color-placeholder: color-mix(in srgb, currentColor 15%, transparent);
 
-	/* Type, cu.css names */
+	/* Type. Sizes are the Utopia steps (--step-*), one per role (ADR 4). */
 	--font-base: "Lora", Georgia, serif;
 	--font-display: "TASA Orbiter", system-ui, sans-serif;
 	--font-title: "Alte Haas Grotesk", "TASA Orbiter", system-ui, sans-serif;
 	--font-weight-regular: 400;
 	--font-weight-medium: 500;
 	--font-weight-semibold: 600;
-	/* cu.css uses "bold" for headings; the design's strong weight is SemiBold. */
-	--font-weight-bold: var(--font-weight-semibold);
-	--font-size-base: var(--step-0);
-	--font-size-lede: var(--step-0);
-	--font-size-meta: var(--step--1);
-	/* cu.css sizes h1 to h6 from these. One Step per role (ADR 4): page title Step 3, section title Step 1. */
-	--font-size-2xl: var(--step-3);
-	--font-size-xl: var(--step-1);
-	--font-size-l: var(--step-0);
-	--font-size-m: var(--step-0);
-	--font-size-s: var(--step-0);
-	--font-size-xs: var(--step--1);
+	/* Alte Haas Grotesk (the About title) ships in Bold only. */
+	--font-weight-bold: 700;
 	--line-height-flat: 1;
 	--line-height-compact: 1;
 	--line-height-base: 1.2;
-	--line-height-loose: 1.5;
 	--measure-compact: 35ch;
 	--measure-longform: 60ch;
 	--tracking: normal;
 	--tracking-compact: -0.01em;
 	--text-decoration-thickness: 1px;
 
-	/* UI, cu.css names */
+	/* UI */
 	--gutter: var(--space-s);
 	--focus-ring-width: 2px;
 	--focus-ring-color: currentColor;

@@ -1,5 +1,5 @@
 /*
-	Graffiti's variables, set from cu.css's and our tokens (ADR 9). Graffiti inherits our values; it never sets its own.
+	Graffiti's variables, set from our tokens (ADR 9). Graffiti inherits our values; it never sets its own.
 	Only the accordion, dialog and dropdown sections are vendored (src/styles/vendor/graffiti/). When another
 	section is added, map every variable it reads here first.
 */

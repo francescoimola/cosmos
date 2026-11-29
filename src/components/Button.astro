@@ -1,7 +1,7 @@
 ---
 /**
  * Button: a link one module tall, with a label and a right arrow.
- * Built on cu.css's .button: Primary is its filled default, Secondary its outline variant.
+ * Primary is filled with the brand colour; Secondary is outlined in it.
  */
 import ArrowRight from "../assets/svg/arrow-right.svg";
 import { todoLink } from "../lib/todo-link";
@@ -23,7 +23,6 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 </a>
 
 <style>
-	/* Layout on top of cu.css's .button colours and states. */
 	.button {
 		display: flex;
 		justify-content: space-between;
@@ -31,37 +30,34 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 		gap: var(--space-2xs);
 		min-block-size: var(--size-module);
 		padding: var(--space-2xs);
+		border: var(--stroke-width) var(--stroke-style) var(--color-brand);
+		border-radius: var(--radius);
+		background-color: var(--color-brand);
+		color: var(--color-text-invert);
 		font-family: var(--font-display);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-flat);
 		text-align: start;
+		text-decoration: none;
 		text-wrap: balance;
-		/* Our global link colour is unlayered, so it beats cu.css's; set the button text again. */
-		color: var(--color-text-invert);
+		--focus-ring-color: var(--color-brand);
 	}
 
-	/* cu.css colours .button from --color-brand; the tone swaps it. */
+	/* The tone swaps the colour of the fill or outline. */
 	.button[data-tone="flamingo"] {
 		--color-brand: var(--flamingo-600);
-		--stroke-color: var(--flamingo-600);
 	}
 
 	.button[data-variant="outline"] {
+		background-color: var(--color-canvas);
 		color: var(--color-heading);
 	}
 
-	/* One hover for both variants: cu.css's small lift, no colour change, label underlined. */
+	/* One hover for both variants: a small lift, no colour change, label underlined. */
 	.button:hover,
 	.button:focus {
-		filter: none;
+		transform: translateY(-2px);
 		text-decoration: none;
-		/* The global a:hover clears backgrounds; keep the fill. */
-		background-color: var(--color-brand);
-	}
-
-	.button[data-variant="outline"]:hover,
-	.button[data-variant="outline"]:focus {
-		background-color: var(--color-canvas);
 	}
 
 	.button:hover .button__label {

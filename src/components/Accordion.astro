@@ -18,13 +18,9 @@ const { id, label } = Astro.props;
 </details>
 
 <style>
-	/* cu.css boxes details in; the design is a plain row. */
-	.accordion,
-	.accordion[open] {
-		/* Graffiti indents the answer by --pad-m; the design keeps it flush. */
-		background: none;
-		border-radius: 0;
-		padding: 0;
+	/* Graffiti indents the answer by --pad-m; the design keeps it flush. */
+	.accordion {
+		--pad-m: 0;
 	}
 
 	/* Answers are tighter than running text: S between paragraphs at every width, not Para.
@@ -41,7 +37,6 @@ const { id, label } = Astro.props;
 
 	.accordion > summary {
 		justify-content: space-between;
-		margin: 0;
 		font-family: var(--font-display);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-flat);

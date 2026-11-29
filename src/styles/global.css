@@ -1,57 +1,20 @@
 /*
-	Entry stylesheet. Order: tokens, fonts, cu.css, then our global overrides and compositions.
-	Cascade layers: cu.css first, Graffiti components above it, and our unlayered styles above both.
+	Entry stylesheet. Order: tokens, fonts, normalize.css, our base, Graffiti components, then our compositions.
+	Cascade layers: normalize first, then base, then Graffiti; our unlayered styles sit above all three (ADR 9).
 	Blocks live with their components. Desktop layout starts at 64em.
 */
-@layer cu, graffiti;
+@layer normalize, base, graffiti;
 @import "./tokens-fluid.css";
 @import "./tokens.css";
 @import "./fonts.css";
 @import "./graffiti-map.css";
-@import "./vendor/cu.css" layer(cu);
+@import "normalize.css" layer(normalize);
+@import "./base.css" layer(base);
 @import "./vendor/graffiti/accordion.css" layer(graffiti);
 @import "./vendor/graffiti/dialog.css" layer(graffiti);
 @import "./vendor/graffiti/dropdown.css" layer(graffiti);
 
-html {
-	color-scheme: light;
-	/* The header floats over the page, so anchored content lands below it. */
-	scroll-padding-top: var(--clearance-header);
-}
-
-body {
-	line-height: var(--line-height-base);
-}
-
-:is(h1, h2, h3) {
-	color: var(--color-heading);
-	font-weight: var(--font-weight-semibold);
-}
-
-:is(h1, h2, h3, h4, h5, h6, p, li, blockquote, span, a, button) {
-	text-wrap: balance;
-}
-
-/* Links are underlined in the text colour, not cu.css's brand colour. */
-a {
-	color: currentColor;
-	text-decoration-thickness: var(--text-decoration-thickness);
-	text-underline-offset: 0.15em;
-}
-
-a:hover {
-	background-color: transparent;
-	color: currentColor;
-	text-decoration: underline;
-	text-decoration-thickness: calc(var(--text-decoration-thickness) * 2);
-}
-
-::selection {
-	background-color: var(--color-highlight);
-	color: var(--neutral-950);
-}
-
-/* A section on a dark fill: light text, for cu.css and Graffiti alike. */
+/* A section on a dark fill: light text, for our styles and Graffiti alike. */
 .surface-dark {
 	--color-text: var(--neutral-100);
 	--color-heading: var(--neutral-50);
@@ -71,9 +34,13 @@ a:hover {
 	padding-inline: var(--space-s);
 }
 
-/* Running text: paragraphs one line apart (S on mobile, Para on desktop). Extends cu.css .flow. */
+/* Running text: paragraphs one line apart (S on mobile, Para on desktop). */
 .flow {
 	--flow-space: var(--space-s);
+}
+
+.flow > * + * {
+	margin-block-start: var(--flow-space);
 }
 
 /* A page section: S at the sides, 3XL at the bottom (ADR 3). Mobile is a column; desktop is the page grid. */
