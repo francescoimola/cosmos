@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 test-results/
 playwright-report/
+
+#archive/other
+.archive/
+/archive
