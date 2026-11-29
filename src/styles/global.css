@@ -95,7 +95,8 @@ a:hover {
 		grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
 		column-gap: var(--gutter);
 		row-gap: var(--space-3xl);
-		align-items: start;
+		/* The h2 and the first line beside it (lead or first question) share a baseline. */
+		align-items: baseline;
 		padding-block-start: var(--space-s);
 	}
 
@@ -103,7 +104,8 @@ a:hover {
 		grid-column: 1 / span 3;
 	}
 
+	/* Content ends on column 9, so accordion toggles line up with the third nav column's edge. */
 	.section__body {
-		grid-column: 4 / -1;
+		grid-column: 4 / span 6;
 	}
 }

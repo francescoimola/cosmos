@@ -46,10 +46,17 @@ Same content as the end of Prices and booking on desktop. In the HTML it stays i
 
 ## 7. Find support
 
-|         | Mobile                                                    | Desktop                                           |
-| ------- | --------------------------------------------------------- | ------------------------------------------------- |
-| Layout  | The Link card (Wide, Mobile) alone; title inside the card | Grid 12: h2 c1–3, Link card (Wide, Desktop) c4–12 |
-| Padding | Sides S, bottom L                                         | Top S, sides S, bottom 3XL, fill                  |
+The Find support banner (Figma 463:7853 desktop, 456:2611 mobile), changed 29 November 2026: a full-width Azure 800 section that is one link, with its title as the only h2 at both widths (so ADR 6's two headings no longer apply).
+
+|         | Mobile                                                       | Desktop                                                      |
+| ------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Layout  | Column, gap L: title with a small arrow beside it, then body | Grid 8: title c1–2, body c3–6, large arrow at c8             |
+| Padding | Top S, sides S, bottom 3XL                                   | Top S, sides S, bottom 3XL                                   |
+
+## Alignment (desktop, FAQ and Access)
+
+- Section content ends on column 9 (c4–9), so the accordion toggles line up with the third nav column.
+- Each h2 shares its baseline with the first line beside it (lead text or first question).
 
 ## 8. Footer
 
@@ -59,5 +66,5 @@ Footer and Post-footer credits.
 
 1. ~~h1 size~~: resolved, Step 3 at both sizes (ADR 4).
 2. ~~Mobile top clearance~~: resolved, fluid header clearance (ADR 3).
-3. ~~Find support heading~~: resolved, two h2s, one shown per size (ADR 6).
+3. ~~Find support heading~~: resolved, one h2 inside the banner at both sizes (the banner replaced the ADR 6 layout).
 4. ~~Find support bottom~~: resolved, 3XL on mobile (ADR 3).

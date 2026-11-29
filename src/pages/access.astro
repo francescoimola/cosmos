@@ -23,7 +23,7 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 			groups.map((group) => (
 				<div class="access__block">
 					<h2>{group.data.title}</h2>
-					<div class="access__content access__content--wide">
+					<div class="access__content">
 						{group.data.questions.map((q) => (
 							<Accordion id={q.linkName || slugify(q.question)} label={q.question}>
 								<AnswerText text={q.answer} />
@@ -145,7 +145,8 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 			display: grid;
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
-			align-items: start;
+			/* The h2 and the first line beside it share a baseline. */
+			align-items: baseline;
 		}
 
 		.access__block > h2 {
@@ -158,9 +159,6 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 			margin: 0;
 		}
 
-		.access__content--wide {
-			grid-column: 4 / -1;
-		}
 
 		.access__limitations {
 			gap: var(--space-para);

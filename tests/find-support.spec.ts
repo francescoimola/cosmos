@@ -11,11 +11,10 @@ test.describe("Find support", () => {
 		await expect(page.getByRole("region", { name: "Find support beyond cosmos" })).toBeVisible();
 	});
 
-	test("if the card links somewhere, the link has a name", async ({ page }) => {
+	test("the whole banner is one link, starting with its title", async ({ page }) => {
 		await page.goto("/faq/");
 		const links = page.getByRole("region", { name: "Find support beyond cosmos" }).getByRole("link");
-		for (const link of await links.all()) {
-			await expect(link).toHaveAccessibleName(/\S/);
-		}
+		await expect(links).toHaveCount(1);
+		await expect(links).toHaveAccessibleName(/^Find support beyond cosmos/);
 	});
 });
