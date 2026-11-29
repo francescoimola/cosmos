@@ -1,6 +1,6 @@
 # Homepage layout map
 
-Desktop 456:2281 · Mobile 456:2543 (harmonised frames, checked 29 November 2026) · See [README](README.md) for rules and tokens.
+Desktop 358:1568 · Mobile 430:1682 (original frames, which Francesco edited after harmonising; checked 29 November 2026. The "(harmonised)" homepage frames 456:2281 and 456:2543 are out of date: don't use them) · See [README](README.md) for rules and tokens.
 
 Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 
@@ -44,53 +44,57 @@ Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 
 ## 5. Not your regular downward dog
 
-|        | Mobile                                                                            | Desktop                                                                                                                                                                          |
-| ------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Layout | Column, gap 3XL                                                                   | Column, the whole block on c4–12                                                                                                                                                 |
-| Title  | h2. **Collapse** the 6-column "Title" grid wrapper                                | h2 limited to 2 of 6 sub-columns; **collapse** the wrapper and use a max-width. Section top is 0 here, not S (the Title wrapper is 120 tall, so the table sits one module below) |
-| Table  | Comparison table (Mobile): each label on its own row, the two values side by side | Comparison table (Desktop): three columns                                                                                                                                        |
+|        | Mobile                                                                            | Desktop                                                    |
+| ------ | --------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Layout | Column, gap 3XL. Padding top S, sides S, bottom 3XL                               | Grid 12, one row. Padding top S, sides S, bottom 3XL       |
+| Title  | h2. **Collapse** the 6-column "Title" grid wrapper                                | h2 c1–3                                                    |
+| Table  | Comparison table (Mobile): each label on its own row, the two values side by side | Comparison table (Desktop): three columns, c4–12           |
 
-## 6. Images and What to expect
+## 6. Testimonials
 
-This section is structured differently on each size.
+|         | Mobile                                                         | Desktop                                                                                   |
+| ------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Layout  | Column, gap L. Padding top S, sides S, bottom 3XL              | Grid 12, row gap 3XL. Padding top **3XL** (not S), sides S, bottom 3XL                    |
+| Content | h2, Run-on (Mobile), Pagination (Mobile)                       | h2 c4–9, row 1; Run-on c1–12, row 2; Pagination c5–8, row 3                               |
+| Fill    | Yes                                                            | Yes                                                                                       |
 
-**Mobile** (in order): image 16:9, full bleed (no side padding) → Info card "What to expect" → image 16:9 → Info card "What you'll need" → image 16:9 → Info card "Take it from us" → the two Link cards (column, gap S). In Figma each card sits in its own one-child section (top S, bottom 3XL): **collapse** those into one section with the cards and images as direct children.
+Testimonials come from the CMS (quote and initial each). Each page of the Run-on is one paragraph of inline testimonials, each followed by its styled initial. A fixed number per page, set in one place. Pages sit side by side in a scroll-snap strip, so the strip takes the tallest page's height; Pagination moves between them.
 
-**Desktop**: one grid section, row gap S. In the harmonised frame the rows hug their content (251, 299, 250), not a fixed 256; card 1 spans both rows:
+## 7. Image (both sizes, 16:9)
+
+A full-bleed 16:9 image straight after Testimonials, at both sizes (decorative, lazy). Not one-size-only, so one `<img>` serves both.
+
+## 8. Pricing and Membership
+
+**Desktop** is two grid sections:
+
+- **Pricing**: h2 c1–12; "Drop-in" label c1–3 (**collapse** its wrapper into an h3); Drop-in options c4–12 (column, gap S: Pricing tier Drop-in + offer note).
+- **Membership** (row gap XL): "Membership" c1–3; tiers c4–12 (column, gap S: Includes list with L bottom padding, then the Reduced, Standard and Supporter tiers); notes c1–3, row 2 (column, gap S, Step -1).
+
+**Mobile** is one column (gap 3XL, fill): h2 "Pricing" → Drop-in group (top rule, S top padding, column gap S) → Membership group (top rule, S top padding; Includes with L above and below, which is XL in practice) → notes.
+
+Pricing tier inner layout: desktop 9-column grid on c4–12, outer columns 100 so the price, name and button line up with page columns; mobile stacks price, name, description, button.
+
+## 9. What to expect, with Find support
+
+Moved after Pricing and Membership (it used to come before Testimonials). Find support now sits inside this section, between the Info cards and the two Link cards, with its title inside the card at both sizes.
+
+**Mobile** (in order): Info card "What to expect" → image 16:9 → Info card "What you'll need" → image 16:9 → Info card "Take it from us" → Find support Link card (Wide, Image, Button; Mobile) → the two Link cards. Column, gap S between the cards. In Figma each Info card sits in its own one-child section (top S, bottom 3XL): **collapse** those into one section with the cards and images as direct children. The two 16:9 images are full bleed and mobile only.
+
+**Desktop**: one grid section, row gap S, padding top S, sides S, bottom 3XL. Rows hug their content:
 
 | Item                                           | Placement      |
 | ---------------------------------------------- | -------------- |
 | Info card "What to expect"                     | c1–6, rows 1–2 |
 | Info card "What you'll need"                   | c7–12, row 1   |
 | Info card "Take it from us"                    | c7–12, row 2   |
-| Link card (Half, Colour) "Access needs?"       | c1–6, row 3    |
-| Link card (Half, Image) "Book a class already" | c7–12, row 3   |
+| Find support Link card (Wide, Image, Button)   | c1–12, row 3   |
+| Link card (Half, Colour) "Access needs?"       | c1–6, row 4    |
+| Link card (Half, Image) "Book a class already" | c7–12, row 4   |
 
-The three 16:9 images exist only on mobile. See open questions.
+Find support here is the Link card alone: its own title is the h2 at both sizes, so the two-heading pattern of ADR 6 doesn't apply on the homepage.
 
-## 7. Testimonials
-
-|         | Mobile                                   | Desktop                                |
-| ------- | ---------------------------------------- | -------------------------------------- |
-| Layout  | Column, gap L                            | Grid 12, row gap 3XL                   |
-| Content | h2, Run-on (Mobile), Pagination (Mobile) | h2 c1–6; Run-on c1–12; Pagination c5–8 |
-| Fill    | Yes                                      | Yes                                    |
-
-Testimonials come from the CMS (quote and initial each). Each page of the Run-on is one paragraph of inline testimonials, each followed by its styled initial. A fixed number per page, set in one place. Pages sit side by side in a scroll-snap strip, so the strip takes the tallest page's height; Pagination moves between them.
-
-## 8. Pricing, Membership, Find support
-
-**Desktop** is three grid sections:
-
-- **Pricing**: h2 c1–12; "Drop-in" label c1–3 (**collapse** its wrapper into an h3); Drop-in options c4–12 (column, gap S: Pricing tier Drop-in + offer note).
-- **Membership** (row gap XL): "Membership" c1–3; tiers c4–12 (column, gap S: Includes list with L bottom padding, then the Reduced, Standard and Supporter tiers); notes c1–3, row 2 (column, gap S, Step -1).
-- **Find support**: h2 c1–3; Link card (Wide, Image, Button) c4–12.
-
-**Mobile** is one column (gap 3XL, fill): h2 "Pricing" → Drop-in group (top rule, S top padding, column gap S) → Membership group (top rule, S top padding; Includes with L above and below, which is XL in practice) → notes → Find support Link card (Mobile, title inside the card).
-
-Pricing tier inner layout: desktop 9-column grid on c4–12, outer columns 100 so the price, name and button line up with page columns; mobile stacks price, name, description, button.
-
-## 9. Newsletter banner, footer
+## 10. Newsletter banner, footer
 
 Components only: Newsletter CTA Banner, Footer, Post-footer credits (all with Desktop / Mobile).
 
@@ -100,3 +104,4 @@ Components only: Newsletter CTA Banner, Footer, Post-footer credits (all with De
 2. ~~Images~~: resolved (ADR 5).
 3. ~~Find support heading~~: resolved (ADR 6).
 4. ~~Mobile top clearance~~: resolved, fluid hero clearance (ADR 3).
+5. **Mobile order of the Info cards**: in the mobile frame the three Info cards (and their images) still sit before Pricing, while desktop has them after Membership. The HTML has one order (ADR 1), so this map follows desktop and Francesco's note that the section moved after Pricing. To confirm.
