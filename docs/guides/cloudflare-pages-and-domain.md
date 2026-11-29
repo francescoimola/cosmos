@@ -5,6 +5,7 @@ Three parts, in this order. Wherever it says **your domain**, type the real doma
 The domain stays registered (and paid for) at Squarespace. Only its DNS moves to Cloudflare.
 
 Before you start, check:
+
 - The code is pushed to GitHub (`francescoimola/cosmos`, branch `main`).
 - You know whether the domain sends or receives email (for example Google Workspace). If it does, take extra care in Part 2, step 2.
 

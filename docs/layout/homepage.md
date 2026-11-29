@@ -12,18 +12,18 @@ Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 
 ## 1. What's on
 
-| | Mobile | Desktop |
-|---|---|---|
-| Layout | Column, gap 3XL | Grid 12. Title c1–3, filters c4–12 |
-| Padding | Top 3XL (96), sides S, bottom 3XL | Top Hero clearance, sides S, bottom 3XL |
+|         | Mobile                                                                                                                                                                                                        | Desktop                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Layout  | Column, gap 3XL                                                                                                                                                                                               | Grid 12. Title c1–3, filters c4–12                                       |
+| Padding | Top 3XL (96), sides S, bottom 3XL                                                                                                                                                                             | Top Hero clearance, sides S, bottom 3XL                                  |
 | Content | Tagline (mobile only position), h2 "What's on", View selector (a styled `<select>`: Session types, the default, or Schedule, the next eight sessions; see docs/integrations/junocal.md), WhatsOnType (Mobile) | h2, then a column (gap 3XL) with View selector and WhatsOnType (Desktop) |
 
 ## 2. Your first session's on us
 
-| | Mobile | Desktop |
-|---|---|---|
-| Layout | Column, gap L (Figma uses a 2-row grid; collapse to a column) | Grid 12. Title c1–3, Promo card c4–12 |
-| Padding | Top 0, sides S, bottom 3XL | Top S, sides S, bottom 3XL |
+|         | Mobile                                                        | Desktop                               |
+| ------- | ------------------------------------------------------------- | ------------------------------------- |
+| Layout  | Column, gap L (Figma uses a 2-row grid; collapse to a column) | Grid 12. Title c1–3, Promo card c4–12 |
+| Padding | Top 0, sides S, bottom 3XL                                    | Top S, sides S, bottom 3XL            |
 
 **Promo card** (one-off, not a component): fixed height 256, background image absolutely positioned behind, padding 2XS, stroke. Desktop: column with `space-between` (label top, code bottom). Mobile: column, gap 2XS, centred. Code row: "FIRSTSESSION" + copy button, gap S (desktop) / 2XS (mobile).
 
@@ -35,20 +35,20 @@ Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
 
 ## 4. Is this you?
 
-| | Mobile | Desktop |
-|---|---|---|
-| Layout | Column, gap 3XL | Grid 12, row gap 3XL |
-| Block 1 | Column gap S: h2 + five messages | Same block at c4–9, row 1 |
-| Message | Below block 1 | c4–8, row 2 |
-| Images | None here | Row 3: three images in a row, gap S, equal height (3:4, 3:4, 3:2) |
+|         | Mobile                           | Desktop                                                           |
+| ------- | -------------------------------- | ----------------------------------------------------------------- |
+| Layout  | Column, gap 3XL                  | Grid 12, row gap 3XL                                              |
+| Block 1 | Column gap S: h2 + five messages | Same block at c4–9, row 1                                         |
+| Message | Below block 1                    | c4–8, row 2                                                       |
+| Images  | None here                        | Row 3: three images in a row, gap S, equal height (3:4, 3:4, 3:2) |
 
 ## 5. Not your regular downward dog
 
-| | Mobile | Desktop |
-|---|---|---|
-| Layout | Column, gap 3XL | Column, the whole block on c4–12 |
-| Title | h2. **Collapse** the 6-column "Title" grid wrapper | h2 limited to 2 of 6 sub-columns; **collapse** the wrapper and use a max-width. Section top is 0 here, not S (the Title wrapper is 120 tall, so the table sits one module below) |
-| Table | Comparison table (Mobile): each label on its own row, the two values side by side | Comparison table (Desktop): three columns |
+|        | Mobile                                                                            | Desktop                                                                                                                                                                          |
+| ------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout | Column, gap 3XL                                                                   | Column, the whole block on c4–12                                                                                                                                                 |
+| Title  | h2. **Collapse** the 6-column "Title" grid wrapper                                | h2 limited to 2 of 6 sub-columns; **collapse** the wrapper and use a max-width. Section top is 0 here, not S (the Title wrapper is 120 tall, so the table sits one module below) |
+| Table  | Comparison table (Mobile): each label on its own row, the two values side by side | Comparison table (Desktop): three columns                                                                                                                                        |
 
 ## 6. Images and What to expect
 
@@ -58,29 +58,30 @@ This section is structured differently on each size.
 
 **Desktop**: one grid section, row gap S. In the harmonised frame the rows hug their content (251, 299, 250), not a fixed 256; card 1 spans both rows:
 
-| Item | Placement |
-|---|---|
-| Info card "What to expect" | c1–6, rows 1–2 |
-| Info card "What you'll need" | c7–12, row 1 |
-| Info card "Take it from us" | c7–12, row 2 |
-| Link card (Half, Colour) "Access needs?" | c1–6, row 3 |
-| Link card (Half, Image) "Book a class already" | c7–12, row 3 |
+| Item                                           | Placement      |
+| ---------------------------------------------- | -------------- |
+| Info card "What to expect"                     | c1–6, rows 1–2 |
+| Info card "What you'll need"                   | c7–12, row 1   |
+| Info card "Take it from us"                    | c7–12, row 2   |
+| Link card (Half, Colour) "Access needs?"       | c1–6, row 3    |
+| Link card (Half, Image) "Book a class already" | c7–12, row 3   |
 
 The three 16:9 images exist only on mobile. See open questions.
 
 ## 7. Testimonials
 
-| | Mobile | Desktop |
-|---|---|---|
-| Layout | Column, gap L | Grid 12, row gap 3XL |
+|         | Mobile                                   | Desktop                                |
+| ------- | ---------------------------------------- | -------------------------------------- |
+| Layout  | Column, gap L                            | Grid 12, row gap 3XL                   |
 | Content | h2, Run-on (Mobile), Pagination (Mobile) | h2 c1–6; Run-on c1–12; Pagination c5–8 |
-| Fill | Yes | Yes |
+| Fill    | Yes                                      | Yes                                    |
 
 Testimonials come from the CMS (quote and initial each). Each page of the Run-on is one paragraph of inline testimonials, each followed by its styled initial. A fixed number per page, set in one place. Pages sit side by side in a scroll-snap strip, so the strip takes the tallest page's height; Pagination moves between them.
 
 ## 8. Pricing, Membership, Find support
 
 **Desktop** is three grid sections:
+
 - **Pricing**: h2 c1–12; "Drop-in" label c1–3 (**collapse** its wrapper into an h3); Drop-in options c4–12 (column, gap S: Pricing tier Drop-in + offer note).
 - **Membership** (row gap XL): "Membership" c1–3; tiers c4–12 (column, gap S: Includes list with L bottom padding, then the Reduced, Standard and Supporter tiers); notes c1–3, row 2 (column, gap S, Step -1).
 - **Find support**: h2 c1–3; Link card (Wide, Image, Button) c4–12.

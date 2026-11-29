@@ -28,7 +28,7 @@ Feed verified 25 November 2026. Re-check its shape (see Reference) before buildi
 4. **Lay it out** as the WhatsOnType component in the layout maps. The View selector switches between two views:
    - **Session types** (the default): the three session types, built from the CMS at build time. Needs no feed and no JavaScript.
    - **Schedule**: the upcoming sessions from the feed, in date order, at most eight. Below them, a small left-aligned "Full schedule" text link to `https://junocal.com/cosmos`. Nothing fancy.
-   Check both at 320px wide.
+     Check both at 320px wide.
 5. **Test the fallback.** Block `junocal.com` in devtools. The fallback link should stay, and nothing else on the page should break.
 
 ## Open questions for Junocal
@@ -49,16 +49,16 @@ GET https://junocal.com/api/feeds/cosmos/schedule
 
 ```json
 {
-  "timezone": "Europe/London",
-  "classes": [
-    {
-      "name": "Shake the Dust®",
-      "startsAt": "2027-01-05T19:00:00.000Z",
-      "endsAt": "2027-01-05T20:15:00.000Z",
-      "bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-01-05-19-00"
-    }
-  ],
-  "next": null
+	"timezone": "Europe/London",
+	"classes": [
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-01-05T19:00:00.000Z",
+			"endsAt": "2027-01-05T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-01-05-19-00"
+		}
+	],
+	"next": null
 }
 ```
 

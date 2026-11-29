@@ -2,12 +2,12 @@
 
 Source: Figma file COSMOS-website (key EI7D66i82mNne5zRHSD6w0), page V1. The reference frames are the "(harmonised)" copies. About, FAQ and Access were mapped from them; the homepage map was drawn from the original frame and re-checked against the harmonised one on 29 November 2026.
 
-| Page | Desktop frame (1700, mode Max) | Mobile frame (364, mode Min) | Map |
-|---|---|---|---|
-| Homepage | 456:2281 | 456:2543 | [homepage.md](homepage.md) |
-| About | 456:2846 | 456:2996 | [about.md](about.md) |
-| FAQ | 456:3140 | 456:3360 | [faq.md](faq.md) |
-| Access | 456:3574 | 456:3695 | [access.md](access.md) |
+| Page     | Desktop frame (1700, mode Max) | Mobile frame (364, mode Min) | Map                        |
+| -------- | ------------------------------ | ---------------------------- | -------------------------- |
+| Homepage | 456:2281                       | 456:2543                     | [homepage.md](homepage.md) |
+| About    | 456:2846                       | 456:2996                     | [about.md](about.md)       |
+| FAQ      | 456:3140                       | 456:3360                     | [faq.md](faq.md)           |
+| Access   | 456:3574                       | 456:3695                     | [access.md](access.md)     |
 
 These maps describe structure and spacing only. They are not code yet.
 
@@ -21,23 +21,23 @@ These maps describe structure and spacing only. They are not code yet.
 
 ## Spacing tokens (Utopia, fluid)
 
-| Token | 1700px | 364px | Use |
-|---|---|---|---|
-| 3XS | 5 | 4 | Tight pairs (label and note in a small card) |
-| 2XS | 10 | 8 | Card insets, small gaps |
-| S | 20 | 16 | Column gutter, side margins, gap inside a block |
-| L | 40 | 32 | Larger inset, gaps between groups on desktop |
-| XL | 60 | 48 | Derived: L + S. Gap between blocks on mobile |
-| 3XL | 120 | 96 | One module. Section bottom padding, big gaps |
-| Para | 24 | 19.2 | Gap between paragraphs (one line of body text) |
+| Token | 1700px | 364px | Use                                             |
+| ----- | ------ | ----- | ----------------------------------------------- |
+| 3XS   | 5      | 4     | Tight pairs (label and note in a small card)    |
+| 2XS   | 10     | 8     | Card insets, small gaps                         |
+| S     | 20     | 16    | Column gutter, side margins, gap inside a block |
+| L     | 40     | 32    | Larger inset, gaps between groups on desktop    |
+| XL    | 60     | 48    | Derived: L + S. Gap between blocks on mobile    |
+| 3XL   | 120    | 96    | One module. Section bottom padding, big gaps    |
+| Para  | 24     | 19.2  | Gap between paragraphs (one line of body text)  |
 
 Clearance below the floating header (page structure, not spacing):
 
-| Token | 1700px | 364px | Notes |
-|---|---|---|---|
-| Hero clearance | 360 | 288 | 3 × 3XL. Homepage, desktop only in practice |
-| Header clearance | 240 | 192 | 2 × 3XL. Inner pages, desktop |
-| Both clearances | | 96 at 364 | Fluid over the full range: hero 96 to 360, header 96 to 240. No separate mobile value; 112 dropped (ADR 3) |
+| Token            | 1700px | 364px     | Notes                                                                                                      |
+| ---------------- | ------ | --------- | ---------------------------------------------------------------------------------------------------------- |
+| Hero clearance   | 360    | 288       | 3 × 3XL. Homepage, desktop only in practice                                                                |
+| Header clearance | 240    | 192       | 2 × 3XL. Inner pages, desktop                                                                              |
+| Both clearances  |        | 96 at 364 | Fluid over the full range: hero 96 to 360, header 96 to 240. No separate mobile value; 112 dropped (ADR 3) |
 
 Still in the original frames, but folded into S in the harmonised copies: **Row gutter** (16 / 12.8) on desktop About, FAQ and Access.
 

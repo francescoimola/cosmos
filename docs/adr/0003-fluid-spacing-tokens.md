@@ -11,15 +11,15 @@ The design is drawn at 364px and 1700px. Spacing should scale between them witho
 Every spacing value in CSS is a token. No raw numbers.
 
 | Token | 1700px | 364px |
-|---|---|---|
-| 3XS | 5 | 4 |
-| 2XS | 10 | 8 |
-| S | 20 | 16 |
-| L | 40 | 32 |
-| XL | 60 | 48 |
-| 2XL | 80 | 64 |
-| 3XL | 120 | 96 |
-| Para | 24 | 19.2 |
+| ----- | ------ | ----- |
+| 3XS   | 5      | 4     |
+| 2XS   | 10     | 8     |
+| S     | 20     | 16    |
+| L     | 40     | 32    |
+| XL    | 60     | 48    |
+| 2XL   | 80     | 64    |
+| 3XL   | 120    | 96    |
+| Para  | 24     | 19.2  |
 
 - Clearances are fluid custom pairs over the full range, with no media query:
   - Header clearance (inner pages): 3XL at 364 to 2 × 3XL at 1700 (96 to 240).
