@@ -1,5 +1,5 @@
 ---
-title: "What we already do"
+title: "Good to knows"
 order: 1
 questions:
   - question: "Do I need to watch the screen?"

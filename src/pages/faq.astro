@@ -5,17 +5,10 @@ import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
 import FindSupport from "../components/FindSupport.astro";
 import Base from "../layouts/Base.astro";
+import { slugify } from "../lib/slugify";
 
 const groups = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.order);
 
-const slugify = (text: string) =>
-  text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 
 const sections = await Promise.all(

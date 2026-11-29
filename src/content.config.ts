@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 /**
@@ -35,4 +35,20 @@ const access = defineCollection({
 	schema: questionGroup,
 });
 
-export const collections = { faq, access };
+/** Copy for single pages, one entry per page (src/content/pages/<page>.yaml). */
+const accessPage = defineCollection({
+	loader: file("./src/content/pages/access.yaml"),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		limitationsTitle: z.string(),
+		limitations: z.array(z.object({ title: z.string(), text: z.string() })),
+		limitationsClosing: z.string(),
+		principlesButton: z.string(),
+		workButton: z.string(),
+		adjustmentTitle: z.string(),
+		adjustment: z.string(),
+	}),
+});
+
+export const collections = { faq, access, accessPage };

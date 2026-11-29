@@ -1,21 +1,168 @@
 ---
-// Placeholder until ticket #5 builds this page.
+import { getCollection, getEntry } from "astro:content";
+import Accordion from "../components/Accordion.astro";
+import AnswerText from "../components/AnswerText.astro";
+import Button from "../components/Button.astro";
 import Base from "../layouts/Base.astro";
+import { slugify } from "../lib/slugify";
+
+const page = await getEntry("accessPage", "access");
+if (!page) throw new Error("Missing src/content/pages/access.yaml");
+const copy = page.data;
+const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title="Access information">
-  <div class="page-grid stub">
-    <h1>Access information</h1>
-  </div>
+<Base title={copy.title} description={copy.description}>
+	<div class="page-title page-grid">
+		<h1>{copy.title}</h1>
+	</div>
 
+	<section class="access" aria-label="What we already do">
+		{
+			groups.map((group) => (
+				<div class="access__block">
+					<h2>{group.data.title}</h2>
+					<div class="access__content access__content--wide">
+						{group.data.questions.map((q) => (
+							<Accordion id={q.linkName || slugify(q.question)} label={q.question}>
+								<AnswerText text={q.answer} />
+							</Accordion>
+						))}
+					</div>
+				</div>
+			))
+		}
+
+		<div class="access__block">
+			<h2>{copy.limitationsTitle}</h2>
+			<div class="access__content">
+				<div class="access__limitations">
+					{
+						copy.limitations.map((item) => (
+							<div class="access__limitation">
+								<h3>{item.title}</h3>
+								<AnswerText text={item.text} />
+							</div>
+						))
+					}
+				</div>
+				<AnswerText text={copy.limitationsClosing} />
+			</div>
+		</div>
+
+		<div class="access__buttons">
+			<Button href="/about/" variant="primary" tone="flamingo">{copy.principlesButton}</Button>
+			<Button href="/about/#what-were-still-working-on" tone="flamingo">{copy.workButton}</Button>
+		</div>
+
+		<div class="access__block">
+			<h2>{copy.adjustmentTitle}</h2>
+			<div class="access__content">
+				<AnswerText text={copy.adjustment} />
+			</div>
+		</div>
+	</section>
 </Base>
 
 <style>
-  .stub {
-    padding-block: var(--clearance-header) var(--space-3xl);
-  }
+	.page-title {
+		padding-block: var(--clearance-header) var(--space-3xl);
+	}
 
-  .stub > * {
-    grid-column: 1 / -1;
-  }
+	.page-title h1 {
+		grid-column: 1 / -1;
+	}
+
+	/* Mobile: one column of blocks, 3XL apart. */
+	.access {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xl);
+		padding: 0 var(--space-s) var(--space-3xl);
+	}
+
+	/* Heading, then content XL below it (S gap plus L margin). */
+	.access__block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+	}
+
+	.access__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		margin-block-start: var(--space-l);
+	}
+
+	.access__limitations {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		margin-block-end: var(--space-l);
+	}
+
+	.access__limitation {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2xs);
+	}
+
+	.access__buttons {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+	}
+
+	@media (min-width: 64em) {
+		.page-title h1 {
+			grid-column: 4 / span 5;
+		}
+
+		/* Desktop: one grid, rows 3XL apart. Headings on c1–3, content on c4–9 (accordions to c12). */
+		.access {
+			display: grid;
+			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+			column-gap: var(--gutter);
+			row-gap: var(--space-3xl);
+			padding-block-start: var(--space-s);
+		}
+
+		.access__block {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			align-items: start;
+		}
+
+		.access__block > h2 {
+			grid-column: 1 / span 3;
+		}
+
+		.access__content {
+			grid-column: 4 / span 6;
+			gap: var(--space-para);
+			margin: 0;
+		}
+
+		.access__content--wide {
+			grid-column: 4 / -1;
+		}
+
+		.access__limitations {
+			gap: var(--space-para);
+			margin: 0;
+		}
+
+		.access__buttons {
+			display: grid;
+			grid-column: 4 / span 6;
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			column-gap: var(--gutter);
+		}
+
+		.access__buttons > :global(*) {
+			grid-column: span 3;
+		}
+	}
 </style>

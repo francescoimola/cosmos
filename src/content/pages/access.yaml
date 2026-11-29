@@ -1,0 +1,20 @@
+# Access page copy, edited in GitCMS (ADR 10). The Good to knows questions live in src/content/access/.
+# Text fields: leave a blank line between paragraphs; email addresses become links.
+access:
+  title: "Access"
+  description: "How cosmos sessions work for different bodies and needs, what we can’t do yet, and how to ask for an adjustment."
+  limitationsTitle: "What we can’t do yet"
+  limitations:
+    - title: "Deaf and hard of hearing access"
+      text: "We don’t offer live human captions or BSL yet, and our sessions lean heavily on spoken guidance, so they aren’t yet set up well for Deaf participants. Zoom’s automatic captions help, but they struggle over music."
+    - title: "Music"
+      text: "At present moment, to access session playlists you need Spotify Premium and ideally a second device. If that is a barrier, please email us and we’ll find another way for you to listen."
+    - title: "Times"
+      text: "Every session is on a Tuesday evening, which may not suit everyone’s energy, caring responsibilities or time zone. Members can catch up on recordings."
+    - title: "Language"
+      text: "Sessions are in English."
+  limitationsClosing: "Over the next year, we’ll pay a disabled-led consultant to audit our sessions and site and tell us what we’re missing. If something here gets in your way, tell us at hello@wearecosmos.co.uk. It helps us decide what to fix first."
+  principlesButton: "More about cosmos’ principles"
+  workButton: "How work is imperfect, here’s how"
+  adjustmentTitle: "Asking for an adjustment"
+  adjustment: "Email hello@wearecosmos.co.uk and tell us what would help. You don’t need to explain why or share a diagnosis. We’ll tell you honestly what we can do."

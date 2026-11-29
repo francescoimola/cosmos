@@ -8,12 +8,14 @@ import ArrowRight from "../assets/svg/arrow-right.svg";
 interface Props {
   href: string;
   variant?: "primary" | "secondary";
+  /** Colour of the fill or outline. */
+  tone?: "lime" | "flamingo";
   class?: string;
 }
-const { href, variant = "secondary", class: className } = Astro.props;
+const { href, variant = "secondary", tone = "lime", class: className } = Astro.props;
 ---
 
-<a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} href={href}>
+<a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} href={href}>
   <span><slot /></span>
   <ArrowRight class="button__arrow" aria-hidden="true" />
 </a>
@@ -32,6 +34,12 @@ const { href, variant = "secondary", class: className } = Astro.props;
 		line-height: var(--line-height-flat);
 		text-align: start;
 		text-wrap: balance;
+	}
+
+	/* cu.css colours .button from --color-brand; the tone swaps it. */
+	.button[data-tone="flamingo"] {
+		--color-brand: var(--flamingo-600);
+		--stroke-color: var(--flamingo-600);
 	}
 
 	.button[data-variant="outline"] {
