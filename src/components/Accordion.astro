@@ -11,7 +11,7 @@ const { id, label } = Astro.props;
 ---
 
 <details class="accordion minimal" id={id}>
-	<summary>{label}</summary>
+	<summary><span class="accordion__label">{label}</span></summary>
 	<div class="accordion__content flow">
 		<slot />
 	</div>
@@ -28,6 +28,12 @@ const { id, label } = Astro.props;
 		padding: 0;
 	}
 
+	/* The paragraphs are slotted from the pages, so they need :global
+	   to be reached by this component's scoped styles. */
+	.accordion__content > :global(p:first-of-type) {
+		margin-block-start: var(--space-2xs);
+	}
+
 	.accordion > summary {
 		justify-content: space-between;
 		margin: 0;
@@ -37,7 +43,8 @@ const { id, label } = Astro.props;
 		text-wrap: balance;
 	}
 
-	.accordion > summary:hover {
+	/* Only the label underlines on hover, not the +/− toggle. */
+	.accordion > summary:hover .accordion__label {
 		text-decoration: underline;
 		text-decoration-thickness: var(--stroke-width);
 		text-underline-offset: 0.15em;
