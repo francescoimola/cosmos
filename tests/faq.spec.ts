@@ -67,3 +67,12 @@ test("the buttons link to Access and About", async ({ page }) => {
 	await expect(page.getByRole("link", { name: "Access information" }).last()).toHaveAttribute("href", "/access/");
 	await expect(page.getByRole("link", { name: "More about cosmos’ principles" })).toHaveAttribute("href", "/about/");
 });
+
+test("answer paragraphs are S apart, not Para", async ({ page, viewport }) => {
+	await page.goto("/faq/");
+	const answer = page.locator(".accordion__content").filter({ has: page.locator("p + p") }).first();
+	await answer.evaluate((el) => el.closest("details")?.setAttribute("open", ""));
+	const gap = await answer.locator("p + p").first().evaluate((p) => Number.parseFloat(getComputedStyle(p).marginBlockStart));
+	// S is 16px at 364 and 20px at 1700.
+	expect(gap).toBeCloseTo((viewport?.width ?? 0) >= 1024 ? 20 : 16, 1);
+});

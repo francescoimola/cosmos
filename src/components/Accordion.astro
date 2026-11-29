@@ -22,14 +22,19 @@ const { id, label } = Astro.props;
 	.accordion,
 	.accordion[open] {
 		/* Graffiti indents the answer by --pad-m; the design keeps it flush. */
-		--pad-m: 0;
 		background: none;
 		border-radius: 0;
 		padding: 0;
 	}
 
+	/* Answers are tighter than running text: S between paragraphs at every width, not Para.
+	   (Figma uses 0.8em, which isn't a token; S is the closest.) */
+	.accordion__content {
+		--flow-space: var(--space-s);
+	}
+
 	/* The paragraphs are slotted from the pages, so they need :global
-	   to be reached by this component's scoped styles. */
+	   to be reached by this component's scoped styles.*/
 	.accordion__content > :global(p:first-of-type) {
 		margin-block-start: var(--space-2xs);
 	}
