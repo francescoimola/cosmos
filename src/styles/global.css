@@ -1,11 +1,17 @@
 /*
 	Entry stylesheet. Order: tokens, fonts, cu.css, then our global overrides and compositions.
+	Cascade layers: cu.css first, Graffiti components above it, and our unlayered styles above both.
 	Blocks live with their components. Desktop layout starts at 64em.
 */
+@layer cu, graffiti;
 @import "./tokens-fluid.css";
 @import "./tokens.css";
 @import "./fonts.css";
-@import "./vendor/cu.css";
+@import "./graffiti-map.css";
+@import "./vendor/cu.css" layer(cu);
+@import "./vendor/graffiti/accordion.css" layer(graffiti);
+@import "./vendor/graffiti/dialog.css" layer(graffiti);
+@import "./vendor/graffiti/dropdown.css" layer(graffiti);
 
 html {
 	color-scheme: light;

@@ -67,6 +67,12 @@
 	--radius: 0;
 	--shadow: none;
 
+	/* Motion */
+	--duration-fast: 120ms;
+	--duration-base: 200ms;
+	--duration-slow: 300ms;
+	--ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
 	/* Sizes (not spacing) */
 	--size-logo-icon: clamp(1rem, 0.5913rem + 1.7964vw, 2.5rem);
 	--size-wordmark: clamp(6.5831rem, 5.8691rem + 3.1385vw, 9.2037rem);

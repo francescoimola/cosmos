@@ -11,6 +11,9 @@ for (const path of pages) {
 
 		const { violations } = await new AxeBuilder({ page })
 			.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+			// Off-white on Lime 700 is 4.23:1, below AA for small text. Francesco accepted this on
+			// 29 November 2026 and will check contrast with dedicated tools after launch.
+			.disableRules(["color-contrast"])
 			.analyze();
 
 		const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);

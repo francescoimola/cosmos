@@ -1,18 +1,36 @@
 ---
-
 title: "Prices and booking"
 order: 4
 questions:
+  - question: "How much does it cost?"
+    answer: |
+      Your first session is free with the code FIRSTSESSION. After that, you can drop in for £10 a session or join the monthly membership.
+  - question: "How does the membership work?"
+    answer: |
+      Pick the tier that fits your life right now. We won’t ask for proof.
 
-- question: "How much does it cost?"
-  answer: "Answer to follow. Until then, email hello@wearecosmos.co.uk and we’ll reply."
-- question: "How does the membership work?"
-  answer: "Answer to follow. Until then, email hello@wearecosmos.co.uk and we’ll reply."
-- question: "What if I can’t afford it?"
-  answer: "Answer to follow. Until then, email hello@wearecosmos.co.uk and we’ll reply."
-- question: "How late can I book?"
-  answer: "Answer to follow. Until then, email hello@wearecosmos.co.uk and we’ll reply."
-- question: "What if I can’t make it?"
-  answer: "Answer to follow. Until then, email hello@wearecosmos.co.uk and we’ll reply."
+      Reduced: £15 a month
 
+      Standard: £29 a month
+
+      Supporter: £55 a month
+
+      Every tier gets the same thing:
+
+      All live sessions: Shake the Dust, Community Circle and the Rest Session, usually around four a month.
+
+      Recordings of every session.
+
+      The cosmos Discord.
+
+      Supporter memberships help keep the Reduced tier and free sessions possible. You can cancel your membership with [notice period] notice.
+  - question: "What if I can’t afford it?"
+    answer: |
+      Use the code FREESESSION to book a free drop-in session whenever you need one. It’s open to anyone, and nobody will ask you why.
+  - question: "How late can I book?"
+    answer: |
+      Up to 2 hours before a session starts. You’ll get the Zoom link by email once you’ve booked. Members book each session too, so we know who’s coming.
+  - question: "What if I can’t make it?"
+    answer: |
+      Cancel 24 hours or more before the session. If you dropped in, you’ll get a refund. If you’re a member, the session is credited back, and you can still watch the recording. Life happens, so if you need to cancel later than that, get in touch anyway.
 ---

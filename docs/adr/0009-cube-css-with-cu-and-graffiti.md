@@ -14,5 +14,6 @@ The CSS starts from cu.css (https://cu.harrycresswell.com/), a CUBE CSS foundati
 
 - cu.css is vendored at `src/styles/vendor/cu.css`, copied from its `public/css/main.css` without its token blocks, Inter fonts and dark-mode rules. It isn't edited: overrides go in `src/styles/global.css`.
 - Our design values are set on cu.css's own variable names in `src/styles/tokens.css` (and `tokens-fluid.css` for the Utopia steps and space). cu.css then styles everything from them.
-- Graffiti (`@drop-in/graffiti`) is installed but only imported per component, when a ticket needs one of its accessible components. Its variables are then mapped onto cu.css's, so Graffiti never brings its own values. Its core, themes and utilities are never imported.
+- Graffiti (`@drop-in/graffiti`) is installed. Only its accordion (`details`), dialog and dropdown menu sections are used, copied unedited into `src/styles/vendor/graffiti/` without Graffiti's settings block (its own colours, spacing and dark mode). Every variable they read is set from our tokens in `src/styles/graffiti-map.css`, so Graffiti never brings its own values. Its core, themes, utilities and other components are never imported.
+- Cascade layers keep the order explicit: `cu` first, `graffiti` above it, and our own unlayered styles above both.
 - Desktop layout starts at 64em: below that, the mobile layout applies.

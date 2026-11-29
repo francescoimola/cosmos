@@ -1,0 +1,39 @@
+/*
+	Graffiti's variables, set from cu.css's and our tokens (ADR 9). Graffiti inherits our values; it never sets its own.
+	Only the accordion, dialog and dropdown sections are vendored (src/styles/vendor/graffiti/). When another
+	section is added, map every variable it reads here first.
+*/
+:root {
+	/* Colour */
+	--bg: var(--color-canvas);
+	--fg: var(--color-heading);
+	--fg-7: var(--color-text);
+	--fg-5: var(--color-text);
+	--fg-1: var(--color-surface);
+	--fg-05: var(--color-surface);
+
+	/* Space */
+	--pad-xs: var(--space-3xs);
+	--pad-s: var(--space-2xs);
+	--pad-m: var(--space-s);
+	--pad-xl: var(--space-l);
+	--pad-xxl: var(--space-xl);
+	--vs-base: 0;
+
+	/* Type */
+	--fw-semibold: var(--font-weight-semibold);
+
+	/* Shape */
+	--border-1: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+	--br-m: var(--radius);
+	--br-xxl: var(--radius);
+	--shadow-4: var(--shadow);
+	--shadow-5: var(--shadow);
+
+	/* Motion */
+	--d-instant: 0ms;
+	--d-fast: var(--duration-fast);
+	--d-base: var(--duration-base);
+	--d-slow: var(--duration-slow);
+	--ease-smooth: var(--ease);
+}

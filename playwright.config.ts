@@ -20,9 +20,9 @@ export default defineConfig({
 		{ name: "desktop", use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1700, height: 1000 } } },
 	],
 	webServer: {
-		command: "pnpm build && pnpm preview --port 4321",
+		command: "pnpm build && pnpm preview --port 4321 --ignore-lock",
 		url: "http://localhost:4321",
-		reuseExistingServer: !process.env.CI,
+		reuseExistingServer: false,
 		stdout: "ignore",
 		stderr: "pipe",
 		timeout: 120_000,

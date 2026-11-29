@@ -1,0 +1,50 @@
+/*
+  Graffiti 4.30.0 (@drop-in/graffiti, ISC licence), dialog section of dist/components.css, unedited.
+  Graffiti's settings block is not included: its variables are mapped onto ours in graffiti-map.css (ADR 9).
+*/
+/* Dialog */
+
+dialog {
+  max-inline-size: 40ch;
+  inline-size: calc(100% - var(--pad-xxl) * 2);
+  padding: var(--pad-xl);
+  border: none;
+  border-radius: var(--br-xxl);
+  box-shadow: var(--shadow-5);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: visible;
+
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--d-base) var(--ease-smooth),
+    scale var(--d-base) var(--ease-smooth),
+    overlay var(--d-base) var(--ease-smooth) allow-discrete,
+    display var(--d-base) var(--ease-smooth) allow-discrete;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+dialog:not([open]) {
+  opacity: 0;
+  scale: 0.95;
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+dialog > .close {
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline-end: var(--pad-m);
+}

@@ -17,6 +17,9 @@ const slugify = (text: string) =>
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
+/** Splits a paragraph so email addresses can be rendered as links. */
+const withEmails = (text: string) => text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
+
 const sections = await Promise.all(
   groups.map(async (group) => ({
     id: group.id,
@@ -46,7 +49,9 @@ const last = sections.length - 1;
           {section.questions.map((q) => (
             <Accordion id={q.id} label={q.question}>
               {paragraphs(q.answer).map((p) => (
-                <p>{p}</p>
+                <p>
+                  {withEmails(p).map((part, i) => (i % 2 ? <a href={`mailto:${part}`}>{part}</a> : part))}
+                </p>
               ))}
             </Accordion>
           ))}
