@@ -1,107 +1,98 @@
 # Homepage layout map
 
-Desktop 456:2281 · Mobile 456:2543 (harmonised frames, checked 29 November 2026). **Exception:** for the changes Francesco made on 29 November 2026 (section order, Comparison, Testimonials, the image under Testimonials, and What to expect with Find support), the original frames Desktop 358:1568 · Mobile 430:1682 are the source. Everything else comes from the harmonised frames · See [README](README.md) for rules and tokens.
+Desktop 456:2281 · Mobile 456:2543 (harmonised frames, re-checked 29 November 2026 after the redesign; the original frames 358:1568 / 430:1682 are no longer a source) · See [README](README.md) for rules and tokens.
 
-Sections in mobile reading order. "c4–12" means grid columns 4 to 12 of 12.
+Sections in reading order. "c4–12" means grid columns 4 to 12 of 12. Where desktop and mobile disagree on order, see Inconsistencies at the end.
+
+**Theme: azure.** Header Azure 500 (#489eff), mobile tagline Azure 500, Find support #0155a2, Newsletter banner #02386e, post-footer #001c3d.
 
 ## Header (floating)
 
-- Component: Header. Desktop `State=Expanded` (logo, tagline, nav). Mobile `State=MenuClosed` (logo, "cosmos", Menu).
-- Absolute, on top of the first section.
-- **Tagline** ("cosmos hosts movement and rest sessions…"): inside the Header on desktop; on mobile it is the first line of What's on (Step 3). One element in the HTML. See open questions.
+- Component: Header. Desktop `State=Expanded` (logo, tagline, nav), 284 tall. Mobile `State=MenuClosed` (logo, "cosmos", Menu).
+- **Tagline** is the h1 (ADR 7): inside the Header on desktop; on mobile the first line of What's on, Alte Haas Bold Step 3, Azure 500.
 
-## 1. What's on
+## 1. Top: What's on, Your first session, Artwork, Is this you
 
-|         | Mobile                                                                                                                                                                                                        | Desktop                                                                  |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Layout  | Column, gap 3XL                                                                                                                                                                                               | Grid 12. Title c1–3, filters c4–12                                       |
-| Padding | Top 3XL (96), sides S, bottom 3XL                                                                                                                                                                             | Top Hero clearance, sides S, bottom 3XL                                  |
-| Content | Tagline (mobile only position), h2 "What's on", View selector (a styled `<select>`: Session types, the default, or Schedule, the next eight sessions; see docs/integrations/junocal.md), WhatsOnType (Mobile) | h2, then a column (gap 3XL) with View selector and WhatsOnType (Desktop) |
+Desktop is **one grid section** (12 columns, row gap 3XL; padding Hero clearance, S, 3XL, S). Mobile is four sections (each padding 0 S 3XL, What's on top 3XL).
 
-## 2. Your first session's on us
+| Row (desktop) | Content                                                              | Desktop                         | Mobile                               |
+| ------------- | -------------------------------------------------------------------- | ------------------------------- | ------------------------------------ |
+| 1             | h2 "What's on", then View selector and WhatsOnType (column, gap 3XL) | h2 c1–3, the rest c4–12         | Tagline, h2, selector, types; gap 3XL |
+| 2             | h2 "Your first session's on us" + Promo card                         | h2 c1–3, card c4–12             | h2, card                             |
+| 3             | Artwork (Stones)                                                     | c1–12 (Stones 1257 wide, left)  | Own section                          |
+| 4             | Is this you: h2 + **six** messages (new last one: "If you're after a gym workout…"), column gap S | c4–8 | Column gap S |
 
-|         | Mobile                                                        | Desktop                               |
-| ------- | ------------------------------------------------------------- | ------------------------------------- |
-| Layout  | Column, gap L (Figma uses a 2-row grid; collapse to a column) | Grid 12. Title c1–3, Promo card c4–12 |
-| Padding | Top 0, sides S, bottom 3XL                                    | Top S, sides S, bottom 3XL            |
+**Promo card** (one-off): fixed height 256, background image behind, padding 2XS, stroke. Desktop column `space-between`; mobile column gap 2XS. Code row: "FIRSTSESSION" + copy button.
 
-**Promo card** (one-off, not a component): fixed height 256, background image absolutely positioned behind, padding 2XS, stroke. Desktop: column with `space-between` (label top, code bottom). Mobile: column, gap 2XS, centred. Code row: "FIRSTSESSION" + copy button, gap S (desktop) / 2XS (mobile).
+## 2. Images
 
-## 3. Artwork
+- **Desktop only:** a full-bleed row of three images with no gutters and no padding: 3:4 (c1–3), 3:4 (c4–6), 3:2 (c7–12), all 560 tall.
+- **Mobile only:** one 16:9 image, full bleed.
 
-- Stones component. Desktop `State=Compressed`, mobile `State=Expanded`.
-- **Collapse** the section wrapper: one decorative element (`aria-hidden`), with the section's padding (S top on desktop, 0 on mobile; 3XL bottom) on the element.
-- Each stone is a static SVG. At both sizes they start bunched together and spread out as the section scrolls past, ending at the State=Expanded positions (Figma 126:2395 and 442:2240). CSS scroll-driven animation, a small script for browsers without support, and the finished state for reduced motion (ADR 9).
+## 3. Not your regular downward dog
 
-## 4. Is this you?
+Desktop grid, h2 c1–3, Comparison table (Desktop) c4–12; padding S S 3XL S. Mobile column gap 3XL, padding S S 3XL S. Rows: Guidance, Movement, Rest, Your body, The point. Columns: Wellness as usual, then cosmos (desktop). See Inconsistencies for mobile.
 
-|         | Mobile                           | Desktop                                                           |
-| ------- | -------------------------------- | ----------------------------------------------------------------- |
-| Layout  | Column, gap 3XL                  | Grid 12, row gap 3XL                                              |
-| Block 1 | Column gap S: h2 + five messages | Same block at c4–9, row 1                                         |
-| Message | Below block 1                    | c4–8, row 2                                                       |
-| Images  | None here                        | Row 3: three images in a row, gap S, equal height (3:4, 3:4, 3:2) |
+## 4. Testimonials ("We swear these aren't paid endorsements")
 
-## 5. Not your regular downward dog
+|         | Desktop                                                                 | Mobile                          |
+| ------- | ----------------------------------------------------------------------- | ------------------------------- |
+| Layout  | Grid 12, row gap 3XL, padding 3XL S 3XL S, fill Neutral 100             | Column (grid 12×3, rows gap L), padding 0 S 3XL S, no fill |
+| Content | h2 c4–9; Run-on c1–12; Pagination c5–8                                  | h2, Run-on, Pagination          |
 
-|        | Mobile                                                                            | Desktop                                                    |
-| ------ | --------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Layout | Column, gap 3XL. Padding top S, sides S, bottom 3XL                               | Grid 12, one row. Padding top S, sides S, bottom 3XL       |
-| Title  | h2. **Collapse** the 6-column "Title" grid wrapper                                | h2 c1–3                                                    |
-| Table  | Comparison table (Mobile): each label on its own row, the two values side by side | Comparison table (Desktop): three columns, c4–12           |
+Run-on as before: from the CMS, a fixed number per page, scroll-snap strip sized by the tallest page.
 
-## 6. Testimonials
+## 5. Image (16:9, full bleed)
 
-|         | Mobile                                                         | Desktop                                                                                   |
-| ------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Layout  | Column, gap L. Padding top S, sides S, bottom 3XL              | Grid 12, row gap 3XL. Padding top **3XL** (not S), sides S, bottom 3XL                    |
-| Content | h2, Run-on (Mobile), Pagination (Mobile)                       | h2 c4–9, row 1; Run-on c1–12, row 2; Pagination c5–8, row 3                               |
-| Fill    | Yes                                                            | Yes                                                                                       |
+Desktop: straight after Testimonials. Mobile: straight after Comparison. With one section order (see Inconsistencies) this is one image at both sizes.
 
-Testimonials come from the CMS (quote and initial each). Each page of the Run-on is one paragraph of inline testimonials, each followed by its styled initial. A fixed number per page, set in one place. Pages sit side by side in a scroll-snap strip, so the strip takes the tallest page's height; Pagination moves between them.
+## 6. What to expect
 
-## 7. Image (both sizes, 16:9)
+Same content at both sizes, different presentation.
 
-A full-bleed 16:9 image straight after Testimonials, at both sizes (decorative, lazy). Not one-size-only, so one `<img>` serves both.
+**Desktop:** one grid section, rows hug, row and column gap S, padding S S 3XL S. No Info cards:
 
-## 8. Pricing and Membership
+| Item                                                     | Placement                                   |
+| -------------------------------------------------------- | ------------------------------------------- |
+| Title "What to expect"                                   | c1–3, row 1                                 |
+| Six bulleted items (List Item: bullet + text)            | c4–6, c7–9, c10–12 × rows 1–2, read row by row |
+| Title "What you'll need" + details                       | title c1–3, details c4–6, row 4             |
+| Link card (Half, Image) "Book a class already"           | c7–12, row 4                                |
+| Title "A fair warning" + details (new; replaces "Take it from us") | title c1–3, details c4–6, row 6   |
+| Link card (Half, Colour) "Access needs? Here's how we make sessions work for you" | c7–12, row 6 |
 
-**Desktop** is two grid sections:
+All three titles are Step 2 SemiBold (the h2 size). Rows 3 and 5 are empty spacers in Figma; read them as extra space between groups.
 
-- **Pricing**: h2 c1–12; "Drop-in" label c1–3 (**collapse** its wrapper into an h3); Drop-in options c4–12 (column, gap S: Pricing tier Drop-in + offer note).
-- **Membership** (row gap XL): "Membership" c1–3; tiers c4–12 (column, gap S: Includes list with L bottom padding, then the Reduced, Standard and Supporter tiers); notes c1–3, row 2 (column, gap S, Step -1).
+**Mobile:** Info card "What to expect" (the six items) → image 16:9 → Info card "What you'll need" → image 16:9 → Info card "A fair warning" → Link card "Access needs?" → Link card "Book a class already" (gap S). Figma wraps each in its own section: **collapse** into one section. The two images are mobile only.
 
-**Mobile** is one column (gap 3XL, fill): h2 "Pricing" → Drop-in group (top rule, S top padding, column gap S) → Membership group (top rule, S top padding; Includes with L above and below, which is XL in practice) → notes.
+## 7. Pricing and Membership (fill Neutral 100)
 
-Pricing tier inner layout: desktop 9-column grid on c4–12, outer columns 100 so the price, name and button line up with page columns; mobile stacks price, name, description, button.
+**Desktop**, two grid sections:
+- **Pricing** (padding S S 3XL S): h2 c1–6, row 1; "Drop-in" h3 c1–3 and Drop-in options c4–12 (Pricing tier Drop-in, fill Azure 500; offer note), row 2.
+- **Membership** (padding S S 3XL S): "Membership" c1–3; tiers c4–12 (Includes with L below, then Reduced (no fill), Standard (#42a204), Supporter (#164200)); notes c1–3, row 2, Step -1.
 
-## 9. What to expect, with Find support
+**Mobile**: one section, column gap 3XL: h2 → Drop-in group (top rule, S top, gap S) → Membership group (Includes with L above and below) → notes.
 
-Moved after Pricing and Membership (it used to come before Testimonials). Find support now sits inside this section, between the Info cards and the two Link cards, with its title inside the card at both sizes.
+Pricing tier: desktop 9-column grid on c4–12; mobile stacks price, name, description, button.
 
-**Mobile** (in order): Info card "What to expect" → image 16:9 → Info card "What you'll need" → image 16:9 → Info card "Take it from us" → Find support Link card (Wide, Image, Button; Mobile) → the two Link cards. Column, gap S between the cards. In Figma each Info card sits in its own one-child section (top S, bottom 3XL): **collapse** those into one section with the cards and images as direct children. The two 16:9 images are full bleed and mobile only.
+## 8. Find support (own section)
 
-**Desktop**: one grid section, row gap S, padding top S, sides S, bottom 3XL. Rows hug their content:
+Link card (Wide, Image, Button) as a **full-width section**, fill #0155a2, after Membership and before the Newsletter banner at both sizes. Desktop grid 8, padding S S 3XL S; mobile padding S S 3XL S. Its title is inside the card at both sizes, so it is the h2 and the ADR 6 two-heading pattern doesn't apply here.
 
-| Item                                           | Placement      |
-| ---------------------------------------------- | -------------- |
-| Info card "What to expect"                     | c1–6, rows 1–2 |
-| Info card "What you'll need"                   | c7–12, row 1   |
-| Info card "Take it from us"                    | c7–12, row 2   |
-| Find support Link card (Wide, Image, Button)   | c1–12, row 3   |
-| Link card (Half, Colour) "Access needs?"       | c1–6, row 4    |
-| Link card (Half, Image) "Book a class already" | c7–12, row 4   |
+## 9. Newsletter banner, footer
 
-Find support here is the Link card alone: its own title is the h2 at both sizes, so the two-heading pattern of ADR 6 doesn't apply on the homepage.
+Components: Newsletter CTA Banner (#02386e), Footer, Post-footer credits (#001c3d).
 
-## 10. Newsletter banner, footer
+## Inconsistencies between desktop and mobile (to resolve)
 
-Components only: Newsletter CTA Banner, Footer, Post-footer credits (all with Desktop / Mobile).
+1. **Testimonials position.** Desktop: Comparison → Testimonials → image → What to expect → Pricing. Mobile: Comparison → image → What to expect → Testimonials → Pricing. The HTML has one order (ADR 1). Proposed: the desktop order at both sizes, which also makes the 16:9 image one shared image.
+2. **Link card order in What to expect.** Desktop shows Book a class above Access needs; mobile shows Access needs first.
+3. **Comparison table column order.** Desktop: Wellness as usual, then cosmos. Mobile: cosmos first, then Wellness as usual. A table has one column order.
+4. **Find support copy** differs. Desktop: "Because we can't be everything to everyone, at this link you will find…" (one paragraph, as on the FAQ). Mobile: "We can't be everything to everyone, unfortunately, so at this link…" (two paragraphs).
+5. **Testimonials styling.** Desktop has a Neutral 100 fill and 3XL top padding; mobile has no fill and no top padding. Its title is TASA Bold; every other h2 is SemiBold.
+6. **Membership tier copy.** Reduced and Standard repeat Supporter's price, name and description ("£55 / mo", "Supporter"); only their buttons differ (Join at £15 / £29 / £55). Placeholder copy, presumably.
+7. **Contrast** (for the post-launch check): Azure 500 with off-white is 2.5:1, for the header text and the mobile tagline. That is below 3:1, even for large text.
 
-## Open questions
+## Resolved earlier
 
-1. ~~Tagline~~: resolved. It is the h1, slotted into the Header component; compresses with the header on desktop, sits in flow below the bar on mobile (ADR 7).
-2. ~~Images~~: resolved (ADR 5).
-3. ~~Find support heading~~: resolved (ADR 6).
-4. ~~Mobile top clearance~~: resolved, fluid hero clearance (ADR 3).
-5. **Mobile order of the Info cards**: in the mobile frame the three Info cards (and their images) still sit before Pricing, while desktop has them after Membership. The HTML has one order (ADR 1), so this map follows desktop and Francesco's note that the section moved after Pricing. To confirm.
+- Tagline (ADR 7), images (ADR 5), Find support heading (ADR 6), mobile top clearance (ADR 3).
