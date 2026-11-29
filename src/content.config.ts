@@ -12,7 +12,10 @@ const questionGroup = z.object({
 	questions: z.array(
 		z.object({
 			question: z.string(),
-			/** Plain text. Leave a blank line between paragraphs. */
+			/**
+			 * Plain text. Leave a blank line between paragraphs. Email addresses become links.
+			 * Links: [text](https://…). [text](support-resources) links to the support resources page set in site settings.
+			 */
 			answer: z.string(),
 			/** Optional link name for this question (the part after #). Made from the question if left empty. Changing it breaks old links. */
 			linkName: z.string().optional(),

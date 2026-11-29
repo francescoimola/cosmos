@@ -1,0 +1,15 @@
+---
+/** Renders an answer from the content collections: paragraphs, links and email addresses. */
+import { paragraphs, segments } from "../lib/answer-text";
+
+interface Props {
+	text: string;
+}
+const { text } = Astro.props;
+---
+
+{
+	paragraphs(text).map((p) => (
+		<p>{segments(p).map((s) => (s.href ? <a href={s.href}>{s.text}</a> : s.text))}</p>
+	))
+}

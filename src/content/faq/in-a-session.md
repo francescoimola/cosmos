@@ -12,7 +12,7 @@ questions:
       The music needs to play in order and without ads, and free Spotify can’t promise either. If you don’t have Spotify Premium, email us when you book and we’ll sort out another way for you to listen.
   - question: "Why Spotify?"
     answer: |
-      Honestly, we’re not happy using it. Spotify’s co-founder, Daniel Ek, has led major investment in Helsing, a company building AI military technology and drones. We’re actively looking for an alternative that works for live sessions, and you can follow how that’s going in [What we’re still working on].
+      Honestly, we’re not happy using it. Spotify’s co-founder, Daniel Ek, has led major investment in Helsing, a company building AI military technology and drones. We’re actively looking for an alternative that works for live sessions, and you can follow how that’s going on our About page.
   - question: "Cameras, and who can see you"
     answer: |
       As facilitators we do invite for cameras to be on, this is so we can support you fully and weave a wider sense of community, a bit like if you attended a session in person. That being said, if you prefer your camera off and it means you can be with us, then that is always welcome.
