@@ -18,7 +18,7 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 ---
 
 <a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} {...todoLink(href)}>
-  <span><slot /></span>
+  <span class="button__label"><slot /></span>
   <ArrowRight class="button__arrow" aria-hidden="true" />
 </a>
 
@@ -48,6 +48,26 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 
 	.button[data-variant="outline"] {
 		color: var(--color-heading);
+	}
+
+	/* One hover for both variants: cu.css's small lift, no colour change, label underlined. */
+	.button:hover,
+	.button:focus {
+		filter: none;
+		text-decoration: none;
+		/* The global a:hover clears backgrounds; keep the fill. */
+		background-color: var(--color-brand);
+	}
+
+	.button[data-variant="outline"]:hover,
+	.button[data-variant="outline"]:focus {
+		background-color: var(--color-canvas);
+	}
+
+	.button:hover .button__label {
+		text-decoration: underline;
+		text-decoration-thickness: var(--stroke-width);
+		text-underline-offset: 0.15em;
 	}
 
 	.button__arrow {

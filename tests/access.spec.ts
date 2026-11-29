@@ -54,3 +54,16 @@ test("filled buttons have Neutral 50 text and arrow", async ({ page }) => {
 	await expect(button).toHaveCSS("color", "rgb(246, 246, 236)");
 	await expect(button.locator("svg")).toHaveCSS("color", "rgb(246, 246, 236)");
 });
+
+test("both button variants keep their colours and underline the label on hover", async ({ page }) => {
+	await page.goto("/access/");
+	for (const selector of [".button:not([data-variant])", ".button[data-variant='outline']"]) {
+		const button = page.locator(selector).first();
+		const before = await button.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+		await button.hover();
+		await expect(button).toHaveCSS("filter", "none");
+		await expect(button.locator(".button__label")).toHaveCSS("text-decoration-line", "underline");
+		const after = await button.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+		expect(after).toEqual(before);
+	}
+});
