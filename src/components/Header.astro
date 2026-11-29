@@ -120,7 +120,8 @@ const current = Astro.url.pathname;
     .site-header {
       grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
       align-items: start;
-      padding: var(--space-s) var(--space-s) var(--space-2xl);
+      /* 2XL = L × 2 (ADR 3) */
+      padding: var(--space-s) var(--space-s) calc(var(--space-l) * 2);
     }
 
     .site-header__home {

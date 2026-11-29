@@ -27,8 +27,8 @@ These maps describe structure and spacing only. They are not code yet.
 | 2XS   | 10     | 8     | Card insets, small gaps                         |
 | S     | 20     | 16    | Column gutter, side margins, gap inside a block |
 | L     | 40     | 32    | Larger inset, gaps between groups on desktop    |
-| XL    | 60     | 48    | Derived: L + S. Gap between blocks on mobile    |
-| 2XL   | 80     | 64    | Compressed header bottom padding only (ADR 3)   |
+| XL    | 60     | 48    | Formula, not a token: L + S. Gap between blocks on mobile |
+| 2XL   | 80     | 64    | Formula, not a token: L × 2. Compressed header bottom padding only |
 | 3XL   | 120    | 96    | One module. Section bottom padding, big gaps    |
 | Para  | 24     | 19.2  | Gap between paragraphs (one line of body text)  |
 

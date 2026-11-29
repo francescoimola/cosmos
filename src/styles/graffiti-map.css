@@ -17,7 +17,7 @@
 	--pad-s: var(--space-2xs);
 	--pad-m: var(--space-s);
 	--pad-xl: var(--space-l);
-	--pad-xxl: var(--space-xl);
+	--pad-xxl: calc(var(--space-l) + var(--space-s)); /* XL */
 	--vs-base: 0;
 
 	/* Type */
