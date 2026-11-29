@@ -1,0 +1,58 @@
+---
+/**
+ * Find support: on desktop an h2 beside the Link card, on mobile the card's own title (ADR 6).
+ * Exactly one of the two headings is exposed at each width. Used on the FAQ page and the homepage.
+ */
+import desktopImage from "../assets/find-support/desktop.webp";
+import mobileImage from "../assets/find-support/mobile.webp";
+import site from "../data/site.json";
+import LinkCard from "./LinkCard.astro";
+
+const title = "Find support beyond cosmos";
+---
+
+<section class="find-support" aria-labelledby="find-support-title">
+	<h2 class="find-support__title" id="find-support-title">{title}</h2>
+	<LinkCard
+		href={site.supportResourcesUrl || undefined}
+		title={title}
+		titleId="find-support-card-title"
+		titleOnDesktop={false}
+		desktopImage={desktopImage}
+		mobileImage={mobileImage}
+	>
+		Because we can’t be everything to everyone, at this link you will find people and places we trust to offer what we don’t. From therapy and crisis support to Deaf-led and disabled-led movement spaces, and teachers rooted in the traditions we draw from.
+	</LinkCard>
+</section>
+
+<style>
+	.find-support {
+		padding: 0 var(--space-s) var(--space-3xl);
+	}
+
+	.find-support__title {
+		display: none;
+	}
+
+	@media (min-width: 64em) {
+		.find-support {
+			display: grid;
+			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+			column-gap: var(--gutter);
+			align-items: start;
+			padding-block-start: var(--space-s);
+			background: var(--color-surface);
+		}
+
+		.find-support__title {
+			display: block;
+			grid-column: 1 / span 3;
+			font-size: var(--step-2);
+			letter-spacing: var(--tracking-compact);
+		}
+
+		.find-support > :global(.link-card) {
+			grid-column: 4 / -1;
+		}
+	}
+</style>

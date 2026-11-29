@@ -1,0 +1,125 @@
+---
+/**
+ * Link card (Wide, Image): a bordered card with a title, a short text and an up-right arrow, over a photo.
+ * Desktop and mobile use their own crop of the photo (ADR 5). Without an href it renders as a plain card.
+ * The title stays in the component at both sizes; a page may hide it on desktop (ADR 6).
+ */
+import { getImage } from "astro:assets";
+import ArrowUpRight from "../assets/svg/arrow-up-right.svg";
+
+interface Props {
+	href?: string;
+	title: string;
+	titleId: string;
+	/** Hide the title on desktop, where the page shows its own heading beside the card (ADR 6). */
+	titleOnDesktop?: boolean;
+	desktopImage: ImageMetadata;
+	mobileImage: ImageMetadata;
+}
+
+const { href, title, titleId, titleOnDesktop = true, desktopImage, mobileImage } = Astro.props;
+const external = href?.startsWith("http");
+const [wide, narrow] = await Promise.all([
+	getImage({ src: desktopImage, widths: [1024, 1240, 2480], format: "webp" }),
+	getImage({ src: mobileImage, widths: [332, 664], format: "webp" }),
+]);
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+	class="link-card"
+	data-title-on-desktop={titleOnDesktop ? undefined : "false"}
+	href={href}
+	rel={external ? "noopener" : undefined}
+>
+	<picture class="link-card__image">
+		<source media="(min-width: 64em)" srcset={wide.srcSet.attribute} sizes="75vw" />
+		<img src={narrow.src} srcset={narrow.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
+	</picture>
+	<div class="link-card__text">
+		<h2 class="link-card__title" id={titleId}>{title}</h2>
+		<p class="link-card__body"><slot /></p>
+	</div>
+	<ArrowUpRight class="link-card__arrow" aria-hidden="true" />
+</Tag>
+
+<style>
+	.link-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xl);
+		padding: var(--space-s);
+		border: var(--stroke-width) solid var(--azure-500);
+		color: var(--neutral-50);
+		text-decoration: none;
+		overflow: clip;
+	}
+
+	.link-card__image,
+	.link-card__image img {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.link-card__text {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+	}
+
+	.link-card__title {
+		color: inherit;
+		font-size: var(--step-2);
+		letter-spacing: var(--tracking-compact);
+	}
+
+	.link-card__body {
+		font-size: var(--step-0);
+		text-wrap: pretty;
+	}
+
+	.link-card__arrow {
+		position: relative;
+		inline-size: var(--size-arrow-card);
+		block-size: auto;
+	}
+
+	a.link-card:hover .link-card__title,
+	a.link-card:hover .link-card__body {
+		text-decoration: underline;
+		text-decoration-thickness: var(--stroke-width);
+	}
+
+	@media (min-width: 64em) {
+		.link-card {
+			display: grid;
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			column-gap: var(--gutter);
+			align-items: start;
+			aspect-ratio: 1240 / 256;
+			padding: var(--space-2xs);
+		}
+
+		.link-card__text {
+			grid-column: 1 / span 3;
+		}
+
+		.link-card__body {
+			font-size: var(--step--1);
+		}
+
+		.link-card__arrow {
+			grid-column: 6;
+		}
+
+		.link-card[data-title-on-desktop="false"] .link-card__title {
+			display: none;
+		}
+	}
+</style>

@@ -76,6 +76,7 @@
 	/* Sizes (not spacing) */
 	--size-logo-icon: clamp(1rem, 0.5913rem + 1.7964vw, 2.5rem);
 	--size-wordmark: clamp(6.5831rem, 5.8691rem + 3.1385vw, 9.2037rem);
+	--size-arrow-card: clamp(3.75rem, 2.8986rem + 3.7425vw, 6.875rem);
 	--size-icon: 1.5rem;
 	--size-icon-s: 0.75rem;
 	--size-module: var(--space-3xl);

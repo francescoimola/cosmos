@@ -37,6 +37,7 @@ test.describe("FAQ structure", () => {
 			"In a session",
 			"Is cosmos for me?",
 			"Prices and booking",
+			"Find support beyond cosmos",
 		]);
 	});
 
