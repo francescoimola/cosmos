@@ -3,21 +3,32 @@ import { expect, test } from "@playwright/test";
 
 const pages = ["/faq/", "/", "/about/", "/access/"];
 
+const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+/**
+ * Contrast failures Francesco accepted on 29 November 2026, to be checked with dedicated tools after launch.
+ * Only these elements skip the contrast rule; any other low-contrast text fails.
+ * - Off-white on the brand colours in the header and on buttons (Lime 700 4.2:1, Apricot 500, Flamingo 600 3:1)
+ * - The Apricot 500 lead statement on About
+ * - Light text on Apricot 700 in Our roots on About
+ */
+const acceptedContrast = [".site-header", ".button", ".intro__lead", ".roots"];
+
+const summarise = (violations: { id: string; nodes: { target: unknown[] }[] }[]) =>
+	violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
+
 for (const path of pages) {
 	test(`${path} has no WCAG 2.2 AA axe violations`, async ({ page }) => {
 		await page.goto(path);
 		await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
 		await page.waitForLoadState("networkidle");
 
-		const { violations } = await new AxeBuilder({ page })
-			.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-			// Off-white on Lime 700 is 4.23:1, below AA for small text. Francesco accepted this on
-			// 29 November 2026 and will check contrast with dedicated tools after launch.
-			.disableRules(["color-contrast"])
-			.analyze();
+		const everythingElse = await new AxeBuilder({ page }).withTags(tags).disableRules(["color-contrast"]).analyze();
+		let contrast = new AxeBuilder({ page }).withRules(["color-contrast"]);
+		for (const selector of acceptedContrast) contrast = contrast.exclude(selector);
+		const contrastResult = await contrast.analyze();
 
-		const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
-		expect(summary).toEqual([]);
+		expect([...summarise(everythingElse.violations), ...summarise(contrastResult.violations)]).toEqual([]);
 	});
 }
 
