@@ -1,0 +1,65 @@
+---
+/**
+ * Stones artwork (#12): the finished (State=Expanded) arrangement from Figma's Stones component, one drawing per
+ * width. The box is the size the page draws; the stones spill past it (as in Figma) without taking space, so on
+ * mobile they run under the start of "Is this you?". Decorative: hidden from assistive technology.
+ * Each stone is a <g data-stone> for the scroll animation (#21).
+ */
+import Desktop from "../assets/stones/expanded-desktop.svg";
+import Mobile from "../assets/stones/expanded-mobile.svg";
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["stones", className]} aria-hidden="true">
+	<Mobile class="stones__art" data-only="mobile" />
+	<Desktop class="stones__art" data-only="desktop" />
+</div>
+
+<style>
+	/* Mobile: 332 × 110 at 364, the full content width. */
+	.stones {
+		position: relative;
+		aspect-ratio: 332 / 110;
+		pointer-events: none;
+	}
+
+	/* Figma's overflow of the drawing around the box, per variant (insets -6.8% top, -1.7% right, -209.67% bottom). */
+	.stones__art {
+		position: absolute;
+		inset-block-start: -6.8%;
+		inset-inline-start: 0;
+		inline-size: 101.7%;
+		block-size: 316.47%;
+		max-inline-size: none;
+	}
+
+	/* Insets -6.8% top, -13.58% right, -143.15% bottom, -14.36% left. */
+	.stones__art[data-only="desktop"] {
+		display: none;
+		inset-inline-start: -14.36%;
+		inline-size: 127.94%;
+		block-size: 249.95%;
+	}
+
+	/* Desktop: 1257 × 392 at 1700, centred in the content width. */
+	@media (min-width: 64em) {
+		.stones {
+			justify-self: center;
+			inline-size: calc(100% * 1257 / 1660);
+			aspect-ratio: 1257 / 392;
+		}
+
+		.stones__art[data-only="mobile"] {
+			display: none;
+		}
+
+		.stones__art[data-only="desktop"] {
+			display: block;
+		}
+	}
+</style>

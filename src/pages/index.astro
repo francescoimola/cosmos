@@ -14,6 +14,7 @@ import LinkCard from "../components/LinkCard.astro";
 import NewsletterBanner from "../components/NewsletterBanner.astro";
 import PricingTier from "../components/PricingTier.astro";
 import PromoCard from "../components/PromoCard.astro";
+import Stones from "../components/Stones.astro";
 import WhatsOn from "../components/WhatsOn.astro";
 import Base from "../layouts/Base.astro";
 import { activePromo } from "../lib/promo";
@@ -43,7 +44,9 @@ const promo = activePromo(copy.promo);
 			)
 		}
 
-		<div class="top__row artwork" aria-hidden="true"></div>
+		<div class="top__row artwork">
+			<Stones />
+		</div>
 
 		<section class="top__row is-this-you" aria-labelledby="is-this-you-title">
 			<div class="is-this-you__body">
@@ -161,6 +164,11 @@ const promo = activePromo(copy.promo);
 
 	.first-session {
 		gap: var(--space-l);
+	}
+
+	/* Painted over the Stones, which spill into it. */
+	.is-this-you {
+		position: relative;
 	}
 
 	.is-this-you__body {
@@ -335,6 +343,10 @@ const promo = activePromo(copy.promo);
 
 		.is-this-you__body {
 			grid-column: 4 / span 5;
+		}
+
+		.artwork > :global(.stones) {
+			grid-column: 1 / -1;
 		}
 
 		.image-row {
