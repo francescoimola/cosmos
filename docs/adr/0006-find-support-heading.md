@@ -4,9 +4,7 @@ Status: accepted, 29 November 2026
 
 ## Context
 
-On the FAQ, the Find support h2 sits beside the Link card on desktop (c1–3 and c4–12) and inside the card on mobile.
-
-Amended 29 November 2026: the homepage no longer uses this pattern. There, Find support moved inside What to expect, full width on desktop, with the card's own title as the h2 at both sizes.
+On the Homepage and FAQ, the Find support h2 sits beside the Link card on desktop (c1–3 and c4–12) and inside the card on mobile.
 
 ## Decision
 
@@ -18,6 +16,6 @@ Amended 29 November 2026: the homepage no longer uses this pattern. There, Find 
 ## Consequences
 
 - Valid HTML: duplicate heading text is allowed, as long as ids stay unique.
-- An exception to ADR 1 ("content is not duplicated"), like ADR 5. It stays limited to the FAQ's Find support section.
+- An exception to ADR 1 ("content is not duplicated"), like ADR 5. It stays limited to these two sections.
 - The Link card keeps its title at both sizes in the component; the page hides it on desktop. No "no title" variant is needed.
 - Without CSS, both headings show. That's acceptable.
