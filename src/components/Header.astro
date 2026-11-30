@@ -22,6 +22,7 @@ const { expanded = false } = Astro.props;
 
 import LogoIcon from "../assets/svg/logo-icon.svg";
 import Wordmark from "../assets/svg/wordmark.svg";
+import CloseIcon from "../assets/svg/close.svg";
 import site from "../data/site.json";
 
 const current = Astro.url.pathname;
@@ -29,32 +30,43 @@ const current = Astro.url.pathname;
 
 <header class="site-header" data-expanded={expanded ? "" : undefined}>
   <div class="site-header__bar">
-  <a class="site-header__home" href="/" aria-label="cosmos, home">
-    <LogoIcon class="site-header__icon" aria-hidden="true" />
-    <Wordmark class="site-header__wordmark" aria-hidden="true" />
-  </a>
-  <a class="site-header__menu" href="#site-nav">Menu</a>
-  <nav class="site-nav" id="site-nav" aria-label="Main">
-    <ul class="site-nav__list" role="list">
-      {
-        site.navigation.map((item) => (
+    <a class="site-header__home" href="/" aria-label="cosmos, home">
+      <LogoIcon class="site-header__icon" aria-hidden="true" />
+      <Wordmark class="site-header__wordmark" aria-hidden="true" />
+    </a>
+    <a class="site-header__menu" href="#site-nav">
+      Menu
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a class="site-nav__close" href="#" aria-label="Close menu">
+        <CloseIcon aria-hidden="true" />
+      </a>
+      <ul class="site-nav__list" role="list">
+        {site.navigation.map((item) => (
           <li>
-            <a href={item.href} aria-current={item.href === current ? "page" : undefined}>
+            <a
+              href={item.href}
+              aria-current={item.href === current ? "page" : undefined}
+            >
               {item.label}
             </a>
           </li>
-        ))
-      }
-    </ul>
-    <a class="site-nav__close" href="#">Close menu</a>
-  </nav>
+        ))}
+      </ul>
+    </nav>
   </div>
-  {expanded && <div class="site-header__tagline"><slot name="tagline" /></div>}
+  {expanded && (
+    <div class="site-header__tagline">
+      <slot name="tagline" />
+    </div>
+  )}
 </header>
 
 <script>
   // Only the homepage has an Expanded header; elsewhere this does nothing.
-  const header = document.querySelector<HTMLElement>(".site-header[data-expanded]");
+  const header = document.querySelector<HTMLElement>(
+    ".site-header[data-expanded]",
+  );
   const desktop = matchMedia("(min-width: 64em)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -73,10 +85,17 @@ const current = Astro.url.pathname;
     const ctx = document.createElement("canvas").getContext("2d");
     const style = getComputedStyle(span);
     const height = span.getBoundingClientRect().height;
-    if (!ctx) return { left: 0, top: 0, width: span.getBoundingClientRect().width, height };
+    if (!ctx)
+      return {
+        left: 0,
+        top: 0,
+        width: span.getBoundingClientRect().width,
+        height,
+      };
     ctx.font = style.font;
     const m = ctx.measureText(span.textContent ?? "");
-    const leading = (height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+    const leading =
+      (height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
     return {
       left: -m.actualBoundingBoxLeft,
       top: leading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent,
@@ -88,7 +107,8 @@ const current = Astro.url.pathname;
   const measure = () => {
     if (!header) return;
     if (!desktop.matches) {
-      for (const key of ["animated", "scrub", "compressed"]) delete header.dataset[key];
+      for (const key of ["animated", "scrub", "compressed"])
+        delete header.dataset[key];
       return;
     }
     const h1 = header.querySelector<HTMLElement>("h1");
@@ -108,7 +128,12 @@ const current = Astro.url.pathname;
     const box = header.getBoundingClientRect();
     const rel = (el: Element) => {
       const r = el.getBoundingClientRect();
-      return { x: r.left - box.left, y: r.top - box.top, width: r.width, height: r.height };
+      return {
+        x: r.left - box.left,
+        y: r.top - box.top,
+        width: r.width,
+        height: r.height,
+      };
     };
     const h1Box = rel(h1);
     const cosmosBox = rel(cosmos);
@@ -122,30 +147,41 @@ const current = Astro.url.pathname;
     const originX = cosmosBox.x - h1Box.x + g.left;
     const originY = cosmosBox.y - h1Box.y + g.top;
     // The Compressed header puts the wordmark on column 2, at the top padding.
-    const targetX = Number.parseFloat(style.paddingInlineStart) + (columns[0] ?? 0) + gap;
+    const targetX =
+      Number.parseFloat(style.paddingInlineStart) + (columns[0] ?? 0) + gap;
     const scale = wordmarkWidth / g.width;
     // The wordmark drawing is taller than the text's glyphs at the same width, so the centres line up.
-    const viewBox = header.querySelector<SVGSVGElement>(".site-header__wordmark")?.viewBox.baseVal;
-    const wordmarkHeight = viewBox?.width ? (wordmarkWidth * viewBox.height) / viewBox.width : g.height * scale;
+    const viewBox = header.querySelector<SVGSVGElement>(
+      ".site-header__wordmark",
+    )?.viewBox.baseVal;
+    const wordmarkHeight = viewBox?.width
+      ? (wordmarkWidth * viewBox.height) / viewBox.width
+      : g.height * scale;
     const targetY = padTop + (wordmarkHeight - g.height * scale) / 2;
     const compressedHeight = padTop + navBox.height + padBottom;
 
     const vars: Record<string, number> = {
       "--collapse": headerHeight - compressedHeight,
       "--wipe-right": h1Box.width - (cosmosBox.x - h1Box.x + cosmosBox.width),
-      "--wipe-bottom": h1Box.height - (cosmosBox.y - h1Box.y + cosmosBox.height),
+      "--wipe-bottom":
+        h1Box.height - (cosmosBox.y - h1Box.y + cosmosBox.height),
       "--origin-x": originX,
       "--origin-y": originY,
       "--move-x": targetX - (h1Box.x + originX),
       "--move-y": targetY - (h1Box.y + originY),
       "--nav-y": padTop - navBox.y,
     };
-    for (const [key, value] of Object.entries(vars)) header.style.setProperty(key, `${value}px`);
+    for (const [key, value] of Object.entries(vars))
+      header.style.setProperty(key, `${value}px`);
     header.style.setProperty("--wordmark-scale", String(scale));
-    header.style.setProperty("--icon-scale", String(iconTarget / iconBox.width));
+    header.style.setProperty(
+      "--icon-scale",
+      String(iconTarget / iconBox.width),
+    );
 
     header.dataset.animated = "";
-    const scrub = CSS.supports("animation-timeline: scroll()") && !reduce.matches;
+    const scrub =
+      CSS.supports("animation-timeline: scroll()") && !reduce.matches;
     if (scrub) header.dataset.scrub = "";
     else delete header.dataset.scrub;
     update();
@@ -156,11 +192,16 @@ const current = Astro.url.pathname;
 
   // The threshold switch, for browsers without scroll-driven animation and for reduced motion.
   const update = () => {
-    if (!header || !("animated" in header.dataset) || "scrub" in header.dataset) {
+    if (
+      !header ||
+      !("animated" in header.dataset) ||
+      "scrub" in header.dataset
+    ) {
       if (header) delete header.dataset.compressed;
       return;
     }
-    const half = Number.parseFloat(header.style.getPropertyValue("--collapse")) / 2;
+    const half =
+      Number.parseFloat(header.style.getPropertyValue("--collapse")) / 2;
     if (window.scrollY > half) header.dataset.compressed = "";
     else delete header.dataset.compressed;
   };
@@ -242,36 +283,92 @@ const current = Astro.url.pathname;
     justify-self: end;
   }
 
-  /* Mobile menu, no-JavaScript version: hidden until "Menu" targets it. */
+  /* Mobile menu: hidden until "Menu" targets it, so it works without JavaScript. */
   .site-nav {
     display: none;
     grid-column: 1 / -1;
-    flex-direction: column;
-    gap: var(--space-s);
-    padding-block: var(--space-l) var(--space-s);
-    font-size: var(--step-1);
-    letter-spacing: var(--tracking-compact);
+    font-size: var(--step--1);
   }
 
   .site-nav:target {
-    display: flex;
+    display: block;
   }
 
   .site-nav ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
   }
 
   .site-nav [aria-current="page"] {
     text-decoration: underline;
   }
 
-  .site-nav__close {
-    font-size: var(--step-0);
+  @media (width < 64em) {
+    /* Two columns of links, under the second and third columns of the bar. */
+    .site-nav ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-s) var(--space-2xs);
+      align-items: start;
+      padding-block-start: calc(var(--space-s) * 3);
+    }
+
+    .site-nav li {
+      grid-column: 2;
+    }
+
+    .site-nav li:nth-child(n + 4) {
+      grid-column: 3;
+    }
+
+    .site-nav li:nth-child(1),
+    .site-nav li:nth-child(4) {
+      grid-row: 1;
+    }
+
+    .site-nav li:nth-child(3),
+    .site-nav li:nth-child(5) {
+      grid-row: 2;
+    }
+
+    .site-nav li:nth-child(2),
+    .site-nav li:nth-child(6) {
+      grid-row: 3;
+    }
+
+    /* Trimmed to the letters, as in Figma. The padding and margin enlarge the hit area without moving anything. */
+    .site-nav li a {
+      display: block;
+      margin-block: calc(-1 * var(--space-2xs));
+      padding-block: var(--space-2xs);
+      text-box: trim-both cap alphabetic;
+    }
+
+    /* The close icon takes the place of "Menu". */
+    .site-header__bar:has(.site-nav:target) .site-header__menu {
+      visibility: hidden;
+    }
+
+    /* Centred on the logo (22.97 tall for 16 wide), with a larger hit area than the 12px icon. */
+    .site-nav__close {
+      position: absolute;
+      inset-block-start: calc(
+        var(--space-2xs) + var(--size-logo-icon) * 0.718 - var(--size-target) /
+          2
+      );
+      inset-inline-end: calc(var(--space-2xs) * 1.333);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      inline-size: var(--size-target);
+      block-size: var(--size-target);
+    }
+
+    .site-nav__close :global(svg) {
+      inline-size: var(--size-icon-s);
+      block-size: var(--size-icon-s);
+    }
   }
 
   @media (min-width: 64em) {
@@ -335,7 +432,6 @@ const current = Astro.url.pathname;
 
     .site-header[data-expanded] .site-nav {
       grid-row: 2;
-      font-size: var(--step-1);
     }
 
     .site-header__home {
@@ -358,6 +454,8 @@ const current = Astro.url.pathname;
       grid-column: 4 / -1;
       grid-template-columns: subgrid;
       padding: 0;
+      font-size: var(--step-1);
+      letter-spacing: var(--tracking-compact);
     }
 
     .site-nav ul {
@@ -410,10 +508,13 @@ const current = Astro.url.pathname;
 
     .site-header[data-compressed] .site-header__tagline :global(h1) {
       clip-path: inset(0 var(--wipe-right) var(--wipe-bottom) 0);
-      transform: translate(var(--move-x), var(--move-y)) scale(var(--wordmark-scale));
+      transform: translate(var(--move-x), var(--move-y))
+        scale(var(--wordmark-scale));
     }
 
-    .site-header[data-compressed] .site-header__tagline :global(.tagline__rest) {
+    .site-header[data-compressed]
+      .site-header__tagline
+      :global(.tagline__rest) {
       opacity: 0;
     }
 
@@ -428,8 +529,11 @@ const current = Astro.url.pathname;
 
     @media (prefers-reduced-motion: no-preference) {
       .site-header[data-animated]:not([data-scrub]),
-      .site-header[data-animated]:not([data-scrub]) .site-header__tagline :global(:is(h1, .tagline__rest)),
-      .site-header[data-animated]:not([data-scrub]) :is(.site-nav, .site-header__icon) {
+      .site-header[data-animated]:not([data-scrub])
+        .site-header__tagline
+        :global(:is(h1, .tagline__rest)),
+      .site-header[data-animated]:not([data-scrub])
+        :is(.site-nav, .site-header__icon) {
         transition-property: clip-path, transform, translate, scale, opacity;
         transition-duration: var(--duration-slow);
         transition-timing-function: var(--ease);
@@ -438,7 +542,9 @@ const current = Astro.url.pathname;
 
     /* Following the scroll, over the distance the header shortens by. */
     .site-header[data-scrub],
-    .site-header[data-scrub] .site-header__tagline :global(:is(h1, .tagline__rest)),
+    .site-header[data-scrub]
+      .site-header__tagline
+      :global(:is(h1, .tagline__rest)),
     .site-header[data-scrub] .site-nav,
     .site-header[data-scrub] .site-header__icon {
       animation-duration: auto;
@@ -486,7 +592,8 @@ const current = Astro.url.pathname;
       }
       100% {
         clip-path: inset(0 var(--wipe-right) var(--wipe-bottom) 0);
-        transform: translate(var(--move-x), var(--move-y)) scale(var(--wordmark-scale));
+        transform: translate(var(--move-x), var(--move-y))
+          scale(var(--wordmark-scale));
       }
     }
 

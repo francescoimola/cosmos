@@ -5,6 +5,7 @@
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import MusicPlayer from "../components/MusicPlayer.astro";
 import site from "../data/site.json";
 
 interface Props {
@@ -58,5 +59,6 @@ const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefin
       <slot />
     </main>
     <Footer />
+    <MusicPlayer />
   </body>
 </html>

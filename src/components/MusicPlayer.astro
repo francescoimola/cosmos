@@ -3,21 +3,27 @@
  * Music player: a floating bar, bottom right, that unfolds into a Bandcamp player and its playlist.
  * Behaviour is the reference prototype (docs/integrations/bandcamp-player-prototype.html): closed by
  * default, the embed loads only when a track is picked, and each visitor's open state and "learned the
- * player" hint are remembered. Not mounted yet; the tracks are the prototype's demo data until they
- * come from GitCMS.
+ * player" hint are remembered. The tracks come from the curator's Bandcamp embeds; durations are
+ * filled in when known, and the tracks move to GitCMS later.
  */
 interface Track {
 	id: string;
 	title: string;
 	artist: string;
-	time: string;
+	time?: string;
 }
 
 const tracks: Track[] = [
-	{ id: "2627376718", title: "Caparica", artist: "Populous", time: "3:37" },
-	{ id: "3943238672", title: "Ash/Black Veil", artist: "Apparat", time: "5:44" },
-	{ id: "930485037", title: "Burst", artist: "Kiasmos", time: "4:31" },
-	{ id: "129134039", title: "Looped", artist: "Kiasmos", time: "6:01" },
+	{ id: "1215687006", title: "Sen Am", artist: "Duval Timothy" },
+	{ id: "571743328", title: "Collage of Dreams", artist: "John Beltran" },
+	{ id: "3740680174", title: "Night Safari", artist: "Populous" },
+	{
+		id: "2363833907",
+		title: "Spinning Away",
+		artist: "Brian Eno & John Cale",
+	},
+	{ id: "2665562313", title: "Time Will Tell", artist: "Blood Orange" },
+	{ id: "705556062", title: "Moon Water", artist: "Bon Iver" },
 ];
 
 const panelId = `music-panel-${crypto.randomUUID()}`;
@@ -26,35 +32,59 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 <aside class="music-player" aria-label="Music player">
 	<div class="music-player__panel" id={panelId} inert>
 		<div class="music-player__inner">
-			<p class="music-player__hint" aria-live="polite" hidden>Press play in the player to start</p>
+			<p class="music-player__hint" aria-live="polite" hidden>
+				Press play in the player to start
+			</p>
 			<div class="music-player__box music-player__slot">
-				<iframe class="music-player__embed" title="Bandcamp player" seamless></iframe>
-				<div class="music-player__empty" aria-hidden="true">Nothing playing</div>
+				<iframe
+					class="music-player__embed"
+					title="Bandcamp player"
+					seamless
+				></iframe>
+				<div class="music-player__empty" aria-hidden="true">
+					Nothing playing
+				</div>
 			</div>
 			<div class="music-player__box music-player__playlist">
 				<ol class="music-player__tracks" role="list">
-					{
-						tracks.map((track) => (
-							<li>
-								<button type="button" class="music-player__pick" data-track={track.id} aria-pressed="false">
-									<span class="music-player__no" />
-									<span class="music-player__name">
-										{track.title} <span class="music-player__artist">{track.artist}</span>
+					{tracks.map((track) => (
+						<li>
+							<button
+								type="button"
+								class="music-player__pick"
+								data-track={track.id}
+								aria-pressed="false"
+							>
+								<span class="music-player__no" />
+								<span class="music-player__name">
+									{track.title}{" "}
+									<span class="music-player__artist">
+										{track.artist}
 									</span>
-									<span class="music-player__time">{track.time}</span>
-								</button>
-							</li>
-						))
-					}
+								</span>
+								{track.time && (
+									<span class="music-player__time">
+										{track.time}
+									</span>
+								)}
+							</button>
+						</li>
+					))}
 				</ol>
 				<!-- Placeholder copy and links, as in the prototype. -->
 				<footer class="music-player__note">
 					<p>
-						Website playlists rotate seasonally. Playing from
-						<a href="https://bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>, where all
-						proceeds benefit artists directly. Prefer streaming? Check out the playlists on
-						<a href="https://open.spotify.com" target="_blank" rel="noopener">our Spotify</a>
-						(track-lists may vary).
+						Website playlists rotate seasonally. Playing from{" "}
+						<a
+							href="https://bandcamp.com"
+							target="_blank"
+							rel="noopener"
+						>
+							Bandcamp
+						</a>
+						, where all proceeds benefit artists directly. The
+						cosmos: Winter '26 playlist was curated by our friend
+						and designer Francesco Imola.
 					</p>
 				</footer>
 			</div>
@@ -62,12 +92,21 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 	</div>
 
 	<div class="music-player__box music-player__bar">
-		<button type="button" class="music-player__toggle" aria-expanded="false" aria-controls={panelId}>
+		<button
+			type="button"
+			class="music-player__toggle"
+			aria-expanded="false"
+			aria-controls={panelId}
+		>
 			<span class="music-player__chev" aria-hidden="true" />
 			<span class="music-player__label">Music player</span>
 			<span class="music-player__count">{tracks.length} tracks</span>
 		</button>
-		<button type="button" class="music-player__off" aria-label="Turn player off">
+		<button
+			type="button"
+			class="music-player__off"
+			aria-label="Turn player off"
+		>
 			<svg viewBox="0 0 16 16" aria-hidden="true">
 				<path
 					d="M8 1.5v6M4.4 3.6a5.5 5.5 0 1 0 7.2 0"
@@ -83,13 +122,20 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 </aside>
 
 <script>
-	for (const root of document.querySelectorAll<HTMLElement>(".music-player")) {
+	for (const root of document.querySelectorAll<HTMLElement>(
+		".music-player",
+	)) {
 		const panel = root.querySelector<HTMLElement>(".music-player__panel");
-		const toggle = root.querySelector<HTMLButtonElement>(".music-player__toggle");
-		const iframe = root.querySelector<HTMLIFrameElement>(".music-player__embed");
+		const toggle = root.querySelector<HTMLButtonElement>(
+			".music-player__toggle",
+		);
+		const iframe = root.querySelector<HTMLIFrameElement>(
+			".music-player__embed",
+		);
 		const hint = root.querySelector<HTMLElement>(".music-player__hint");
 		if (!(panel && toggle && iframe && hint)) continue;
-		const trackButtons = () => root.querySelectorAll<HTMLButtonElement>("[data-track]");
+		const trackButtons = () =>
+			root.querySelectorAll<HTMLButtonElement>("[data-track]");
 
 		let current: string | null = null;
 		// True once the visitor has clicked into the player; remembered across visits.
@@ -117,7 +163,9 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		} catch {
 			setOpen(false);
 		}
-		toggle.addEventListener("click", () => setOpen(!root.classList.contains("music-player--open")));
+		toggle.addEventListener("click", () =>
+			setOpen(!root.classList.contains("music-player--open")),
+		);
 
 		// Pick a song: the embed loads (only now, not on page load).
 		const load = (track: string) => {
@@ -127,21 +175,32 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			hint.hidden = learned;
 			loadedAt = Date.now();
 			for (const button of trackButtons()) {
-				button.setAttribute("aria-pressed", String(button.dataset.track === track));
+				button.setAttribute(
+					"aria-pressed",
+					String(button.dataset.track === track),
+				);
 			}
 		};
 		panel.addEventListener("click", (event) => {
-			const button = event.target instanceof Element ? event.target.closest("[data-track]") : null;
-			if (button instanceof HTMLButtonElement && button.dataset.track) load(button.dataset.track);
+			const button =
+				event.target instanceof Element
+					? event.target.closest("[data-track]")
+					: null;
+			if (button instanceof HTMLButtonElement && button.dataset.track)
+				load(button.dataset.track);
 		});
 
-		root.querySelector(".music-player__off")?.addEventListener("click", () => {
-			iframe.removeAttribute("src"); // Stops audio.
-			root.classList.remove("music-player--on");
-			hint.hidden = true;
-			current = null;
-			for (const button of trackButtons()) button.setAttribute("aria-pressed", "false");
-		});
+		root.querySelector(".music-player__off")?.addEventListener(
+			"click",
+			() => {
+				iframe.removeAttribute("src"); // Stops audio.
+				root.classList.remove("music-player--on");
+				hint.hidden = true;
+				current = null;
+				for (const button of trackButtons())
+					button.setAttribute("aria-pressed", "false");
+			},
+		);
 
 		// We can't see clicks inside the Bandcamp iframe, so we infer them.
 		// Browsers differ here, so three signals are combined; any one is enough.
@@ -168,12 +227,14 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		window.addEventListener("blur", () => {
 			const wasOver = overPlayer;
 			setTimeout(() => {
-				if (wasOver || document.activeElement === iframe) playerClicked();
+				if (wasOver || document.activeElement === iframe)
+					playerClicked();
 			});
 		});
 		// Some browsers move focus without firing blur, so also check now and then.
 		setInterval(() => {
-			if (!hint.hidden && document.activeElement === iframe) playerClicked();
+			if (!hint.hidden && document.activeElement === iframe)
+				playerClicked();
 		}, 500);
 	}
 </script>
@@ -195,7 +256,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		position: fixed;
 		inset-inline-end: var(--space-s);
 		inset-block-end: var(--space-s);
-		/* Above the floating header (z-index 10). */
+		/* Top of the page except the session type panel (when What's on is built,
+		   that panel must sit above this, e.g. 30). Header is 10. */
 		z-index: 20;
 		inline-size: min(23.5rem, calc(100vw - 2 * var(--space-s)));
 		font-family: var(--font-display);
@@ -299,7 +361,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 	.music-player__off {
 		display: none;
 		flex: none;
-		border-inline-start: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+		border-inline-start: var(--stroke-width) var(--stroke-style)
+			var(--stroke-color);
 	}
 
 	.music-player--on .music-player__off {
@@ -377,7 +440,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		--tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
 		background: var(--tint);
 		padding: var(--space-3xs) var(--space-2xs);
-		border-block-start: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+		border-block-start: var(--stroke-width) var(--stroke-style)
+			var(--stroke-color);
 		color: color-mix(in srgb, var(--ink) 65%, var(--tint));
 	}
 
@@ -407,7 +471,9 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			transition: opacity var(--duration-slow) var(--ease);
 		}
 
-		.music-player--on:not(:hover):not(:focus-within) .music-player__tracks > li {
+		.music-player--on:not(:hover):not(:focus-within)
+			.music-player__tracks
+			> li {
 			opacity: 0.72;
 			transition-delay: 800ms;
 		}
@@ -421,10 +487,18 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		margin: 0;
 		padding: 0;
 		counter-reset: track;
-		max-block-size: clamp(calc(3.5 * var(--row)), calc(100vh - 20rem), calc(8.5 * var(--row)));
+		max-block-size: clamp(
+			calc(3.5 * var(--row)),
+			calc(100vh - 20rem),
+			calc(8.5 * var(--row))
+		);
 		/* Small viewport units, where they exist (ADR 9). */
 		@supports (inline-size: 100dvw) {
-			max-block-size: clamp(calc(3.5 * var(--row)), calc(100dvh - 20rem), calc(8.5 * var(--row)));
+			max-block-size: clamp(
+				calc(3.5 * var(--row)),
+				calc(100dvh - 20rem),
+				calc(8.5 * var(--row))
+			);
 		}
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -461,7 +535,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		inline-size: 100%;
 		min-block-size: var(--row);
 		padding: var(--space-2xs);
-		border-block-end: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+		border-block-end: var(--stroke-width) var(--stroke-style)
+			var(--stroke-color);
 	}
 
 	.music-player__pick:hover,
