@@ -106,6 +106,22 @@ test.describe("Header animation", () => {
 		expect(await visibleHeight(page)).toBeLessThan(170);
 	});
 
+	for (const width of [1069, 1700]) {
+		test(`at ${width}px, "What's on" is clear of the Expanded header, on load and from its link`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 700 });
+			await page.goto("/");
+			await page.evaluate(() => document.fonts.ready);
+			const title = page.locator("#whats-on-title");
+			// From the bottom of the header's visible fill to the top of the title.
+			const gap = async () => ((await title.boundingBox())?.y ?? 0) - (await visibleHeight(page));
+			await expect.poll(gap).toBeGreaterThanOrEqual(39.5);
+			await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^What.s on$/ }).click();
+			await expect(page).toHaveURL(/#whats-on$/);
+			await expect.poll(gap).toBeGreaterThanOrEqual(0);
+			await expect(page.locator("#whats-on .whats-on__body")).toBeInViewport();
+		});
+	}
+
 	test("without scroll-driven animation, the script switches at a threshold", async ({ page }) => {
 		await page.addInitScript(() => {
 			const supports = CSS.supports.bind(CSS);
@@ -126,5 +142,17 @@ test.describe("Header animation", () => {
 	test("inner pages keep the Compressed header, with no animation", async ({ page }) => {
 		await page.goto("/about/");
 		await expect(header(page)).not.toHaveAttribute("data-animated", "");
+	});
+});
+
+test.describe("Without JavaScript", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("\"What's on\" is clear of the Expanded header", async ({ page }) => {
+		await page.setViewportSize({ width: 1024, height: 700 });
+		await page.goto("/");
+		const header = await page.locator(".site-header").boundingBox();
+		const title = await page.locator("#whats-on-title").boundingBox();
+		expect((title?.y ?? 0) - ((header?.y ?? 0) + (header?.height ?? 0))).toBeGreaterThanOrEqual(39.5);
 	});
 });

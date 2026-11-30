@@ -104,6 +104,9 @@
 	/* The large logo symbol in the Expanded header (desktop only). */
 	--size-logo-expanded: 5rem;
 
+	/* Between the Expanded header and "What's on": the same 40px at every desktop width (ADR 3). */
+	--space-below-expanded: 2.5rem;
+
 	/* Page grid (ADR 4) */
 	--grid-columns: 12;
 }

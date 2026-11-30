@@ -36,3 +36,7 @@ Every spacing value in CSS is a token. No raw numbers.
 ## Amendment, 29 November 2026
 
 The token set went from eight to six (3XS, 2XS, S, L, 3XL, Para) to keep the vocabulary small. XL and 2XL were removed as tokens and are now formulas of L and S. Values on the page are unchanged.
+
+## Amendment, 30 November 2026 (#26)
+
+On desktop, the Expanded header now reserves its own room (ADR 7), so Hero clearance applies to the homepage on phones only. Below the Expanded header, one new token, `--space-below-expanded`, is a fixed 40px. It does not scale, because the gap must never be less than 40px and L is smaller than that below 1700px.

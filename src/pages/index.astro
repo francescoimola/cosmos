@@ -319,7 +319,8 @@ const taglineRest = taglineWords.join(" ");
 		}
 
 		.top {
-			padding: var(--clearance-hero) var(--space-s) var(--space-3xl);
+			/* The Expanded header is in flow above (ADR 7), so only the gap below it is needed here. */
+			padding: var(--space-below-expanded) var(--space-s) var(--space-3xl);
 		}
 
 		.top__row {

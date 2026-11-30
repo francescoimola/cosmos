@@ -11,7 +11,7 @@
  * Where scroll-driven animation is supported (and motion isn't reduced) the change follows the scroll
  * (data-scrub); elsewhere the script switches to the Compressed state at a threshold (data-compressed), instantly
  * with reduced motion. The tagline is only ever clipped, so the h1 stays in the accessibility tree. The header is
- * fixed and the page keeps its hero clearance, so nothing reflows. Without JavaScript it scrolls away as before.
+ * sticky and keeps its full height in the page, so nothing reflows. Without JavaScript it scrolls away.
  */
 
 interface Props {
@@ -280,11 +280,9 @@ const current = Astro.url.pathname;
     }
 
     /* Expanded header: logo symbol on c1, tagline on c2–12, nav below on c4–12, in the brand colour.
-       Until the scroll animation (#17) it sits at the top of the page and scrolls away. */
+       It is in flow, so it reserves its own room at any height. Without the animation (#17) it scrolls away. */
     .site-header[data-expanded] {
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline: 0;
+      position: relative;
       z-index: 10;
       display: grid;
       grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
@@ -369,8 +367,10 @@ const current = Astro.url.pathname;
     }
 
     /* Header animation (#17). Measured in the script; see the note at the top. */
+    /* Sticky, not fixed: it keeps its room in the page, so nothing reflows as it compresses. */
     .site-header[data-animated] {
-      position: fixed;
+      position: sticky;
+      inset-block-start: 0;
     }
 
     .site-header[data-animated] .site-header__tagline :global(h1) {

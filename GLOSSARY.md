@@ -70,7 +70,7 @@ A section with a background colour running the full width of the page.
 One unit of the largest spacing step (3XL). Large gaps and card heights are counted in modules.
 
 **Clearance**:
-The space above a page's first content that keeps it clear of the floating header. Hero clearance applies to the homepage, header clearance to the inner pages.
+The space above a page's first content that keeps it clear of the floating header. Hero clearance applies to the homepage on phones, header clearance to the inner pages. The desktop homepage needs neither: the Expanded header reserves its own room.
 
 **Mobile reading order**:
 The order content appears in on a phone. The source order of every page.
