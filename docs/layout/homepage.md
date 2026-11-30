@@ -95,7 +95,7 @@ Components: Newsletter CTA Banner (#02386e), Footer, Post-footer credits (#001c3
 
 Pricing and Membership were merged into one Pricing section in Figma on 30 November 2026: Pricing title, then Drop-in, then Membership, then the notes, rows 3XL apart on desktop.
 
-Until the header animation (#17), the Expanded header sits at the top of the desktop page and scrolls away.
+Header animation (#17): on desktop the Expanded header is fixed and compresses as the page scrolls; the tagline wipes back to "cosmos", which moves into the wordmark's place. Without JavaScript it sits at the top of the page and scrolls away.
 
 ## Resolved earlier
 

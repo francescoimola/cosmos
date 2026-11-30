@@ -2,8 +2,16 @@
 /**
  * Site header (ADR 7). Inner pages: the Compressed header on desktop and the Mobile bar on phones.
  * Homepage (`expanded`): the Expanded header on desktop, with the tagline h1 passed in the "tagline" slot;
- * on phones the tagline sits in normal flow below the Mobile bar. The scroll animation is ticket #17.
- * Without JavaScript, "Menu" opens the navigation with :target.
+ * on phones the tagline sits in normal flow below the Mobile bar. Without JavaScript, "Menu" opens the
+ * navigation with :target.
+ *
+ * Header animation (#17, ADR 7), desktop homepage only. A script measures both states and sets CSS variables:
+ * the tagline wipes back to "cosmos" (.tagline__cosmos), which then moves and scales into the wordmark's place;
+ * the nav rises to the first row, the logo shrinks and the header's fill shortens to the Compressed height.
+ * Where scroll-driven animation is supported (and motion isn't reduced) the change follows the scroll
+ * (data-scrub); elsewhere the script switches to the Compressed state at a threshold (data-compressed), instantly
+ * with reduced motion. The tagline is only ever clipped, so the h1 stays in the accessibility tree. The header is
+ * fixed and the page keeps its hero clearance, so nothing reflows. Without JavaScript it scrolls away as before.
  */
 
 interface Props {
@@ -42,6 +50,127 @@ const current = Astro.url.pathname;
   </div>
   {expanded && <div class="site-header__tagline"><slot name="tagline" /></div>}
 </header>
+
+<script>
+  // Only the homepage has an Expanded header; elsewhere this does nothing.
+  const header = document.querySelector<HTMLElement>(".site-header[data-expanded]");
+  const desktop = matchMedia("(min-width: 64em)");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /** A length token in px, resolved by the browser. */
+  const px = (value: string) => {
+    const probe = document.createElement("div");
+    probe.style.cssText = `position:absolute;visibility:hidden;inline-size:${value}`;
+    document.body.append(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  };
+
+  /** Where the glyphs of "cosmos" sit inside its box (its box includes the line's leading and side bearings). */
+  const glyphs = (span: HTMLElement) => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    const style = getComputedStyle(span);
+    const height = span.getBoundingClientRect().height;
+    if (!ctx) return { left: 0, top: 0, width: span.getBoundingClientRect().width, height };
+    ctx.font = style.font;
+    const m = ctx.measureText(span.textContent ?? "");
+    const leading = (height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+    return {
+      left: -m.actualBoundingBoxLeft,
+      top: leading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent,
+      width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
+      height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
+    };
+  };
+
+  const measure = () => {
+    if (!header) return;
+    if (!desktop.matches) {
+      for (const key of ["animated", "scrub", "compressed"]) delete header.dataset[key];
+      return;
+    }
+    const h1 = header.querySelector<HTMLElement>("h1");
+    const cosmos = header.querySelector<HTMLElement>(".tagline__cosmos");
+    const nav = header.querySelector<HTMLElement>(".site-nav");
+    const icon = header.querySelector<SVGElement>(".site-header__icon");
+    if (!h1 || !cosmos || !nav || !icon) return;
+
+    // Measure the Expanded layout: no animation, transition or Compressed state while reading the boxes.
+    header.dataset.measuring = "";
+    delete header.dataset.compressed;
+    const style = getComputedStyle(header);
+    const padTop = Number.parseFloat(style.paddingBlockStart);
+    const padBottom = Number.parseFloat(style.paddingBlockEnd);
+    const columns = style.gridTemplateColumns.split(" ").map(Number.parseFloat);
+    const gap = Number.parseFloat(style.columnGap);
+    const box = header.getBoundingClientRect();
+    const rel = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - box.left, y: r.top - box.top, width: r.width, height: r.height };
+    };
+    const h1Box = rel(h1);
+    const cosmosBox = rel(cosmos);
+    const navBox = rel(nav);
+    const iconBox = rel(icon);
+    const headerHeight = box.height;
+    const wordmarkWidth = px("var(--size-wordmark)");
+    const iconTarget = px("var(--size-logo-icon)");
+    delete header.dataset.measuring;
+
+    const g = glyphs(cosmos);
+    const originX = cosmosBox.x - h1Box.x + g.left;
+    const originY = cosmosBox.y - h1Box.y + g.top;
+    // The Compressed header puts the wordmark on column 2, at the top padding.
+    const targetX = Number.parseFloat(style.paddingInlineStart) + (columns[0] ?? 0) + gap;
+    const scale = wordmarkWidth / g.width;
+    // The wordmark drawing is taller than the text's glyphs at the same width, so the centres line up.
+    const viewBox = header.querySelector<SVGSVGElement>(".site-header__wordmark")?.viewBox.baseVal;
+    const wordmarkHeight = viewBox?.width ? (wordmarkWidth * viewBox.height) / viewBox.width : g.height * scale;
+    const targetY = padTop + (wordmarkHeight - g.height * scale) / 2;
+    const compressedHeight = padTop + navBox.height + padBottom;
+
+    const vars: Record<string, number> = {
+      "--collapse": headerHeight - compressedHeight,
+      "--wipe-right": h1Box.width - (cosmosBox.x - h1Box.x + cosmosBox.width),
+      "--wipe-bottom": h1Box.height - (cosmosBox.y - h1Box.y + cosmosBox.height),
+      "--origin-x": originX,
+      "--origin-y": originY,
+      "--move-x": targetX - (h1Box.x + originX),
+      "--move-y": targetY - (h1Box.y + originY),
+      "--nav-y": padTop - navBox.y,
+    };
+    for (const [key, value] of Object.entries(vars)) header.style.setProperty(key, `${value}px`);
+    header.style.setProperty("--wordmark-scale", String(scale));
+    header.style.setProperty("--icon-scale", String(iconTarget / iconBox.width));
+
+    header.dataset.animated = "";
+    const scrub = CSS.supports("animation-timeline: scroll()") && !reduce.matches;
+    if (scrub) header.dataset.scrub = "";
+    else delete header.dataset.scrub;
+    update();
+  };
+
+  // The threshold switch, for browsers without scroll-driven animation and for reduced motion.
+  const update = () => {
+    if (!header || !("animated" in header.dataset) || "scrub" in header.dataset) {
+      if (header) delete header.dataset.compressed;
+      return;
+    }
+    const half = Number.parseFloat(header.style.getPropertyValue("--collapse")) / 2;
+    if (window.scrollY > half) header.dataset.compressed = "";
+    else delete header.dataset.compressed;
+  };
+
+  if (header) {
+    measure();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", measure);
+    desktop.addEventListener("change", measure);
+    reduce.addEventListener("change", measure);
+    document.fonts?.ready.then(measure);
+  }
+</script>
 
 <style>
   .site-header {
@@ -237,6 +366,118 @@ const current = Astro.url.pathname;
     .site-nav li {
       grid-column: span 3;
       white-space: nowrap;
+    }
+
+    /* Header animation (#17). Measured in the script; see the note at the top. */
+    .site-header[data-animated] {
+      position: fixed;
+    }
+
+    .site-header[data-animated] .site-header__tagline :global(h1) {
+      transform-origin: var(--origin-x) var(--origin-y);
+    }
+
+    .site-header[data-animated] .site-header__icon {
+      transform-origin: 0 0;
+    }
+
+    /* While the script measures the Expanded layout. */
+    /* !important: the measuring state must beat every animation and transition rule below, whatever their specificity. */
+    .site-header[data-measuring],
+    .site-header[data-measuring] * {
+      /* biome-ignore lint/complexity/noImportantStyles: see above */
+      transition: none !important;
+      /* biome-ignore lint/complexity/noImportantStyles: see above */
+      animation: none !important;
+    }
+
+    /* The Compressed state, switched at a threshold. */
+    .site-header[data-compressed] {
+      clip-path: inset(0 0 var(--collapse) 0);
+    }
+
+    .site-header[data-compressed] .site-header__tagline :global(h1) {
+      clip-path: inset(0 var(--wipe-right) var(--wipe-bottom) 0);
+      transform: translate(var(--move-x), var(--move-y)) scale(var(--wordmark-scale));
+    }
+
+    .site-header[data-compressed] .site-nav {
+      translate: 0 var(--nav-y);
+    }
+
+    .site-header[data-compressed] .site-header__icon {
+      scale: var(--icon-scale);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header[data-animated]:not([data-scrub]),
+      .site-header[data-animated]:not([data-scrub]) :is(h1, .site-nav, .site-header__icon) {
+        transition-property: clip-path, transform, translate, scale;
+        transition-duration: var(--duration-slow);
+        transition-timing-function: var(--ease);
+      }
+    }
+
+    /* Following the scroll, over the distance the header shortens by. */
+    .site-header[data-scrub],
+    .site-header[data-scrub] .site-header__tagline :global(h1),
+    .site-header[data-scrub] .site-nav,
+    .site-header[data-scrub] .site-header__icon {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--collapse);
+    }
+
+    .site-header[data-scrub] {
+      animation-name: header-collapse;
+    }
+
+    .site-header[data-scrub] .site-header__tagline :global(h1) {
+      animation-name: tagline-to-wordmark;
+    }
+
+    .site-header[data-scrub] .site-nav {
+      animation-name: nav-rise;
+    }
+
+    .site-header[data-scrub] .site-header__icon {
+      animation-name: icon-shrink;
+    }
+
+    @keyframes header-collapse {
+      to {
+        clip-path: inset(0 0 var(--collapse) 0);
+      }
+    }
+
+    /* The wipe first, back to "cosmos"; then "cosmos" moves into place. */
+    @keyframes tagline-to-wordmark {
+      0% {
+        clip-path: inset(0 0 0 0);
+        transform: none;
+      }
+      50% {
+        clip-path: inset(0 var(--wipe-right) var(--wipe-bottom) 0);
+        transform: none;
+      }
+      100% {
+        clip-path: inset(0 var(--wipe-right) var(--wipe-bottom) 0);
+        transform: translate(var(--move-x), var(--move-y)) scale(var(--wordmark-scale));
+      }
+    }
+
+    @keyframes nav-rise {
+      to {
+        translate: 0 var(--nav-y);
+      }
+    }
+
+    @keyframes icon-shrink {
+      to {
+        scale: var(--icon-scale);
+      }
     }
   }
 </style>

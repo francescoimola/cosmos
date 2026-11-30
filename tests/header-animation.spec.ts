@@ -1,0 +1,105 @@
+import { expect, type Page, test } from "@playwright/test";
+
+/** Header animation (#17, ADR 7): on the desktop homepage the Expanded header becomes the Compressed header. */
+test.skip(({ viewport }) => (viewport?.width ?? 0) < 1024, "desktop homepage only");
+
+const header = (page: Page) => page.locator(".site-header");
+const scrollTo = async (page: Page, y: number) => {
+	await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+	// Two frames: the scroll timeline (or the fallback script) catches up.
+	await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+};
+
+/** Where the visible "cosmos" ends up, compared with the wordmark of an inner page's Compressed header. */
+const cosmosBox = (page: Page) => page.locator(".tagline__cosmos").boundingBox();
+const wordmarkBox = async (page: Page) => {
+	await page.goto("/about/");
+	const box = await page.locator(".site-header__wordmark").boundingBox();
+	await page.goto("/");
+	return box;
+};
+const visibleHeight = (page: Page) =>
+	header(page).evaluate((el) => {
+		const r = el.getBoundingClientRect();
+		const inset = getComputedStyle(el).clipPath.match(/inset\(([^)]*)\)/)?.[1].split(/\s+/).map(Number.parseFloat) ?? [0, 0, 0, 0];
+		return r.height - (inset[2] ?? 0);
+	});
+
+test.describe("Header animation", () => {
+	test("starts Expanded, with the whole tagline showing", async ({ page }) => {
+		await page.goto("/");
+		await expect(header(page)).toHaveAttribute("data-animated", "");
+		await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("clip-path", /none|inset\(0px( 0px)*\)/);
+		expect(await visibleHeight(page)).toBeGreaterThan(250);
+	});
+
+	test("scrolled, it is the Compressed header: cosmos in the wordmark's place, the nav on the first row", async ({ page }) => {
+		const target = await wordmarkBox(page);
+		await scrollTo(page, 1500);
+		await expect.poll(() => visibleHeight(page)).toBeLessThan(170);
+		const cosmos = await cosmosBox(page);
+		expect(Math.abs((cosmos?.x ?? 0) - (target?.x ?? 0))).toBeLessThan(3);
+		expect(Math.abs((cosmos?.width ?? 0) - (target?.width ?? 0))).toBeLessThan(3);
+		const nav = await page.locator(".site-nav").boundingBox();
+		expect(nav?.y).toBeCloseTo(20, 0);
+	});
+
+	test("the tagline h1 stays in the accessibility tree after scrolling", async ({ page }) => {
+		await page.goto("/");
+		await scrollTo(page, 2000);
+		const h1 = page.getByRole("heading", { level: 1 });
+		await expect(h1).toHaveCount(1);
+		await expect(h1).toHaveAccessibleName(/^cosmos hosts movement and rest sessions/);
+		await expect(h1).toHaveCSS("display", "block");
+		await expect(h1).toHaveCSS("visibility", "visible");
+	});
+
+	test("no layout shift as the header changes", async ({ page }) => {
+		await page.goto("/");
+		await page.evaluate(() => {
+			(window as unknown as { shifts: number }).shifts = 0;
+			new PerformanceObserver((list) => {
+				for (const entry of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[])
+					if (!entry.hadRecentInput) (window as unknown as { shifts: number }).shifts += entry.value;
+			}).observe({ type: "layout-shift", buffered: false });
+		});
+		const before = await page.locator("main").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+		for (const y of [50, 120, 200, 400, 0]) await scrollTo(page, y);
+		const after = await page.locator("main").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+		expect(after).toBe(before);
+		expect(await page.evaluate(() => (window as unknown as { shifts: number }).shifts)).toBe(0);
+	});
+
+	test("reduced motion: the Compressed header with no animation", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto("/");
+		await expect(header(page)).not.toHaveAttribute("data-scrub", "");
+		await scrollTo(page, 1500);
+		await expect(header(page)).toHaveAttribute("data-compressed", "");
+		const running = await header(page).evaluate((el) => el.getAnimations({ subtree: true }).length);
+		expect(running).toBe(0);
+		expect(await visibleHeight(page)).toBeLessThan(170);
+	});
+
+	test("without scroll-driven animation, the script switches at a threshold", async ({ page }) => {
+		await page.addInitScript(() => {
+			const supports = CSS.supports.bind(CSS);
+			CSS.supports = ((...args: [string, string?]) =>
+				String(args.join(":")).includes("animation-timeline") ? false : supports(...(args as [string]))) as typeof CSS.supports;
+		});
+		await page.goto("/");
+		await expect(header(page)).toHaveAttribute("data-animated", "");
+		await expect(header(page)).not.toHaveAttribute("data-scrub", "");
+		await expect(header(page)).not.toHaveAttribute("data-compressed", "");
+		await scrollTo(page, 1500);
+		await expect(header(page)).toHaveAttribute("data-compressed", "");
+		await expect.poll(() => visibleHeight(page)).toBeLessThan(170);
+		await scrollTo(page, 0);
+		await expect(header(page)).not.toHaveAttribute("data-compressed", "");
+	});
+
+	test("inner pages keep the Compressed header, with no animation", async ({ page }) => {
+		await page.goto("/about/");
+		await expect(header(page)).not.toHaveAttribute("data-animated", "");
+	});
+});
