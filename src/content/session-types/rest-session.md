@@ -6,6 +6,7 @@ type: "Rest"
 order: 3
 frequency: "Once a month"
 time: "Tuesday, 7 to 8.15pm"
+image: "../../assets/images/rest.png"
 ---
 
 A space to stop doing and let yourself be held.

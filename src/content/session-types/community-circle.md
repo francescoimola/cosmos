@@ -6,6 +6,7 @@ type: "Conversation"
 order: 2
 frequency: "Once a month"
 time: "Tuesday, 7 to 8.30pm"
+image: "../../assets/images/circle.png"
 ---
 
 Once a month we gather around a shared creative practice, guided by the season we're in.

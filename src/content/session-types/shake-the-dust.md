@@ -6,6 +6,7 @@ type: "Movement"
 order: 1
 frequency: "Twice a month"
 time: "Tuesday, 7 to 8.15pm"
+image: "../../assets/images/shake-the-dust.png"
 ---
 
 A journey of continuous movement, set to a new soundscape every class. We shake, dance, build heat and meet intensity, then we soften all the way down into rest.

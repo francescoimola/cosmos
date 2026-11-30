@@ -53,13 +53,14 @@ const accessPage = defineCollection({
 
 const aboutPage = defineCollection({
 	loader: file("./src/content/pages/about.yaml"),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		title: z.string(),
 		description: z.string(),
 		lead: z.string(),
 		peopleTitle: z.string(),
 		peopleIntro: z.string(),
-		people: z.array(z.object({ name: z.string(), bio: z.string() })),
+		/** `portrait` is optional: until one is set, a placeholder box shows. */
+		people: z.array(z.object({ name: z.string(), bio: z.string(), portrait: image().optional() })),
 		workTitle: z.string(),
 		work: z.string(),
 		workUpdated: z.string(),
