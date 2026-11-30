@@ -99,6 +99,8 @@
 	/* Text field height (7 baselines) and the smallest hit area for small controls (WCAG 2.5.8 asks 24; we use 44). */
 	--size-field: 3.5rem;
 	--size-target: 2.75rem;
+	/* The WCAG 2.5.8 minimum itself, only where 44 would break a tight text list (post-footer links, desktop). */
+	--size-target-min: 1.5rem;
 	/* The large logo symbol in the Expanded header (desktop only). */
 	--size-logo-expanded: 5rem;
 

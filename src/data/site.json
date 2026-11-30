@@ -7,6 +7,24 @@
   "termsUrl": "",
   "designerUrl": "",
   "supportResourcesUrl": "",
+  "footerNavigation": [
+    {
+      "label": "Homepage",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "FAQs",
+      "href": "/faq/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    }
+  ],
   "navigation": [
     {
       "label": "What’s on",
