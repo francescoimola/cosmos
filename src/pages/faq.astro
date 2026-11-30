@@ -7,57 +7,66 @@ import FindSupport from "../components/FindSupport.astro";
 import Base from "../layouts/Base.astro";
 import { slugify } from "../lib/slugify";
 
-const groups = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.order);
-
-
+const groups = (await getCollection("faq")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 
 const sections = await Promise.all(
   groups.map(async (group) => ({
     id: group.id,
     title: group.data.title,
-    questions: group.data.questions.map((q) => ({ ...q, id: q.linkName || slugify(q.question) })),
+    questions: group.data.questions.map((q) => ({
+      ...q,
+      id: q.linkName || slugify(q.question),
+    })),
     Lead: group.body?.trim() ? (await render(group)).Content : undefined,
   })),
 );
 const last = sections.length - 1;
 ---
 
-<Base title="Frequently asked questions" description="Answers to common questions about cosmos sessions: what happens in a session, who it's for, prices and booking.">
+<Base
+  title="Frequently asked questions"
+  description="Answers to common questions about cosmos sessions: what happens in a session, who it's for, prices and booking."
+>
   <div class="page-title page-grid">
     <h1>Frequently asked questions</h1>
   </div>
 
-  {
-    sections.map((section, index) => (
-      <section class="section faq-group" aria-labelledby={`${section.id}-title`}>
-        <h2 id={`${section.id}-title`}>{section.title}</h2>
-        <div class="section__body faq-group__questions">
-          {section.Lead && (
-            <div class="faq-group__lead">
-              <section.Lead />
-            </div>
-          )}
-          {section.questions.map((q) => (
-            <Accordion id={q.id} label={q.question}>
-              <AnswerText text={q.answer} />
-            </Accordion>
-          ))}
-        </div>
-        {index === last && (
-          <>
-            <p class="faq-more">
-              Do you have a question we haven’t answered yet? Email us at{" "}
-              <a href="mailto:hello@wearecosmos.co.uk">hello@wearecosmos.co.uk</a>.
-            </p>
-            <div class="faq-links">
-              <Button href="/about/" class="faq-links__about">More about cosmos’ principles</Button>
-              <Button href="/access/" variant="primary" class="faq-links__access">Access information</Button>
-            </div>
-          </>
+  {sections.map((section, index) => (
+    <section class="section faq-group" aria-labelledby={`${section.id}-title`}>
+      <h2 id={`${section.id}-title`}>{section.title}</h2>
+      <div class="section__body faq-group__questions">
+        {section.Lead && (
+          <div class="faq-group__lead">
+            <section.Lead />
+          </div>
         )}
-      </section>
-    ))
-  }
+        {section.questions.map((q) => (
+          <Accordion id={q.id} label={q.question}>
+            <AnswerText text={q.answer} />
+          </Accordion>
+        ))}
+      </div>
+      {index === last && (
+        <>
+          <p class="faq-more">
+            Do you have a question we haven’t answered yet? Email us at{" "}
+            <a href="mailto:hello@wearecosmos.co.uk">hello@wearecosmos.co.uk</a>
+            .
+          </p>
+          <div class="faq-links">
+            <Button href="/about/" class="faq-links__about">
+              More on cosmos’ principles
+            </Button>
+            <Button href="/access/" variant="primary" class="faq-links__access">
+              Access information
+            </Button>
+          </div>
+        </>
+      )}
+    </section>
+  ))}
 
   <FindSupport />
 </Base>

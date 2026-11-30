@@ -65,7 +65,7 @@ test("the schedule link points to what's on", async ({ page }) => {
 
 test("the buttons link to Access and About", async ({ page }) => {
 	await expect(page.getByRole("link", { name: "Access information" }).last()).toHaveAttribute("href", "/access/");
-	await expect(page.getByRole("link", { name: "More about cosmos’ principles" })).toHaveAttribute("href", "/about/");
+	await expect(page.getByRole("link", { name: "More on cosmos’ principles" })).toHaveAttribute("href", "/about/");
 });
 
 test("answer paragraphs are S apart, not Para", async ({ page, viewport }) => {
