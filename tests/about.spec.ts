@@ -4,7 +4,7 @@ test.describe("About page", () => {
 	test("has the lead statement as the only h1 and the sections in order", async ({ page }) => {
 		await page.goto("/about/");
 		await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-		await expect(page.getByRole("heading", { level: 1 })).toContainText("live online practice space");
+		await expect(page.getByRole("heading", { level: 1 })).toContainText("live practice space for moving, resting and gathering, held online");
 		await expect(page.getByRole("heading", { level: 2 })).toHaveText([
 			"Who’s behind cosmos",
 			"Our work isn’t perfect",
