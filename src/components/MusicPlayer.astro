@@ -1,0 +1,492 @@
+---
+/**
+ * Music player: a floating bar, bottom right, that unfolds into a Bandcamp player and its playlist.
+ * Behaviour is the reference prototype (docs/integrations/bandcamp-player-prototype.html): closed by
+ * default, the embed loads only when a track is picked, and each visitor's open state and "learned the
+ * player" hint are remembered. Not mounted yet; the tracks are the prototype's demo data until they
+ * come from GitCMS.
+ */
+interface Track {
+	id: string;
+	title: string;
+	artist: string;
+	time: string;
+}
+
+const tracks: Track[] = [
+	{ id: "2627376718", title: "Caparica", artist: "Populous", time: "3:37" },
+	{ id: "3943238672", title: "Ash/Black Veil", artist: "Apparat", time: "5:44" },
+	{ id: "930485037", title: "Burst", artist: "Kiasmos", time: "4:31" },
+	{ id: "129134039", title: "Looped", artist: "Kiasmos", time: "6:01" },
+];
+
+const panelId = `music-panel-${crypto.randomUUID()}`;
+---
+
+<aside class="music-player" aria-label="Music player">
+	<div class="music-player__panel" id={panelId} inert>
+		<div class="music-player__inner">
+			<p class="music-player__hint" aria-live="polite" hidden>Press play in the player to start</p>
+			<div class="music-player__box music-player__slot">
+				<iframe class="music-player__embed" title="Bandcamp player" seamless></iframe>
+				<div class="music-player__empty" aria-hidden="true">Nothing playing</div>
+			</div>
+			<div class="music-player__box music-player__playlist">
+				<ol class="music-player__tracks" role="list">
+					{
+						tracks.map((track) => (
+							<li>
+								<button type="button" class="music-player__pick" data-track={track.id} aria-pressed="false">
+									<span class="music-player__no" />
+									<span class="music-player__name">
+										{track.title} <span class="music-player__artist">{track.artist}</span>
+									</span>
+									<span class="music-player__time">{track.time}</span>
+								</button>
+							</li>
+						))
+					}
+				</ol>
+				<!-- Placeholder copy and links, as in the prototype. -->
+				<footer class="music-player__note">
+					<p>
+						Website playlists rotate seasonally. Playing from
+						<a href="https://bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>, where all
+						proceeds benefit artists directly. Prefer streaming? Check out the playlists on
+						<a href="https://open.spotify.com" target="_blank" rel="noopener">our Spotify</a>
+						(track-lists may vary).
+					</p>
+				</footer>
+			</div>
+		</div>
+	</div>
+
+	<div class="music-player__box music-player__bar">
+		<button type="button" class="music-player__toggle" aria-expanded="false" aria-controls={panelId}>
+			<span class="music-player__chev" aria-hidden="true" />
+			<span class="music-player__label">Music player</span>
+			<span class="music-player__count">{tracks.length} tracks</span>
+		</button>
+		<button type="button" class="music-player__off" aria-label="Turn player off">
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path
+					d="M8 1.5v6M4.4 3.6a5.5 5.5 0 1 0 7.2 0"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="square"
+				/>
+			</svg>
+			Off
+		</button>
+	</div>
+</aside>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>(".music-player")) {
+		const panel = root.querySelector<HTMLElement>(".music-player__panel");
+		const toggle = root.querySelector<HTMLButtonElement>(".music-player__toggle");
+		const iframe = root.querySelector<HTMLIFrameElement>(".music-player__embed");
+		const hint = root.querySelector<HTMLElement>(".music-player__hint");
+		if (!(panel && toggle && iframe && hint)) continue;
+		const trackButtons = () => root.querySelectorAll<HTMLButtonElement>("[data-track]");
+
+		let current: string | null = null;
+		// True once the visitor has clicked into the player; remembered across visits.
+		let learned = false;
+		let loadedAt = 0; // When the embed was last loaded.
+		try {
+			learned = localStorage.getItem("player-learned") === "1";
+		} catch {}
+
+		// Single-track embed: only the track id is needed. Slim bar, light.
+		const embedUrl = (track: string) =>
+			`https://bandcamp.com/EmbeddedPlayer/track=${track}/size=small/bgcol=ffffff/linkcol=000000/transparent=true`;
+
+		// Open / close (closed by default; each visitor's choice is remembered).
+		const setOpen = (open: boolean) => {
+			root.classList.toggle("music-player--open", open);
+			toggle.setAttribute("aria-expanded", String(open));
+			panel.inert = !open; // Hidden content can't be tabbed into.
+			try {
+				localStorage.setItem("player-open", open ? "1" : "0");
+			} catch {}
+		};
+		try {
+			setOpen(localStorage.getItem("player-open") === "1");
+		} catch {
+			setOpen(false);
+		}
+		toggle.addEventListener("click", () => setOpen(!root.classList.contains("music-player--open")));
+
+		// Pick a song: the embed loads (only now, not on page load).
+		const load = (track: string) => {
+			current = track;
+			iframe.src = embedUrl(track);
+			root.classList.add("music-player--on");
+			hint.hidden = learned;
+			loadedAt = Date.now();
+			for (const button of trackButtons()) {
+				button.setAttribute("aria-pressed", String(button.dataset.track === track));
+			}
+		};
+		panel.addEventListener("click", (event) => {
+			const button = event.target instanceof Element ? event.target.closest("[data-track]") : null;
+			if (button instanceof HTMLButtonElement && button.dataset.track) load(button.dataset.track);
+		});
+
+		root.querySelector(".music-player__off")?.addEventListener("click", () => {
+			iframe.removeAttribute("src"); // Stops audio.
+			root.classList.remove("music-player--on");
+			hint.hidden = true;
+			current = null;
+			for (const button of trackButtons()) button.setAttribute("aria-pressed", "false");
+		});
+
+		// We can't see clicks inside the Bandcamp iframe, so we infer them.
+		// Browsers differ here, so three signals are combined; any one is enough.
+		let overPlayer = false; // The parent page does get hover events for the iframe element.
+		iframe.addEventListener("mouseenter", () => {
+			overPlayer = true;
+		});
+		iframe.addEventListener("mouseleave", () => {
+			overPlayer = false;
+		});
+
+		// Called when we infer the visitor clicked inside the player (= pressed play).
+		const playerClicked = () => {
+			// Ignore focus grabs while the embed is still loading (not a real click).
+			if (!current || Date.now() - loadedAt < 1500 || learned) return;
+			learned = true;
+			hint.hidden = true;
+			try {
+				localStorage.setItem("player-learned", "1");
+			} catch {}
+		};
+		// Clicking into the iframe blurs our window; either focus moved to the iframe
+		// (Chrome, Firefox) or the pointer was over it when it happened.
+		window.addEventListener("blur", () => {
+			const wasOver = overPlayer;
+			setTimeout(() => {
+				if (wasOver || document.activeElement === iframe) playerClicked();
+			});
+		});
+		// Some browsers move focus without firing blur, so also check now and then.
+		setInterval(() => {
+			if (!hint.hidden && document.activeElement === iframe) playerClicked();
+		}, 500);
+	}
+</script>
+
+<style>
+	/*
+		One box that unfolds: the panel (player and playlist) above, the bar always visible below.
+		The widget carries its own ink and paper pair, taken from the tokens; hover and focus invert them.
+		Its frame uses the site's stroke (brand colour, following the page theme), so it reads as ours.
+	*/
+	.music-player {
+		--ink: var(--color-heading);
+		--paper: var(--azure-25);
+		/* The Bandcamp slim embed is 42px tall; the slot adds the frame's stroke. */
+		--slot-h: 42px;
+		/* One playlist row, from its line height and padding. */
+		--row: calc(1.4 * var(--step--1) + 2 * var(--space-2xs));
+
+		position: fixed;
+		inset-inline-end: var(--space-s);
+		inset-block-end: var(--space-s);
+		/* Above the floating header (z-index 10). */
+		z-index: 20;
+		inline-size: min(23.5rem, calc(100vw - 2 * var(--space-s)));
+		font-family: var(--font-display);
+		font-size: var(--step--1);
+		line-height: 1.4;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-text);
+	}
+
+	.music-player__box {
+		background: var(--paper);
+		border: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+	}
+
+	/* Folding panel. Sits above the bar, so the bar never moves. */
+	.music-player__panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		visibility: hidden;
+		/* Close: slide shut, then hide (visibility flips at the end). */
+		transition:
+			grid-template-rows var(--duration-slow) var(--ease),
+			visibility 0s var(--duration-slow);
+	}
+
+	.music-player--open .music-player__panel {
+		grid-template-rows: 1fr;
+		visibility: visible;
+		/* Open: show, then slide. */
+		transition:
+			grid-template-rows var(--duration-slow) var(--ease),
+			visibility 0s;
+	}
+
+	.music-player__inner {
+		min-block-size: 0;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Player, playlist and bar form one stacked unit: no gaps, and each box overlaps the
+	   previous one by a stroke so borders never double up. */
+	.music-player__playlist {
+		margin-block-start: calc(-1 * var(--stroke-width));
+		margin-block-end: calc(-1 * var(--stroke-width));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.music-player__panel {
+			transition: none;
+		}
+	}
+
+	/* The bar: always visible, it's the closed state. */
+	.music-player__bar {
+		display: flex;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	.music-player__toggle,
+	.music-player__off {
+		all: unset;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 1ch;
+		min-block-size: var(--size-target);
+		padding: 0 var(--space-2xs);
+	}
+
+	.music-player__toggle {
+		flex: 1;
+		min-inline-size: 0;
+		white-space: nowrap;
+	}
+
+	.music-player__label {
+		min-inline-size: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.music-player__count {
+		margin-inline-start: auto;
+		opacity: 0.6;
+	}
+
+	.music-player__chev::before {
+		content: "+";
+		display: inline-block;
+		inline-size: 1ch;
+	}
+
+	.music-player--open .music-player__chev::before {
+		content: "\2212";
+	}
+
+	.music-player__off {
+		display: none;
+		flex: none;
+		border-inline-start: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+	}
+
+	.music-player--on .music-player__off {
+		display: flex;
+	}
+
+	.music-player__toggle:hover,
+	.music-player__toggle:focus-visible,
+	.music-player__off:hover,
+	.music-player__off:focus-visible {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.music-player__off svg {
+		inline-size: 1em;
+		block-size: 1em;
+	}
+
+	/* First-time hint: small, dimmed, floating on the page just above the player, on a patch
+	   of the page colour so it stays legible over page text. */
+	.music-player__hint {
+		align-self: flex-start;
+		margin: 0 0 var(--space-3xs);
+		padding: 0 var(--space-3xs);
+		background: var(--color-canvas);
+		color: color-mix(in srgb, var(--color-text) 70%, var(--color-canvas));
+	}
+
+	.music-player__hint[hidden] {
+		display: none;
+	}
+
+	/* Player slot: its height holds the iframe at its full size, frame included. */
+	.music-player__slot {
+		position: relative;
+		flex: none;
+		block-size: calc(var(--slot-h) + 2 * var(--stroke-width));
+	}
+
+	.music-player__embed {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		border: 0;
+	}
+
+	/* Hide the empty iframe before a track is picked. (Not "visibility: visible" when on:
+	   that would override the closed panel's hidden and leave the player showing after the
+	   widget is folded.) */
+	.music-player:not(.music-player--on) .music-player__embed {
+		visibility: hidden;
+	}
+
+	.music-player__empty {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		text-transform: uppercase;
+		opacity: 0.5;
+		background: repeating-linear-gradient(
+			-45deg,
+			transparent 0 6px,
+			color-mix(in srgb, var(--ink) 10%, transparent) 6px 7px
+		);
+	}
+
+	.music-player--on .music-player__empty {
+		display: none;
+	}
+
+	/* Sources footer: a tinted band, so it reads as frame, not as another row. */
+	.music-player__note {
+		--tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
+		background: var(--tint);
+		padding: var(--space-3xs) var(--space-2xs);
+		border-block-start: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+		color: color-mix(in srgb, var(--ink) 65%, var(--tint));
+	}
+
+	.music-player__note p {
+		margin: 0;
+	}
+
+	.music-player__note a {
+		color: var(--ink);
+		text-underline-offset: 0.15em;
+		white-space: nowrap;
+	}
+
+	.music-player__note a:hover,
+	.music-player__note a:focus-visible {
+		background: var(--ink);
+		color: var(--paper);
+		text-decoration: none;
+		outline: none;
+	}
+
+	/* Desktop: once a track is loaded, the playlist recedes slightly when the pointer leaves
+	   the widget (after a pause) and returns on hover. Only the contents dim; the box stays
+	   solid, so it reads "at rest", not "disabled". */
+	@media (hover: hover) and (pointer: fine) {
+		.music-player__tracks > li {
+			transition: opacity var(--duration-slow) var(--ease);
+		}
+
+		.music-player--on:not(:hover):not(:focus-within) .music-player__tracks > li {
+			opacity: 0.72;
+			transition-delay: 800ms;
+		}
+	}
+
+	/* Playlist. Long lists scroll inside the widget instead of growing past the screen.
+	   Height = what's left of the viewport after the rest of the widget (~20rem), capped at
+	   ~8.5 rows (the half row hints there's more) and never below ~3.5. */
+	.music-player__tracks {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		counter-reset: track;
+		max-block-size: clamp(calc(3.5 * var(--row)), calc(100vh - 20rem), calc(8.5 * var(--row)));
+		/* Small viewport units, where they exist (ADR 9). */
+		@supports (inline-size: 100dvw) {
+			max-block-size: clamp(calc(3.5 * var(--row)), calc(100dvh - 20rem), calc(8.5 * var(--row)));
+		}
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--ink) transparent;
+	}
+
+	.music-player__tracks li {
+		counter-increment: track;
+	}
+
+	/* Dimmed by default, so the numbers and names read as one quiet column. */
+	.music-player__artist,
+	.music-player__time {
+		opacity: 0.6;
+	}
+
+	.music-player__artist::before {
+		content: "\2014 ";
+	}
+
+	.music-player__no::before {
+		content: counter(track, decimal-leading-zero);
+	}
+
+	.music-player__pick {
+		all: unset;
+		box-sizing: border-box;
+		cursor: pointer;
+		display: grid;
+		grid-template-columns: 2.5ch 1fr auto;
+		gap: 1ch;
+		align-items: center;
+		inline-size: 100%;
+		min-block-size: var(--row);
+		padding: var(--space-2xs);
+		border-block-end: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+	}
+
+	.music-player__pick:hover,
+	.music-player__pick:focus-visible {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	/* Colour as identifier: the loaded track is the one brand-coloured thing. The deep shade
+	   keeps the small white text at AA contrast on every page theme. */
+	.music-player__pick[aria-pressed="true"] {
+		background: var(--color-brand-deep);
+		color: var(--color-text-invert);
+	}
+
+	.music-player__pick[aria-pressed="true"] .music-player__name,
+	.music-player__pick[aria-pressed="true"] .music-player__artist {
+		opacity: 0.85;
+	}
+
+	.music-player__pick[aria-pressed="true"] .music-player__no::before {
+		content: "\266A";
+	}
+
+	.music-player__tracks li:last-child .music-player__pick {
+		border-block-end: 0;
+	}
+</style>
