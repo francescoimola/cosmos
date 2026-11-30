@@ -76,8 +76,10 @@ test.describe("Header animation", () => {
 		await expect(header(page)).not.toHaveAttribute("data-scrub", "");
 		await scrollTo(page, 1500);
 		await expect(header(page)).toHaveAttribute("data-compressed", "");
-		const running = await header(page).evaluate((el) => el.getAnimations({ subtree: true }).length);
-		expect(running).toBe(0);
+		// base.css shortens any transition to 0.01s under reduced motion, so allow that moment, no more.
+		await expect
+			.poll(() => header(page).evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 250, intervals: [20] })
+			.toBe(0);
 		expect(await visibleHeight(page)).toBeLessThan(170);
 	});
 
