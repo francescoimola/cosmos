@@ -77,7 +77,7 @@ Pricing tier: desktop 9-column grid on c4–12; mobile stacks price, name, descr
 
 ## 8. Find support (own section)
 
-Link card (Wide, Image, Button) as a **full-width section**, fill #0155a2, after Membership and before the Newsletter banner at both sizes. Desktop grid 8, padding S S 3XL S; mobile padding S S 3XL S. Its title is inside the card at both sizes, so it is the h2 and the ADR 6 two-heading pattern doesn't apply here.
+The shared Find support banner ([FAQ map, section 7](faq.md#7-find-support); `src/components/FindSupport.astro`), a **full-width section** after Pricing and before the Newsletter banner at both sizes. Its title is the only h2 at both widths. ADR 6 is superseded.
 
 ## 9. Newsletter banner, footer
 
@@ -99,4 +99,4 @@ Until the header animation (#17), the Expanded header sits at the top of the des
 
 ## Resolved earlier
 
-- Tagline (ADR 7), images (ADR 5), Find support heading (ADR 6), mobile top clearance (ADR 3).
+- Tagline (ADR 7), images (ADR 5), Find support heading (since replaced by the shared banner), mobile top clearance (ADR 3).

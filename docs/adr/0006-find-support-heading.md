@@ -1,10 +1,12 @@
 # 6. Find support: two headings, one shown per size
 
-Status: accepted, 29 November 2026
+Status: superseded, 29 November 2026. Don't apply this decision.
+
+The Homepage and FAQ now share the Find support banner (`src/components/FindSupport.astro`): a full-width section that is one link, with one h2 at all widths. See [the FAQ layout map](../layout/faq.md#7-find-support). The rest of this record is kept as history.
 
 ## Context
 
-On the Homepage and FAQ, the Find support h2 sits beside the Link card on desktop (c1–3 and c4–12) and inside the card on mobile.
+On the Homepage and FAQ, the Find support h2 sat beside the Link card on desktop (c1–3 and c4–12) and inside the card on mobile.
 
 ## Decision
 
