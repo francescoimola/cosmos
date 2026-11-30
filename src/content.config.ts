@@ -122,6 +122,16 @@ const homePage = defineCollection({
 		pricingNotes: z.string(),
 		newsletterTitle: z.string(),
 		newsletterButton: z.string(),
+		/** The Moon mail form (#13). `error` shows when the address is missing or not valid. */
+		moonMail: z.object({
+			title: z.string(),
+			intro: z.string(),
+			noSpam: z.string(),
+			label: z.string(),
+			placeholder: z.string(),
+			button: z.string(),
+			error: z.string(),
+		}),
 	}),
 });
 

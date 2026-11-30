@@ -111,3 +111,12 @@ home:
     Booking and payment is handled through Junocal, our partner platform.
   newsletterTitle: "Stay in the loop"
   newsletterButton: "Get our moon mail"
+  # The Moon mail form (opens from the newsletter button). Posts to Kit form 10242133.
+  moonMail:
+    title: "Get your moon mail"
+    intro: "Subscribe to receive an email at each turn of the moon. We’ll write about what's coming up and share reflections from the seasons and the stars."
+    noSpam: "We will never send you spam and you can unsubscribe at any time."
+    label: "Email address"
+    placeholder: "you@example.com"
+    button: "Subscribe"
+    error: "Enter an email address like you@example.com."

@@ -6,6 +6,7 @@
 	/* Colour primitives */
 	--neutral-50: #f6f6ec;
 	--neutral-100: #e8e9de;
+	--neutral-600: #64645b;
 	--neutral-800: #2e2e26;
 	--neutral-950: #0c0c05;
 	--lime-700: #358602;
@@ -16,6 +17,7 @@
 	--flamingo-600: #ff3b82;
 	--flamingo-700: #dc0267;
 	--flamingo-800: #a2004a;
+	--flamingo-1000: #380115;
 	--amber-250: #ffd484;
 	--apricot-500: #fc7104;
 	--apricot-700: #bf5503;
@@ -91,6 +93,9 @@
 	/* The promo card: 256 tall at every width. Its copy icon: 18.8 tall at 364, 30 at 1700. */
 	--size-promo: 16rem;
 	--size-icon-copy: clamp(1.1765rem, 0.9859rem + 0.8368vw, 1.875rem);
+	/* Text field height (7 baselines) and the smallest hit area for small controls (WCAG 2.5.8 asks 24; we use 44). */
+	--size-field: 3.5rem;
+	--size-target: 2.75rem;
 	/* The large logo symbol in the Expanded header (desktop only). */
 	--size-logo-expanded: 5rem;
 
@@ -111,5 +116,11 @@
 :root[data-theme="apricot"] {
 	--color-brand: var(--apricot-500);
 	--color-brand-deep: var(--apricot-1000);
+	--stroke-color: var(--color-brand);
+}
+
+:root[data-theme="flamingo"] {
+	--color-brand: var(--flamingo-600);
+	--color-brand-deep: var(--flamingo-1000);
 	--stroke-color: var(--color-brand);
 }

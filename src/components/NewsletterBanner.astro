@@ -1,28 +1,31 @@
 ---
 /**
- * Newsletter CTA banner (homepage): "Stay in the loop", the moon, and the Moon mail link.
- * The form (#13) and the modal (#22) replace the placeholder link later.
+ * Newsletter CTA banner (homepage): "Stay in the loop", the moon, and the Moon mail link, which opens the
+ * Moon mail form in a modal (#13). Without JavaScript the link shows the form under the banner.
  */
+import type { ComponentProps } from "astro/types";
 import ArrowRight from "../assets/svg/arrow-right.svg";
 import Moon from "../assets/svg/moon.svg";
-import { todoLink } from "../lib/todo-link";
+import MoonMail from "./MoonMail.astro";
 
 interface Props {
 	title: string;
 	button: string;
-	href?: string;
+	moonMail: ComponentProps<typeof MoonMail>;
 }
-const { title, button, href } = Astro.props;
+const { title, button, moonMail } = Astro.props;
 ---
 
 <section class="newsletter" aria-labelledby="newsletter-title">
 	<h2 class="newsletter__title" id="newsletter-title">{title}</h2>
 	<Moon class="newsletter__moon" aria-hidden="true" />
-	<a class="newsletter__link" {...todoLink(href)}>
+	<a class="newsletter__link" href="#moon-mail">
 		<span>{button}</span>
 		<ArrowRight class="newsletter__arrow" aria-hidden="true" />
 	</a>
 </section>
+
+<MoonMail {...moonMail} />
 
 <style>
 	.newsletter {
