@@ -9,19 +9,11 @@ questions:
     answer: |
       Pick the tier that fits your life right now. We won’t ask for proof.
 
-      Reduced: £15 a month
-
-      Standard: £29 a month
-
-      Supporter: £55 a month
-
+      Reduced £15 a month, Standard £29 a month, and Supporter: £55 a month
+      
       Every tier gets the same thing:
 
-      All live sessions: Shake the Dust, Community Circle and the Rest Session, usually around four a month.
-
-      Recordings of every session.
-
-      The cosmos Discord.
+      1) All live sessions: Shake the Dust, Community Circle and the Rest Session. That's at least four sessions a month; 2) Recordings of every session; and 3) Access to the cosmos Discord.
 
       Supporter memberships help keep the Reduced tier and free sessions possible. You can cancel your membership with [notice period] notice.
   - question: "What if I can’t afford it?"
