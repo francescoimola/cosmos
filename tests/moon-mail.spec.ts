@@ -79,16 +79,62 @@ test.describe("Moon mail", () => {
 		await expect(error).toBeHidden();
 	});
 
-	test("submitting posts the address to Kit (mocked)", async ({ page }) => {
-		let body = "";
-		await page.route(KIT, async (route) => {
-			body = route.request().postData() ?? "";
-			await route.fulfill({ contentType: "text/html", body: "<p>Success! Now check your email to confirm your subscription.</p>" });
-		});
+	/** Submission with fetch (#22): Kit allows any origin and answers JSON when asked for it. */
+	const subscribe = async (page: import("@playwright/test").Page) => {
 		await page.getByRole("link", { name: "Get our moon mail" }).click();
 		await page.getByRole("textbox", { name: "Email address" }).fill("moon@example.com");
 		await page.getByRole("button", { name: "Subscribe" }).click();
+	};
+
+	test("submitting posts the address to Kit with fetch and shows our success message (mocked)", async ({ page }) => {
+		let body = "";
+		let accept = "";
+		await page.route(KIT, async (route) => {
+			body = route.request().postData() ?? "";
+			accept = (await route.request().allHeaders()).accept ?? "";
+			await route.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"status":"success","redirect_url":""}' });
+		});
+		await subscribe(page);
 		await expect.poll(() => body).toContain("email_address=moon%40example.com");
+		expect(accept).toContain("application/json");
+		const done = page.getByText("Success! Now check your email to confirm your subscription.");
+		await expect(done).toBeVisible();
+		await expect(done).toBeFocused();
+		await expect(page.getByRole("textbox", { name: "Email address" })).toBeHidden();
+		await expect(page).toHaveURL(/\/$|#moon-mail$/);
+	});
+
+	for (const [name, fulfil] of [
+		["Kit refuses it", { status: 422, contentType: "application/json", body: '{"status":"failed","errors":{"messages":["Email address is invalid"]}}' }],
+		["Kit is down", { status: 500, contentType: "text/html", body: "<p>Error</p>" }],
+	] as const) {
+		test(`when ${name}, our error message shows and the address stays (mocked)`, async ({ page }) => {
+			await page.route(KIT, (route) => route.fulfill({ ...fulfil, headers: { "access-control-allow-origin": "*" } }));
+			await subscribe(page);
+			const alert = page.getByRole("alert");
+			await expect(alert).toHaveText("That didn’t go through. Please try again in a moment.");
+			await expect(page.getByRole("textbox", { name: "Email address" })).toHaveValue("moon@example.com");
+			await expect(page.getByRole("button", { name: "Subscribe" })).toBeEnabled();
+		});
+	}
+
+	test("without a connection, our error message shows", async ({ page }) => {
+		await page.route(KIT, (route) => route.abort("internetdisconnected"));
+		await subscribe(page);
+		await expect(page.getByRole("alert")).toHaveText("That didn’t go through. Please try again in a moment.");
+	});
+
+	test("a second click while sending posts once", async ({ page }) => {
+		let posts = 0;
+		await page.route(KIT, async (route) => {
+			posts++;
+			await new Promise((r) => setTimeout(r, 300));
+			await route.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"status":"success"}' });
+		});
+		await subscribe(page);
+		await page.getByRole("button", { name: "Subscribe" }).click({ force: true, timeout: 1000 }).catch(() => {});
+		await expect(page.getByText(/^Success!/)).toBeVisible();
+		expect(posts).toBe(1);
 	});
 
 	test("without JavaScript the link shows the form in the page, and it still posts to Kit", async ({ browser }, info) => {

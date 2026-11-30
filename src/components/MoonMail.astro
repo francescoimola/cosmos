@@ -4,7 +4,9 @@
  * <dialog> opened by any link to #moon-mail (the Newsletter banner's button); showModal() gives the focus
  * containment, Escape and focus return. Without JavaScript the link targets the dialog, which then shows in the
  * page under the banner, and the form posts to Kit, which shows its own success page.
- * Submitting with fetch and our own success and error messages is #22.
+ * With JavaScript (#22) a script submits with fetch, asking Kit for JSON (Kit allows any origin), and shows our own
+ * messages: on success the form gives way to `success`, which takes focus; on failure `failed` shows as an alert
+ * and the address stays for another try.
  */
 import ArrowRight from "../assets/svg/arrow-right.svg";
 import CloseIcon from "../assets/svg/close.svg";
@@ -19,9 +21,11 @@ interface Props {
 	placeholder: string;
 	button: string;
 	error: string;
+	success: string;
+	failed: string;
 }
 
-const { title, intro, noSpam, label, placeholder, button, error } = Astro.props;
+const { title, intro, noSpam, label, placeholder, button, error, success, failed } = Astro.props;
 ---
 
 <dialog class="moon-mail" id="moon-mail" aria-labelledby="moon-mail-title">
@@ -57,7 +61,9 @@ const { title, intro, noSpam, label, placeholder, button, error } = Astro.props;
 				<span>{button}</span>
 				<ArrowRight class="moon-mail__arrow" aria-hidden="true" />
 			</button>
+			<p class="moon-mail__failed" role="alert" data-failed={failed}></p>
 		</form>
+		<p class="moon-mail__success" tabindex="-1" hidden>{success}</p>
 	</div>
 </dialog>
 
@@ -91,12 +97,39 @@ const { title, intro, noSpam, label, placeholder, button, error } = Astro.props;
 				field.removeAttribute("aria-describedby");
 			}
 		};
+		const failed = form.querySelector<HTMLElement>(".moon-mail__failed");
+		const success = dialog.querySelector<HTMLElement>(".moon-mail__success");
+		let sending = false;
+
 		form.noValidate = true;
-		form.addEventListener("submit", (event) => {
-			if (field.checkValidity()) return;
+		form.addEventListener("submit", async (event) => {
 			event.preventDefault();
-			showError(true);
-			field.focus();
+			if (!field.checkValidity()) {
+				showError(true);
+				field.focus();
+				return;
+			}
+			if (sending || !failed || !success) return;
+			sending = true;
+			form.setAttribute("aria-busy", "true");
+			failed.textContent = "";
+			try {
+				const response = await fetch(form.action, {
+					method: "POST",
+					body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+					headers: { Accept: "application/json" },
+				});
+				const data: { status?: string } = await response.json().catch(() => ({}));
+				if (!response.ok || data.status === "failed") throw new Error(`Kit: ${response.status}`);
+				form.hidden = true;
+				success.hidden = false;
+				success.focus();
+			} catch {
+				failed.textContent = failed.dataset.failed ?? "";
+			} finally {
+				sending = false;
+				form.removeAttribute("aria-busy");
+			}
 		});
 		field.addEventListener("input", () => {
 			if (!error.hidden && field.checkValidity()) showError(false);
@@ -223,10 +256,31 @@ const { title, intro, noSpam, label, placeholder, button, error } = Astro.props;
 		border-color: var(--flamingo-800);
 	}
 
+	.moon-mail__form[hidden] {
+		display: none;
+	}
+
+	.moon-mail__failed,
 	.moon-mail__error {
 		color: var(--flamingo-800);
 		font-family: var(--font-display);
 		font-size: var(--step--1);
+	}
+
+	.moon-mail__failed:empty {
+		display: none;
+	}
+
+	.moon-mail__success {
+		color: var(--neutral-950);
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+	}
+
+	.moon-mail__success:focus {
+		outline: none;
 	}
 
 	/* The Subscribe button: one module tall, Apricot 500, label top left and arrow top right. */
@@ -253,6 +307,10 @@ const { title, intro, noSpam, label, placeholder, button, error } = Astro.props;
 		text-decoration: underline;
 		text-decoration-thickness: var(--stroke-width);
 		text-underline-offset: 0.15em;
+	}
+
+	.moon-mail__form[aria-busy="true"] .moon-mail__submit {
+		cursor: progress;
 	}
 
 	.moon-mail__arrow {

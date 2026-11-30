@@ -120,3 +120,5 @@ home:
     placeholder: "you@example.com"
     button: "Subscribe"
     error: "Enter an email address like you@example.com."
+    success: "Success! Now check your email to confirm your subscription."
+    failed: "That didn’t go through. Please try again in a moment."

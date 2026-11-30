@@ -122,7 +122,8 @@ const homePage = defineCollection({
 		pricingNotes: z.string(),
 		newsletterTitle: z.string(),
 		newsletterButton: z.string(),
-		/** The Moon mail form (#13). `error` shows when the address is missing or not valid. */
+		/** The Moon mail form (#13, #22). `error` shows when the address is missing or not valid; `success` once Kit
+		 * accepts it; `failed` when Kit refuses it or can't be reached. */
 		moonMail: z.object({
 			title: z.string(),
 			intro: z.string(),
@@ -131,6 +132,8 @@ const homePage = defineCollection({
 			placeholder: z.string(),
 			button: z.string(),
 			error: z.string(),
+			success: z.string(),
+			failed: z.string(),
 		}),
 	}),
 });
