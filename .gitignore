@@ -27,6 +27,7 @@ playwright-report/
 #archive/other
 .archive/
 /archive
+/.astrotation
 
 # Local Netlify folder
 .netlify
