@@ -9,7 +9,7 @@ questions:
     answer: |
       Pick the tier that fits your life right now. We won’t ask for proof.
 
-      Reduced £15 a month, Standard £29 a month, and Supporter: £55 a month
+      Reduced £15 a month, Standard £29 a month, and Supporter £55 a month
       
       Every tier gets the same thing:
 
