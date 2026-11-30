@@ -33,7 +33,7 @@ test.describe("Access page", () => {
 	});
 
 	test("the principles button comes before the work button", async ({ page }) => {
-		const principles = page.getByRole("link", { name: "More about cosmos’ principles" });
+		const principles = page.getByRole("link", { name: "More on cosmos’ principles" });
 		const work = page.getByRole("link", { name: /work is imperfect/ });
 		await expect(principles).toHaveAttribute("href", "/about/");
 		const [a, b] = await Promise.all([principles.boundingBox(), work.boundingBox()]);
