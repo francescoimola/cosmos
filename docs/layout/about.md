@@ -33,7 +33,7 @@ A full-width image between sections. See open questions.
 | Title   | h2                                                                                                                                     | h2 c1–2                                              |
 | Body    | Paragraphs in a wrapper with L above and below: **collapse**. Gap S between paragraphs, XL around the group. "Last updated" is Step -1 | Paragraphs c4–9, gap Para. "Last updated" is Step 0  |
 | Images  | None                                                                                                                                   | Row 2: image 3:2 c1–6, portraits 3:4 c7–9 and c10–12 |
-| Buttons | Two buttons stacked, first filled, second outlined                                     | c4–6 and c7–9, row 3                                 |
+| Buttons | Two Secondary buttons stacked                                                                                                          | c4–6 and c7–9, row 3                                 |
 
 ## 4. Image (mobile only, 9:16)
 

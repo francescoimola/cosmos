@@ -6,12 +6,14 @@
  */
 import { Image } from "astro:assets";
 
+/** The site's image ratios (Figma "Image aspect ratio"), as CSS aspect-ratio values. Add a new one here first. */
+export type Ratio = "16 / 9" | "2 / 1" | "3 / 2" | "3 / 4" | "2 / 3" | "9 / 16";
+
 interface Props {
 	image?: ImageMetadata;
-	/** CSS aspect-ratio, for example "3 / 2". */
-	ratio: string;
+	ratio: Ratio;
 	/** A different ratio below 64em, if the crop changes on mobile. */
-	mobileRatio?: string;
+	mobileRatio?: Ratio;
 	only?: "desktop" | "mobile";
 	sizes?: string;
 	class?: string;

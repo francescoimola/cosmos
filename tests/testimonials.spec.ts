@@ -10,6 +10,8 @@ test.describe("Run-on pages", () => {
 	test("splits the list in order, the last page holding the rest", () => {
 		expect(paginate([1, 2, 3, 4, 5, 6, 7], 3)).toEqual([[1, 2, 3], [4, 5, 6], [7]]);
 		expect(paginate([], 3)).toEqual([]);
+		// A sixth testimonial gives desktop a second page, so its pagination shows.
+		expect(paginate([1, 2, 3, 4, 5, 6], PER_PAGE.desktop)).toHaveLength(2);
 	});
 });
 

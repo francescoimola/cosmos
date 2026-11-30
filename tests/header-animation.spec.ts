@@ -44,6 +44,29 @@ test.describe("Header animation", () => {
 		expect(nav?.y).toBeCloseTo(20, 0);
 	});
 
+	test("after a resize, the Compressed header still shows only cosmos", async ({ page }) => {
+		await page.goto("/");
+		await scrollTo(page, 1500);
+		for (const width of [1200, 1500, 1100]) {
+			await page.setViewportSize({ width, height: 1000 });
+			await scrollTo(page, 1500);
+			// The clip, in the h1's own box, must end where "cosmos" ends. Read the boxes with the animation off.
+			const overshoot = await page.locator(".site-header h1").evaluate((h1) => {
+				const cosmos = h1.querySelector<HTMLElement>(".tagline__cosmos");
+				if (!cosmos) return Number.POSITIVE_INFINITY;
+				const inset = getComputedStyle(h1).clipPath.match(/inset\(([^)]*)\)/)?.[1].split(/\s+/).map(Number.parseFloat) ?? [0, 0, 0, 0];
+				h1.style.setProperty("animation", "none", "important");
+				h1.style.setProperty("transform", "none", "important");
+				const box = h1.getBoundingClientRect();
+				const word = cosmos.getBoundingClientRect();
+				h1.style.removeProperty("animation");
+				h1.style.removeProperty("transform");
+				return Math.max(box.right - (inset[1] ?? 0) - word.right, box.bottom - (inset[2] ?? 0) - word.bottom);
+			});
+			expect(overshoot, `at ${width}px`).toBeLessThan(2);
+		}
+	});
+
 	test("the tagline h1 stays in the accessibility tree after scrolling", async ({ page }) => {
 		await page.goto("/");
 		await scrollTo(page, 2000);

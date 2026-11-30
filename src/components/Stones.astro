@@ -4,8 +4,8 @@
  * width. The box is the size the page draws; the stones spill past it (as in Figma) without taking space, so on
  * mobile they run under the start of "Is this you?". Decorative: hidden from assistive technology.
  * Scroll animation (#21): each stone starts where Figma's Compressed drawing has it (--gather, written into the SVGs
- * by scripts/stones-gather.mjs) and spreads to the finished arrangement as the box scrolls from fully in view to
- * the middle of the viewport. CSS view timeline where supported; elsewhere a small script scrubs the same
+ * by scripts/stones-gather.mjs) and spreads to the finished arrangement as the box scrolls from a little past fully in
+ * view (15% into its contain range) to the middle of the viewport. CSS view timeline where supported; elsewhere a small script scrubs the same
  * animation. With reduced motion, or with neither, the finished arrangement shows.
  */
 import Desktop from "../assets/stones/expanded-desktop.svg";
@@ -31,8 +31,9 @@ const { class: className } = Astro.props;
 			box.dataset.fallback = "";
 			const update = () => {
 				const r = box.getBoundingClientRect();
-				const start = innerHeight - r.height; // fully in view at the bottom (entry 100%)
-				const end = (innerHeight - r.height) / 2; // halfway through (contain 50%)
+				const range = innerHeight - r.height; // the contain range: fully in view at the bottom to the top
+				const start = range * 0.85; // contain 15%
+				const end = range / 2; // contain 50%
 				const progress = Math.min(Math.max((start - r.top) / (start - end), 0), 1);
 				box.style.setProperty("--progress", String(progress));
 			};
@@ -74,7 +75,7 @@ const { class: className } = Astro.props;
 				animation-timing-function: linear;
 				animation-fill-mode: both;
 				animation-timeline: --stones;
-				animation-range: entry 100% contain 50%;
+				animation-range: contain 15% contain 50%;
 			}
 		}
 

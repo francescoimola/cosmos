@@ -22,6 +22,8 @@ Desktop is **one grid section** (12 columns, row gap 3XL; padding Hero clearance
 | 3             | Artwork (Stones)                                                     | c1–12 (Stones 1257 wide, left)  | Own section                          |
 | 4             | Is this you: h2 + **six** messages (new last one: "If you're after a gym workout…"), column gap S | c4–8 | Column gap S |
 
+**WhatsOnType image:** 2:1 at both widths (changed from 3:2 on desktop, 30 November 2026).
+
 **Promo card** (one-off): fixed height 256, background image behind, padding 2XS, stroke. Desktop column `space-between`; mobile column gap 2XS. Code row: "FIRSTSESSION" + copy button.
 
 ## 2. Images

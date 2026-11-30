@@ -53,7 +53,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 							<span>{data.time}</span>
 						</p>
 					</div>
-					<ImageSlot image={data.image} ratio="3 / 2" mobileRatio="2 / 1" sizes="(min-width: 64em) 25vw, 100vw" />
+					<ImageSlot image={data.image} ratio="2 / 1" sizes="(min-width: 64em) 25vw, 100vw" />
 					<a class="session-type__about" href={`#about-${id}`} aria-label={`About ${data.name}`}>
 						<span>About</span>
 						<ArrowRight class="session-type__arrow" aria-hidden="true" />
