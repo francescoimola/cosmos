@@ -29,7 +29,7 @@ Francesco is a freelance web designer building the website for Cosmos, an online
 - Browser support (browserslist): `>0.3%, baseline widely available with downstream`. Newer CSS is an enhancement, with small script fallbacks (ADR 9).
 - No analytics and no cookies for now.
 - Light mode only.
-- Hosting: Cloudflare Pages, deploying from `main`. See `docs/guides/cloudflare-pages-and-domain.md`.
+- Hosting: Netlify, deploying from `main`. DNS stays at Squarespace. See `docs/guides/netlify-and-domain.md`.
 
 ## Agent skills
 

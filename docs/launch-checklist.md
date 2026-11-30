@@ -20,4 +20,4 @@ It builds the site and lists every placeholder left, then fails until there are 
 - Access: the second button's label reads "How work is imperfect, here's how". Confirm the wording.
 - About footer: the Figma footer photo has an apricot tint on About. Supply a baked version if wanted.
 - Colour contrast: run a dedicated contrast check. The automated test skips only the pairs accepted for now (listed in `tests/a11y.spec.ts`).
-- The production domain in `astro.config.mjs` as `site` (see `docs/guides/cloudflare-pages-and-domain.md`).
+- The production domain in `astro.config.mjs` as `site` (see `docs/guides/netlify-and-domain.md`).
