@@ -376,6 +376,8 @@ const current = Astro.url.pathname;
     .site-header[data-animated] {
       position: sticky;
       inset-block-start: 0;
+      /* A shape to start from, or the fill jumps halfway instead of shortening with the scroll. */
+      clip-path: inset(0 0 0 0);
     }
 
     .site-header[data-animated] .site-header__tagline :global(h1) {

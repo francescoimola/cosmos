@@ -151,6 +151,17 @@ test.describe("Header animation", () => {
 		});
 	}
 
+	test("the header's fill shortens steadily with the scroll, with no jump", async ({ page }) => {
+		await page.goto("/");
+		await expect(header(page)).toHaveAttribute("data-scrub", "");
+		const full = await visibleHeight(page);
+		const collapse = await header(page).evaluate((el) => Number.parseFloat(el.style.getPropertyValue("--collapse")));
+		for (const part of [0.25, 0.5, 0.75, 1]) {
+			await scrollTo(page, collapse * part);
+			await expect.poll(async () => Math.abs((await visibleHeight(page)) - (full - collapse * part)), { message: `at ${part}` }).toBeLessThan(2);
+		}
+	});
+
 	test("the other words fade out with the wipe and back in, and cosmos doesn't", async ({ page }) => {
 		await page.goto("/");
 		await expect(header(page)).toHaveAttribute("data-scrub", "");
