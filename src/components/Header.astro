@@ -6,11 +6,12 @@
  * navigation with :target.
  *
  * Header animation (#17, ADR 7), desktop homepage only. A script measures both states and sets CSS variables:
- * the tagline wipes back to "cosmos" (.tagline__cosmos), which then moves and scales into the wordmark's place;
+ * the tagline wipes back to "cosmos" (.tagline__cosmos) while the other words (.tagline__rest) fade out, and
+ * "cosmos" then moves and scales into the wordmark's place;
  * the nav rises to the first row, the logo shrinks and the header's fill shortens to the Compressed height.
  * Where scroll-driven animation is supported (and motion isn't reduced) the change follows the scroll
  * (data-scrub); elsewhere the script switches to the Compressed state at a threshold (data-compressed), instantly
- * with reduced motion. The tagline is only ever clipped, so the h1 stays in the accessibility tree. The header is
+ * with reduced motion. The tagline is only ever hidden visually (clip and opacity), so the h1 stays in the accessibility tree. The header is
  * sticky and keeps its full height in the page, so nothing reflows. Without JavaScript it scrolls away.
  */
 
@@ -116,7 +117,6 @@ const current = Astro.url.pathname;
     const headerHeight = box.height;
     const wordmarkWidth = px("var(--size-wordmark)");
     const iconTarget = px("var(--size-logo-icon)");
-    delete header.dataset.measuring;
 
     const g = glyphs(cosmos);
     const originX = cosmosBox.x - h1Box.x + g.left;
@@ -149,6 +149,9 @@ const current = Astro.url.pathname;
     if (scrub) header.dataset.scrub = "";
     else delete header.dataset.scrub;
     update();
+    // Apply the state before transitions come back, so a resize doesn't replay the change.
+    header.getBoundingClientRect();
+    delete header.dataset.measuring;
   };
 
   // The threshold switch, for browsers without scroll-driven animation and for reduced motion.
@@ -377,6 +380,8 @@ const current = Astro.url.pathname;
 
     .site-header[data-animated] .site-header__tagline :global(h1) {
       transform-origin: var(--origin-x) var(--origin-y);
+      /* A shape to start from: a transition can't run from clip-path: none. */
+      clip-path: inset(0 0 0 0);
     }
 
     .site-header[data-animated] .site-header__icon {
@@ -403,6 +408,10 @@ const current = Astro.url.pathname;
       transform: translate(var(--move-x), var(--move-y)) scale(var(--wordmark-scale));
     }
 
+    .site-header[data-compressed] .site-header__tagline :global(.tagline__rest) {
+      opacity: 0;
+    }
+
     .site-header[data-compressed] .site-nav {
       translate: 0 var(--nav-y);
     }
@@ -413,8 +422,9 @@ const current = Astro.url.pathname;
 
     @media (prefers-reduced-motion: no-preference) {
       .site-header[data-animated]:not([data-scrub]),
-      .site-header[data-animated]:not([data-scrub]) :is(h1, .site-nav, .site-header__icon) {
-        transition-property: clip-path, transform, translate, scale;
+      .site-header[data-animated]:not([data-scrub]) .site-header__tagline :global(:is(h1, .tagline__rest)),
+      .site-header[data-animated]:not([data-scrub]) :is(.site-nav, .site-header__icon) {
+        transition-property: clip-path, transform, translate, scale, opacity;
         transition-duration: var(--duration-slow);
         transition-timing-function: var(--ease);
       }
@@ -422,7 +432,7 @@ const current = Astro.url.pathname;
 
     /* Following the scroll, over the distance the header shortens by. */
     .site-header[data-scrub],
-    .site-header[data-scrub] .site-header__tagline :global(h1),
+    .site-header[data-scrub] .site-header__tagline :global(:is(h1, .tagline__rest)),
     .site-header[data-scrub] .site-nav,
     .site-header[data-scrub] .site-header__icon {
       animation-duration: auto;
@@ -438,6 +448,10 @@ const current = Astro.url.pathname;
 
     .site-header[data-scrub] .site-header__tagline :global(h1) {
       animation-name: tagline-to-wordmark;
+    }
+
+    .site-header[data-scrub] .site-header__tagline :global(.tagline__rest) {
+      animation-name: tagline-fade;
     }
 
     .site-header[data-scrub] .site-nav {
@@ -467,6 +481,14 @@ const current = Astro.url.pathname;
       100% {
         clip-path: inset(0 var(--wipe-right) var(--wipe-bottom) 0);
         transform: translate(var(--move-x), var(--move-y)) scale(var(--wordmark-scale));
+      }
+    }
+
+    /* The other words fade out over the wipe. */
+    @keyframes tagline-fade {
+      50%,
+      100% {
+        opacity: 0;
       }
     }
 

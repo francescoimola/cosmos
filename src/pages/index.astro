@@ -25,13 +25,13 @@ if (!entry) throw new Error("Missing src/content/pages/home.yaml");
 const copy = entry.data;
 const tierKeys = ["reduced", "standard", "supporter"] as const;
 const promo = activePromo(copy.promo);
-// "cosmos" (the tagline's first word) becomes the wordmark as the header compresses (#17).
+// "cosmos" (the tagline's first word) becomes the wordmark as the header compresses (#17); the rest fades out (#28).
 const [taglineFirst, ...taglineWords] = copy.tagline.split(" ");
 const taglineRest = taglineWords.join(" ");
 ---
 
 <Base theme="azure" description={copy.description}>
-	<h1 slot="tagline"><span class="tagline__cosmos">{taglineFirst}</span> {taglineRest}</h1>
+	<h1 slot="tagline"><span class="tagline__cosmos">{taglineFirst}</span>{" "}<span class="tagline__rest">{taglineRest}</span></h1>
 
 	<div class="top">
 		<section class="top__row whats-on" id="whats-on" aria-labelledby="whats-on-title">

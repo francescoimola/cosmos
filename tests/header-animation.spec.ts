@@ -100,7 +100,7 @@ test.describe("Header animation", () => {
 		await scrollTo(page, 2000);
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveCount(1);
-		await expect(h1).toHaveAccessibleName(/^cosmos hosts movement and rest sessions/);
+		await expect(h1).toHaveAccessibleName(/^cosmos hosts movement and rest sessions .+ alive\.$/);
 		await expect(h1).toHaveCSS("display", "block");
 		await expect(h1).toHaveCSS("visibility", "visible");
 	});
@@ -127,6 +127,7 @@ test.describe("Header animation", () => {
 		await expect(header(page)).not.toHaveAttribute("data-scrub", "");
 		await scrollTo(page, 1500);
 		await expect(header(page)).toHaveAttribute("data-compressed", "");
+		await expect(page.locator(".tagline__rest")).toHaveCSS("opacity", "0", { timeout: 250 });
 		// base.css shortens any transition to 0.01s under reduced motion, so allow that moment, no more.
 		await expect
 			.poll(() => header(page).evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 250, intervals: [20] })
@@ -150,6 +151,25 @@ test.describe("Header animation", () => {
 		});
 	}
 
+	test("the other words fade out with the wipe and back in, and cosmos doesn't", async ({ page }) => {
+		await page.goto("/");
+		await expect(header(page)).toHaveAttribute("data-scrub", "");
+		const collapse = await header(page).evaluate((el) => Number.parseFloat(el.style.getPropertyValue("--collapse")));
+		const rest = page.locator(".tagline__rest");
+		await expect(rest).toHaveCSS("opacity", "1");
+		await scrollTo(page, collapse / 4);
+		await expect.poll(async () => Number(await rest.evaluate((el) => getComputedStyle(el).opacity))).toBeCloseTo(0.5, 1);
+		await expect(page.locator(".tagline__cosmos")).toHaveCSS("opacity", "1");
+		await scrollTo(page, 1500);
+		await expect(rest).toHaveCSS("opacity", "0");
+		await expect(page.locator(".tagline__cosmos")).toHaveCSS("opacity", "1");
+		await page.setViewportSize({ width: 1100, height: 1000 });
+		await scrollTo(page, 1500);
+		await expect(rest).toHaveCSS("opacity", "0");
+		await scrollTo(page, 0);
+		await expect(rest).toHaveCSS("opacity", "1");
+	});
+
 	test("without scroll-driven animation, the script switches at a threshold", async ({ page }) => {
 		await page.addInitScript(() => {
 			const supports = CSS.supports.bind(CSS);
@@ -160,11 +180,22 @@ test.describe("Header animation", () => {
 		await expect(header(page)).toHaveAttribute("data-animated", "");
 		await expect(header(page)).not.toHaveAttribute("data-scrub", "");
 		await expect(header(page)).not.toHaveAttribute("data-compressed", "");
+		// The script measures again once fonts load, which applies the state with no transition.
+		await page.evaluate(() => document.fonts.ready);
 		await scrollTo(page, 1500);
 		await expect(header(page)).toHaveAttribute("data-compressed", "");
+		// The fade and the wipe run together, as transitions.
+		const running = () =>
+			header(page).evaluate((el) => el.getAnimations({ subtree: true }).map((a) => (a as CSSTransition).transitionProperty));
+		expect(await running()).toEqual(expect.arrayContaining(["opacity", "clip-path"]));
+		await expect(page.locator(".tagline__rest")).toHaveCSS("opacity", "0");
 		await expect.poll(() => visibleHeight(page)).toBeLessThan(170);
+		// A resize keeps only "cosmos", without replaying the fade.
+		await page.setViewportSize({ width: 1200, height: 1000 });
+		await expect(page.locator(".tagline__rest")).toHaveCSS("opacity", "0", { timeout: 100 });
 		await scrollTo(page, 0);
 		await expect(header(page)).not.toHaveAttribute("data-compressed", "");
+		await expect(page.locator(".tagline__rest")).toHaveCSS("opacity", "1");
 	});
 
 	test("inner pages keep the Compressed header, with no animation", async ({ page }) => {
@@ -176,9 +207,10 @@ test.describe("Header animation", () => {
 test.describe("Without JavaScript", () => {
 	test.use({ javaScriptEnabled: false });
 
-	test("\"What's on\" is clear of the Expanded header", async ({ page }) => {
+	test("\"What's on\" is clear of the Expanded header, which shows the whole tagline", async ({ page }) => {
 		await page.setViewportSize({ width: 1024, height: 700 });
 		await page.goto("/");
+		await expect(page.locator(".tagline__rest")).toHaveCSS("opacity", "1");
 		const header = await page.locator(".site-header").boundingBox();
 		const title = await page.locator("#whats-on-title").boundingBox();
 		expect((title?.y ?? 0) - ((header?.y ?? 0) + (header?.height ?? 0))).toBeGreaterThanOrEqual(39.5);
