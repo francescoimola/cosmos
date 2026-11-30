@@ -15,12 +15,15 @@ import { todoLink } from "../lib/todo-link";
 
 const desktop = "(min-width: 64em)";
 
+// Each crop in AVIF, with WebP as the fallback (ADR 5).
 async function artDirected(wide: ImageMetadata, narrow: ImageMetadata) {
-  const [w, n] = await Promise.all([
-    getImage({ src: wide, widths: [1024, 1700, 2560, 3400], format: "webp" }),
-    getImage({ src: narrow, widths: [364, 728], format: "webp" }),
+  const crop = (src: ImageMetadata, widths: number[]) =>
+    Promise.all([getImage({ src, widths, format: "avif" }), getImage({ src, widths, format: "webp" })]);
+  const [[wideAvif, wideWebp], [narrowAvif, narrowWebp]] = await Promise.all([
+    crop(wide, [1024, 1700, 2560, 3400]),
+    crop(narrow, [364, 728]),
   ]);
-  return { wide: w, narrow: n };
+  return { wideAvif, wideWebp, narrowAvif, narrowWebp };
 }
 
 const sky = await artDirected(skyDesktop, skyMobile);
@@ -32,13 +35,17 @@ const year = new Date().getFullYear();
   <div class="site-footer__scene">
     <div class="site-footer__art" aria-hidden="true">
       <picture class="site-footer__layer">
-        <source media={desktop} srcset={sky.wide.srcSet.attribute} sizes="100vw" />
-        <img src={sky.narrow.src} srcset={sky.narrow.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
+        <source media={desktop} type="image/avif" srcset={sky.wideAvif.srcSet.attribute} sizes="100vw" />
+        <source media={desktop} type="image/webp" srcset={sky.wideWebp.srcSet.attribute} sizes="100vw" />
+        <source type="image/avif" srcset={sky.narrowAvif.srcSet.attribute} sizes="100vw" />
+        <img src={sky.narrowWebp.src} srcset={sky.narrowWebp.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
       </picture>
       <Wordmark class="site-footer__wordmark" />
       <picture class="site-footer__layer">
-        <source media={desktop} srcset={rocks.wide.srcSet.attribute} sizes="100vw" />
-        <img src={rocks.narrow.src} srcset={rocks.narrow.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
+        <source media={desktop} type="image/avif" srcset={rocks.wideAvif.srcSet.attribute} sizes="100vw" />
+        <source media={desktop} type="image/webp" srcset={rocks.wideWebp.srcSet.attribute} sizes="100vw" />
+        <source type="image/avif" srcset={rocks.narrowAvif.srcSet.attribute} sizes="100vw" />
+        <img src={rocks.narrowWebp.src} srcset={rocks.narrowWebp.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
       </picture>
       <div class="site-footer__layer site-footer__shade"></div>
     </div>

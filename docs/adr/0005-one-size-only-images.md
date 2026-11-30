@@ -10,10 +10,17 @@ Some images exist at one size only, in a different section from their counterpar
 
 - Both sets are in the HTML, each shown at one size only.
 - All of them are decorative: `alt=""`.
-- All use `loading="lazy"`, so the set that is hidden with `display: none` is never fetched.
+- All use `loading="lazy"`, so the set that is hidden with `display: none` is never fetched. (See the amendment below for `priority`, which never applies to these.)
 - Lauren and Ami supply one set of photos. Each position gets its own crop (Astro image pipeline).
 
 ## Consequences
 
 - No screen reader duplication, because decorative images are not announced.
 - If an image ever needs real alt text, it can't use this pattern. It needs one position that works at both sizes.
+
+## Amendment, 30 November 2026: formats and priority
+
+- Processed photos (image slots and the footer art) are served in a `<picture>` element: AVIF first, WebP as the fallback, at the same widths. AVIF is usually 20 to 30% smaller for photos and is Baseline widely available, and a browser without it falls back to WebP with no script, so it fits the browserslist.
+- An image slot in the first screen at both sizes can take `priority`, which loads it eagerly with a high fetch priority. Today that is the first session type image on the homepage.
+- `priority` can't be combined with `only`. An eager image is fetched even while `display: none`, so the hidden copy would load. The component's types and a build error both refuse it.
+- The footer art script writes lossless WebP, so Astro's encoding is the only lossy step. The committed files are still the older lossy ones until the script is next run on the Figma exports.

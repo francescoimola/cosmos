@@ -1,5 +1,6 @@
 // Flattens the Figma footer layers (sky + azure soft-light; rocks + orange overlay, cut by the rocks mask)
-// into one sky and one rocks WebP per size, at 2x. Usage: node scripts/footer-images.mjs <dir of Figma exports> src/assets/footer
+// into one sky and one rocks lossless WebP per size, at 2x. Lossless so that Astro's AVIF and WebP encoding is the only lossy step (#24).
+// Usage: node scripts/footer-images.mjs <dir of Figma exports> src/assets/footer
 // The input file names are the Figma asset hashes; update them if the footer images change in Figma.
 
 import sharp from 'sharp';
@@ -12,7 +13,7 @@ const solid = (w, h, r, g, b, a) => sharp({ create: { width: w, height: h, chann
 
 async function skyLayer(size, left, top, w, h) {
   const base = await sharp(sky).resize(size, size).extract({ left, top, width: w, height: h }).ensureAlpha().png().toBuffer();
-  return sharp(base).composite([{ input: await solid(w, h, 0x48, 0x9e, 0xff, 1), blend: 'soft-light' }]).flatten().webp({ quality: 82 });
+  return sharp(base).composite([{ input: await solid(w, h, 0x48, 0x9e, 0xff, 1), blend: 'soft-light' }]).flatten().webp({ lossless: true });
 }
 async function rocksLayer(rw, rh, cropTop, mask, maskShift, left, w, h) {
   const img = await sharp(rocks).resize(rw, rw).extract({ left: 0, top: cropTop, width: rw, height: rh }).ensureAlpha().png().toBuffer();
@@ -24,7 +25,7 @@ async function rocksLayer(rw, rh, cropTop, mask, maskShift, left, w, h) {
     alpha = sharp(await sharp(cut, { raw: { width: rw - maskShift, height: rh, channels: 1 } }).extend({ right: maskShift, background: '#000' }).raw().toBuffer(), { raw: { width: rw, height: rh, channels: 1 } });
   }
   const a = await alpha.png().toBuffer();
-  return sharp(await sharp(tinted).joinChannel(a).png().toBuffer()).extract({ left, top: 0, width: w, height: h }).webp({ quality: 80, alphaQuality: 90 });
+  return sharp(await sharp(tinted).joinChannel(a).png().toBuffer()).extract({ left, top: 0, width: w, height: h }).webp({ lossless: true });
 }
 // Desktop footer box 1700x816, exported at 2x.
 await (await skyLayer(3400, 0, 790, 3400, 1632)).toFile(OUT + 'sky-desktop.webp');
