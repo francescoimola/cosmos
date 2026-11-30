@@ -95,6 +95,30 @@ test.describe("Header animation", () => {
 		}
 	});
 
+	test("the large logo's top meets the tall letters, and ends in the Compressed logo's place", async ({ page }) => {
+		const icon = page.locator(".site-header__icon");
+		await page.goto("/about/");
+		for (const width of [1100, 1700]) {
+			await page.setViewportSize({ width, height: 1000 });
+			await page.goto("/about/");
+			const compressed = (await icon.boundingBox())?.y ?? 0;
+			await page.goto("/");
+			await page.evaluate(() => document.fonts.ready);
+			// The top of the "h" in "hosts", from the font's own metrics.
+			const letters = await page.locator(".tagline__cosmos").evaluate((el) => {
+				const ctx = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+				ctx.font = getComputedStyle(el).font;
+				const m = ctx.measureText("h");
+				const box = el.getBoundingClientRect();
+				const leading = (box.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+				return box.top + leading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+			});
+			await expect.poll(async () => Math.abs(((await icon.boundingBox())?.y ?? 0) - letters), { message: `at ${width}px` }).toBeLessThan(1);
+			await scrollTo(page, 1500);
+			await expect.poll(async () => Math.abs(((await icon.boundingBox())?.y ?? 0) - compressed), { message: `compressed at ${width}px` }).toBeLessThan(1);
+		}
+	});
+
 	test("the tagline h1 stays in the accessibility tree after scrolling", async ({ page }) => {
 		await page.goto("/");
 		await scrollTo(page, 2000);

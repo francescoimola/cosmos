@@ -312,6 +312,9 @@ const current = Astro.url.pathname;
       inline-size: var(--size-logo-expanded);
       /* Never wider than its grid column. */
       max-inline-size: 100%;
+      /* Its top meets the top of the tagline's tall letters, which sit 0.16em into the line box (Alte Haas Grotesk). */
+      --icon-inset: calc(var(--step-3) * 0.16);
+      margin-block-start: var(--icon-inset);
     }
 
     .site-header[data-expanded] .site-header__wordmark {
@@ -419,6 +422,7 @@ const current = Astro.url.pathname;
     }
 
     .site-header[data-compressed] .site-header__icon {
+      translate: 0 calc(-1 * var(--icon-inset));
       scale: var(--icon-scale);
     }
 
@@ -502,6 +506,7 @@ const current = Astro.url.pathname;
 
     @keyframes icon-shrink {
       to {
+        translate: 0 calc(-1 * var(--icon-inset));
         scale: var(--icon-scale);
       }
     }
