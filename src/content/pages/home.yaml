@@ -36,6 +36,19 @@ home:
       cosmos: "Feel more: all of the joy, the rage, the grief and the boredom too. PS: You're not broken and don't need fixing."
       usual: "Fix what's wrong: become calmer, fitter, stronger, healed."
   testimonialsTitle: "We swear these aren’t paid endorsements"
+  # One list for both widths, in the order shown: 5 to a page on desktop, 3 on mobile.
+  # The quote marks are added on the page. Colours follow the position in the list.
+  testimonials:
+    - quote: "I absolutely adored the practice. It connected me to my body in such a powerfully primal way, and it was so much fun."
+      initial: "L"
+    - quote: "I came away from Shake the Dust feeling as though I’d just reemerged to the surface. Sweat and soreness aside, it gave me a real sense of calm."
+      initial: "F"
+    - quote: "I come out of sessions with a sense of resilience, and a way to feel my feelings in a curious way rather than becoming overwhelmed."
+      initial: "A"
+    - quote: "As a neurodivergent person, I feel that Ami really meets what is important to make everyone feel held and seen, always reminding us to resource and take care of ourselves. At the same time, they are not afraid of big experiences when they come up."
+      initial: "A"
+    - quote: "Lauren is a real witch of a space holder, with amazing craft around soundscaping and poetic language to hold the experience. They weave non-dual philosophy and somatics in a wondrous way. I felt supported through a journey of inner realms and outer space."
+      initial: "J"
   expectTitle: "What to expect"
   expect:
     - "Live sessions of 75-90 minutes on Zoom, on Tuesday evenings. Your first one is free."

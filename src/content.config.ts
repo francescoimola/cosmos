@@ -98,6 +98,8 @@ const homePage = defineCollection({
 		/** One row per topic: cosmos first, then wellness as usual. */
 		comparison: z.array(z.object({ label: z.string(), cosmos: z.string(), usual: z.string() })),
 		testimonialsTitle: z.string(),
+		/** In the order shown. Plain text without quote marks; the initial follows each quote. */
+		testimonials: z.array(z.object({ quote: z.string(), initial: z.string() })),
 		expectTitle: z.string(),
 		/** Shown as a list: three columns on desktop, read row by row. */
 		expect: z.array(z.string()),

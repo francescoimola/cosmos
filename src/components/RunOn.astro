@@ -1,0 +1,104 @@
+---
+/**
+ * Testimonials Run-on (#11): each page is one paragraph of quotes, each followed by its initial. Pages sit side
+ * by side in a horizontal scroll-snap strip as tall as the tallest page, so it scrolls by touch, trackpad and
+ * keyboard without JavaScript. Desktop and mobile group the list differently (PER_PAGE), so there is one strip
+ * per width and the other is display: none. Colours cycle by position in the list. Pagination controls are #20.
+ */
+import { PER_PAGE, paginate } from "../lib/run-on";
+
+interface Props {
+	testimonials: { quote: string; initial: string }[];
+	class?: string;
+}
+
+const { testimonials, class: className } = Astro.props;
+const tones = ["azure", "apricot", "aquamarine", "flamingo", "lime"];
+const items = testimonials.map((t, i) => ({ ...t, tone: tones[i % tones.length] }));
+const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: paginate(items, PER_PAGE[size]) }));
+---
+
+<div class:list={["run-on-wrap", className]}>
+	{
+		strips.map(({ size, pages }) => (
+			// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling strip must be reachable by keyboard
+			<div class="run-on" data-only={size} role="group" aria-label="Testimonials" tabindex="0">
+				{pages.map((page) => (
+					<p class="run-on__page">
+						{page.map(({ quote, initial, tone }) => (
+							<>
+								{/* A no-break space keeps each initial on the line its quote ends on. */}
+								<span class="run-on__quote" data-tone={tone}>{`“${quote}”`}</span>{" "}
+								<span class="run-on__initial" data-tone={tone}>{initial}</span>{" "}
+							</>
+						))}
+					</p>
+				))}
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.run-on {
+		display: flex;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.run-on[data-only="desktop"] {
+		display: none;
+	}
+
+	/* Every page fills the strip; the strip is as tall as the tallest page. */
+	.run-on__page {
+		flex: 0 0 100%;
+		max-width: none;
+		margin: 0;
+		scroll-snap-align: start;
+		color: var(--neutral-950);
+		font-size: var(--step-2);
+		line-height: var(--line-height-base);
+		text-wrap: pretty;
+	}
+
+	.run-on__initial {
+		margin-inline-end: var(--space-s);
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+	}
+
+	[data-tone="azure"] {
+		color: var(--azure-800);
+	}
+
+	[data-tone="apricot"] {
+		color: var(--apricot-800);
+	}
+
+	[data-tone="aquamarine"] {
+		color: var(--aquamarine-800);
+	}
+
+	[data-tone="flamingo"] {
+		color: var(--flamingo-800);
+	}
+
+	[data-tone="lime"] {
+		color: var(--lime-800);
+	}
+
+	@media (min-width: 64em) {
+		.run-on[data-only="mobile"] {
+			display: none;
+		}
+
+		.run-on[data-only="desktop"] {
+			display: flex;
+		}
+	}
+</style>

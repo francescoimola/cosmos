@@ -14,6 +14,7 @@ import LinkCard from "../components/LinkCard.astro";
 import NewsletterBanner from "../components/NewsletterBanner.astro";
 import PricingTier from "../components/PricingTier.astro";
 import PromoCard from "../components/PromoCard.astro";
+import RunOn from "../components/RunOn.astro";
 import Stones from "../components/Stones.astro";
 import WhatsOn from "../components/WhatsOn.astro";
 import Base from "../layouts/Base.astro";
@@ -71,7 +72,7 @@ const promo = activePromo(copy.promo);
 
 	<section class="home-section testimonials" aria-labelledby="testimonials-title">
 		<h2 class="testimonials__title" id="testimonials-title">{copy.testimonialsTitle}</h2>
-		<div class="testimonials__run-on"></div>
+		<RunOn class="testimonials__run-on" testimonials={copy.testimonials} />
 	</section>
 
 	<ImageSlot ratio="16 / 9" />
@@ -378,7 +379,7 @@ const promo = activePromo(copy.promo);
 			max-width: none;
 		}
 
-		.testimonials__run-on {
+		.testimonials > :global(.testimonials__run-on) {
 			grid-column: 1 / -1;
 		}
 
