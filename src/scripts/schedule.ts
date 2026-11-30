@@ -97,7 +97,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 
 /**
  * The Schedule as a table. Explicit roles keep it a table for screen readers when the mobile layout
- * changes the cells' display. A session with no CMS entry shows its feed name without a link.
+ * changes the cells' display. A known session type's name opens its Session type panel (#18); a session with no
+ * CMS entry shows its feed name without a link.
  */
 export const render = (sessions: Session[], timezone: string, types: Record<string, SessionTypeInfo>, arrow: string) => {
 	const table = el("table", { class: "schedule__table", role: "table", "aria-label": "Upcoming sessions" });
@@ -128,7 +129,7 @@ export const render = (sessions: Session[], timezone: string, types: Record<stri
 		imageCell.append(info?.image ? el("img", { class: "schedule__image", src: info.image, alt: "", loading: "lazy" }) : el("span", { class: "schedule__image" }));
 
 		const nameCell = el("td", { class: "schedule__name", role: "cell" });
-		if (info) nameCell.append(el("a", { href: `#session-type-${info.id}` }, s.name));
+		if (info) nameCell.append(el("a", { href: `#about-${info.id}` }, s.name));
 		else nameCell.textContent = s.name;
 
 		const duration = minutes(s);

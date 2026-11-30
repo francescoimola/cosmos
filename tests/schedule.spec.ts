@@ -11,6 +11,8 @@ const open = async (page: Page, feed: "ok" | "fail") => {
 	await page.clock.setFixedTime(NOW);
 	await page.route(FEED, (route) => (feed === "ok" ? route.fulfill({ contentType: "application/json", body: fixture }) : route.abort()));
 	await page.goto("/");
+	// The Schedule loads when its view is chosen (#18).
+	await page.getByRole("combobox", { name: "View" }).selectOption("schedule");
 	return page.locator("[data-schedule]");
 };
 
@@ -57,7 +59,7 @@ test.describe("Schedule", () => {
 		await expect(row.getByRole("link", { name: /^Book Full Moon Gathering/ })).toBeVisible();
 		// A known session type links to its entry.
 		const known = schedule.getByRole("row").filter({ hasText: "Rest Session" }).first();
-		await expect(known.getByRole("link", { name: "Rest Session", exact: true })).toHaveAttribute("href", "#session-type-rest-session");
+		await expect(known.getByRole("link", { name: "Rest Session", exact: true })).toHaveAttribute("href", "#about-rest-session");
 	});
 
 	test("the Full schedule link sits below, left-aligned", async ({ page }) => {
@@ -77,7 +79,7 @@ test.describe("Schedule", () => {
 		await expect(schedule).toHaveAttribute("data-state", "fallback");
 		await expect(schedule.getByRole("link", { name: "See the schedule and book on Junocal" })).toHaveAttribute("href", "https://junocal.com/cosmos");
 		await expect(schedule.getByRole("table")).toHaveCount(0);
-		await expect(page.getByRole("region", { name: "What’s on" }).getByRole("heading", { level: 3 })).toHaveCount(3);
+		await expect(page.locator('[data-view="sessions"] h3')).toHaveCount(3);
 		expect(errors).toEqual([]);
 	});
 

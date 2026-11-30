@@ -25,6 +25,7 @@
 	--apricot-900: #602700;
 	--apricot-1000: #341201;
 	--aquamarine-800: #05614f;
+	--azure-25: #ffffff;
 	--azure-500: #489eff;
 	--azure-800: #0155a2;
 	--azure-900: #02386e;
@@ -42,6 +43,8 @@
 	--color-highlight: var(--azure-500);
 	/* The dot in the View selector. */
 	--color-live: #64b46a;
+	/* The Schedule's dot in the View selector. */
+	--color-schedule: #ff6c58;
 	/* Stands in for photos not supplied yet. Works on light and dark surfaces. */
 	--color-placeholder: color-mix(in srgb, currentColor 15%, transparent);
 
