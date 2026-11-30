@@ -67,6 +67,34 @@ test.describe("Header animation", () => {
 		}
 	});
 
+	test("the large logo scales with the screen, within one column, and ends at the Compressed size", async ({ page }) => {
+		await page.goto("/about/");
+		const icon = page.locator(".site-header__icon");
+		await page.goto("/");
+		for (const [width, expected] of [
+			[1024, 48],
+			[1362, 64],
+			[1700, 80],
+			[1100, 51.6],
+		]) {
+			await page.setViewportSize({ width, height: 1000 });
+			await scrollTo(page, 0);
+			await expect.poll(async () => (await icon.boundingBox())?.width, { message: `at ${width}px` }).toBeCloseTo(expected, 0);
+			const column = await header(page).evaluate((el) => Number.parseFloat(getComputedStyle(el).gridTemplateColumns));
+			expect((await icon.boundingBox())?.width).toBeLessThanOrEqual(column);
+			await scrollTo(page, 1500);
+			const target = await page.evaluate(() => {
+				const probe = document.createElement("div");
+				probe.style.cssText = "position:absolute;inline-size:var(--size-logo-icon)";
+				document.body.append(probe);
+				const size = probe.getBoundingClientRect().width;
+				probe.remove();
+				return size;
+			});
+			await expect.poll(async () => (await icon.boundingBox())?.width, { message: `compressed at ${width}px` }).toBeCloseTo(target, 0);
+		}
+	});
+
 	test("the tagline h1 stays in the accessibility tree after scrolling", async ({ page }) => {
 		await page.goto("/");
 		await scrollTo(page, 2000);

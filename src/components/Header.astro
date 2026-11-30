@@ -307,6 +307,8 @@ const current = Astro.url.pathname;
 
     .site-header[data-expanded] .site-header__icon {
       inline-size: var(--size-logo-expanded);
+      /* Never wider than its grid column. */
+      max-inline-size: 100%;
     }
 
     .site-header[data-expanded] .site-header__wordmark {

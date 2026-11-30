@@ -101,8 +101,8 @@
 	--size-target: 2.75rem;
 	/* The WCAG 2.5.8 minimum itself, only where 44 would break a tight text list (post-footer links, desktop). */
 	--size-target-min: 1.5rem;
-	/* The large logo symbol in the Expanded header (desktop only). */
-	--size-logo-expanded: 5rem;
+	/* The large logo symbol in the Expanded header (desktop only): 48 at 1024, 80 at 1700. */
+	--size-logo-expanded: clamp(3rem, -0.0296rem + 4.7337vw, 5rem);
 
 	/* Between the Expanded header and "What's on": the same 40px at every desktop width (ADR 3). */
 	--space-below-expanded: 2.5rem;
