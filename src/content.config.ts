@@ -89,6 +89,8 @@ const homePage = defineCollection({
 		tagline: z.string(),
 		whatsOnTitle: z.string(),
 		firstSessionTitle: z.string(),
+		/** The promo card (#10). One switch and one code, shared with the Pricing note. */
+		promo: z.object({ show: z.boolean(), label: z.string(), code: z.string() }),
 		isThisYouTitle: z.string(),
 		isThisYou: z.array(z.string()),
 		isThisYouClosing: z.string(),
@@ -108,6 +110,7 @@ const homePage = defineCollection({
 		pricingTitle: z.string(),
 		dropInLabel: z.string(),
 		dropIn: offer,
+		/** Shown before the promo code under Drop-in; left out when the promo is off. */
 		dropInNote: z.string(),
 		membershipLabel: z.string(),
 		includesLabel: z.string(),

@@ -5,6 +5,11 @@ home:
   tagline: "cosmos hosts movement and rest sessions for people dying to rediscover what it’s like to feel alive."
   whatsOnTitle: "What’s on"
   firstSessionTitle: "Your first session’s on us"
+  # The promo card and the Pricing note share this switch and code. show: false removes both.
+  promo:
+    show: true
+    label: "Book for free with code"
+    code: "FIRSTSESSION"
   isThisYouTitle: "Is this you?"
   isThisYou:
     - "You'd rather get better at feeling than feel better."
@@ -56,7 +61,8 @@ home:
     unit: "/ session"
     button: "Book a session"
     href: ""
-  dropInNote: "Your first session is free with code: FIRSTSESSION"
+  # The promo code is added after this line, and the line is left out when the promo is off.
+  dropInNote: "Your first session is free with code:"
   membershipLabel: "Membership"
   includesLabel: "Includes"
   includes:

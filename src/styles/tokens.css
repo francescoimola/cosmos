@@ -84,6 +84,9 @@
 	--size-module: var(--space-3xl);
 	/* The moon on the Newsletter banner: 64 at 364, 116 at 1700. */
 	--size-moon: clamp(4rem, 3.1144rem + 3.8922vw, 7.25rem);
+	/* The promo card: 256 tall at every width. Its copy icon: 18.8 tall at 364, 30 at 1700. */
+	--size-promo: 16rem;
+	--size-icon-copy: clamp(1.1765rem, 0.9859rem + 0.8368vw, 1.875rem);
 	/* The large logo symbol in the Expanded header (desktop only). */
 	--size-logo-expanded: 5rem;
 

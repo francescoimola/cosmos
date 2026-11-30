@@ -13,13 +13,16 @@ import ImageSlot from "../components/ImageSlot.astro";
 import LinkCard from "../components/LinkCard.astro";
 import NewsletterBanner from "../components/NewsletterBanner.astro";
 import PricingTier from "../components/PricingTier.astro";
+import PromoCard from "../components/PromoCard.astro";
 import WhatsOn from "../components/WhatsOn.astro";
 import Base from "../layouts/Base.astro";
+import { activePromo } from "../lib/promo";
 
 const entry = await getEntry("homePage", "home");
 if (!entry) throw new Error("Missing src/content/pages/home.yaml");
 const copy = entry.data;
 const tierKeys = ["reduced", "standard", "supporter"] as const;
+const promo = activePromo(copy.promo);
 ---
 
 <Base theme="azure" description={copy.description}>
@@ -31,10 +34,14 @@ const tierKeys = ["reduced", "standard", "supporter"] as const;
 			<WhatsOn class="whats-on__body" />
 		</section>
 
-		<section class="top__row first-session" aria-labelledby="first-session-title">
-			<h2 id="first-session-title">{copy.firstSessionTitle}</h2>
-			<div class="first-session__card"></div>
-		</section>
+		{
+			promo && (
+				<section class="top__row first-session" aria-labelledby="first-session-title">
+					<h2 id="first-session-title">{copy.firstSessionTitle}</h2>
+					<PromoCard class="first-session__card" label={promo.label} code={promo.code} />
+				</section>
+			)
+		}
 
 		<div class="top__row artwork" aria-hidden="true"></div>
 
@@ -94,7 +101,13 @@ const tierKeys = ["reduced", "standard", "supporter"] as const;
 			<h3 class="pricing__label">{copy.dropInLabel}</h3>
 			<div class="pricing__options">
 				<PricingTier tier="drop-in" {...copy.dropIn} />
-				<p class="pricing__note">{copy.dropInNote.replace("FIRSTSESSION", "")}<strong>FIRSTSESSION</strong></p>
+				{
+					promo && (
+						<p class="pricing__note">
+							{copy.dropInNote} <strong>{promo.code}</strong>
+						</p>
+					)
+				}
 			</div>
 		</div>
 
@@ -301,6 +314,8 @@ const tierKeys = ["reduced", "standard", "supporter"] as const;
 			display: grid;
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
+			/* The mobile gap would otherwise widen the subgrid's gutters. */
+			column-gap: var(--gutter);
 			align-items: baseline;
 		}
 
@@ -309,8 +324,13 @@ const tierKeys = ["reduced", "standard", "supporter"] as const;
 		}
 
 		.whats-on > :global(.whats-on__body),
-		.first-session__card {
+		.first-session > :global(.first-session__card) {
 			grid-column: 4 / -1;
+		}
+
+		/* The title and the card share a top edge. */
+		.first-session {
+			align-items: start;
 		}
 
 		.is-this-you__body {

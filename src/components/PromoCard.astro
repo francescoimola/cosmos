@@ -1,0 +1,80 @@
+---
+/**
+ * Promo card (#10): the label and the code as selectable text on a background photo.
+ * The copy icon is decorative until the copy button (#19). The flattened background photo is still to come:
+ * until then the card has a plain fill, marked data-todo="image".
+ */
+import CopyIcon from "../assets/svg/copy.svg";
+
+interface Props {
+	label: string;
+	code: string;
+	class?: string;
+}
+
+const { label, code, class: className } = Astro.props;
+---
+
+<div class:list={["promo", className]} data-todo="image">
+	<p class="promo__label">{label}</p>
+	<p class="promo__code-row">
+		<span class="promo__code">{code}</span>
+		<CopyIcon class="promo__icon" aria-hidden="true" />
+	</p>
+</div>
+
+<style>
+	/* Mobile: centred, the label and code 2XS apart. */
+	.promo {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2xs);
+		block-size: var(--size-promo);
+		padding: var(--space-2xs);
+		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		background: var(--azure-800);
+		color: var(--neutral-50);
+		font-family: var(--font-display);
+		line-height: var(--line-height-flat);
+		text-align: center;
+	}
+
+	.promo__label {
+		font-size: var(--step-0);
+	}
+
+	.promo__code-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		font-size: var(--step-2);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: var(--tracking-compact);
+	}
+
+	.promo__code {
+		user-select: all;
+	}
+
+	.promo__icon {
+		flex: none;
+		inline-size: auto;
+		block-size: var(--size-icon-copy);
+	}
+
+	/* Desktop: label at the top left, code at the bottom left. */
+	@media (min-width: 64em) {
+		.promo {
+			align-items: start;
+			justify-content: space-between;
+			padding: var(--space-s) var(--space-2xs);
+			text-align: start;
+		}
+
+		.promo__code-row {
+			gap: var(--space-s);
+		}
+	}
+</style>
