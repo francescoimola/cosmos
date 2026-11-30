@@ -180,6 +180,9 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 	.view-selector select {
 		appearance: none;
 		min-inline-size: calc(var(--size-module) * 1.25);
+		min-block-size: var(--size-target-min);
+		/* Chrome would otherwise leave the view's name at the top of the box, styled or not. */
+		align-items: center;
 		padding-block: 0;
 		padding-inline: var(--space-s) var(--space-l);
 		border: 0;
