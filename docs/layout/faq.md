@@ -29,7 +29,7 @@ The four groups share one pattern: Our sessions, In a session, Is cosmos for me?
 **Our sessions** has a lead paragraph before the accordions.
 
 - Desktop: lead, a 1 × 16 spacer frame, then accordions (gap Para). **Collapse** the spacer into a margin below the lead.
-- Mobile: the lead sits in a wrapper ("Frame 20", padding S above and below, gap 2XS). **Collapse** it into a margin of S above and below the paragraph, so heading → lead → accordions are L apart.
+- Mobile: the lead sits in a wrapper ("Frame 20", padding S above and below, gap 2XS). **Collapse** it into a margin of S below the paragraph, so lead → accordions are L apart. The heading sits S gap plus L margin above the lead, matching the section headers on Access.
 
 **Prices and booking** on desktop also holds:
 
