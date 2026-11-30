@@ -23,13 +23,24 @@ test.describe("Promo card", () => {
 		await page.goto("/");
 	});
 
-	test("shows the label and the code as selectable text, the icon hidden from assistive technology", async ({ page }) => {
+	test("shows the label and the code as selectable text", async ({ page }) => {
 		const section = page.getByRole("region", { name: "Your first session’s on us" });
 		await expect(section.getByText("Book for free with code")).toBeVisible();
 		const code = section.getByText("FIRSTSESSION", { exact: true });
 		await expect(code).toBeVisible();
 		await expect(code).toHaveCSS("user-select", /auto|text|all/);
-		await expect(section.locator(".promo__icon")).toHaveAttribute("aria-hidden", "true");
+	});
+
+	test("the copy button puts the code on the clipboard and announces Copied (#19)", async ({ page, context }) => {
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+		const section = page.getByRole("region", { name: "Your first session’s on us" });
+		const button = section.getByRole("button", { name: "Copy the code FIRSTSESSION" });
+		const box = await button.boundingBox();
+		expect(box?.width).toBeGreaterThanOrEqual(24);
+		expect(box?.height).toBeGreaterThanOrEqual(24);
+		await button.click();
+		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("FIRSTSESSION");
+		await expect(section.getByRole("status")).toHaveText("Copied");
 	});
 
 	test("is 256 tall and sits where the map puts it", async ({ page }, info) => {

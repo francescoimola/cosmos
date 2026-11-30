@@ -76,3 +76,25 @@ test("answer paragraphs are S apart, not Para", async ({ page, viewport }) => {
 	// S is 16px at 364 and 20px at 1700.
 	expect(gap).toBeCloseTo((viewport?.width ?? 0) >= 1024 ? 20 : 16, 1);
 });
+
+test.describe("Links to a question (#19)", () => {
+	test("visiting the FAQ with a question's hash opens that answer and scrolls to it", async ({ page }) => {
+		const target = questions(page).nth(5);
+		const id = await target.getAttribute("id");
+		expect(await isOpen(target)).toBe(false);
+		await page.goto(`/faq/#${id}`);
+		const linked = page.locator(`details#${id}`);
+		await expect.poll(() => isOpen(linked)).toBe(true);
+		await expect(linked).toBeInViewport();
+		// Only that one opens.
+		expect(await questions(page).evaluateAll((els) => els.filter((el) => (el as HTMLDetailsElement).open).length)).toBe(1);
+	});
+
+	test("changing the hash on the page opens the new question", async ({ page }) => {
+		const id = await questions(page).nth(2).getAttribute("id");
+		await page.evaluate((hash) => {
+			location.hash = hash;
+		}, `#${id}`);
+		await expect.poll(() => isOpen(page.locator(`details#${id}`))).toBe(true);
+	});
+});

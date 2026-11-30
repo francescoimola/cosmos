@@ -1,8 +1,9 @@
 ---
 /**
  * Promo card (#10): the label and the code as selectable text on a background photo.
- * The copy icon is decorative until the copy button (#19). The flattened background photo is still to come:
- * until then the card has a plain fill, marked data-todo="image".
+ * The copy button (#19) puts the code on the clipboard and announces "Copied"; it needs JavaScript, so it is
+ * hidden without it (the code stays selectable). The flattened background photo is still to come: until then the
+ * card has a plain fill, marked data-todo="image".
  */
 import CopyIcon from "../assets/svg/copy.svg";
 
@@ -17,11 +18,34 @@ const { label, code, class: className } = Astro.props;
 
 <div class:list={["promo", className]} data-todo="image">
 	<p class="promo__label">{label}</p>
-	<p class="promo__code-row">
-		<span class="promo__code">{code}</span>
-		<CopyIcon class="promo__icon" aria-hidden="true" />
-	</p>
+	<div class="promo__code-row">
+		<p class="promo__code">{code}</p>
+		<button class="promo__copy" type="button" data-code={code} aria-label={`Copy the code ${code}`}>
+			<CopyIcon class="promo__icon" aria-hidden="true" />
+		</button>
+		<p class="promo__status" role="status"></p>
+	</div>
 </div>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>(".promo__copy")) {
+		const status = button.parentElement?.querySelector<HTMLElement>(".promo__status");
+		let timer: number | undefined;
+		button.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(button.dataset.code ?? "");
+				if (!status) return;
+				status.textContent = "Copied";
+				window.clearTimeout(timer);
+				timer = window.setTimeout(() => {
+					status.textContent = "";
+				}, 3000);
+			} catch {
+				if (status) status.textContent = "Select the code to copy it";
+			}
+		});
+	}
+</script>
 
 <style>
 	/* Mobile: centred, the label and code 2XS apart. */
@@ -46,6 +70,7 @@ const { label, code, class: className } = Astro.props;
 	}
 
 	.promo__code-row {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: var(--space-2xs);
@@ -58,10 +83,43 @@ const { label, code, class: className } = Astro.props;
 		user-select: all;
 	}
 
-	.promo__icon {
+	/* The icon keeps its drawn size; the button around it is a 44px target that doesn't move the row. */
+	.promo__copy {
+		display: grid;
 		flex: none;
+		place-items: center;
+		min-inline-size: var(--size-target);
+		min-block-size: var(--size-target);
+		margin-block: calc((var(--size-icon-copy) - var(--size-target)) / 2);
+		margin-inline: calc((var(--size-icon-copy) - var(--size-target)) / 2);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+		--focus-ring-color: var(--neutral-50);
+	}
+
+	@media (scripting: none) {
+		.promo__copy {
+			display: none;
+		}
+	}
+
+	.promo__icon {
 		inline-size: auto;
 		block-size: var(--size-icon-copy);
+	}
+
+	/* Always in the page so it is announced; placed beside the row so it never shifts the code. */
+	.promo__status {
+		position: absolute;
+		inset-inline-start: 100%;
+		margin-inline-start: var(--space-2xs);
+		font-size: var(--step--1);
+		font-weight: var(--font-weight-regular);
+		letter-spacing: normal;
+		white-space: nowrap;
 	}
 
 	/* Desktop: label at the top left, code at the bottom left. */

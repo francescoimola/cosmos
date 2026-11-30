@@ -1,7 +1,8 @@
 ---
 /**
  * Accordion: Graffiti's minimal <details> (ADR 9), styled to the design.
- * Several can be open at once. The id lets people link to one question.
+ * Several can be open at once. The id lets people link to one question: visiting a page with that hash, or
+ * changing the hash on the page, opens the question and scrolls to it (#19).
  */
 interface Props {
 	id: string;
@@ -16,6 +17,18 @@ const { id, label } = Astro.props;
 		<slot />
 	</div>
 </details>
+
+<script>
+	const openFromHash = () => {
+		const id = decodeURIComponent(location.hash.slice(1));
+		const target = id ? document.getElementById(id) : null;
+		if (!(target instanceof HTMLDetailsElement) || !target.classList.contains("accordion")) return;
+		target.open = true;
+		target.scrollIntoView({ block: "start" });
+	};
+	openFromHash();
+	window.addEventListener("hashchange", openFromHash);
+</script>
 
 <style>
 	/* Graffiti indents the answer by --pad-m; the design keeps it flush. */
