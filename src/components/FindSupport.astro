@@ -10,15 +10,14 @@ import { todoLink } from "../lib/todo-link";
 
 <section class="find-support" aria-labelledby="find-support-title">
 	<a class="find-support__link" {...todoLink(site.supportResourcesUrl)}>
-		<span class="find-support__head">
+		<div class="find-support__head">
 			<h2 class="find-support__title" id="find-support-title">Find support beyond cosmos</h2>
 			<ArrowUpRight class="find-support__arrow find-support__arrow--small" aria-hidden="true" />
-		</span>
-		<p class="find-support__body">
-			Because we can’t be everything to everyone, at this link you will find people and places we trust to offer
-			what we don’t: from therapy and crisis support to Deaf-led and disabled-led movement spaces, and teachers
-			rooted in the traditions we draw from.
-		</p>
+		</div>
+		<div class="find-support__body flow">
+			<p>We can’t be everything to everyone, unfortunately, so at this link you will find people and places we trust to offer what we don’t.</p>
+			<p>From therapy and crisis support to Deaf-led and disabled-led movement spaces, and teachers rooted in the traditions we draw from.</p>
+		</div>
 		<ArrowUpRight class="find-support__arrow find-support__arrow--large" aria-hidden="true" />
 	</a>
 </section>
@@ -63,6 +62,10 @@ import { todoLink } from "../lib/todo-link";
 	}
 
 	.find-support__body {
+		display: block;
+	}
+
+	.find-support__body > p {
 		max-width: none;
 	}
 

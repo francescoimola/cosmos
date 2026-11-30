@@ -48,8 +48,9 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 		--color-brand: var(--flamingo-600);
 	}
 
+	/* Outline buttons show the surface behind them (canvas, or a pricing tier's fill). */
 	.button[data-variant="outline"] {
-		background-color: var(--color-canvas);
+		background-color: transparent;
 		color: var(--color-heading);
 	}
 

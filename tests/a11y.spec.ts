@@ -11,8 +11,10 @@ const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
  * - Off-white on the brand colours in the header and on buttons (Lime 700 4.2:1, Apricot 500, Flamingo 600 3:1)
  * - The Apricot 500 lead statement on About
  * - Light text on Apricot 700 in Our roots on About
+ * - Homepage (azure theme): the Azure 500 tagline on mobile (inside .site-header), and light text on the
+ *   Drop-in (Azure 500) and Standard (Lime 600) pricing tiers
  */
-const acceptedContrast = [".site-header", ".button", ".intro__lead", ".roots"];
+const acceptedContrast = [".site-header", ".button", ".intro__lead", ".roots", ".tier"];
 
 const summarise = (violations: { id: string; nodes: { target: unknown[] }[] }[]) =>
 	violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);

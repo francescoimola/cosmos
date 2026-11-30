@@ -77,4 +77,47 @@ const aboutPage = defineCollection({
 	}),
 });
 
-export const collections = { faq, access, accessPage, aboutPage };
+/** A link card or button: leave href empty while the address is unknown (it renders as a placeholder link). */
+const link = z.object({ title: z.string(), href: z.string() });
+const offer = z.object({ price: z.string(), unit: z.string(), button: z.string(), href: z.string() });
+
+/** Homepage copy (ticket #7). Pricing tiers and their booking links live here too. */
+const homePage = defineCollection({
+	loader: file("./src/content/pages/home.yaml"),
+	schema: z.object({
+		description: z.string(),
+		tagline: z.string(),
+		whatsOnTitle: z.string(),
+		firstSessionTitle: z.string(),
+		isThisYouTitle: z.string(),
+		isThisYou: z.array(z.string()),
+		isThisYouClosing: z.string(),
+		comparisonTitle: z.string(),
+		/** One row per topic: cosmos first, then wellness as usual. */
+		comparison: z.array(z.object({ label: z.string(), cosmos: z.string(), usual: z.string() })),
+		testimonialsTitle: z.string(),
+		expectTitle: z.string(),
+		/** Shown as a list: three columns on desktop, read row by row. */
+		expect: z.array(z.string()),
+		needTitle: z.string(),
+		need: z.string(),
+		warningTitle: z.string(),
+		warning: z.string(),
+		accessCard: link,
+		bookCard: link,
+		pricingTitle: z.string(),
+		dropInLabel: z.string(),
+		dropIn: offer,
+		dropInNote: z.string(),
+		membershipLabel: z.string(),
+		includesLabel: z.string(),
+		includes: z.array(z.string()),
+		/** In order: Reduced, Standard, Supporter. */
+		tiers: z.array(offer.extend({ name: z.string(), description: z.string() })),
+		pricingNotes: z.string(),
+		newsletterTitle: z.string(),
+		newsletterButton: z.string(),
+	}),
+});
+
+export const collections = { faq, access, accessPage, aboutPage, homePage };

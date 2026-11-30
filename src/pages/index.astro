@@ -1,23 +1,425 @@
 ---
-// Placeholder until the Homepage tickets build this page.
+/**
+ * Homepage (#7), from docs/layout/homepage.md. HTML follows the agreed reading order (desktop order for
+ * Testimonials; mobile's own arrangement inside What to expect). Desktop rearranges with grid placement.
+ * What's on (#8), the promo card (#10), Testimonials (#11) and Stones (#12) fill their sections.
+ */
+import { getEntry } from "astro:content";
+import "../styles/fonts-title.css";
+import AnswerText from "../components/AnswerText.astro";
+import ComparisonTable from "../components/ComparisonTable.astro";
+import FindSupport from "../components/FindSupport.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import LinkCard from "../components/LinkCard.astro";
+import NewsletterBanner from "../components/NewsletterBanner.astro";
+import PricingTier from "../components/PricingTier.astro";
 import Base from "../layouts/Base.astro";
+
+const entry = await getEntry("homePage", "home");
+if (!entry) throw new Error("Missing src/content/pages/home.yaml");
+const copy = entry.data;
+const tierKeys = ["reduced", "standard", "supporter"] as const;
 ---
 
-<Base>
-  <div class="page-grid stub">
-    <h1>cosmos</h1>
-  </div>
-  <section class="section" id="whats-on" aria-label="What’s on"></section>
-  <section class="section" id="pricing" aria-label="Pricing"></section>
-  <section class="section" id="what-to-expect" aria-label="What to expect"></section>
+<Base theme="azure" description={copy.description}>
+	<h1 slot="tagline">{copy.tagline}</h1>
+
+	<div class="top">
+		<section class="top__row whats-on" id="whats-on" aria-labelledby="whats-on-title">
+			<h2 id="whats-on-title">{copy.whatsOnTitle}</h2>
+			<div class="whats-on__body"></div>
+		</section>
+
+		<section class="top__row first-session" aria-labelledby="first-session-title">
+			<h2 id="first-session-title">{copy.firstSessionTitle}</h2>
+			<div class="first-session__card"></div>
+		</section>
+
+		<div class="top__row artwork" aria-hidden="true"></div>
+
+		<section class="top__row is-this-you" aria-labelledby="is-this-you-title">
+			<div class="is-this-you__body">
+				<h2 class="module-title" id="is-this-you-title">{copy.isThisYouTitle}</h2>
+				{copy.isThisYou.map((line) => <p>{line}</p>)}
+				<p class="is-this-you__closing">{copy.isThisYouClosing}</p>
+			</div>
+		</section>
+	</div>
+
+	<div class="image-row">
+		<ImageSlot ratio="16 / 9" only="mobile" />
+		<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
+		<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
+		<ImageSlot ratio="3 / 2" only="desktop" sizes="50vw" />
+	</div>
+
+	<section class="home-section comparison-section" aria-labelledby="comparison-title">
+		<h2 id="comparison-title">{copy.comparisonTitle}</h2>
+		<ComparisonTable labelledby="comparison-title" rows={copy.comparison} />
+	</section>
+
+	<section class="home-section testimonials" aria-labelledby="testimonials-title">
+		<h2 class="testimonials__title" id="testimonials-title">{copy.testimonialsTitle}</h2>
+		<div class="testimonials__run-on"></div>
+	</section>
+
+	<ImageSlot ratio="16 / 9" />
+
+	<section class="home-section expect" id="what-to-expect" aria-labelledby="expect-title">
+		<div class="expect__group expect__group--items">
+			<h2 class="expect__title" id="expect-title">{copy.expectTitle}</h2>
+			<ul class="expect__list">
+				{copy.expect.map((item) => <li>{item}</li>)}
+			</ul>
+		</div>
+		<ImageSlot class="expect__image" ratio="16 / 9" only="mobile" />
+		<div class="expect__group expect__group--need">
+			<h3 class="expect__title">{copy.needTitle}</h3>
+			<p class="expect__details">{copy.need}</p>
+		</div>
+		<ImageSlot class="expect__image" ratio="16 / 9" only="mobile" />
+		<div class="expect__group expect__group--warning">
+			<h3 class="expect__title">{copy.warningTitle}</h3>
+			<p class="expect__details">{copy.warning}</p>
+		</div>
+		<LinkCard class="expect__card expect__card--access" tone="flamingo" title={copy.accessCard.title} href={copy.accessCard.href} />
+		<LinkCard class="expect__card expect__card--book" tone="image" title={copy.bookCard.title} href={copy.bookCard.href} />
+	</section>
+
+	<section class="home-section pricing" id="pricing" aria-labelledby="pricing-title">
+		<h2 class="module-title" id="pricing-title">{copy.pricingTitle}</h2>
+
+		<div class="pricing__group">
+			<h3 class="pricing__label">{copy.dropInLabel}</h3>
+			<div class="pricing__options">
+				<PricingTier tier="drop-in" {...copy.dropIn} />
+				<p class="pricing__note">{copy.dropInNote.replace("FIRSTSESSION", "")}<strong>FIRSTSESSION</strong></p>
+			</div>
+		</div>
+
+		<div class="pricing__group">
+			<h3 class="pricing__label">{copy.membershipLabel}</h3>
+			<div class="pricing__options">
+				<div class="pricing__includes">
+					<p class="pricing__includes-label">{copy.includesLabel}</p>
+					<ul class="pricing__includes-list">
+						{copy.includes.map((item) => <li>{item}</li>)}
+					</ul>
+				</div>
+				{copy.tiers.map((tier, i) => <PricingTier tier={tierKeys[i] ?? "supporter"} {...tier} />)}
+			</div>
+		</div>
+
+		<div class="pricing__notes flow">
+			<AnswerText text={copy.pricingNotes} />
+		</div>
+	</section>
+
+	<FindSupport />
+
+	<NewsletterBanner title={copy.newsletterTitle} button={copy.newsletterButton} />
 </Base>
 
 <style>
-  .stub {
-    padding-block: var(--clearance-header) var(--space-3xl);
-  }
+	/* Homepage section titles are Step 2 (the inner pages use Step 1). */
+	:global(main) h2 {
+		font-size: var(--step-2);
+	}
 
-  .stub > * {
-    grid-column: 1 / -1;
-  }
+	/* A title one module tall: the next item starts 3XL below its top. */
+	.module-title {
+		min-block-size: var(--size-module);
+	}
+
+	/* Mobile: every block is a column with S at the sides and 3XL below. */
+	.top {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xl);
+		padding: var(--space-3xl) var(--space-s);
+	}
+
+	.top__row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xl);
+	}
+
+	.first-session {
+		gap: var(--space-l);
+	}
+
+	.is-this-you__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+	}
+
+	.is-this-you__body .module-title {
+		min-block-size: var(--size-module);
+		margin-block-end: calc(var(--space-s) * -1);
+	}
+
+	.is-this-you__closing {
+		font-family: var(--font-display);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+	}
+
+	.home-section {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xl);
+		padding: var(--space-s) var(--space-s) var(--space-3xl);
+	}
+
+	/* Testimonials: title Step 3, TASA Bold. */
+	.testimonials {
+		gap: var(--space-l);
+	}
+
+	.testimonials__title {
+		font-size: var(--step-3);
+		font-weight: var(--font-weight-bold);
+	}
+
+	/* What to expect, mobile: Info cards split by images, then the two Link cards. */
+	.expect {
+		gap: 0;
+		padding: 0 0 var(--space-3xl);
+	}
+
+	.expect__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-l);
+		padding: var(--space-s) var(--space-s) var(--space-3xl);
+	}
+
+	.expect__title {
+		font-size: var(--step-2);
+	}
+
+	.expect__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		margin: 0;
+		padding-inline-start: var(--space-s);
+		list-style: square;
+	}
+
+	.expect :global(.expect__card) {
+		margin-inline: var(--space-s);
+	}
+
+	.expect :global(.expect__card--book) {
+		margin-block-start: var(--space-s);
+	}
+
+	/* Pricing: Neutral 100 fill. Mobile: groups under a rule. */
+	.pricing {
+		background: var(--color-surface);
+	}
+
+	.pricing__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		padding-block-start: var(--space-s);
+		border-block-start: var(--stroke-width) var(--stroke-style) var(--azure-500);
+	}
+
+	.pricing__label {
+		font-size: var(--step-1);
+		font-weight: var(--font-weight-medium);
+	}
+
+	.pricing__options {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+	}
+
+	.pricing__note,
+	.pricing__notes {
+		font-size: var(--step--1);
+	}
+
+	.pricing__note strong {
+		font-family: var(--font-display);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.pricing__includes {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		padding-block: var(--space-l);
+		font-family: var(--font-display);
+	}
+
+	.pricing__includes-label {
+		color: var(--color-text);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.pricing__includes-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xs);
+		margin: 0;
+		padding-inline-start: var(--space-s);
+		list-style: square;
+	}
+
+	.pricing__notes {
+		--flow-space: var(--space-s);
+	}
+
+	.image-row {
+		display: block;
+	}
+
+	@media (min-width: 64em) {
+		/* One page grid per section; children line up on the 12 columns. */
+		.top,
+		.home-section {
+			display: grid;
+			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+			column-gap: var(--gutter);
+			row-gap: var(--space-3xl);
+			align-items: baseline;
+		}
+
+		.top {
+			padding: var(--clearance-hero) var(--space-s) var(--space-3xl);
+		}
+
+		.top__row {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			align-items: baseline;
+		}
+
+		.top__row > h2 {
+			grid-column: 1 / span 3;
+		}
+
+		.whats-on__body,
+		.first-session__card {
+			grid-column: 4 / -1;
+		}
+
+		.is-this-you__body {
+			grid-column: 4 / span 5;
+		}
+
+		.image-row {
+			display: grid;
+			grid-template-columns: 1fr 1fr 2fr;
+		}
+
+		.comparison-section {
+			align-items: start;
+		}
+
+		.comparison-section > h2 {
+			grid-column: 1 / span 3;
+		}
+
+		.comparison-section > :global(.comparison) {
+			grid-column: 4 / -1;
+		}
+
+		/* Testimonials: Neutral 100 fill and 3XL above on desktop. Title c4–9, centred. */
+		.testimonials {
+			padding-block-start: var(--space-3xl);
+			background: var(--color-surface);
+		}
+
+		.testimonials__title {
+			grid-column: 4 / span 6;
+			text-align: center;
+			max-width: none;
+		}
+
+		.testimonials__run-on {
+			grid-column: 1 / -1;
+		}
+
+		/* What to expect, desktop: one grid. Titles c1–3; the list across c4–12 in three columns;
+		   details c4–6 with their Link card c7–12. */
+		.expect {
+			row-gap: calc(var(--space-l) * 2);
+			padding: var(--space-s) var(--space-s) var(--space-3xl);
+			align-items: start;
+		}
+
+		.expect__group {
+			display: contents;
+		}
+
+		.expect__group > .expect__title {
+			grid-column: 1 / span 3;
+		}
+
+		.expect__list {
+			display: grid;
+			grid-column: 4 / -1;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--gutter);
+			row-gap: var(--space-s);
+		}
+
+		.expect__details {
+			grid-column: 4 / span 3;
+		}
+
+		.expect__group--need > *,
+		.expect :global(.expect__card--book) {
+			grid-row: 2;
+		}
+
+		.expect__group--warning > *,
+		.expect :global(.expect__card--access) {
+			grid-row: 3;
+		}
+
+		.expect :global(.expect__card) {
+			grid-column: 7 / -1;
+			margin: 0;
+		}
+
+		/* Pricing: title c1–6; each group label c1–3 beside its options c4–12; notes c1–3. */
+		.pricing > h2 {
+			grid-column: 1 / span 6;
+		}
+
+		.pricing__group {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			align-items: baseline;
+			padding: 0;
+			border: 0;
+		}
+
+		.pricing__label {
+			grid-column: 1 / span 3;
+		}
+
+		.pricing__options {
+			grid-column: 4 / -1;
+		}
+
+		.pricing__includes {
+			padding-block: 0 var(--space-l);
+		}
+
+		.pricing__notes {
+			grid-column: 1 / span 3;
+		}
+	}
 </style>

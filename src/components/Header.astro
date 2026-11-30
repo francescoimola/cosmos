@@ -1,9 +1,15 @@
 ---
 /**
- * Site header (ADR 7). This is the Compressed header on desktop and the Mobile bar on phones.
- * The Expanded header (homepage tagline) and the scripted Mobile menu come in later tickets.
+ * Site header (ADR 7). Inner pages: the Compressed header on desktop and the Mobile bar on phones.
+ * Homepage (`expanded`): the Expanded header on desktop, with the tagline h1 passed in the "tagline" slot;
+ * on phones the tagline sits in normal flow below the Mobile bar. The scroll animation is ticket #17.
  * Without JavaScript, "Menu" opens the navigation with :target.
  */
+
+interface Props {
+  expanded?: boolean;
+}
+const { expanded = false } = Astro.props;
 
 import LogoIcon from "../assets/svg/logo-icon.svg";
 import Wordmark from "../assets/svg/wordmark.svg";
@@ -12,7 +18,8 @@ import site from "../data/site.json";
 const current = Astro.url.pathname;
 ---
 
-<header class="site-header">
+<header class="site-header" data-expanded={expanded ? "" : undefined}>
+  <div class="site-header__bar">
   <a class="site-header__home" href="/" aria-label="cosmos, home">
     <LogoIcon class="site-header__icon" aria-hidden="true" />
     <Wordmark class="site-header__wordmark" aria-hidden="true" />
@@ -32,10 +39,19 @@ const current = Astro.url.pathname;
     </ul>
     <a class="site-nav__close" href="#">Close menu</a>
   </nav>
+  </div>
+  {expanded && <div class="site-header__tagline"><slot name="tagline" /></div>}
 </header>
 
 <style>
   .site-header {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-flat);
+  }
+
+  /* The Mobile bar (and, on desktop, the Compressed header): fixed to the top. */
+  .site-header__bar {
     position: fixed;
     inset-block-start: 0;
     inset-inline: 0;
@@ -47,9 +63,19 @@ const current = Astro.url.pathname;
     padding: var(--space-2xs);
     background: var(--color-brand);
     color: var(--color-text-invert);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-flat);
+  }
+
+  /* Mobile: the tagline is the first thing on the page, in flow below the bar. */
+  .site-header__tagline {
+    padding: var(--clearance-hero) var(--space-s) 0;
+  }
+
+  .site-header__tagline :global(h1) {
+    max-width: none;
+    color: var(--color-brand);
+    font-family: var(--font-title);
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-bold);
   }
 
   .site-header a {
@@ -117,11 +143,64 @@ const current = Astro.url.pathname;
   }
 
   @media (min-width: 64em) {
-    .site-header {
+    .site-header__bar {
       grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
       align-items: start;
       /* 2XL = L × 2 (ADR 3) */
       padding: var(--space-s) var(--space-s) calc(var(--space-l) * 2);
+    }
+
+    /* Expanded header: logo symbol on c1, tagline on c2–12, nav below on c4–12, in the brand colour.
+       Until the scroll animation (#17) it sits at the top of the page and scrolls away. */
+    .site-header[data-expanded] {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      column-gap: var(--gutter);
+      row-gap: var(--space-l);
+      /* 2XL = L × 2 (ADR 3) */
+      padding: var(--space-s) var(--space-s) calc(var(--space-l) * 2);
+      background: var(--color-brand);
+      color: var(--color-text-invert);
+    }
+
+    .site-header[data-expanded] .site-header__bar {
+      display: contents;
+    }
+
+    .site-header[data-expanded] .site-header__home {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      display: block;
+    }
+
+    .site-header[data-expanded] .site-header__icon {
+      inline-size: var(--size-logo-expanded);
+    }
+
+    .site-header[data-expanded] .site-header__wordmark {
+      display: none;
+    }
+
+    .site-header[data-expanded] .site-header__tagline {
+      grid-column: 2 / -1;
+      grid-row: 1;
+      padding: 0;
+    }
+
+    .site-header[data-expanded] .site-header__tagline :global(h1) {
+      color: inherit;
+      font-size: var(--step-3);
+      letter-spacing: var(--tracking-compact);
+    }
+
+    .site-header[data-expanded] .site-nav {
+      grid-row: 2;
+      font-size: var(--step-1);
     }
 
     .site-header__home {

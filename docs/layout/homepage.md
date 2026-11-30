@@ -83,15 +83,19 @@ Link card (Wide, Image, Button) as a **full-width section**, fill #0155a2, after
 
 Components: Newsletter CTA Banner (#02386e), Footer, Post-footer credits (#001c3d).
 
-## Inconsistencies between desktop and mobile (to resolve)
+## Inconsistencies: decisions (30 November 2026, Francesco)
 
-1. **Testimonials position.** Desktop: Comparison → Testimonials → image → What to expect → Pricing. Mobile: Comparison → image → What to expect → Testimonials → Pricing. The HTML has one order (ADR 1). Proposed: the desktop order at both sizes, which also makes the 16:9 image one shared image.
-2. **Link card order in What to expect.** Desktop shows Book a class above Access needs; mobile shows Access needs first.
-3. **Comparison table column order.** Desktop: Wellness as usual, then cosmos. Mobile: cosmos first, then Wellness as usual. A table has one column order.
-4. **Find support copy** differs. Desktop: "Because we can't be everything to everyone, at this link you will find…" (one paragraph, as on the FAQ). Mobile: "We can't be everything to everyone, unfortunately, so at this link…" (two paragraphs).
-5. **Testimonials styling.** Desktop has a Neutral 100 fill and 3XL top padding; mobile has no fill and no top padding. Its title is TASA Bold; every other h2 is SemiBold.
-6. **Membership tier copy.** Reduced and Standard repeat Supporter's price, name and description ("£55 / mo", "Supporter"); only their buttons differ (Join at £15 / £29 / £55). Placeholder copy, presumably.
-7. **Contrast** (for the post-launch check): Azure 500 with off-white is 2.5:1, for the header text and the mobile tagline. That is below 3:1, even for large text.
+1. **Testimonials position:** the desktop order at both widths (Comparison → Testimonials → 16:9 image → What to expect → Pricing). Inside What to expect, mobile keeps its own arrangement (Info cards split by the two mobile-only images, Access card before Book a class); desktop places them with the grid.
+2. **Link card order:** mobile order in the HTML (Access needs, then Book a class); on desktop each sits beside its group (Book a class beside What you'll need, Access beside A fair warning).
+3. **Comparison table columns:** cosmos first.
+4. **Find support copy:** the mobile copy (two paragraphs), on the homepage and the FAQ.
+5. **Testimonials:** title TASA Bold at Step 3. Fill and 3XL top padding on desktop only, as drawn.
+6. **Membership tier copy:** the mobile frame's copy (Reduced £15, Standard £29, Supporter £55, each with its own description). On mobile the price shows only in the button.
+7. **Contrast** (post-launch check): Azure 500 with off-white (header, mobile tagline, Drop-in tier) and off-white on Lime 600 (Standard tier) are below AA; listed in `tests/a11y.spec.ts`.
+
+Pricing and Membership were merged into one Pricing section in Figma on 30 November 2026: Pricing title, then Drop-in, then Membership, then the notes, rows 3XL apart on desktop.
+
+Until the header animation (#17), the Expanded header sits at the top of the desktop page and scrolls away.
 
 ## Resolved earlier
 

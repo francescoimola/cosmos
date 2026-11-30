@@ -1,0 +1,215 @@
+---
+/**
+ * Comparison table: cosmos against wellness as usual, one row per topic. A real table at both widths.
+ * Desktop: three columns on the page grid (topic c1–3, cosmos c4–6, wellness c7–9 of its 9).
+ * Mobile: each row stacks; every answer carries its column's name and logo beside it (decorative, the
+ * column header already names it for assistive technology). Explicit roles keep the table semantics when
+ * the CSS changes the table's display (Safari drops them otherwise).
+ */
+import StonesCosmos from "../assets/svg/stones-cosmos.svg";
+import StonesUsual from "../assets/svg/stones-usual.svg";
+import Wordmark from "../assets/svg/wordmark.svg";
+
+interface Props {
+	labelledby: string;
+	rows: { label: string; cosmos: string; usual: string }[];
+}
+const { labelledby, rows } = Astro.props;
+---
+
+<table class="comparison" role="table" aria-labelledby={labelledby}>
+	<thead role="rowgroup">
+		<tr role="row">
+			<td role="cell"></td>
+			<th role="columnheader" scope="col">
+				<span class="comparison__head">
+					<StonesCosmos class="comparison__stones" aria-hidden="true" />
+					<Wordmark class="comparison__wordmark" aria-hidden="true" />
+					<span class="visually-hidden">cosmos</span>
+				</span>
+			</th>
+			<th role="columnheader" scope="col">
+				<span class="comparison__head">
+					<StonesUsual class="comparison__stones" aria-hidden="true" />
+					<span class="comparison__name">Wellness as usual</span>
+				</span>
+			</th>
+		</tr>
+	</thead>
+	<tbody role="rowgroup">
+		{
+			rows.map((row) => (
+				<tr role="row">
+					<th role="rowheader" scope="row">{row.label}</th>
+					<td role="cell">
+						<span class="comparison__text">{row.cosmos}</span>
+						<span class="comparison__tag" aria-hidden="true">
+							<Wordmark class="comparison__wordmark" />
+							<StonesCosmos class="comparison__stones" />
+						</span>
+					</td>
+					<td role="cell">
+						<span class="comparison__text">{row.usual}</span>
+						<span class="comparison__tag" aria-hidden="true">
+							<span class="comparison__name">Wellness as usual</span>
+							<StonesUsual class="comparison__stones" />
+						</span>
+					</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	.comparison {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-l);
+		inline-size: 100%;
+		border-spacing: 0;
+	}
+
+	.comparison :is(thead, tbody) {
+		display: contents;
+	}
+
+	/* Mobile: the column headers stay for assistive technology but are hidden on screen;
+	   each answer shows its column's name instead. */
+	.comparison thead {
+		display: block;
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.comparison tr {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.comparison :is(th, td) {
+		padding: 0;
+		text-align: start;
+		vertical-align: top;
+	}
+
+	.comparison tbody th {
+		padding-block-end: var(--space-s);
+		color: var(--color-heading);
+		font-family: var(--font-display);
+		font-weight: var(--font-weight-medium);
+	}
+
+	/* Mobile: answer on the left, its column's name and logo on the right, a rule above. */
+	.comparison td {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: var(--gutter);
+		padding-block: var(--space-s) var(--space-l);
+		border-block-start: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		font-size: var(--step--1);
+	}
+
+	.comparison__tag {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2xs);
+		align-items: start;
+	}
+
+	.comparison__name {
+		color: var(--color-heading);
+		font-family: var(--font-display);
+		font-size: var(--step-0);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+	}
+
+	.comparison__tag .comparison__wordmark {
+		inline-size: calc(var(--size-icon) * 3.5);
+		block-size: auto;
+		color: var(--color-heading);
+	}
+
+	.comparison__tag .comparison__stones {
+		inline-size: auto;
+		block-size: var(--size-icon-s);
+	}
+
+	.comparison__head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		align-items: start;
+	}
+
+	@media (min-width: 64em) {
+		.comparison {
+			display: grid;
+			grid-template-columns: repeat(9, minmax(0, 1fr));
+			column-gap: var(--gutter);
+			row-gap: 0;
+		}
+
+		.comparison thead {
+			display: contents;
+			position: static;
+			inline-size: auto;
+			block-size: auto;
+			overflow: visible;
+			clip-path: none;
+		}
+
+		.comparison tr {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
+
+		.comparison tbody tr {
+			padding-block: var(--space-s) var(--space-l);
+			border-block-start: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		}
+
+		.comparison :is(th, td) {
+			grid-column: span 3;
+		}
+
+		.comparison thead th {
+			align-self: end;
+			padding-block-end: var(--space-l);
+		}
+
+		.comparison tbody th {
+			padding: 0;
+		}
+
+		.comparison td {
+			display: block;
+			padding: 0;
+			border: 0;
+		}
+
+		.comparison__tag {
+			display: none;
+		}
+
+		.comparison__head .comparison__stones {
+			inline-size: auto;
+			block-size: var(--size-arrow-card);
+		}
+
+		.comparison__head .comparison__wordmark {
+			inline-size: calc(var(--size-icon) * 5.5);
+			block-size: auto;
+			color: var(--color-heading);
+		}
+
+		.comparison__head .comparison__name {
+			font-size: var(--step-1);
+		}
+	}
+</style>

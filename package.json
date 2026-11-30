@@ -12,7 +12,8 @@
     "astro": "astro",
     "test": "playwright test",
     "test:a11y": "playwright test tests/a11y.spec.ts",
-    "check:launch": "astro build && node scripts/check-launch.mjs"
+    "check:launch": "astro build && node scripts/check-launch.mjs",
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@drop-in/graffiti": "^4.30.0",
@@ -20,11 +21,14 @@
     "normalize.css": "^8.0.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.9",
     "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "autoprefixer": "^10.7.1",
-    "cssnano": "^9.9.0"
+    "cssnano": "^9.9.0",
+    "typescript": "^6.0.3"
   },
   "browserslist": [
     ">0.3%",

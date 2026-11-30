@@ -9,8 +9,12 @@
 	--neutral-800: #2e2e26;
 	--neutral-950: #0c0c05;
 	--lime-700: #358602;
+	--lime-600: #42a204;
+	--lime-900: #164200;
 	--lime-1000: #082200;
 	--flamingo-600: #ff3b82;
+	--flamingo-700: #dc0267;
+	--amber-250: #ffd484;
 	--apricot-500: #fc7104;
 	--apricot-700: #bf5503;
 	--apricot-900: #602700;
@@ -49,7 +53,7 @@
 	--measure-longform: 60ch;
 	--tracking: normal;
 	--tracking-compact: -0.01em;
-	--text-decoration-thickness: 1px;
+	--text-decoration-thickness: 0.08em;
 
 	/* UI */
 	--gutter: var(--space-s);
@@ -58,7 +62,7 @@
 	--focus-ring-offset: 2px;
 	--focus-ring-style: solid;
 	--stroke-style: solid;
-	--stroke-width: 1px;
+	--stroke-width: var(--text-decoration-thickness);
 	--stroke-color: var(--color-brand);
 	--radius: 0;
 	--shadow: none;
@@ -76,6 +80,10 @@
 	--size-icon: 1.5rem;
 	--size-icon-s: 0.75rem;
 	--size-module: var(--space-3xl);
+	/* The moon on the Newsletter banner: 64 at 364, 116 at 1700. */
+	--size-moon: clamp(4rem, 3.1144rem + 3.8922vw, 7.25rem);
+	/* The large logo symbol in the Expanded header (desktop only). */
+	--size-logo-expanded: 5rem;
 
 	/* Page grid (ADR 4) */
 	--grid-columns: 12;
@@ -85,6 +93,12 @@
 	Page themes. Each page picks one through the Base layout (data-theme on <html>).
 	Variables derived from --color-brand are declared again so they pick up the new value.
 */
+:root[data-theme="azure"] {
+	--color-brand: var(--azure-500);
+	--color-brand-deep: var(--azure-1000);
+	--stroke-color: var(--color-brand);
+}
+
 :root[data-theme="apricot"] {
 	--color-brand: var(--apricot-500);
 	--color-brand-deep: var(--apricot-1000);
