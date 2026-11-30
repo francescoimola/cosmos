@@ -3,7 +3,10 @@
  * Testimonials Run-on (#11): each page is one paragraph of quotes, each followed by its initial. Pages sit side
  * by side in a horizontal scroll-snap strip as tall as the tallest page, so it scrolls by touch, trackpad and
  * keyboard without JavaScript. Desktop and mobile group the list differently (PER_PAGE), so there is one strip
- * per width and the other is display: none. Colours cycle by position in the list. Pagination controls are #20.
+ * per width and the other is display: none. Colours cycle by position in the list.
+ * Pagination (#20, Figma 428:1651): Previous and Next move the strip a page at a time; the current page is
+ * announced but not shown (Francesco, 30 November 2026). The controls need JavaScript and more than one page;
+ * otherwise they stay hidden and the strip scrolls on its own.
  */
 import { PER_PAGE, paginate } from "../lib/run-on";
 
@@ -21,23 +24,75 @@ const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: pa
 <div class:list={["run-on-wrap", className]}>
 	{
 		strips.map(({ size, pages }) => (
-			// biome-ignore lint/a11y/useSemanticElements: a named group for the strip, not a form fieldset
-			<div class="run-on" data-only={size} role="group" aria-label="Testimonials" tabindex="0">
-				{pages.map((page) => (
-					<p class="run-on__page">
-						{page.map(({ quote, initial, tone }) => (
-							<>
-								{/* A no-break space keeps each initial on the line its quote ends on. */}
-								<span class="run-on__quote" data-tone={tone}>{`“${quote}”`}</span>{" "}
-								<span class="run-on__initial" data-tone={tone}>{initial}</span>{" "}
-							</>
-						))}
-					</p>
-				))}
+			<div class="run-on-group" data-only={size}>
+				{/* biome-ignore lint/a11y/useSemanticElements: a named group for the strip, not a form fieldset */}
+				<div class="run-on" role="group" aria-label="Testimonials" tabindex="0">
+					{pages.map((page) => (
+						<p class="run-on__page">
+							{page.map(({ quote, initial, tone }) => (
+								<>
+									{/* A no-break space keeps each initial on the line its quote ends on. */}
+									<span class="run-on__quote" data-tone={tone}>{`“${quote}”`}</span>{"\u00a0"}
+									<span class="run-on__initial" data-tone={tone}>{initial}</span>{" "}
+								</>
+							))}
+						</p>
+					))}
+				</div>
+				{pages.length > 1 && (
+					<nav class="pagination" aria-label="Testimonial pages" hidden>
+						<button class="pagination__button" type="button" data-step="-1" aria-disabled="true">
+							Previous<span class="visually-hidden"> testimonials</span>
+						</button>
+						<button class="pagination__button" type="button" data-step="1" aria-disabled="false">
+							Next<span class="visually-hidden"> testimonials</span>
+						</button>
+						<p class="visually-hidden" role="status">{`Page 1 of ${pages.length}`}</p>
+					</nav>
+				)}
 			</div>
 		))
 	}
 </div>
+
+<script>
+	for (const nav of document.querySelectorAll<HTMLElement>(".run-on-group .pagination")) {
+		const strip = nav.parentElement?.querySelector<HTMLElement>(".run-on");
+		const status = nav.querySelector<HTMLElement>("[role=status]");
+		const buttons = nav.querySelectorAll<HTMLButtonElement>("[data-step]");
+		if (!strip || !status) continue;
+		const count = strip.querySelectorAll(".run-on__page").length;
+		const current = () => Math.round(strip.scrollLeft / strip.clientWidth);
+		const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+		let shown = 0;
+		const update = () => {
+			const page = Math.min(Math.max(current(), 0), count - 1);
+			for (const button of buttons) {
+				const target = page + Number(button.dataset.step);
+				button.setAttribute("aria-disabled", String(target < 0 || target >= count));
+			}
+			if (page !== shown) {
+				shown = page;
+				status.textContent = `Page ${page + 1} of ${count}`;
+			}
+		};
+
+		for (const button of buttons) {
+			button.addEventListener("click", () => {
+				if (button.getAttribute("aria-disabled") === "true") return;
+				strip.scrollTo({ left: (current() + Number(button.dataset.step)) * strip.clientWidth, behavior: smooth() });
+			});
+		}
+		let frame = 0;
+		strip.addEventListener("scroll", () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(update);
+		});
+		nav.hidden = false;
+		update();
+	}
+</script>
 
 <style>
 	.run-on {
@@ -48,13 +103,22 @@ const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: pa
 		scrollbar-width: none;
 	}
 
-	.run-on[data-only="desktop"] {
+	/* Mobile: the controls L below the strip. */
+	.run-on-group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-l);
+	}
+
+	.run-on-group[data-only="desktop"] {
 		display: none;
 	}
 
-	/* Every page fills the strip; the strip is as tall as the tallest page. */
+	/* Every page fills the strip; the strip is as tall as the tallest page. Each page clips its own glyphs, so a
+	   letter overhanging the start of a line (the hook of a j) can't show on the page before. */
 	.run-on__page {
 		flex: 0 0 100%;
+		overflow: clip;
 		max-width: none;
 		margin: 0;
 		scroll-snap-align: start;
@@ -92,13 +156,63 @@ const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: pa
 		color: var(--lime-800);
 	}
 
+	/* Previous ends where Next begins, an S apart; Previous at 40% while there is nothing before. */
+	.pagination {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--space-s);
+	}
+
+	.pagination[hidden] {
+		display: none;
+	}
+
+	/* Text-sized to look at, 44px tall to hit, without moving the line. */
+	.pagination__button {
+		min-block-size: var(--size-target);
+		margin-block: calc((1lh - var(--size-target)) / 2);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--neutral-950);
+		font-family: var(--font-display);
+		font-size: var(--step-0);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+		text-decoration: underline;
+		text-decoration-thickness: var(--stroke-width);
+		text-underline-offset: 0.15em;
+		cursor: pointer;
+	}
+
+	.pagination__button[data-step="-1"] {
+		justify-self: end;
+	}
+
+	.pagination__button[data-step="1"] {
+		justify-self: start;
+	}
+
+	.pagination__button[aria-disabled="true"] {
+		opacity: 0.4;
+		text-decoration: none;
+		cursor: default;
+	}
+
 	@media (min-width: 64em) {
-		.run-on[data-only="mobile"] {
+		.run-on-group[data-only="mobile"] {
 			display: none;
 		}
 
-		.run-on[data-only="desktop"] {
+		/* Desktop: the controls 3XL below, on columns 5–8. */
+		.run-on-group[data-only="desktop"] {
 			display: flex;
+			gap: var(--space-3xl);
+		}
+
+		.pagination {
+			inline-size: calc((100% - var(--gutter) * 11) / 3 + var(--gutter) * 3);
+			margin-inline: auto;
 		}
 	}
 </style>

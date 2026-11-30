@@ -72,3 +72,66 @@ test.describe("Testimonials", () => {
 		expect(strip?.width).toBeCloseTo(width - margin * 2, 0);
 	});
 });
+
+/** Pagination (#20): Previous and Next move the strip a page at a time; the current page is announced. */
+test.describe("Testimonials pagination", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto("/");
+	});
+
+	test("moves between pages and announces the current one", async ({ page }) => {
+		const group = page.locator(".run-on-group:visible");
+		const pages = await group.locator(".run-on__page").count();
+		test.skip(pages < 2, "one page at this width: no controls");
+		const strip = group.locator(".run-on");
+		const previous = group.getByRole("button", { name: "Previous testimonials" });
+		const next = group.getByRole("button", { name: "Next testimonials" });
+		const status = group.getByRole("status");
+
+		await expect(status).toHaveText(`Page 1 of ${pages}`);
+		await expect(previous).toHaveAttribute("aria-disabled", "true");
+		await expect(next).toHaveAttribute("aria-disabled", "false");
+
+		await next.click();
+		const width = await strip.evaluate((el) => el.clientWidth);
+		await expect.poll(() => strip.evaluate((el) => el.scrollLeft)).toBeCloseTo(width, -1);
+		await expect(status).toHaveText(`Page 2 of ${pages}`);
+		await expect(previous).toHaveAttribute("aria-disabled", "false");
+
+		await previous.click();
+		await expect.poll(() => strip.evaluate((el) => el.scrollLeft)).toBeLessThan(2);
+		await expect(status).toHaveText(`Page 1 of ${pages}`);
+	});
+
+	test("a disabled control keeps focus and does nothing", async ({ page }) => {
+		const group = page.locator(".run-on-group:visible");
+		test.skip((await group.locator(".run-on__page").count()) < 2, "one page at this width: no controls");
+		const previous = group.getByRole("button", { name: "Previous testimonials" });
+		await previous.focus();
+		await previous.press("Enter");
+		await expect(previous).toBeFocused();
+		expect(await group.locator(".run-on").evaluate((el) => el.scrollLeft)).toBe(0);
+	});
+
+	test("scrolling the strip by hand updates the page", async ({ page }) => {
+		const group = page.locator(".run-on-group:visible");
+		const pages = await group.locator(".run-on__page").count();
+		test.skip(pages < 2, "one page at this width: no controls");
+		await group.locator(".run-on").evaluate((el) => el.scrollTo({ left: el.clientWidth }));
+		await expect(group.getByRole("status")).toHaveText(`Page 2 of ${pages}`);
+	});
+
+	test("with one page, or without JavaScript, there are no controls", async ({ page, browser }, info) => {
+		const group = page.locator(".run-on-group:visible");
+		if ((await group.locator(".run-on__page").count()) < 2) await expect(group.locator(".pagination")).toBeHidden();
+
+		const context = await browser.newContext({
+			javaScriptEnabled: false,
+			viewport: info.project.name === "desktop" ? { width: 1700, height: 1000 } : { width: 364, height: 800 },
+		});
+		const noJs = await context.newPage();
+		await noJs.goto("/");
+		await expect(noJs.locator(".pagination:visible")).toHaveCount(0);
+		await context.close();
+	});
+});
