@@ -13,6 +13,7 @@ import ImageSlot from "../components/ImageSlot.astro";
 import LinkCard from "../components/LinkCard.astro";
 import NewsletterBanner from "../components/NewsletterBanner.astro";
 import PricingTier from "../components/PricingTier.astro";
+import WhatsOn from "../components/WhatsOn.astro";
 import Base from "../layouts/Base.astro";
 
 const entry = await getEntry("homePage", "home");
@@ -27,7 +28,7 @@ const tierKeys = ["reduced", "standard", "supporter"] as const;
 	<div class="top">
 		<section class="top__row whats-on" id="whats-on" aria-labelledby="whats-on-title">
 			<h2 id="whats-on-title">{copy.whatsOnTitle}</h2>
-			<div class="whats-on__body"></div>
+			<WhatsOn class="whats-on__body" />
 		</section>
 
 		<section class="top__row first-session" aria-labelledby="first-session-title">
@@ -307,7 +308,7 @@ const tierKeys = ["reduced", "standard", "supporter"] as const;
 			grid-column: 1 / span 3;
 		}
 
-		.whats-on__body,
+		.whats-on > :global(.whats-on__body),
 		.first-session__card {
 			grid-column: 4 / -1;
 		}

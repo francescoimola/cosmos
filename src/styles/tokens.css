@@ -34,6 +34,8 @@
 	--color-brand: var(--lime-700);
 	--color-brand-deep: var(--lime-1000);
 	--color-highlight: var(--azure-500);
+	/* The dot in the View selector. */
+	--color-live: #64b46a;
 	/* Stands in for photos not supplied yet. Works on light and dark surfaces. */
 	--color-placeholder: color-mix(in srgb, currentColor 15%, transparent);
 

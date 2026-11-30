@@ -1,0 +1,186 @@
+---
+/**
+ * What's on (#8): the View selector (closed state; switching views is #18) and the Session types view,
+ * built from the CMS at build time, so it needs no JavaScript. Names keep Junocal's spelling, ® included.
+ * "About" opens the Session type panel in #18; until then it is a placeholder link.
+ */
+import { getCollection } from "astro:content";
+import ArrowRight from "../assets/svg/arrow-right.svg";
+import { todoLink } from "../lib/todo-link";
+import ImageSlot from "./ImageSlot.astro";
+
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+const types = (await getCollection("sessionTypes")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class:list={["whats-on", className]}>
+	<div class="view-selector">
+		<label class="visually-hidden" for="whats-on-view">View</label>
+		<span class="view-selector__control">
+			<select id="whats-on-view" name="view">
+				<option value="sessions" selected>Sessions</option>
+				<option value="schedule">Schedule</option>
+			</select>
+		</span>
+	</div>
+
+	<ul class="session-types" role="list">
+		{
+			types.map(({ id, data }) => (
+				<li class="session-type" id={`session-type-${id}`}>
+					<div class="session-type__info">
+						<h3 class="session-type__name">{data.name}</h3>
+						<p class="session-type__when">
+							<span>{data.frequency}</span>
+							<span>{data.time}</span>
+						</p>
+					</div>
+					<ImageSlot image={data.image} ratio="3 / 2" mobileRatio="2 / 1" sizes="(min-width: 64em) 25vw, 100vw" />
+					<a class="session-type__about" {...todoLink(undefined)} aria-label={`About ${data.name}`}>
+						<span>About</span>
+						<ArrowRight class="session-type__arrow" aria-hidden="true" />
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	.whats-on {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xl);
+	}
+
+	/* View selector, closed: a dot, the current view and a chevron. A native select underneath. */
+	.view-selector__control {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.view-selector__control::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		inline-size: var(--space-2xs);
+		block-size: var(--space-2xs);
+		border-radius: 50%;
+		background: var(--color-live);
+		pointer-events: none;
+	}
+
+	.view-selector__control::after {
+		content: "";
+		position: absolute;
+		inset-inline-end: 0;
+		inline-size: var(--space-2xs);
+		block-size: var(--space-2xs);
+		border-block-end: var(--stroke-width) var(--stroke-style) currentColor;
+		border-inline-end: var(--stroke-width) var(--stroke-style) currentColor;
+		transform: translateY(-25%) rotate(45deg);
+		pointer-events: none;
+	}
+
+	.view-selector select {
+		appearance: none;
+		min-inline-size: calc(var(--size-module) * 1.25);
+		padding-block: 0;
+		padding-inline: var(--space-s) var(--space-l);
+		border: 0;
+		background: none;
+		color: var(--color-text);
+		font-family: var(--font-display);
+		font-size: var(--step--1);
+		line-height: var(--line-height-flat);
+		cursor: pointer;
+	}
+
+	.session-types {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-l);
+	}
+
+	.session-type {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		max-width: none;
+	}
+
+	/* Mobile: name on the left, frequency and time on the right. */
+	.session-type__info {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: var(--space-3xs);
+		font-family: var(--font-display);
+		line-height: var(--line-height-flat);
+	}
+
+	.session-type__name {
+		font-size: var(--step-0);
+	}
+
+	.session-type__when {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3xs);
+		font-size: var(--step--1);
+	}
+
+	.session-type__about {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-block-start: calc(var(--space-2xs) * -1);
+		padding-block: var(--space-2xs);
+		color: var(--color-heading);
+		font-family: var(--font-display);
+		font-size: var(--step--1);
+		font-weight: var(--font-weight-semibold);
+		text-decoration: none;
+	}
+
+	.session-type__about:hover span {
+		text-decoration: underline;
+	}
+
+	.session-type__arrow {
+		inline-size: var(--space-s);
+		block-size: auto;
+	}
+
+	/* Desktop: three session types side by side on the page columns (c4–6, c7–9, c10–12). */
+	@media (min-width: 64em) {
+		.session-types {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--gutter);
+		}
+
+		.session-type {
+			gap: 0;
+		}
+
+		.session-type__info {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xs);
+			margin-block-end: var(--space-l);
+		}
+
+		.session-type__when {
+			font-size: var(--step-0);
+		}
+
+		.session-type__about {
+			margin: 0;
+			padding-block: var(--space-3xs);
+		}
+	}
+</style>

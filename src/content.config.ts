@@ -120,4 +120,21 @@ const homePage = defineCollection({
 	}),
 });
 
-export const collections = { faq, access, accessPage, aboutPage, homePage };
+/**
+ * Session types (What's on, ticket #8): one Markdown file each. The body is the description shown in the
+ * Session type panel. `name` joins each type to the Junocal feed, so it must match Junocal exactly (ADR 8).
+ */
+const sessionTypes = defineCollection({
+	loader: glob({ pattern: "*.md", base: "./src/content/session-types" }),
+	schema: ({ image }) =>
+		z.object({
+			name: z.string(),
+			order: z.number(),
+			frequency: z.string(),
+			time: z.string(),
+			/** Optional photo. Until one is set, a placeholder box shows. */
+			image: image().optional(),
+		}),
+});
+
+export const collections = { faq, access, accessPage, aboutPage, homePage, sessionTypes };
