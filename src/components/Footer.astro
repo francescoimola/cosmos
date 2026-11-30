@@ -1,52 +1,32 @@
 ---
 /**
- * Footer and Post-footer credits. The scene (sky, wordmark, rocks) is decorative.
- * Sky and rocks are flattened from the Figma layers, one crop per size, swapped with <picture> (ADR 5).
+ * Footer and Post-footer credits. The scene is decorative: three layers, the sky, the wordmark and the rocks
+ * (rocks in front, as in Figma). Sky and rocks are one image each at every width, never cropped. Desktop: the
+ * image covers the scene and object-position sets the focus. Mobile: the image is drawn larger than the scene
+ * and offset, as Figma's fill does, so the same files frame the narrower view.
+ * AVIF with WebP as the fallback (ADR 5).
  */
-import { getImage } from "astro:assets";
-import rocksDesktop from "../assets/footer/rocks-desktop.webp";
-import rocksMobile from "../assets/footer/rocks-mobile.webp";
-import skyDesktop from "../assets/footer/sky-desktop.webp";
-import skyMobile from "../assets/footer/sky-mobile.webp";
+import { Picture } from "astro:assets";
+import rocks from "../assets/footer/rocks.png";
+import sky from "../assets/footer/sky.png";
 import LogoIcon from "../assets/svg/logo-icon.svg";
 import Wordmark from "../assets/svg/wordmark-footer.svg";
 import site from "../data/site.json";
 import { todoLink } from "../lib/todo-link";
 
-const desktop = "(min-width: 64em)";
-
-// Each crop in AVIF, with WebP as the fallback (ADR 5).
-async function artDirected(wide: ImageMetadata, narrow: ImageMetadata) {
-  const crop = (src: ImageMetadata, widths: number[]) =>
-    Promise.all([getImage({ src, widths, format: "avif" }), getImage({ src, widths, format: "webp" })]);
-  const [[wideAvif, wideWebp], [narrowAvif, narrowWebp]] = await Promise.all([
-    crop(wide, [1024, 1700, 2560, 3400]),
-    crop(narrow, [364, 728]),
-  ]);
-  return { wideAvif, wideWebp, narrowAvif, narrowWebp };
-}
-
-const sky = await artDirected(skyDesktop, skyMobile);
-const rocks = await artDirected(rocksDesktop, rocksMobile);
+// Desktop: the image is as wide as the page. Mobile: as wide as the enlargement below (sky 265%, rocks 367%).
+const widths = [480, 800, 1200, 1700, 2560, 3400];
+const skySizes = "(min-width: 64em) 100vw, 265vw";
+const rocksSizes = "(min-width: 64em) 100vw, 367vw";
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer__scene">
     <div class="site-footer__art" aria-hidden="true">
-      <picture class="site-footer__layer">
-        <source media={desktop} type="image/avif" srcset={sky.wideAvif.srcSet.attribute} sizes="100vw" />
-        <source media={desktop} type="image/webp" srcset={sky.wideWebp.srcSet.attribute} sizes="100vw" />
-        <source type="image/avif" srcset={sky.narrowAvif.srcSet.attribute} sizes="100vw" />
-        <img src={sky.narrowWebp.src} srcset={sky.narrowWebp.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
-      </picture>
+      <Picture class="site-footer__layer site-footer__sky" src={sky} formats={["avif"]} fallbackFormat="webp" widths={widths} sizes={skySizes} alt="" loading="lazy" />
       <Wordmark class="site-footer__wordmark" />
-      <picture class="site-footer__layer">
-        <source media={desktop} type="image/avif" srcset={rocks.wideAvif.srcSet.attribute} sizes="100vw" />
-        <source media={desktop} type="image/webp" srcset={rocks.wideWebp.srcSet.attribute} sizes="100vw" />
-        <source type="image/avif" srcset={rocks.narrowAvif.srcSet.attribute} sizes="100vw" />
-        <img src={rocks.narrowWebp.src} srcset={rocks.narrowWebp.srcSet.attribute} sizes="100vw" alt="" loading="lazy" decoding="async" />
-      </picture>
+      <Picture class="site-footer__layer site-footer__rocks" src={rocks} formats={["avif"]} fallbackFormat="webp" widths={widths} sizes={rocksSizes} alt="" loading="lazy" />
       <div class="site-footer__layer site-footer__shade"></div>
     </div>
 
@@ -107,11 +87,29 @@ const year = new Date().getFullYear();
     inset: 0;
   }
 
+  /* Framing from the Figma Footer (Mobile 433:1907, Desktop 315:1512). */
   .site-footer__art img {
     inline-size: 100%;
     block-size: 100%;
+    max-inline-size: none;
     object-fit: cover;
-    object-position: bottom;
+  }
+
+  /* Mobile: each layer enlarged and offset to the Figma Mobile framing (sizes and offsets as % of the scene). */
+  .site-footer__art .site-footer__sky {
+    inset: auto;
+    inset-inline-start: -70%;
+    inset-block-start: -86.1%;
+    inline-size: 265%;
+    block-size: 222.9%;
+  }
+
+  .site-footer__art .site-footer__rocks {
+    inset: auto;
+    inset-inline-start: -227.7%;
+    inset-block-start: -164.5%;
+    inline-size: 366.4%;
+    block-size: 326.5%;
   }
 
   .site-footer__wordmark {
@@ -171,6 +169,21 @@ const year = new Date().getFullYear();
     .site-footer__scene {
       aspect-ratio: 1700 / 816;
       max-block-size: none;
+    }
+
+    .site-footer__art .site-footer__sky,
+    .site-footer__art .site-footer__rocks {
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    .site-footer__art .site-footer__sky {
+      object-position: 50% 67.4%;
+    }
+
+    .site-footer__art .site-footer__rocks {
+      object-position: 50% 70%;
     }
 
     .site-footer__wordmark {

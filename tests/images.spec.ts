@@ -13,30 +13,28 @@ async function scrollThrough(page: Page) {
 }
 
 test.describe("Footer art", () => {
-	test("offers AVIF before WebP for both crops", async ({ page }) => {
+	test("each layer is one picture: an AVIF source before the WebP img, at several widths", async ({ page }) => {
 		await page.goto("/");
 		const layers = page.locator(".site-footer__art picture");
 		await expect(layers).toHaveCount(2);
 		for (const layer of await layers.all()) {
-			const types = await layer.locator("source").evaluateAll((s) => s.map((el) => (el as HTMLSourceElement).type));
-			expect(types).toEqual(["image/avif", "image/webp", "image/avif"]);
+			const children = await layer.evaluate((el) => [...el.children].map((c) => `${c.tagName.toLowerCase()}:${c.getAttribute("type") ?? ""}`));
+			expect(children).toEqual(["source:image/avif", "img:"]);
+			await expect(layer.locator("source")).toHaveAttribute("srcset", /\.avif 480w, .+\.avif \d+w/);
+			await expect(layer.locator("img")).toHaveAttribute("src", /\.webp$/);
+			await expect(layer.locator("img")).toHaveAttribute("srcset", /\.webp 480w, .+\.webp \d+w/);
 		}
 	});
 
-	test("loads the AVIF crop for this width", async ({ page }, info) => {
-		const crop = info.project.name;
-		const other = crop === "desktop" ? "mobile" : "desktop";
-		const requested: string[] = [];
-		page.on("request", (r) => requested.push(new URL(r.url()).pathname));
+	test("Chrome loads the AVIF of both layers", async ({ page }) => {
 		await page.goto("/");
 		await scrollThrough(page);
-		expect(requested.filter((u) => new RegExp(`/(sky|rocks)-${other}\\.`).test(u))).toEqual([]);
 		const imgs = page.locator(".site-footer__art picture img");
 		for (const [i, layer] of ["sky", "rocks"].entries()) {
 			const img = imgs.nth(i);
 			await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
 			const src = await img.evaluate((el: HTMLImageElement) => el.currentSrc);
-			expect(src).toContain(`/${layer}-${crop}.`);
+			expect(src).toContain(`/${layer}.`);
 			expect(src).toMatch(/\.avif$/);
 		}
 	});
