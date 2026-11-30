@@ -13,8 +13,9 @@ const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
  * - Light text on Apricot 700 in Our roots on About
  * - Homepage (azure theme): the Azure 500 tagline on mobile (inside .site-header), and light text on the
  *   Drop-in (Azure 500) and Standard (Lime 600) pricing tiers
+ * - The same off-white on Azure 500 in the Schedule's heading row (#9, from Figma 126:2513), added 30 November 2026
  */
-const acceptedContrast = [".site-header", ".button", ".intro__lead", ".roots", ".tier"];
+const acceptedContrast = [".site-header", ".button", ".intro__lead", ".roots", ".tier", ".schedule__head"];
 
 const summarise = (violations: { id: string; nodes: { target: unknown[] }[] }[]) =>
 	violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);

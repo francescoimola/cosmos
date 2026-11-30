@@ -1,6 +1,8 @@
 ---
 # Must match the session's name on Junocal exactly, ® included.
 name: "Rest Session"
+# Shown in the Schedule's Type column.
+type: "Rest"
 order: 3
 frequency: "Once a month"
 time: "Tuesday, 7 to 8.15pm"

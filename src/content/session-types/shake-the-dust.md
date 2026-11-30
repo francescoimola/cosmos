@@ -1,6 +1,8 @@
 ---
 # Must match the session's name on Junocal exactly, ® included.
 name: "Shake the Dust®"
+# Shown in the Schedule's Type column.
+type: "Movement"
 order: 1
 frequency: "Twice a month"
 time: "Tuesday, 7 to 8.15pm"

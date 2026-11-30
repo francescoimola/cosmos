@@ -21,7 +21,7 @@ const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: pa
 <div class:list={["run-on-wrap", className]}>
 	{
 		strips.map(({ size, pages }) => (
-			// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling strip must be reachable by keyboard
+			// biome-ignore lint/a11y/useSemanticElements: a named group for the strip, not a form fieldset
 			<div class="run-on" data-only={size} role="group" aria-label="Testimonials" tabindex="0">
 				{pages.map((page) => (
 					<p class="run-on__page">

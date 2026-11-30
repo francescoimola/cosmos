@@ -134,6 +134,8 @@ const sessionTypes = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			name: z.string(),
+			/** Shown in the Schedule's Type column, for example "Movement". */
+			type: z.string(),
 			order: z.number(),
 			frequency: z.string(),
 			time: z.string(),

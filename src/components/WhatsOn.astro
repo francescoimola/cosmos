@@ -3,9 +3,14 @@
  * What's on (#8): the View selector (closed state; switching views is #18) and the Session types view,
  * built from the CMS at build time, so it needs no JavaScript. Names keep Junocal's spelling, ® included.
  * "About" opens the Session type panel in #18; until then it is a placeholder link.
+ * The Schedule (#9) loads live from Junocal in the browser (src/scripts/schedule.ts); until view switching (#18)
+ * it shows below the Session types. It ships with a plain Junocal link, kept if the feed fails or without JavaScript.
  */
+import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 import ArrowRight from "../assets/svg/arrow-right.svg";
+import ArrowUpRight from "../assets/svg/arrow-up-right.svg";
+import { FEED, FULL_SCHEDULE, type SessionTypeInfo } from "../scripts/schedule";
 import { todoLink } from "../lib/todo-link";
 import ImageSlot from "./ImageSlot.astro";
 
@@ -14,6 +19,14 @@ interface Props {
 }
 const { class: className } = Astro.props;
 const types = (await getCollection("sessionTypes")).sort((a, b) => a.data.order - b.data.order);
+
+// What the Schedule needs from the CMS, keyed by the Junocal name. "<" is escaped so the JSON can't close its script.
+const byName: Record<string, SessionTypeInfo> = {};
+for (const { id, data } of types) {
+	const image = data.image ? (await getImage({ src: data.image, width: 240, format: "webp" })).src : undefined;
+	byName[data.name] = { id, type: data.type, image };
+}
+const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 ---
 
 <div class:list={["whats-on", className]}>
@@ -47,7 +60,19 @@ const types = (await getCollection("sessionTypes")).sort((a, b) => a.data.order 
 			))
 		}
 	</ul>
+
+	<div class="schedule" data-schedule data-feed={FEED}>
+		<p class="schedule__fallback"><a href={FULL_SCHEDULE}>See the schedule and book on Junocal</a></p>
+		<script type="application/json" set:html={typesJson} />
+		<template><ArrowUpRight class="schedule__arrow" aria-hidden="true" /></template>
+	</div>
 </div>
+
+<script>
+	import { mount } from "../scripts/schedule";
+
+	for (const el of document.querySelectorAll<HTMLElement>("[data-schedule]")) mount(el);
+</script>
 
 <style>
 	.whats-on {
@@ -153,6 +178,243 @@ const types = (await getCollection("sessionTypes")).sort((a, b) => a.data.order 
 	.session-type__arrow {
 		inline-size: var(--space-s);
 		block-size: auto;
+	}
+
+	/*
+		Schedule (#9), drawn by script, so its parts are styled with :global inside .schedule.
+		Mobile: the heading row is for screen readers only; each session reads name, date and time, duration and
+		type on the left, with an outlined Book box on the right. Explicit roles keep the table semantics.
+	*/
+	.schedule {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--space-s);
+		font-family: var(--font-display);
+	}
+
+	.schedule__fallback,
+	.schedule :global(.schedule__full) {
+		font-size: var(--step--1);
+	}
+
+	.schedule :global(.schedule__table) {
+		display: block;
+		inline-size: 100%;
+	}
+
+	.schedule :global(thead),
+	.schedule :global(tbody) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Date and time, duration and type line up across sessions (subgrid). */
+	.schedule :global(tbody) {
+		display: grid;
+		grid-template-columns: max-content max-content 1fr auto;
+		gap: var(--space-s) var(--space-2xs);
+	}
+
+	.schedule :global(.schedule__head) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.schedule :global(.schedule__row) {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		row-gap: var(--space-3xs);
+		color: var(--neutral-800);
+	}
+
+	.schedule :global(td),
+	.schedule :global(th) {
+		padding: 0;
+		text-align: start;
+		font-weight: inherit;
+	}
+
+	.schedule :global(.schedule__image-cell) {
+		display: none;
+	}
+
+	.schedule :global(.schedule__name) {
+		grid-column: 1 / 4;
+		font-size: var(--step-0);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+	}
+
+	.schedule :global(.schedule__name a) {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.schedule :global(.schedule__name a:hover) {
+		text-decoration: underline;
+	}
+
+	.schedule :global(.schedule__date),
+	.schedule :global(.schedule__time),
+	.schedule :global(.schedule__duration),
+	.schedule :global(.schedule__type) {
+		font-family: var(--font-base);
+		font-size: var(--step--1);
+		line-height: var(--line-height-base);
+	}
+
+	.schedule :global(.schedule__row .schedule__date),
+	.schedule :global(.schedule__row .schedule__duration) {
+		grid-column: 1;
+	}
+
+	.schedule :global(.schedule__row .schedule__time),
+	.schedule :global(.schedule__row .schedule__type) {
+		grid-column: 2;
+	}
+
+	.schedule :global(.schedule__row .schedule__date),
+	.schedule :global(.schedule__row .schedule__time) {
+		grid-row: 2;
+	}
+
+	.schedule :global(.schedule__row .schedule__duration),
+	.schedule :global(.schedule__row .schedule__type) {
+		grid-row: 3;
+	}
+
+	.schedule :global(.schedule__row .schedule__book) {
+		grid-column: 4;
+		grid-row: 1 / 4;
+		display: flex;
+	}
+
+	.schedule :global(.schedule__book-link) {
+		display: flex;
+		justify-content: space-between;
+		align-items: start;
+		gap: var(--space-2xs);
+		inline-size: 100%;
+		padding: var(--space-2xs);
+		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		color: var(--neutral-950);
+		font-family: var(--font-display);
+		font-size: var(--step-0);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-flat);
+		text-decoration: none;
+	}
+
+	.schedule :global(.schedule__book-link:hover) {
+		text-decoration: underline;
+	}
+
+	.schedule :global(.schedule__arrow) {
+		flex: none;
+		inline-size: var(--size-icon-s);
+		block-size: auto;
+	}
+
+	/* Desktop: Figma's Schedule table. Eight equal columns: image, session (two), date, time, duration, type, Book. */
+	@media (min-width: 64em) {
+		.schedule :global(thead) {
+			margin-block-end: var(--space-3xs);
+		}
+
+		.schedule :global(tbody) {
+			display: flex;
+			gap: var(--space-2xs);
+			padding-block-start: var(--space-2xs);
+		}
+
+		.schedule :global(.schedule__head),
+		.schedule :global(.schedule__row) {
+			position: static;
+			inline-size: auto;
+			block-size: auto;
+			overflow: visible;
+			clip-path: none;
+			white-space: normal;
+			display: grid;
+			grid-template-columns: repeat(8, minmax(0, 1fr));
+			grid-template-rows: auto;
+			column-gap: var(--space-2xs);
+			align-items: start;
+		}
+
+		.schedule :global(.schedule__head) {
+			padding-block: var(--space-2xs);
+			background: var(--azure-500);
+			color: var(--neutral-50);
+			font-size: var(--step--1);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
+		}
+
+		.schedule :global(.schedule__image-cell) {
+			display: block;
+			grid-column: 1;
+		}
+
+		/* One line per session: undo the mobile rows (same specificity, later in the file). */
+		.schedule :global(.schedule__row .schedule__date),
+		.schedule :global(.schedule__row .schedule__time),
+		.schedule :global(.schedule__row .schedule__duration),
+		.schedule :global(.schedule__row .schedule__type) {
+			grid-row: 1;
+		}
+
+		.schedule :global(.schedule__name) {
+			grid-column: 2 / span 2;
+		}
+
+		.schedule :global(.schedule__row .schedule__date),
+		.schedule :global(.schedule__head .schedule__date) {
+			grid-column: 4;
+		}
+
+		.schedule :global(.schedule__row .schedule__time),
+		.schedule :global(.schedule__head .schedule__time) {
+			grid-column: 5;
+		}
+
+		.schedule :global(.schedule__row .schedule__duration),
+		.schedule :global(.schedule__head .schedule__duration) {
+			grid-column: 6;
+		}
+
+		.schedule :global(.schedule__row .schedule__type),
+		.schedule :global(.schedule__head .schedule__type) {
+			grid-column: 7;
+		}
+
+		.schedule :global(.schedule__row .schedule__book),
+		.schedule :global(.schedule__head .schedule__book) {
+			grid-column: 8;
+			grid-row: 1;
+			align-self: stretch;
+		}
+
+		.schedule :global(.schedule__head > *) {
+			font-family: var(--font-display);
+			font-size: inherit;
+			line-height: var(--line-height-flat);
+		}
+
+		.schedule :global(.schedule__image) {
+			display: block;
+			inline-size: 100%;
+			block-size: calc(var(--space-l) + var(--space-s));
+			border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+			background: var(--color-placeholder);
+			object-fit: cover;
+		}
 	}
 
 	/* Desktop: three session types side by side on the page columns (c4–6, c7–9, c10–12). */

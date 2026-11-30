@@ -1,0 +1,78 @@
+{
+	"timezone": "Europe/London",
+	"classes": [
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-01-12T19:00:00.000Z",
+			"endsAt": "2027-01-12T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-01-12-19-00"
+		},
+		{
+			"name": "Community Circle",
+			"startsAt": "2027-01-19T19:00:00.000Z",
+			"endsAt": "2027-01-19T20:30:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/community-circle-2027-01-19-19-00"
+		},
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-03-23T19:00:00.000Z",
+			"endsAt": "2027-03-23T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-03-23-19-00"
+		},
+		{
+			"name": "Full Moon Gathering",
+			"startsAt": "2027-01-21T20:00:00.000Z",
+			"endsAt": "2027-01-21T21:00:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/full-moon-gathering-2027-01-21-20-00"
+		},
+		{
+			"name": "Rest Session",
+			"startsAt": "2027-01-26T19:00:00.000Z",
+			"endsAt": "2027-01-26T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/monthly-rest-session-2027-01-26-19-00"
+		},
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-02-02T19:00:00.000Z",
+			"endsAt": "2027-02-02T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-with-lauren-2027-02-02-19-00"
+		},
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-02-16T19:00:00.000Z",
+			"endsAt": "2027-02-16T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-02-16-19-00"
+		},
+		{
+			"name": "Community Circle",
+			"startsAt": "2027-02-09T19:00:00.000Z",
+			"endsAt": "2027-02-09T20:30:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/community-circle-2027-02-09-19-00"
+		},
+		{
+			"name": "Rest Session",
+			"startsAt": "2027-02-23T19:00:00.000Z",
+			"endsAt": "2027-02-23T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/monthly-rest-session-2027-02-23-19-00"
+		},
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-03-02T19:00:00.000Z",
+			"endsAt": "2027-03-02T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-03-02-19-00"
+		},
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-03-30T18:00:00.000Z",
+			"endsAt": "2027-03-30T19:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-03-30-19-00"
+		},
+		{
+			"name": "Shake the Dust®",
+			"startsAt": "2027-01-05T19:00:00.000Z",
+			"endsAt": "2027-01-05T20:15:00.000Z",
+			"bookingUrl": "https://junocal.com/cosmos/classes/shake-the-dust-2027-01-05-19-00"
+		}
+	],
+	"next": null
+}
