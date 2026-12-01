@@ -13,10 +13,12 @@ interface Props {
 	title: string;
 	tone: "image" | "flamingo";
 	image?: ImageMetadata;
+	/** The photo's focus point when it is cropped, as "x% y%" (object-position). Centred by default. */
+	focus?: string;
 	class?: string;
 }
 
-const { href, title, tone, image, class: className } = Astro.props;
+const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.props;
 ---
 
 <!-- biome-ignore lint/a11y/useValidAnchor: the whole card is one link -->
@@ -24,7 +26,7 @@ const { href, title, tone, image, class: className } = Astro.props;
 	{
 		tone === "image" &&
 			(image ? (
-				<Image class="link-card__image" src={image} alt="" loading="lazy" widths={[400, 820, 1640]} sizes="(min-width: 64em) 50vw, 100vw" />
+				<Image class="link-card__image" src={image} alt="" style={`object-position: ${focus}`} loading="lazy" widths={[400, 820, 1640]} sizes="(min-width: 64em) 50vw, 100vw" />
 			) : (
 				<span class="link-card__image" data-todo="image" aria-hidden="true" />
 			))

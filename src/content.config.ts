@@ -3,6 +3,15 @@ import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 /**
+ * A photo's focus point: the part that stays in view when the photo is cropped. Two percentages, across from the left
+ * then down from the top, for example "50% 30%". Left empty, the photo stays centred.
+ */
+const focus = z
+	.string()
+	.regex(/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/, 'Write two percentages, for example "50% 30%".')
+	.optional();
+
+/**
  * A group of questions and answers. One Markdown file per group, edited in GitCMS (ADR 10).
  * The body is the optional lead paragraph shown above the questions.
  */
@@ -59,8 +68,19 @@ const aboutPage = defineCollection({
 		lead: z.string(),
 		peopleTitle: z.string(),
 		peopleIntro: z.string(),
-		/** `portrait` is optional: until one is set, a placeholder box shows. */
-		people: z.array(z.object({ name: z.string(), bio: z.string(), portrait: image().optional() })),
+		/**
+		 * `portrait` is optional: until one is set, a placeholder box shows. `portraitFocus` is its focus point, and
+		 * `portraitMobileFocus` the one on phones, if the crop there needs a different one (see `focus` above).
+		 */
+		people: z.array(
+			z.object({
+				name: z.string(),
+				bio: z.string(),
+				portrait: image().optional(),
+				portraitFocus: focus,
+				portraitMobileFocus: focus,
+			}),
+		),
 		workTitle: z.string(),
 		work: z.string(),
 		workUpdated: z.string(),
@@ -155,6 +175,9 @@ const sessionTypes = defineCollection({
 			time: z.string(),
 			/** Optional photo. Until one is set, a placeholder box shows. */
 			image: image().optional(),
+			/** The photo's focus point; `imageMobileFocus` on phones, if the crop there needs a different one. See `focus` above. */
+			imageFocus: focus,
+			imageMobileFocus: focus,
 		}),
 });
 

@@ -24,7 +24,7 @@ const types = (await getCollection("sessionTypes")).sort((a, b) => a.data.order 
 const byName: Record<string, SessionTypeInfo> = {};
 for (const { id, data } of types) {
 	const image = data.image ? (await getImage({ src: data.image, width: 240, format: "webp" })).src : undefined;
-	byName[data.name] = { id, type: data.type, image };
+	byName[data.name] = { id, type: data.type, image, focus: data.imageFocus };
 }
 const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 ---
@@ -54,7 +54,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 						</p>
 					</div>
 					{/* Desktop: four columns less the gaps, about 23.5vw from 1024 to 1700. The first is in the first screen at both sizes. */}
-					<ImageSlot image={data.image} ratio="2 / 1" sizes="(min-width: 64em) 23.5vw, 100vw" priority={i === 0} />
+					<ImageSlot image={data.image} focus={data.imageFocus} mobileFocus={data.imageMobileFocus} ratio="2 / 1" sizes="(min-width: 64em) 23.5vw, 100vw" priority={i === 0} />
 					<a class="session-type__about" href={`#about-${id}`} aria-label={`About ${data.name}`}>
 						<span>About</span>
 						<ArrowRight class="session-type__arrow" aria-hidden="true" />

@@ -26,7 +26,7 @@ const copy = page.data;
 			copy.people.map((person) => (
 				<article class="person" aria-labelledby={`person-${slugify(person.name)}`}>
 					<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
-					<ImageSlot image={person.portrait} class="person__portrait" ratio="3 / 2" sizes="(min-width: 64em) 50vw, 100vw" />
+					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(min-width: 64em) 50vw, 100vw" />
 					<div class="person__bio flow">
 						<AnswerText text={person.bio} />
 					</div>

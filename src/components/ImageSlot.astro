@@ -15,13 +15,27 @@ type Props = {
 	ratio: Ratio;
 	/** A different ratio below 64em, if the crop changes on mobile. */
 	mobileRatio?: Ratio;
+	/** The focus point kept in view when the photo is cropped, as "x% y%" (object-position). Centred by default. */
+	focus?: string;
+	/** A different focus point below 64em. Falls back to `focus`. */
+	mobileFocus?: string;
 	sizes?: string;
 	class?: string;
 } & ({ only?: "desktop" | "mobile"; priority?: never } | { only?: never; priority?: boolean });
 
-const { image, ratio, mobileRatio, only, priority = false, sizes = "100vw", class: className } = Astro.props;
+const {
+	image,
+	ratio,
+	mobileRatio,
+	focus = "50% 50%",
+	mobileFocus,
+	only,
+	priority = false,
+	sizes = "100vw",
+	class: className,
+} = Astro.props;
 if (only && priority) throw new Error("ImageSlot: `priority` can't be combined with `only` (ADR 5).");
-const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}`;
+const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}; --focus: ${focus}; --focus-mobile: ${mobileFocus ?? focus}`;
 ---
 
 {
@@ -51,6 +65,7 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}`;
 		block-size: auto;
 		aspect-ratio: var(--ratio-mobile);
 		object-fit: cover;
+		object-position: var(--focus-mobile);
 	}
 
 	div.image-slot {
@@ -64,6 +79,7 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}`;
 	@media (min-width: 64em) {
 		.image-slot {
 			aspect-ratio: var(--ratio);
+			object-position: var(--focus);
 		}
 
 		.image-slot[data-only="desktop"] {

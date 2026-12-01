@@ -20,6 +20,8 @@ export interface SessionTypeInfo {
 	id: string;
 	type: string;
 	image?: string;
+	/** The image's focus point, "x% y%" (checked by the content schema). */
+	focus?: string;
 }
 
 const isHttps = (value: unknown) => {
@@ -126,7 +128,7 @@ export const render = (sessions: Session[], timezone: string, types: Record<stri
 		const row = el("tr", { class: "schedule__row", role: "row" });
 
 		const imageCell = el("td", { class: "schedule__image-cell", role: "cell" });
-		imageCell.append(info?.image ? el("img", { class: "schedule__image", src: info.image, alt: "", loading: "lazy" }) : el("span", { class: "schedule__image" }));
+		imageCell.append(info?.image ? el("img", { class: "schedule__image", src: info.image, alt: "", loading: "lazy", style: `object-position: ${info.focus ?? "50% 50%"}` }) : el("span", { class: "schedule__image" }));
 
 		const nameCell = el("td", { class: "schedule__name", role: "cell" });
 		if (info) nameCell.append(el("a", { href: `#about-${info.id}` }, s.name));
