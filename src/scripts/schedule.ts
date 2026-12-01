@@ -6,9 +6,9 @@
 
 export const FEED = "https://junocal.com/api/feeds/cosmos/schedule";
 export const FULL_SCHEDULE = "https://junocal.com/cosmos";
-export const MAX_SESSIONS = 8;
+const MAX_SESSIONS = 8;
 
-export interface Session {
+interface Session {
 	name: string;
 	start: Date;
 	end: Date | null;
@@ -33,39 +33,55 @@ const isHttps = (value: unknown) => {
 	}
 };
 
-/** One feed item in our own shape, or null when it can't be shown safely. Everything else reads only this. */
-export const normalize = (raw: unknown): Session | null => {
-	if (!raw || typeof raw !== "object") return null;
-	const item = raw as Record<string, unknown>;
-	const start = new Date(String(item.startsAt));
+const isRecord = (raw: unknown): raw is Record<string, unknown> =>
+	typeof raw === "object" && raw !== null;
+
+/** A feed item is named when its name is a non-empty string. */
+const named = (item: Record<string, unknown>): item is Record<string, unknown> & { name: string } =>
+	typeof item.name === "string" && item.name.trim() !== "";
+
+/** A feed item can be booked when its start parses and its booking URL is https. */
+const bookable = (item: Record<string, unknown>, start: Date) =>
+	!Number.isNaN(start.getTime()) && isHttps(item.bookingUrl);
+
+/** The session's end, or null when the feed gives none that parses. */
+const endOf = (item: Record<string, unknown>): Date | null => {
+	if (!item.endsAt) return null;
 	const end = new Date(String(item.endsAt));
-	if (typeof item.name !== "string" || !item.name.trim() || Number.isNaN(start.getTime()) || !isHttps(item.bookingUrl)) return null;
+	return Number.isNaN(end.getTime()) ? null : end;
+};
+
+/** One feed item in our own shape, or null when it can't be shown safely. Everything else reads only this. */
+const normalize = (raw: unknown): Session | null => {
+	if (!isRecord(raw)) return null;
+	const start = new Date(String(raw.startsAt));
+	if (!named(raw) || !bookable(raw, start)) return null;
 	return {
-		name: item.name,
+		name: raw.name,
 		start,
-		end: item.endsAt && !Number.isNaN(end.getTime()) ? end : null,
-		bookingUrl: item.bookingUrl as string,
+		end: endOf(raw),
+		bookingUrl: raw.bookingUrl as string,
 	};
 };
 
 /** Sessions not yet started, in date order, at most `limit`. */
-export const upcoming = (sessions: (Session | null)[], now: Date, limit = MAX_SESSIONS): Session[] =>
+const upcoming = (sessions: (Session | null)[], now: Date, limit = MAX_SESSIONS): Session[] =>
 	sessions
 		.filter((s): s is Session => s !== null && s.start > now)
 		.sort((a, b) => a.start.getTime() - b.start.getTime())
 		.slice(0, limit);
 
-export const minutes = (s: Session) => (s.end ? Math.round((s.end.getTime() - s.start.getTime()) / 60000) : null);
+const minutes = (s: Session) => (s.end ? Math.round((s.end.getTime() - s.start.getTime()) / 60000) : null);
 
 /** "Tue 5 January", in the feed's timezone. */
-export const formatDate = (date: Date, timeZone: string) => {
+const formatDate = (date: Date, timeZone: string) => {
 	const parts = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "long", timeZone }).formatToParts(date);
 	const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
 	return `${part("weekday")} ${part("day")} ${part("month")}`;
 };
 
 /** "7pm" or "8.15pm", in the feed's timezone. */
-export const formatTime = (date: Date, timeZone: string) => {
+const formatTime = (date: Date, timeZone: string) => {
 	const parts = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone }).formatToParts(date);
 	const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
 	const minute = part("minute");
@@ -73,19 +89,32 @@ export const formatTime = (date: Date, timeZone: string) => {
 	return `${part("hour")}${minute === "00" ? "" : `.${minute}`}${period}`;
 };
 
-/** Every page of the feed (`next` is null today; follow it if Junocal starts paginating). */
-export const load = async (feed = FEED) => {
+/** One page of the feed, checked for the shape we join on. */
+const page = async (url: string) => {
+	const res = await fetch(url);
+	if (!res.ok) throw new Error(`Feed returned ${res.status}`);
+	const data: { timezone?: unknown; classes?: unknown; next?: unknown } = await res.json();
+	if (!Array.isArray(data?.classes)) throw new Error("Unexpected feed format");
+	return data;
+};
+
+/** The feed's timezone when it gives one, otherwise what we already have. */
+const timezoneOf = (data: { timezone?: unknown }, fallback: string) =>
+	typeof data.timezone === "string" ? data.timezone : fallback;
+
+/** The next page's URL, or null (`next` is null today; follow it if Junocal starts paginating). */
+const nextOf = (feed: string, data: { next?: unknown }): string | null =>
+	typeof data.next === "string" ? new URL(data.next, feed).href : null;
+
+const load = async (feed = FEED) => {
 	let url: string | null = feed;
 	let timezone = "Europe/London";
 	const items: unknown[] = [];
-	for (let page = 0; url && page < 20; page++) {
-		const res: Response = await fetch(url);
-		if (!res.ok) throw new Error(`Feed returned ${res.status}`);
-		const data: { timezone?: unknown; classes?: unknown; next?: unknown } = await res.json();
-		if (!Array.isArray(data?.classes)) throw new Error("Unexpected feed format");
-		if (typeof data.timezone === "string") timezone = data.timezone;
-		items.push(...data.classes);
-		url = typeof data.next === "string" ? new URL(data.next, feed).href : null;
+	for (let i = 0; url && i < 20; i++) {
+		const data = await page(url);
+		timezone = timezoneOf(data, timezone);
+		items.push(...(data.classes as unknown[]));
+		url = nextOf(feed, data);
 	}
 	return { timezone, sessions: items.map(normalize) };
 };
@@ -97,17 +126,11 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 	return node;
 };
 
-/**
- * The Schedule as a table. Explicit roles keep it a table for screen readers when the mobile layout
- * changes the cells' display. A known session type's name opens its Session type panel (#18); a session with no
- * CMS entry shows its feed name without a link.
- */
-export const render = (sessions: Session[], timezone: string, types: Record<string, SessionTypeInfo>, arrow: string) => {
-	const table = el("table", { class: "schedule__table", role: "table", "aria-label": "Upcoming sessions" });
-	const head = el("thead", { role: "rowgroup" });
-	const headRow = el("tr", { class: "schedule__head", role: "row" });
+/** The table head: an empty decorative cell, the named columns, and a screen-reader-only Book header. */
+const head = () => {
+	const row = el("tr", { class: "schedule__head", role: "row" });
 	// The image column is decorative, so its header cell is empty; the Book column's header is for screen readers only.
-	headRow.append(el("td", { class: "schedule__image-cell", role: "cell" }));
+	row.append(el("td", { class: "schedule__image-cell", role: "cell" }));
 	for (const [label, cls] of [
 		["Session", "schedule__name"],
 		["Date", "schedule__date"],
@@ -115,58 +138,103 @@ export const render = (sessions: Session[], timezone: string, types: Record<stri
 		["Duration", "schedule__duration"],
 		["Type", "schedule__type"],
 	]) {
-		headRow.append(el("th", { scope: "col", role: "columnheader", class: cls }, label));
+		row.append(el("th", { scope: "col", role: "columnheader", class: cls }, label));
 	}
 	const bookHeader = el("th", { scope: "col", role: "columnheader", class: "schedule__book" });
 	bookHeader.append(el("span", { class: "visually-hidden" }, "Booking"));
-	headRow.append(bookHeader);
-	head.append(headRow);
+	row.append(bookHeader);
+	return row;
+};
+
+/** The decorative image cell: the session type's photo when the CMS has one, an empty box otherwise. */
+const imageCell = (info: SessionTypeInfo | undefined) => {
+	const cell = el("td", { class: "schedule__image-cell", role: "cell" });
+	cell.append(
+		info?.image
+			? el("img", { class: "schedule__image", src: info.image, alt: "", loading: "lazy", style: `object-position: ${info.focus ?? "50% 50%"}` })
+			: el("span", { class: "schedule__image" }),
+	);
+	return cell;
+};
+
+/** The name cell: a known session type's name opens its Session type panel (#18); otherwise the feed's name, plain. */
+const nameCell = (s: Session, info: SessionTypeInfo | undefined) => {
+	const cell = el("td", { class: "schedule__name", role: "cell" });
+	if (info) cell.append(el("a", { href: `#about-${info.id}` }, s.name));
+	else cell.textContent = s.name;
+	return cell;
+};
+
+/** One session's row. */
+const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo>, arrow: string) => {
+	const info = types[s.name];
+	const date = formatDate(s.start, timezone);
+	const tr = el("tr", { class: "schedule__row", role: "row" });
+
+	const duration = minutes(s);
+	const book = el("a", { class: "schedule__book-link", href: s.bookingUrl }, "Book");
+	book.append(el("span", { class: "visually-hidden" }, ` ${s.name}, ${date}`));
+	book.insertAdjacentHTML("beforeend", arrow);
+	const bookCell = el("td", { class: "schedule__book", role: "cell" });
+	bookCell.append(book);
+
+	tr.append(
+		imageCell(info),
+		nameCell(s, info),
+		el("td", { class: "schedule__date", role: "cell" }, date),
+		el("td", { class: "schedule__time", role: "cell" }, formatTime(s.start, timezone)),
+		el("td", { class: "schedule__duration", role: "cell" }, duration ? `${duration} min` : ""),
+		el("td", { class: "schedule__type", role: "cell" }, info?.type ?? ""),
+		bookCell,
+	);
+	return tr;
+};
+
+/**
+ * The Schedule as a table. Explicit roles keep it a table for screen readers when the mobile layout
+ * changes the cells' display. A known session type's name opens its Session type panel (#18); a session with no
+ * CMS entry shows its feed name without a link.
+ */
+const render = (sessions: Session[], timezone: string, types: Record<string, SessionTypeInfo>, arrow: string) => {
+	const table = el("table", { class: "schedule__table", role: "table", "aria-label": "Upcoming sessions" });
+	const thead = el("thead", { role: "rowgroup" });
+	thead.append(head());
 	const body = el("tbody", { role: "rowgroup" });
-	for (const s of sessions) {
-		const info = types[s.name];
-		const date = formatDate(s.start, timezone);
-		const row = el("tr", { class: "schedule__row", role: "row" });
-
-		const imageCell = el("td", { class: "schedule__image-cell", role: "cell" });
-		imageCell.append(info?.image ? el("img", { class: "schedule__image", src: info.image, alt: "", loading: "lazy", style: `object-position: ${info.focus ?? "50% 50%"}` }) : el("span", { class: "schedule__image" }));
-
-		const nameCell = el("td", { class: "schedule__name", role: "cell" });
-		if (info) nameCell.append(el("a", { href: `#about-${info.id}` }, s.name));
-		else nameCell.textContent = s.name;
-
-		const duration = minutes(s);
-		const book = el("a", { class: "schedule__book-link", href: s.bookingUrl }, "Book");
-		book.append(el("span", { class: "visually-hidden" }, ` ${s.name}, ${date}`));
-		book.insertAdjacentHTML("beforeend", arrow);
-		const bookCell = el("td", { class: "schedule__book", role: "cell" });
-		bookCell.append(book);
-
-		row.append(
-			imageCell,
-			nameCell,
-			el("td", { class: "schedule__date", role: "cell" }, date),
-			el("td", { class: "schedule__time", role: "cell" }, formatTime(s.start, timezone)),
-			el("td", { class: "schedule__duration", role: "cell" }, duration ? `${duration} min` : ""),
-			el("td", { class: "schedule__type", role: "cell" }, info?.type ?? ""),
-			bookCell,
-		);
-		body.append(row);
-	}
-	table.append(head, body);
+	for (const s of sessions) body.append(row(s, timezone, types, arrow));
+	table.append(thead, body);
 	const full = el("a", { class: "schedule__full", href: FULL_SCHEDULE }, "Full schedule");
 	return [table, full];
 };
 
+/** The CMS session types, written into the page at build time as JSON. */
+const typesJson = (container: HTMLElement) =>
+	container.querySelector("script[type='application/json']")?.textContent ?? "{}";
+
+/** The arrow markup from the template. */
+const arrowMarkup = (container: HTMLElement) => container.querySelector("template")?.innerHTML ?? "";
+
+/** What the container carries from the page: the CMS session types and the arrow template, written in at build time. */
+const prepared = (container: HTMLElement) => ({
+	types: JSON.parse(typesJson(container)),
+	arrow: arrowMarkup(container),
+});
+
+/** Swap the fallback link for the rendered table. */
+const swapIn = (container: HTMLElement, nodes: Node[]) => {
+	container.querySelector(".schedule__fallback")?.replaceWith(...nodes);
+	container.dataset.state = "ready";
+};
+
 /** Fetches, renders and swaps out the fallback. On any failure the fallback stays and nothing else changes. */
+// Used by WhatsOn.astro's <script> block, which static import analysis does not reach.
+// fallow-ignore-next-line unused-export
 export const mount = async (container: HTMLElement) => {
 	try {
-		const types = JSON.parse(container.querySelector("script[type='application/json']")?.textContent ?? "{}");
-		const arrow = container.querySelector("template")?.innerHTML ?? "";
+		const { types, arrow } = prepared(container);
 		const { timezone, sessions } = await load(container.dataset.feed || FEED);
 		const list = upcoming(sessions, new Date());
 		if (!list.length) throw new Error("No upcoming sessions");
-		container.querySelector(".schedule__fallback")?.replaceWith(...render(list, timezone, types, arrow));
-		container.dataset.state = "ready";
+		swapIn(container, render(list, timezone, types, arrow));
 	} catch (err) {
 		container.dataset.state = "fallback";
 		console.warn("Junocal schedule unavailable, showing the fallback link:", err);
