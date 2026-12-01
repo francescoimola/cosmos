@@ -11,8 +11,7 @@ User-agent: BLEXBot
 Disallow: /
 User-agent: DataForSeoBot
 Disallow: /
-User-agent: archive.org_bot
-Disallow: /
 User-agent: *
 Disallow: 
 Disallow: /cgi-bin/
+Sitemap: https://www.wearecosmos.co.uk/sitemap-index.xml
