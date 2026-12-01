@@ -270,8 +270,8 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 
 	/*
 		Schedule (#9), drawn by script, so its parts are styled with :global inside .schedule.
-		Mobile: the heading row is for screen readers only; each session reads name, date and time, duration and
-		type on the left, with an outlined Book box on the right. Explicit roles keep the table semantics.
+		Below 64em: the heading row is for screen readers only; each session stacks name, date, time and type
+		in one column, with an outlined Book box on the right. Explicit roles keep the table semantics.
 	*/
 	.schedule {
 		display: flex;
@@ -297,10 +297,10 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		flex-direction: column;
 	}
 
-	/* Date and time, duration and type line up across sessions (subgrid). */
+	/* Text takes three fifths and Book two, the same in every session (subgrid). */
 	.schedule :global(tbody) {
 		display: grid;
-		grid-template-columns: max-content max-content 1fr auto;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		gap: var(--space-s) var(--space-2xs);
 	}
 
@@ -333,7 +333,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 	}
 
 	.schedule :global(.schedule__name) {
-		grid-column: 1 / 4;
+		grid-column: 1;
 		font-size: var(--step-0);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-flat);
@@ -350,7 +350,6 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 
 	.schedule :global(.schedule__date),
 	.schedule :global(.schedule__time),
-	.schedule :global(.schedule__duration),
 	.schedule :global(.schedule__type) {
 		font-family: var(--font-base);
 		font-size: var(--step--1);
@@ -358,28 +357,14 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 	}
 
 	.schedule :global(.schedule__row .schedule__date),
-	.schedule :global(.schedule__row .schedule__duration) {
+	.schedule :global(.schedule__row .schedule__time),
+	.schedule :global(.schedule__row .schedule__type) {
 		grid-column: 1;
 	}
 
-	.schedule :global(.schedule__row .schedule__time),
-	.schedule :global(.schedule__row .schedule__type) {
-		grid-column: 2;
-	}
-
-	.schedule :global(.schedule__row .schedule__date),
-	.schedule :global(.schedule__row .schedule__time) {
-		grid-row: 2;
-	}
-
-	.schedule :global(.schedule__row .schedule__duration),
-	.schedule :global(.schedule__row .schedule__type) {
-		grid-row: 3;
-	}
-
 	.schedule :global(.schedule__row .schedule__book) {
-		grid-column: 4;
-		grid-row: 1 / 4;
+		grid-column: 2;
+		grid-row: 1 / span 4;
 		display: flex;
 	}
 
@@ -409,7 +394,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		block-size: auto;
 	}
 
-	/* Desktop: Figma's Schedule table. Eight equal columns: image, session (two), date, time, duration, type, Book. */
+	/* Desktop: Figma's Schedule table. Eight equal columns: image, session (three), date, time, type, Book. */
 	@media (min-width: 64em) {
 		.schedule :global(thead) {
 			margin-block-end: var(--space-3xs);
@@ -450,30 +435,24 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			grid-column: 1;
 		}
 
-		/* One line per session: undo the mobile rows (same specificity, later in the file). */
+		/* One line per session: undo the stacked layout (same specificity, later in the file). */
 		.schedule :global(.schedule__row .schedule__date),
 		.schedule :global(.schedule__row .schedule__time),
-		.schedule :global(.schedule__row .schedule__duration),
 		.schedule :global(.schedule__row .schedule__type) {
 			grid-row: 1;
 		}
 
 		.schedule :global(.schedule__name) {
-			grid-column: 2 / span 2;
+			grid-column: 2 / span 3;
 		}
 
 		.schedule :global(.schedule__row .schedule__date),
 		.schedule :global(.schedule__head .schedule__date) {
-			grid-column: 4;
+			grid-column: 5;
 		}
 
 		.schedule :global(.schedule__row .schedule__time),
 		.schedule :global(.schedule__head .schedule__time) {
-			grid-column: 5;
-		}
-
-		.schedule :global(.schedule__row .schedule__duration),
-		.schedule :global(.schedule__head .schedule__duration) {
 			grid-column: 6;
 		}
 

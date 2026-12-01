@@ -15,13 +15,13 @@ export const paragraphs = (text: string) =>
 		.filter(Boolean);
 
 /** The URL for a link target: named links resolve through the site's list, anything else is used as written. */
-const url = (target: string) => (target in namedLinks ? namedLinks[target] : target) || undefined;
+export const linkUrl = (target: string) => (target in namedLinks ? namedLinks[target] : target) || undefined;
 
 /** The segment for one match: a bare email becomes a mailto link, anything else is a link. */
 const segment = (label: string | undefined, target: string | undefined, email: string | undefined): Segment =>
 	email
 		? { text: email, href: `mailto:${email}` }
-		: { text: label ?? "", href: target ? url(target) : undefined };
+		: { text: label ?? "", href: target ? linkUrl(target) : undefined };
 
 /**
  * Splits one paragraph into text and links: [text](url) links, named links, and bare email addresses.

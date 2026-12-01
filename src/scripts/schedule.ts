@@ -71,8 +71,6 @@ const upcoming = (sessions: (Session | null)[], now: Date, limit = MAX_SESSIONS)
 		.sort((a, b) => a.start.getTime() - b.start.getTime())
 		.slice(0, limit);
 
-const minutes = (s: Session) => (s.end ? Math.round((s.end.getTime() - s.start.getTime()) / 60000) : null);
-
 /** "Tue 5 January", in the feed's timezone. */
 const formatDate = (date: Date, timeZone: string) => {
 	const parts = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "long", timeZone }).formatToParts(date);
@@ -87,6 +85,15 @@ const formatTime = (date: Date, timeZone: string) => {
 	const minute = part("minute");
 	const period = part("dayPeriod").replace(/\W/g, "").toLowerCase();
 	return `${part("hour")}${minute === "00" ? "" : `.${minute}`}${period}`;
+};
+
+/** "7–8.15pm", or "11am–12.15pm" across midday. Just the start when the feed gives no end. */
+const formatTimes = ({ start, end }: Session, timeZone: string) => {
+	const from = formatTime(start, timeZone);
+	if (!end) return from;
+	const to = formatTime(end, timeZone);
+	// "am" or "pm" is written once when both times share it.
+	return `${from.slice(-2) === to.slice(-2) ? from.slice(0, -2) : from}–${to}`;
 };
 
 /** One page of the feed, checked for the shape we join on. */
@@ -135,7 +142,6 @@ const head = () => {
 		["Session", "schedule__name"],
 		["Date", "schedule__date"],
 		["Time", "schedule__time"],
-		["Duration", "schedule__duration"],
 		["Type", "schedule__type"],
 	]) {
 		row.append(el("th", { scope: "col", role: "columnheader", class: cls }, label));
@@ -171,7 +177,6 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
 	const date = formatDate(s.start, timezone);
 	const tr = el("tr", { class: "schedule__row", role: "row" });
 
-	const duration = minutes(s);
 	const book = el("a", { class: "schedule__book-link", href: s.bookingUrl }, "Book");
 	book.append(el("span", { class: "visually-hidden" }, ` ${s.name}, ${date}`));
 	book.insertAdjacentHTML("beforeend", arrow);
@@ -182,8 +187,7 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
 		imageCell(info),
 		nameCell(s, info),
 		el("td", { class: "schedule__date", role: "cell" }, date),
-		el("td", { class: "schedule__time", role: "cell" }, formatTime(s.start, timezone)),
-		el("td", { class: "schedule__duration", role: "cell" }, duration ? `${duration} min` : ""),
+		el("td", { class: "schedule__time", role: "cell" }, formatTimes(s, timezone)),
 		el("td", { class: "schedule__type", role: "cell" }, info?.type ?? ""),
 		bookCell,
 	);

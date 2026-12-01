@@ -53,7 +53,7 @@ const accessPage = defineCollection({
 		limitationsTitle: z.string(),
 		limitations: z.array(z.object({ title: z.string(), text: z.string() })),
 		limitationsClosing: z.string(),
-		principlesButton: z.string(),
+		resourcesButton: z.string(),
 		workButton: z.string(),
 		adjustmentTitle: z.string(),
 		adjustment: z.string(),

@@ -4,6 +4,7 @@ import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
 import ImageSlot from "../components/ImageSlot.astro";
+import site from "../data/site.json";
 import Base from "../layouts/Base.astro";
 import { slugify } from "../lib/slugify";
 
@@ -52,8 +53,8 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 		</div>
 
 		<div class="access__buttons">
-			<Button href="/about/" variant="primary" tone="flamingo">{copy.principlesButton}</Button>
-			<Button href="/about/#what-were-still-working-on" tone="flamingo">{copy.workButton}</Button>
+			<Button href={site.supportResourcesUrl} variant="primary" tone="flamingo">{copy.resourcesButton}</Button>
+			<Button href="/about/#our-work" tone="flamingo">{copy.workButton}</Button>
 		</div>
 
 		<div class="access__block">

@@ -525,8 +525,9 @@ const current = Astro.url.pathname;
 
     .site-header[data-animated] .site-header__tagline :global(h1) {
       transform-origin: var(--origin-x) var(--origin-y);
-      /* A shape to start from: a transition can't run from clip-path: none. */
-      clip-path: inset(0 0 0 0);
+      /* A shape to start from: a transition can't run from clip-path: none. It reaches below the box because at a
+         line height of 1 the last line's descenders hang past it. */
+      clip-path: inset(0 0 -0.2em 0);
     }
 
     .site-header[data-animated] .site-header__icon {
@@ -625,7 +626,7 @@ const current = Astro.url.pathname;
     /* The wipe first, back to "cosmos"; then "cosmos" moves into place. */
     @keyframes tagline-to-wordmark {
       0% {
-        clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 -0.2em 0);
         transform: none;
       }
       50% {

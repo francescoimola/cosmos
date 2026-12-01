@@ -4,6 +4,7 @@ import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
 import FindSupport from "../components/FindSupport.astro";
+import site from "../data/site.json";
 import Base from "../layouts/Base.astro";
 import { slugify } from "../lib/slugify";
 
@@ -56,8 +57,8 @@ const last = sections.length - 1;
             .
           </p>
           <div class="faq-links">
-            <Button href="/about/" class="faq-links__about">
-              More on cosmos’ principles
+            <Button href={site.supportResourcesUrl} class="faq-links__about">
+              Have a browse of our resources
             </Button>
             <Button href="/access/" variant="primary" class="faq-links__access">
               Access information

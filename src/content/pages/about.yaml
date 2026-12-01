@@ -42,8 +42,8 @@ about:
     If you notice something we’ve missed, please tell us at hello@wearecosmos.co.uk. We’d genuinely like to know.
   workUpdated: "Last updated: November 2026."
   workButtons:
-    - label: "More on cosmos’ principles"
-      href: ""
+    - label: "Have a browse of our resources"
+      href: "support-resources"
     - label: "Access Information"
       href: "/access/"
   rootsTitle: "Our roots"

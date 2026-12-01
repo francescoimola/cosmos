@@ -3,9 +3,11 @@
  * Newsletter CTA banner (homepage): "Stay in the loop", the moon, and the Moon mail link, which opens the
  * Moon mail form in the Side panel (#13). Without JavaScript the link shows the form under the banner.
  */
+import { getImage } from "astro:assets";
 import type { ComponentProps } from "astro/types";
 import MdiArrowRight from "./MdiArrowRight.astro";
 import Moon from "../assets/svg/moon.svg";
+import inkwash from "../assets/textures/inkwash-dark.png";
 import MoonMail from "./MoonMail.astro";
 
 interface Props {
@@ -14,9 +16,11 @@ interface Props {
 	moonMail: ComponentProps<typeof MoonMail>;
 }
 const { title, button, moonMail } = Astro.props;
+// A CSS background, so Astro has to be asked for the smaller WebP.
+const texture = await getImage({ src: inkwash, width: 1920, format: "webp" });
 ---
 
-<section class="newsletter" aria-labelledby="newsletter-title">
+<section class="newsletter" aria-labelledby="newsletter-title" style={`--texture: url("${texture.src}")`}>
 	<h2 class="newsletter__title" id="newsletter-title">{title}</h2>
 	<Moon class="newsletter__moon" aria-hidden="true" />
 	<a class="newsletter__link" href="#moon-mail">
@@ -35,7 +39,8 @@ const { title, button, moonMail } = Astro.props;
 		justify-content: center;
 		gap: var(--space-l);
 		padding: var(--space-3xl) var(--space-s);
-		background: var(--azure-900);
+		/* The colour shows while the texture loads. */
+		background: var(--azure-900) var(--texture) center / cover;
 		color: var(--neutral-50);
 	}
 
