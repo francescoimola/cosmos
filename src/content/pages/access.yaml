@@ -1,6 +1,7 @@
 # Access page copy, edited in GitCMS (ADR 10). The Good to knows questions live in src/content/access/.
 # Text fields: leave a blank line between paragraphs; email addresses become links.
 access:
+  metaTitle: "Access Information | cosmos"
   title: "Access"
   description: "How cosmos sessions work for different bodies and needs, what we can’t do yet, and how to ask for an adjustment."
   limitationsTitle: "What we can’t do yet"

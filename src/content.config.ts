@@ -44,10 +44,23 @@ const access = defineCollection({
 	schema: questionGroup,
 });
 
-/** Copy for single pages, one entry per page (src/content/pages/<page>.yaml). */
+/**
+ * Copy for single pages, one entry per page (src/content/pages/<page>.yaml).
+ * `metaTitle` and `description` are what search results, browser tabs and link previews show. `metaTitle` is used as
+ * written, with no site name added.
+ */
+const faqPage = defineCollection({
+	loader: file("./src/content/pages/faq.yaml"),
+	schema: z.object({
+		metaTitle: z.string(),
+		description: z.string(),
+	}),
+});
+
 const accessPage = defineCollection({
 	loader: file("./src/content/pages/access.yaml"),
 	schema: z.object({
+		metaTitle: z.string(),
 		title: z.string(),
 		description: z.string(),
 		limitationsTitle: z.string(),
@@ -63,7 +76,7 @@ const accessPage = defineCollection({
 const aboutPage = defineCollection({
 	loader: file("./src/content/pages/about.yaml"),
 	schema: ({ image }) => z.object({
-		title: z.string(),
+		metaTitle: z.string(),
 		description: z.string(),
 		lead: z.string(),
 		peopleTitle: z.string(),
@@ -181,4 +194,4 @@ const sessionTypes = defineCollection({
 		}),
 });
 
-export const collections = { faq, access, accessPage, aboutPage, homePage, sessionTypes };
+export const collections = { faq, faqPage, access, accessPage, aboutPage, homePage, sessionTypes };

@@ -17,7 +17,7 @@ if (!page) throw new Error("Missing src/content/pages/about.yaml");
 const copy = page.data;
 ---
 
-<Base title={copy.title} description={copy.description} theme="apricot">
+<Base title={copy.metaTitle} description={copy.description} theme="apricot">
 	<section class="intro" aria-labelledby="people-title">
 		<h1 class="intro__lead">{copy.lead}</h1>
 
