@@ -1,5 +1,8 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+	"files": {
+		"includes": ["**", "!**/src/styles/vendor"]
+	},
 	"html": {
 		"experimentalFullSupportEnabled": true
 	},
@@ -18,5 +21,15 @@
 		"rules": {
 			"preset": "recommended"
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["**/src/components/ComparisonTable.astro"],
+			"linter": { "rules": { "a11y": { "noRedundantRoles": "off" } } }
+		},
+		{
+			"includes": ["**/src/assets/**/*.svg"],
+			"linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
+		}
+	]
 }

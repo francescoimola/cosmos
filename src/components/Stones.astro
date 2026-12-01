@@ -69,10 +69,12 @@ const { class: className } = Astro.props;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
 		@supports (timeline-trigger: --t view() contain) {
 			/* Fires when the box's centre reaches the middle of the viewport (and anywhere past it).
 			   Inset 0: view() would otherwise leave out the page's scroll-padding for the header. */
 			.stones {
+				/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
 				timeline-trigger: --stones view(0px) contain 50% cover 100%;
 			}
 
@@ -82,6 +84,7 @@ const { class: className } = Astro.props;
 				animation-duration: 500ms;
 				animation-timing-function: var(--stones-ease);
 				animation-fill-mode: both;
+				/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
 				animation-trigger: --stones play-forwards;
 			}
 		}

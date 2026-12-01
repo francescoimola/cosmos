@@ -20,9 +20,9 @@ interface Props {
 }
 const { expanded = false } = Astro.props;
 
+import CloseIcon from "../assets/svg/close.svg";
 import LogoIcon from "../assets/svg/logo-icon.svg";
 import Wordmark from "../assets/svg/wordmark.svg";
-import CloseIcon from "../assets/svg/close.svg";
 import site from "../data/site.json";
 
 const current = Astro.url.pathname;
@@ -41,6 +41,7 @@ const current = Astro.url.pathname;
       <a class="site-nav__close" href="#" aria-label="Close menu">
         <CloseIcon aria-hidden="true" />
       </a>
+      {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when the list style is removed. */}
       <ul class="site-nav__list" role="list">
         {site.navigation.map((item) => (
           <li>

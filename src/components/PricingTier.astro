@@ -113,12 +113,12 @@ const { tier, price, unit, name, description, button, href } = Astro.props;
 			padding: var(--space-s) var(--space-s) calc(var(--space-l) + var(--space-s));
 		}
 
-		.tier:not([data-tier="drop-in"]) .tier__price {
-			display: block;
-		}
-
 		.tier__price {
 			grid-column: 1 / span 3;
+		}
+
+		.tier:not([data-tier="drop-in"]) .tier__price {
+			display: block;
 		}
 
 		.tier__about {

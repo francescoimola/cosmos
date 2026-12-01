@@ -42,6 +42,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 
 	<p class="visually-hidden whats-on__status" role="status"></p>
 
+	{/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when the list style is removed. */}
 	<ul class="session-types" role="list" data-view="sessions">
 		{
 			types.map(({ id, data }, i) => (

@@ -73,6 +73,7 @@ const current = Astro.url.pathname;
 
   <div class="post-footer">
     <nav class="post-footer__nav" aria-label="Footer">
+      {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when the list style is removed. */}
       <ul role="list">
         {
           site.footerNavigation.map((item) => (
