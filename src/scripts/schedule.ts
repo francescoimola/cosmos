@@ -4,6 +4,8 @@
  * The container ships with a plain Junocal link, replaced only once rendering has succeeded.
  */
 
+import { newTab } from "../lib/todo-link";
+
 export const FEED = "https://junocal.com/api/feeds/cosmos/schedule";
 export const FULL_SCHEDULE = "https://junocal.com/cosmos";
 const MAX_SESSIONS = 8;
@@ -177,7 +179,7 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
 	const date = formatDate(s.start, timezone);
 	const tr = el("tr", { class: "schedule__row", role: "row" });
 
-	const book = el("a", { class: "schedule__book-link", href: s.bookingUrl }, "Book");
+	const book = el("a", { class: "schedule__book-link", href: s.bookingUrl, ...newTab(s.bookingUrl) }, "Book");
 	book.append(el("span", { class: "visually-hidden" }, ` ${s.name}, ${date}`));
 	book.insertAdjacentHTML("beforeend", arrow);
 	const bookCell = el("td", { class: "schedule__book", role: "cell" });
@@ -206,7 +208,7 @@ const render = (sessions: Session[], timezone: string, types: Record<string, Ses
 	const body = el("tbody", { role: "rowgroup" });
 	for (const s of sessions) body.append(row(s, timezone, types, arrow));
 	table.append(thead, body);
-	const full = el("a", { class: "schedule__full", href: FULL_SCHEDULE }, "Full schedule");
+	const full = el("a", { class: "schedule__full", href: FULL_SCHEDULE, ...newTab(FULL_SCHEDULE) }, "Full schedule");
 	return [table, full];
 };
 

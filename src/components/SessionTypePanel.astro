@@ -7,6 +7,7 @@ import { render } from "astro:content";
 import MdiArrowTopRight from "./MdiArrowTopRight.astro";
 import SidePanel from "./SidePanel.astro";
 import { FULL_SCHEDULE } from "../scripts/schedule";
+import { newTab } from "../lib/todo-link";
 
 interface Props {
 	entry: CollectionEntry<"sessionTypes">;
@@ -26,7 +27,7 @@ const { Content } = await render(entry);
 	<div class="type-panel__body">
 		<Content />
 	</div>
-	<a class="type-panel__book" href={FULL_SCHEDULE}>
+	<a class="type-panel__book" href={FULL_SCHEDULE} {...newTab(FULL_SCHEDULE)}>
 		<span>Book {data.name}</span>
 		<MdiArrowTopRight class="type-panel__arrow" aria-hidden="true" />
 	</a>

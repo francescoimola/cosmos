@@ -66,14 +66,14 @@ home:
     href: "/access/"
   bookCard:
     title: "Book a class already"
-    href: ""
+    href: "https://junocal.com/cosmos"
   pricingTitle: "Pricing"
   dropInLabel: "Drop-in"
   dropIn:
     price: "£10"
     unit: "/ session"
     button: "Book a session"
-    href: ""
+    href: "#whats-on"
   # The promo code is added after this line, and the line is left out when the promo is off.
   dropInNote: "Your first session is free with code:"
   membershipLabel: "Membership"
@@ -90,19 +90,19 @@ home:
       unit: "/ mo"
       description: "If paying more would mean cutting back on essentials like food, rent, heating or travel. Or if you’re on benefits, studying, between work, carrying debt, or living with costs others don’t have, such as disability, chronic illness or caring responsibilities."
       button: "Join at £15"
-      href: ""
+      href: "https://junocal.com/cosmos/memberships/reduced/buy"
     - name: "Standard"
       price: "£29"
       unit: "/ mo"
       description: "If you cover your basics and have a bit left over most months, and a regular class or two is already part of your budget."
       button: "Join at £29"
-      href: ""
+      href: "https://junocal.com/cosmos/memberships/standard/buy"
     - name: "Supporter"
       price: "£55"
       unit: "/ mo"
       description: "If you have savings, own your home, have family wealth or support behind you, or rarely think twice about spending £30 on yourself."
       button: "Join at £55"
-      href: ""
+      href: "https://junocal.com/cosmos/memberships/supporter/buy"
   pricingNotes: |
     Access to money isn’t spread evenly or fairly. Racism, ableism, transphobia and other forms of discrimination shape who has savings, secure work and a safety net. If that’s part of your story, the £15 tier is there for you, with no proof and no questions.
 

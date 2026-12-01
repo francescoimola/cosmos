@@ -12,6 +12,7 @@ import MdiArrowRight from "./MdiArrowRight.astro";
 import MdiArrowTopRight from "./MdiArrowTopRight.astro";
 import MdiChevronDown from "./MdiChevronDown.astro";
 import { FEED, FULL_SCHEDULE, type SessionTypeInfo } from "../scripts/schedule";
+import { newTab } from "../lib/todo-link";
 import ImageSlot from "./ImageSlot.astro";
 import SessionTypePanel from "./SessionTypePanel.astro";
 
@@ -68,7 +69,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 	</ul>
 
 	<div class="schedule" data-schedule data-view="schedule" data-feed={FEED}>
-		<p class="schedule__fallback"><a href={FULL_SCHEDULE}>See the schedule and book on Junocal</a></p>
+		<p class="schedule__fallback"><a href={FULL_SCHEDULE} {...newTab(FULL_SCHEDULE)}>See the schedule and book on Junocal</a></p>
 		<script type="application/json" set:html={typesJson} />
 		<template><MdiArrowTopRight class="schedule__arrow" aria-hidden="true" /></template>
 	</div>

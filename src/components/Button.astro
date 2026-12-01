@@ -1,10 +1,12 @@
 ---
 /**
- * Button: a link one module tall, with a label and a right arrow.
+ * Button: a link one module tall, with a label and an arrow: right for links within the site, top-right for links to
+ * other sites (such as Junocal), as on link cards.
  * Primary is filled with the brand colour; Secondary is outlined in it.
  */
 import MdiArrowRight from "./MdiArrowRight.astro";
-import { todoLink } from "../lib/todo-link";
+import MdiArrowTopRight from "./MdiArrowTopRight.astro";
+import { isExternal, todoLink } from "../lib/todo-link";
 
 interface Props {
   /** Leave empty while the address is unknown: it renders with "#" and data-todo="link". */
@@ -15,11 +17,12 @@ interface Props {
   class?: string;
 }
 const { href, variant = "secondary", tone = "brand", class: className } = Astro.props;
+const Arrow = isExternal(href) ? MdiArrowTopRight : MdiArrowRight;
 ---
 
 <a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} {...todoLink(href)}>
   <span class="button__label"><slot /></span>
-  <MdiArrowRight class="button__arrow" aria-hidden="true" />
+  <Arrow class="button__arrow" aria-hidden="true" />
 </a>
 
 <style>
