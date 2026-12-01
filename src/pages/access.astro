@@ -3,7 +3,6 @@ import { getCollection, getEntry } from "astro:content";
 import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
-import ImageSlot from "../components/ImageSlot.astro";
 import site from "../data/site.json";
 import Base from "../layouts/Base.astro";
 import { slugify } from "../lib/slugify";
@@ -63,12 +62,6 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 				<AnswerText text={copy.adjustment} />
 			</div>
 		</div>
-
-		<div class="access__images">
-			<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
-			<ImageSlot ratio="3 / 2" mobileRatio="1 / 1" sizes="(min-width: 64em) 50vw, 100vw" />
-			<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
-		</div>
 	</section>
 </Base>
 
@@ -116,12 +109,6 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 		gap: var(--space-2xs);
 	}
 
-	/* Mobile: only the middle image, square and full-bleed. */
-	.access__images {
-		margin-inline: calc(var(--space-s) * -1);
-		margin-block-end: calc(var(--space-3xl) * -1);
-	}
-
 	.access__buttons {
 		display: flex;
 		flex-direction: column;
@@ -163,15 +150,6 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 
 		.access__limitations {
 			gap: var(--space-para);
-			margin: 0;
-		}
-
-		.access__images {
-			display: grid;
-			grid-column: 1 / -1;
-			grid-template-columns: 3fr 6fr 3fr;
-			column-gap: var(--gutter);
-			align-items: start;
 			margin: 0;
 		}
 
