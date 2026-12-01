@@ -7,6 +7,10 @@
 import { getEntry } from "astro:content";
 import "../styles/fonts-title.css";
 import DSC06882 from "../assets/images/DSC06882.jpg";
+import rowLeft from "../assets/images/Shoot One-35.jpg";
+import rowMiddle from "../assets/images/2201909-R1-04-1A.jpg";
+import rowRight from "../assets/images/12505999977.jpg";
+import inkwash from "../assets/textures/inkwash.png";
 import AnswerText from "../components/AnswerText.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import FindSupport from "../components/FindSupport.astro";
@@ -63,10 +67,10 @@ const taglineRest = taglineWords.join(" ");
 	</div>
 
 	<div class="image-row">
-		<ImageSlot ratio="16 / 9" only="mobile" />
-		<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
-		<ImageSlot ratio="3 / 4" only="desktop" sizes="25vw" />
-		<ImageSlot ratio="3 / 2" only="desktop" sizes="50vw" />
+		<ImageSlot image={rowLeft} ratio="16 / 9" only="mobile" focus="50% 55%" />
+		<ImageSlot image={rowLeft} ratio="3 / 4" only="desktop" sizes="25vw" />
+		<ImageSlot image={rowMiddle} ratio="3 / 4" only="desktop" sizes="25vw" />
+		<ImageSlot class="image-row__wide" image={rowRight} ratio="3 / 2" only="desktop" sizes="50vw" />
 	</div>
 
 	<section class="home-section comparison-section" aria-labelledby="comparison-title">
@@ -79,7 +83,7 @@ const taglineRest = taglineWords.join(" ");
 		<RunOn class="testimonials__run-on" testimonials={copy.testimonials} />
 	</section>
 
-	<ImageSlot image={DSC06882} ratio="2 / 1" />
+	<ImageSlot image={DSC06882} ratio="2 / 1" focus="50% 82%" />
 
 	<section class="home-section expect" id="what-to-expect" aria-labelledby="expect-title">
 		<div class="expect__group expect__group--items">
@@ -88,18 +92,18 @@ const taglineRest = taglineWords.join(" ");
 				{copy.expect.map((item) => <li>{item}</li>)}
 			</ul>
 		</div>
-		<ImageSlot class="expect__image" ratio="16 / 9" only="mobile" />
+		<ImageSlot class="expect__image" image={rowMiddle} ratio="16 / 9" only="mobile" focus="50% 40%" />
 		<div class="expect__group expect__group--need">
 			<h3 class="expect__title">{copy.needTitle}</h3>
 			<p class="expect__details">{copy.need}</p>
 		</div>
-		<ImageSlot class="expect__image" ratio="16 / 9" only="mobile" />
+		<ImageSlot class="expect__image" image={rowRight} ratio="16 / 9" only="mobile" />
 		<div class="expect__group expect__group--warning">
 			<h3 class="expect__title">{copy.warningTitle}</h3>
 			<p class="expect__details">{copy.warning}</p>
 		</div>
-		<LinkCard class="expect__card expect__card--access" tone="flamingo" title={copy.accessCard.title} href={copy.accessCard.href} />
-		<LinkCard class="expect__card expect__card--book" tone="image" title={copy.bookCard.title} href={copy.bookCard.href} />
+		<LinkCard class="expect__card expect__card--access" tone="azure" title={copy.accessCard.title} href={copy.accessCard.href} />
+		<LinkCard class="expect__card expect__card--book" tone="image" image={inkwash} title={copy.bookCard.title} href={copy.bookCard.href} />
 	</section>
 
 	<section class="home-section pricing" id="pricing" aria-labelledby="pricing-title">
@@ -202,9 +206,10 @@ const taglineRest = taglineWords.join(" ");
 		padding: var(--space-s) var(--space-s) var(--space-3xl);
 	}
 
-	/* Testimonials: title Step 3, TASA Bold. */
+	/* Testimonials: Neutral 100 fill; title Step 3, TASA Bold. */
 	.testimonials {
 		gap: var(--space-l);
+		background: var(--color-surface);
 	}
 
 	.testimonials__title {
@@ -371,9 +376,24 @@ const taglineRest = taglineWords.join(" ");
 			grid-column: 1 / -1;
 		}
 
+		/* On the page grid, with the gutter at the sides and between: c1–3, c4–6 and c7–12. */
 		.image-row {
 			display: grid;
-			grid-template-columns: 1fr 1fr 2fr;
+			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+			column-gap: var(--gutter);
+			padding-inline: var(--space-s);
+		}
+
+		.image-row :global(.image-slot) {
+			grid-column: span 3;
+		}
+
+		/* The two portraits set the row's height; the wide photo fills it, cropping a sliver rather than standing taller. */
+		.image-row :global(.image-row__wide) {
+			grid-column: span 6;
+			aspect-ratio: auto;
+			block-size: 0;
+			min-block-size: 100%;
 		}
 
 		.comparison-section {
@@ -388,10 +408,9 @@ const taglineRest = taglineWords.join(" ");
 			grid-column: 4 / -1;
 		}
 
-		/* Testimonials: Neutral 100 fill and 3XL above on desktop. Title c4–9, centred. */
+		/* Testimonials: 3XL above on desktop. Title c4–9, centred. */
 		.testimonials {
 			padding-block-start: var(--space-3xl);
-			background: var(--color-surface);
 		}
 
 		.testimonials__title {

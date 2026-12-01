@@ -20,7 +20,9 @@ Header component. Desktop `State=Scrolled`, mobile `State=MenuClosed`.
 
 **Order differs inside the person card**: mobile puts the name above the portrait, desktop puts the portrait first. HTML is name (h3), portrait, bio; desktop moves the portrait up with `order` (ADR 1).
 
-## 2. Image (mobile only, 2:3)
+## 2. Image (mobile only, 1:1)
+
+The three mobile-only images (this one and sections 4 and 6) reuse the three desktop photos from Our work (1 December 2026): the figure, then the sea, then the lights. All three are 1:1 below 64em (changed the same day from 2:3, 9:16 and 16:9).
 
 A full-width image between sections. See open questions.
 
@@ -35,7 +37,7 @@ A full-width image between sections. See open questions.
 | Images  | None                                                                                                                                   | Row 2: image 3:2 c1–6, portraits 3:4 c7–9 and c10–12 |
 | Buttons | Two Secondary buttons stacked                                                                                                          | c4–6 and c7–9, row 3                                 |
 
-## 4. Image (mobile only, 9:16)
+## 4. Image (mobile only, 1:1)
 
 ## 5. Our roots
 
@@ -49,7 +51,7 @@ A full-width image between sections. See open questions.
 | Teachers      | Grid 2 × 3, gaps S, L below. Card: column gap 3XS, padding 2XS (L at the bottom), stroke | Grid 3 × 2 on c4–11, gaps S. Card: fixed height 120 (one module), padding 2XS |
 | Inspirations  | Label, then text                                                                         | Label c1–2, text c4–9, row 3                                                  |
 
-## 6. Image (mobile only, 16:9)
+## 6. Image (mobile only, 1:1)
 
 ## 7. Go deeper
 

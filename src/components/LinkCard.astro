@@ -1,8 +1,8 @@
 ---
 /**
  * Link card (Half): a whole-card link with a title and an up-right arrow.
- * `tone="image"` sits on a photo with light text (a placeholder fill until the photo is supplied);
- * `tone="flamingo"` is an outline in Flamingo. Without an href it links to "#" (data-todo="link").
+ * `tone="image"` sits on a picture with light text (a placeholder fill until one is supplied);
+ * `tone="azure"` is an outline in Azure. Without an href it links to "#" (data-todo="link").
  */
 import { Image } from "astro:assets";
 import MdiArrowTopRight from "./MdiArrowTopRight.astro";
@@ -11,7 +11,7 @@ import { todoLink } from "../lib/todo-link";
 interface Props {
 	href?: string;
 	title: string;
-	tone: "image" | "flamingo";
+	tone: "image" | "azure";
 	image?: ImageMetadata;
 	/** The photo's focus point when it is cropped, as "x% y%" (object-position). Centred by default. */
 	focus?: string;
@@ -54,13 +54,15 @@ const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.
 
 	.link-card[data-tone="image"] {
 		border-color: var(--azure-500);
-		background: var(--lime-900);
+		/* Only seen while the picture loads, so the light title stays readable. */
+		background: var(--azure-900);
 		color: var(--neutral-50);
 	}
 
-	.link-card[data-tone="flamingo"] {
-		border-color: var(--flamingo-600);
-		color: var(--flamingo-700);
+	/* Azure 800 text: at Step 2 on phones, Azure 700 on the page colour falls just short of AA. */
+	.link-card[data-tone="azure"] {
+		border-color: var(--azure-500);
+		color: var(--azure-800);
 	}
 
 	.link-card__image {

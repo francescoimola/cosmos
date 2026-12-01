@@ -28,8 +28,8 @@ Desktop is **one grid section** (12 columns, row gap 3XL; padding Hero clearance
 
 ## 2. Images
 
-- **Desktop only:** a full-bleed row of three images with no gutters and no padding: 3:4 (c1–3), 3:4 (c4–6), 3:2 (c7–12), all 560 tall.
-- **Mobile only:** one 16:9 image, full bleed.
+- **Desktop only:** a row of three images on the page grid, with the gutter (S) at the sides and between them (changed from full bleed, 1 December 2026): 3:4 (c1–3), 3:4 (c4–6), 3:2 (c7–12). The portraits set the height; the wide image fills it.
+- **Mobile only:** one 16:9 image, full bleed. It and the two 16:9 images in What to expect reuse the three desktop photos, in order (1 December 2026).
 
 ## 3. Not your regular downward dog
 
@@ -39,7 +39,7 @@ Desktop grid, h2 c1–3, Comparison table (Desktop) c4–12; padding S S 3XL S. 
 
 |         | Desktop                                                                 | Mobile                          |
 | ------- | ----------------------------------------------------------------------- | ------------------------------- |
-| Layout  | Grid 12, row gap 3XL, padding 3XL S 3XL S, fill Neutral 100             | Column (grid 12×3, rows gap L), padding 0 S 3XL S, no fill |
+| Layout  | Grid 12, row gap 3XL, padding 3XL S 3XL S, fill Neutral 100             | Column (grid 12×3, rows gap L), padding 0 S 3XL S, fill Neutral 100 (added 1 December 2026) |
 | Content | h2 c4–9; Run-on c1–12; Pagination c5–8                                  | h2, Run-on, Pagination          |
 
 Run-on as before: from the CMS, a fixed number per page, scroll-snap strip sized by the tallest page.
@@ -91,7 +91,7 @@ Components: Newsletter CTA Banner (#02386e), Footer, Post-footer credits (#001c3
 2. **Link card order:** mobile order in the HTML (Access needs, then Book a class); on desktop each sits beside its group (Book a class beside What you'll need, Access beside A fair warning).
 3. **Comparison table columns:** cosmos first.
 4. **Find support copy:** the mobile copy (two paragraphs), on the homepage and the FAQ.
-5. **Testimonials:** title TASA Bold at Step 3. Fill and 3XL top padding on desktop only, as drawn.
+5. **Testimonials:** title TASA Bold at Step 3. Fill at both widths (1 December 2026); 3XL top padding on desktop only.
 6. **Membership tier copy:** the mobile frame's copy (Reduced £15, Standard £29, Supporter £55, each with its own description). On mobile the price shows only in the button.
 7. **Contrast** (post-launch check): Azure 500 with off-white (header, mobile tagline, Drop-in tier) and off-white on Lime 600 (Standard tier) are below AA; listed in `tests/a11y.spec.ts`. The Schedule's heading row (off-white on Azure 500, #9) is the same pair and is listed too.
 

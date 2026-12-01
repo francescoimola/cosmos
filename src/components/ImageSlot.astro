@@ -51,7 +51,7 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}; --foc
 			sizes={sizes}
 			style={style}
 			{...(priority ? { priority: true } : { loading: "lazy" })}
-			pictureAttributes={{ style: "display: contents" }}
+			pictureAttributes={{ class: "image-slot__picture", style: "display: contents" }}
 		/>
 	) : (
 		<div class:list={["image-slot", className]} data-only={only} data-todo="image" style={style} aria-hidden="true" />
@@ -66,6 +66,12 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}; --foc
 		aspect-ratio: var(--ratio-mobile);
 		object-fit: cover;
 		object-position: var(--focus-mobile);
+	}
+
+	/* The <picture> is display: contents, so without this its <source> would be a flex or grid item of the parent,
+	   adding a gap or taking a cell. :global because Picture's <source> doesn't carry this component's scope. */
+	:global(.image-slot__picture > source) {
+		display: none;
 	}
 
 	div.image-slot {

@@ -3,8 +3,10 @@
  * Promo card (#10): the label and the code as selectable text on a background photo.
  * The copy button (#19), or a click on the code, puts the code on the clipboard; the code then reads "It's copied"
  * and a status announces it. This needs JavaScript, so without it the button is hidden (the code stays selectable).
- * The flattened background photo is still to come: until then the card has a plain fill, marked data-todo="image".
+ * The photo is decorative and framed as in Figma (Promo card, 456:2289 and 456:2551).
  */
+import { Picture } from "astro:assets";
+import cliff from "../assets/images/rocks-cliff.png";
 import CopyIcon from "../assets/svg/copy.svg";
 
 interface Props {
@@ -16,7 +18,18 @@ interface Props {
 const { label, code, class: className } = Astro.props;
 ---
 
-<div class:list={["promo", className]} data-todo="image">
+<div class:list={["promo", className]}>
+	<Picture
+		class="promo__photo"
+		src={cliff}
+		alt=""
+		formats={["avif"]}
+		fallbackFormat="webp"
+		widths={[800, 1232, 1700, 2560]}
+		sizes="(min-width: 64em) 75vw, 1232px"
+		loading="lazy"
+		pictureAttributes={{ style: "display: contents" }}
+	/>
 	<p class="promo__label">{label}</p>
 	<div class="promo__code-row">
 		<!-- Both texts share one cell, so the row keeps the code's width when it reads "It's copied". -->
@@ -61,6 +74,9 @@ const { label, code, class: className } = Astro.props;
 <style>
 	/* Mobile: centred, the label and code 2XS apart. */
 	.promo {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -69,11 +85,27 @@ const { label, code, class: className } = Astro.props;
 		block-size: var(--size-promo);
 		padding: var(--space-2xs);
 		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		background: var(--azure-800);
 		color: var(--neutral-50);
 		font-family: var(--font-display);
 		line-height: var(--line-height-flat);
 		text-align: center;
+	}
+
+	/* Behind the text. Figma's framing: on phones the photo is drawn 1232 × 616, 41% across and 72.5% down. */
+	.promo__photo {
+		position: absolute;
+		z-index: -1;
+		inset-block-start: 72.5%;
+		inset-inline-start: 41%;
+		inline-size: max(100%, calc(var(--size-promo) * 4.8125));
+		max-inline-size: none;
+		block-size: auto;
+		translate: -41% -72.5%;
+	}
+
+	/* The <picture> is display: contents, so its <source> would otherwise count as a flex item. */
+	.promo :global(source) {
+		display: none;
 	}
 
 	.promo__label {
@@ -150,6 +182,13 @@ const { label, code, class: className } = Astro.props;
 
 	/* Desktop: label at the top left, code at the bottom left. */
 	@media (min-width: 64em) {
+		/* Desktop: as wide as the card, 72.5% down. */
+		.promo__photo {
+			inset-inline-start: 50%;
+			inline-size: 100%;
+			translate: -50% -72.5%;
+		}
+
 		.promo {
 			align-items: start;
 			justify-content: space-between;
