@@ -19,6 +19,7 @@ import Stones from "../components/Stones.astro";
 import WhatsOn from "../components/WhatsOn.astro";
 import Base from "../layouts/Base.astro";
 import { activePromo } from "../lib/promo";
+import DSC06882 from '../assets/images/DSC06882.jpg';
 
 const entry = await getEntry("homePage", "home");
 if (!entry) throw new Error("Missing src/content/pages/home.yaml");
@@ -78,7 +79,7 @@ const taglineRest = taglineWords.join(" ");
 		<RunOn class="testimonials__run-on" testimonials={copy.testimonials} />
 	</section>
 
-	<ImageSlot ratio="16 / 9" />
+	<ImageSlot image={DSC06882} ratio="2 / 1" />
 
 	<section class="home-section expect" id="what-to-expect" aria-labelledby="expect-title">
 		<div class="expect__group expect__group--items">
