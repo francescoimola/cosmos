@@ -5,7 +5,7 @@ const namedLinks: Record<string, string> = {
 	"support-resources": site.supportResourcesUrl,
 };
 
-export type Segment = { text: string; href?: string };
+type Segment = { text: string; href?: string };
 
 /** Splits answer text into paragraphs (blank line between them). */
 export const paragraphs = (text: string) =>

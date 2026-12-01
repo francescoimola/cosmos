@@ -1,0 +1,13 @@
+{
+	"$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+	"ignoreDependencies": [
+		"@drop-in/graffiti",
+		"normalize.css"
+	],
+	"ignorePatterns": [
+		"scripts/stones-gather.mjs"
+	],
+	"rules": {
+		"unresolved-imports": "off"
+	}
+}

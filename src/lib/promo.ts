@@ -1,5 +1,5 @@
 /** The promo settings in home.yaml (#10): one switch and one code for the promo card and the Pricing note. */
-export interface PromoSettings {
+interface PromoSettings {
 	show: boolean;
 	label: string;
 	code: string;
