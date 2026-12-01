@@ -31,16 +31,16 @@
       "href": "/#whats-on"
     },
     {
-      "label": "Pricing",
-      "href": "/#pricing"
-    },
-    {
       "label": "What to expect",
       "href": "/#what-to-expect"
     },
     {
       "label": "About",
       "href": "/about/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/#pricing"
     },
     {
       "label": "FAQs",

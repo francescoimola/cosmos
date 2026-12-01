@@ -104,7 +104,6 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		>
 			<MdiChevronDown class="music-player__chev" aria-hidden="true" />
 			<span class="music-player__label">Soundscape</span>
-			<span class="music-player__count">{tracks.length} tracks</span>
 		</button>
 		<button
 			type="button"
@@ -210,7 +209,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 
 		// Called when we infer the visitor clicked inside the player (= pressed play).
 		// A real click needs a current track, the embed settled past its load window, and the hint not learned yet.
-		const reallyClicked = () => current && Date.now() - loadedAt >= 1500 && !learned;
+		const reallyClicked = () =>
+			current && Date.now() - loadedAt >= 1500 && !learned;
 		const playerClicked = () => {
 			if (!reallyClicked()) return;
 			learned = true;
@@ -239,7 +239,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 <style>
 	/*
 		One box that unfolds: the panel (player and playlist) above, the bar always visible below.
-		The widget carries its own ink and paper pair, taken from the tokens; hover and focus invert them.
+		The widget carries its own ink and paper pair, taken from the tokens. Hover and focus fill with the
+		page colour's 700 shade, with white text.
 		Its frame uses the site's stroke (brand colour, following the page theme), so it reads as ours.
 	*/
 	.music-player {
@@ -269,31 +270,39 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		border: var(--stroke-width) var(--stroke-style) var(--stroke-color);
 	}
 
-	/* Folding panel. Sits above the bar, so the bar never moves. */
+	/* Folding panel. Sits above the bar, so the bar never moves. Only its top edge moves: a clip folds
+	   down to the bar and back up, and nothing inside changes size or place. */
 	.music-player__panel {
-		display: grid;
-		grid-template-rows: 0fr;
+		clip-path: inset(100% 0 0 0);
 		visibility: hidden;
-		/* Close: slide shut, then hide (visibility flips at the end). */
+		/* Close: fold down, then hide (visibility flips at the end). */
 		transition:
-			grid-template-rows var(--duration-slow) var(--ease),
+			clip-path var(--duration-slow) var(--ease),
 			visibility 0s var(--duration-slow);
 	}
 
 	.music-player--open .music-player__panel {
-		grid-template-rows: 1fr;
+		clip-path: inset(0 0 0 0);
 		visibility: visible;
-		/* Open: show, then slide. */
+		/* Open: show, then unfold. */
 		transition:
-			grid-template-rows var(--duration-slow) var(--ease),
+			clip-path var(--duration-slow) var(--ease),
 			visibility 0s;
 	}
 
 	.music-player__inner {
-		min-block-size: 0;
-		overflow: hidden;
 		display: flex;
 		flex-direction: column;
+	}
+
+	/* The closed panel keeps its room above the bar, so clicks there must reach the page. */
+	.music-player {
+		pointer-events: none;
+	}
+
+	.music-player__bar,
+	.music-player--open .music-player__panel {
+		pointer-events: auto;
 	}
 
 	/* Player, playlist and bar form one stacked unit: no gaps, and each box overlaps the
@@ -348,13 +357,6 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		color: var(--color-text);
 	}
 
-	.music-player__count {
-		margin-inline-start: auto;
-		opacity: 1;
-		text-transform: none;
-		color: var(--stroke-color);
-	}
-
 	/* Closed, it points up, the way the panel opens. Open, it points down. */
 	.music-player__chev {
 		flex: none;
@@ -378,12 +380,26 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		display: flex;
 	}
 
+	/* Phones: a slimmer bar that covers less of the page, whether or not a track is playing.
+	   About 27px, still over the 24px target size AA asks for (WCAG 2.5.8). */
+	@media (width < 64em) {
+		.music-player__toggle,
+		.music-player__off {
+			min-block-size: calc(1.4 * var(--step--1) + 2 * var(--space-3xs));
+		}
+	}
+
 	.music-player__toggle:hover,
 	.music-player__toggle:focus-visible,
 	.music-player__off:hover,
 	.music-player__off:focus-visible {
-		background: var(--ink);
+		background: var(--color-brand-strong);
 		color: var(--paper);
+	}
+
+	/* The label has a colour of its own; on the fill it follows the button. */
+	.music-player__toggle:is(:hover, :focus-visible) .music-player__label {
+		color: inherit;
 	}
 
 	.music-player__power {
@@ -448,7 +464,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 	.music-player__note {
 		--tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
 		background: var(--tint);
-		padding: var(--space-3xs) var(--space-2xs);
+		padding: var(--space-3xs) var(--space-2xs) var(--space-l)
+			var(--space-2xs);
 		border-block-start: var(--stroke-width) var(--stroke-style)
 			var(--stroke-color);
 		color: color-mix(in srgb, var(--ink) 65%, var(--tint));
@@ -466,7 +483,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 
 	.music-player__note a:hover,
 	.music-player__note a:focus-visible {
-		background: var(--ink);
+		background: var(--color-brand-strong);
 		color: var(--paper);
 		text-decoration: none;
 		outline: none;
@@ -550,8 +567,14 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 
 	.music-player__pick:hover,
 	.music-player__pick:focus-visible {
-		background: var(--ink);
+		background: var(--color-brand-strong);
 		color: var(--paper);
+	}
+
+	/* Dimmed text would drop below AA on the fill. */
+	.music-player__pick:is(:hover, :focus-visible)
+		:is(.music-player__artist, .music-player__time) {
+		opacity: 1;
 	}
 
 	/* Colour as identifier: the loaded track is the one brand-coloured thing. The deep shade

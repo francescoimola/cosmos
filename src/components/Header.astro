@@ -269,7 +269,7 @@ const current = Astro.url.pathname;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--gutter);
     align-items: center;
-    padding: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-s);
     background: var(--color-brand);
     color: var(--color-text-invert);
   }
@@ -323,7 +323,7 @@ const current = Astro.url.pathname;
   .site-nav {
     display: none;
     grid-column: 1 / -1;
-    font-size: var(--step--1);
+    font-size: var(--step-0);
   }
 
   .site-nav:target {
@@ -341,44 +341,29 @@ const current = Astro.url.pathname;
   }
 
   @media (width < 64em) {
-    /* Two columns of links, under the second and third columns of the bar. */
+    /* Figma Header, State=MenuOpen (448:3382): one centred column with room above and below.
+       The links are further apart than in Figma (S): S + 2XS. */
     .site-nav ul {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-s) var(--space-2xs);
-      align-items: start;
-      padding-block-start: calc(var(--space-s) * 3);
-    }
-
-    .site-nav li {
-      grid-column: 2;
-    }
-
-    .site-nav li:nth-child(n + 4) {
-      grid-column: 3;
-    }
-
-    .site-nav li:nth-child(1),
-    .site-nav li:nth-child(4) {
-      grid-row: 1;
-    }
-
-    .site-nav li:nth-child(3),
-    .site-nav li:nth-child(5) {
-      grid-row: 2;
-    }
-
-    .site-nav li:nth-child(2),
-    .site-nav li:nth-child(6) {
-      grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--space-s) + var(--space-2xs));
+      padding-block: calc(var(--space-s) * 5) calc(var(--space-s) * 2);
     }
 
     /* Trimmed to the letters, as in Figma. The padding and margin enlarge the hit area without moving anything. */
     .site-nav li a {
       display: block;
       margin-block: calc(-1 * var(--space-2xs));
-      padding-block: var(--space-2xs);
+      padding: var(--space-2xs) var(--space-s);
       text-box: trim-both cap alphabetic;
+    }
+
+    /* On short screens (landscape, zoomed in) the open menu scrolls, as the bar is fixed. */
+    .site-header__bar:has(.site-nav:target) {
+      max-block-size: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     /* The close icon takes the place of "Menu". */
@@ -393,7 +378,7 @@ const current = Astro.url.pathname;
         var(--space-2xs) + var(--size-logo-icon) * 0.718 - var(--size-target) /
           2
       );
-      inset-inline-end: calc(var(--space-2xs) * 1.333);
+      inset-inline-end: var(--space-s);
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -444,13 +429,34 @@ const current = Astro.url.pathname;
       grid-column: 1 / -1;
       grid-template-columns: subgrid;
       grid-template-rows: auto auto;
-      grid-auto-flow: column;
       row-gap: var(--space-2xs);
     }
 
+    /* The HTML is in the Mobile menu's order (ADR 1); these places make the three desktop pairs. */
     .site-nav li {
-      grid-column: span 3;
+      grid-row: 1;
       white-space: nowrap;
+    }
+
+    .site-nav li:nth-child(1),
+    .site-nav li:nth-child(4) {
+      grid-column: 1 / span 3;
+    }
+
+    .site-nav li:nth-child(2),
+    .site-nav li:nth-child(3) {
+      grid-column: 4 / span 3;
+    }
+
+    .site-nav li:nth-child(5),
+    .site-nav li:nth-child(6) {
+      grid-column: 7 / span 3;
+    }
+
+    .site-nav li:nth-child(3),
+    .site-nav li:nth-child(4),
+    .site-nav li:nth-child(6) {
+      grid-row: 2;
     }
 
     /* Expanded header: logo symbol on c1, tagline on c2–12, nav below on c4–12, in the brand colour.

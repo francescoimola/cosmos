@@ -46,8 +46,9 @@ const current = Astro.url.pathname;
         alt=""
         loading="lazy"
       />
-      <div class="site-footer__layer site-footer__shade"></div>
     </div>
+    {/* Outside the art, so it covers the scene even where the art is taller than it (tablet). */}
+    <div class="site-footer__layer site-footer__shade" aria-hidden="true"></div>
 
     <div class="site-footer__details">
       <LogoIcon class="site-footer__icon" aria-hidden="true" />
@@ -224,6 +225,22 @@ const current = Astro.url.pathname;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Tablet: a square scene, much shorter than the phone framing at this width. The art keeps the phone
+     framing's shape, centred and trimmed equally top and bottom, so the wordmark stays centred and sits against
+     the rocks as in Figma. */
+  @media (min-width: 36em) and (width < 64em) {
+    .site-footer__scene {
+      aspect-ratio: 1 / 1;
+      max-block-size: none;
+    }
+
+    .site-footer__art {
+      inset-block: 50% auto;
+      aspect-ratio: 364 / 640;
+      translate: 0 -50%;
+    }
   }
 
   @media (min-width: 64em) {

@@ -15,7 +15,7 @@ questions:
 
       1) All live sessions: Shake the Dust, Community Circle and the Rest Session. That's at least four sessions a month; 2) Recordings of every session; and 3) Access to the cosmos Discord.
 
-      Supporter memberships help keep the Reduced tier and free sessions possible. You can cancel your membership with [notice period] notice.
+      Supporter memberships help keep the Reduced tier and free sessions possible. You can cancel your membership anytime.
   - question: "What if I can’t afford it?"
     answer: |
       Use the code FREESESSION to book a free drop-in session whenever you need one. It’s open to anyone, and nobody will ask you why.

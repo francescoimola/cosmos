@@ -27,6 +27,7 @@
 	--aquamarine-800: #05614f;
 	--azure-25: #ffffff;
 	--azure-500: #489eff;
+	--azure-700: #0374d9;
 	--azure-800: #0155a2;
 	--azure-900: #02386e;
 	--azure-1000: #001c3d;
@@ -40,6 +41,8 @@
 	--color-surface: var(--neutral-100);
 	--color-brand: var(--lime-700);
 	--color-brand-deep: var(--lime-1000);
+	/* The 700 shade: white text on it passes AA on every page theme. */
+	--color-brand-strong: var(--lime-700);
 	--color-highlight: var(--azure-500);
 	/* The dot in the View selector. */
 	--color-live: #64b46a;
@@ -123,17 +126,20 @@
 :root[data-theme="azure"] {
 	--color-brand: var(--azure-500);
 	--color-brand-deep: var(--azure-1000);
+	--color-brand-strong: var(--azure-700);
 	--stroke-color: var(--color-brand);
 }
 
 :root[data-theme="apricot"] {
 	--color-brand: var(--apricot-500);
 	--color-brand-deep: var(--apricot-1000);
+	--color-brand-strong: var(--apricot-700);
 	--stroke-color: var(--color-brand);
 }
 
 :root[data-theme="flamingo"] {
 	--color-brand: var(--flamingo-600);
 	--color-brand-deep: var(--flamingo-1000);
+	--color-brand-strong: var(--flamingo-700);
 	--stroke-color: var(--color-brand);
 }
