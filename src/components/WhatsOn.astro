@@ -8,8 +8,9 @@
  */
 import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
-import ArrowRight from "../assets/svg/arrow-right.svg";
-import ArrowUpRight from "../assets/svg/arrow-up-right.svg";
+import MdiArrowRight from "./MdiArrowRight.astro";
+import MdiArrowTopRight from "./MdiArrowTopRight.astro";
+import MdiChevronDown from "./MdiChevronDown.astro";
 import { FEED, FULL_SCHEDULE, type SessionTypeInfo } from "../scripts/schedule";
 import ImageSlot from "./ImageSlot.astro";
 import SessionTypePanel from "./SessionTypePanel.astro";
@@ -37,6 +38,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 				<option value="sessions" selected>Sessions</option>
 				<option value="schedule">Schedule</option>
 			</select>
+			<MdiChevronDown class="view-selector__chevron" aria-hidden="true" />
 		</span>
 	</div>
 
@@ -58,7 +60,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 					<ImageSlot image={data.image} focus={data.imageFocus} mobileFocus={data.imageMobileFocus} ratio="2 / 1" sizes="(min-width: 64em) 23.5vw, 100vw" priority={i === 0} />
 					<a class="session-type__about" href={`#about-${id}`} aria-label={`About ${data.name}`}>
 						<span>About</span>
-						<ArrowRight class="session-type__arrow" aria-hidden="true" />
+						<MdiArrowRight class="session-type__arrow" aria-hidden="true" />
 					</a>
 				</li>
 			))
@@ -68,7 +70,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 	<div class="schedule" data-schedule data-view="schedule" data-feed={FEED}>
 		<p class="schedule__fallback"><a href={FULL_SCHEDULE}>See the schedule and book on Junocal</a></p>
 		<script type="application/json" set:html={typesJson} />
-		<template><ArrowUpRight class="schedule__arrow" aria-hidden="true" /></template>
+		<template><MdiArrowTopRight class="schedule__arrow" aria-hidden="true" /></template>
 	</div>
 
 	{types.map((entry) => <SessionTypePanel entry={entry} />)}
@@ -157,15 +159,14 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		pointer-events: none;
 	}
 
-	.view-selector__control::after {
-		content: "";
+	/* 1.414: as wide as the diagonal of a 2XS square. */
+	.view-selector__chevron {
 		position: absolute;
 		inset-inline-end: 0;
-		inline-size: var(--space-2xs);
-		block-size: var(--space-2xs);
-		border-block-end: var(--stroke-width) var(--stroke-style) currentColor;
-		border-inline-end: var(--stroke-width) var(--stroke-style) currentColor;
-		transform: translateY(-25%) rotate(45deg);
+		inset-block-start: 50%;
+		inline-size: calc(var(--space-2xs) * 1.414);
+		block-size: auto;
+		transform: translateY(-50%);
 		pointer-events: none;
 	}
 

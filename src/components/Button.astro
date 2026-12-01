@@ -3,7 +3,7 @@
  * Button: a link one module tall, with a label and a right arrow.
  * Primary is filled with the brand colour; Secondary is outlined in it.
  */
-import ArrowRight from "../assets/svg/arrow-right.svg";
+import MdiArrowRight from "./MdiArrowRight.astro";
 import { todoLink } from "../lib/todo-link";
 
 interface Props {
@@ -19,7 +19,7 @@ const { href, variant = "secondary", tone = "brand", class: className } = Astro.
 
 <a class:list={["button", className]} data-variant={variant === "secondary" ? "outline" : undefined} data-tone={tone} {...todoLink(href)}>
   <span class="button__label"><slot /></span>
-  <ArrowRight class="button__arrow" aria-hidden="true" />
+  <MdiArrowRight class="button__arrow" aria-hidden="true" />
 </a>
 
 <style>

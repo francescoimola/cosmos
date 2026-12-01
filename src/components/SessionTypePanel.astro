@@ -8,7 +8,7 @@
  */
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
-import ArrowUpRight from "../assets/svg/arrow-up-right.svg";
+import MdiArrowTopRight from "./MdiArrowTopRight.astro";
 import CloseIcon from "../assets/svg/close.svg";
 import { FULL_SCHEDULE } from "../scripts/schedule";
 
@@ -38,7 +38,7 @@ const { Content } = await render(entry);
 	</div>
 	<a class="type-panel__book" href={FULL_SCHEDULE}>
 		<span>Book {data.name}</span>
-		<ArrowUpRight class="type-panel__arrow" aria-hidden="true" />
+		<MdiArrowTopRight class="type-panel__arrow" aria-hidden="true" />
 	</a>
 </dialog>
 

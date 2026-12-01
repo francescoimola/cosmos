@@ -6,6 +6,9 @@
  * player" hint are remembered. The tracks come from the curator's Bandcamp embeds; durations are
  * filled in when known, and the tracks move to GitCMS later.
  */
+import MdiChevronDown from "./MdiChevronDown.astro";
+import MdiPower from "./MdiPower.astro";
+
 interface Track {
 	id: string;
 	title: string;
@@ -99,7 +102,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			aria-expanded="false"
 			aria-controls={panelId}
 		>
-			<span class="music-player__chev" aria-hidden="true" />
+			<MdiChevronDown class="music-player__chev" aria-hidden="true" />
 			<span class="music-player__label">Soundscape</span>
 			<span class="music-player__count">{tracks.length} tracks</span>
 		</button>
@@ -108,15 +111,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			class="music-player__off"
 			aria-label="Turn player off"
 		>
-			<svg viewBox="0 0 16 16" aria-hidden="true">
-				<path
-					d="M8 1.5v6M4.4 3.6a5.5 5.5 0 1 0 7.2 0"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="square"
-				/>
-			</svg>
+			<MdiPower class="music-player__power" aria-hidden="true" />
 			Off
 		</button>
 	</div>
@@ -360,14 +355,16 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		color: var(--stroke-color);
 	}
 
-	.music-player__chev::before {
-		content: "+";
-		display: inline-block;
+	/* Closed, it points up, the way the panel opens. Open, it points down. */
+	.music-player__chev {
+		flex: none;
 		inline-size: 1ch;
+		block-size: auto;
+		transform: rotate(180deg);
 	}
 
-	.music-player--open .music-player__chev::before {
-		content: "\2212";
+	.music-player--open .music-player__chev {
+		transform: none;
 	}
 
 	.music-player__off {
@@ -389,7 +386,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		color: var(--paper);
 	}
 
-	.music-player__off svg {
+	.music-player__power {
 		inline-size: 1em;
 		block-size: 1em;
 	}

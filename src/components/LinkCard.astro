@@ -5,7 +5,7 @@
  * `tone="flamingo"` is an outline in Flamingo. Without an href it links to "#" (data-todo="link").
  */
 import { Image } from "astro:assets";
-import ArrowUpRight from "../assets/svg/arrow-up-right.svg";
+import MdiArrowTopRight from "./MdiArrowTopRight.astro";
 import { todoLink } from "../lib/todo-link";
 
 interface Props {
@@ -32,7 +32,7 @@ const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.
 			))
 	}
 	<span class="link-card__title">{title}</span>
-	<ArrowUpRight class="link-card__arrow" aria-hidden="true" />
+	<MdiArrowTopRight class="link-card__arrow" aria-hidden="true" />
 </a>
 
 <style>

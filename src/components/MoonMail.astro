@@ -8,7 +8,7 @@
  * messages: on success the form gives way to `success`, which takes focus; on failure `failed` shows as an alert
  * and the address stays for another try.
  */
-import ArrowRight from "../assets/svg/arrow-right.svg";
+import MdiArrowRight from "./MdiArrowRight.astro";
 import CloseIcon from "../assets/svg/close.svg";
 
 const KIT_FORM = "https://app.kit.com/forms/10242133/subscriptions";
@@ -59,7 +59,7 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 			</div>
 			<button class="moon-mail__submit" type="submit">
 				<span>{button}</span>
-				<ArrowRight class="moon-mail__arrow" aria-hidden="true" />
+				<MdiArrowRight class="moon-mail__arrow" aria-hidden="true" />
 			</button>
 			<p class="moon-mail__failed" role="alert" data-failed={failed}></p>
 		</form>

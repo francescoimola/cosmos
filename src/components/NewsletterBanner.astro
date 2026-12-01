@@ -4,7 +4,7 @@
  * Moon mail form in a modal (#13). Without JavaScript the link shows the form under the banner.
  */
 import type { ComponentProps } from "astro/types";
-import ArrowRight from "../assets/svg/arrow-right.svg";
+import MdiArrowRight from "./MdiArrowRight.astro";
 import Moon from "../assets/svg/moon.svg";
 import MoonMail from "./MoonMail.astro";
 
@@ -21,7 +21,7 @@ const { title, button, moonMail } = Astro.props;
 	<Moon class="newsletter__moon" aria-hidden="true" />
 	<a class="newsletter__link" href="#moon-mail">
 		<span>{button}</span>
-		<ArrowRight class="newsletter__arrow" aria-hidden="true" />
+		<MdiArrowRight class="newsletter__arrow" aria-hidden="true" />
 	</a>
 </section>
 
