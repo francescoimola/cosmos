@@ -6,6 +6,7 @@
  */
 import { getEntry } from "astro:content";
 import "../styles/fonts-title.css";
+import DSC06882 from "../assets/images/DSC06882.jpg";
 import AnswerText from "../components/AnswerText.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import FindSupport from "../components/FindSupport.astro";
@@ -19,7 +20,6 @@ import Stones from "../components/Stones.astro";
 import WhatsOn from "../components/WhatsOn.astro";
 import Base from "../layouts/Base.astro";
 import { activePromo } from "../lib/promo";
-import DSC06882 from '../assets/images/DSC06882.jpg';
 
 const entry = await getEntry("homePage", "home");
 if (!entry) throw new Error("Missing src/content/pages/home.yaml");
