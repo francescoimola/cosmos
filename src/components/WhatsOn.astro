@@ -98,40 +98,6 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		show(select.value, false);
 		select.addEventListener("change", () => show(select.value, true));
 	}
-
-	// Session type panels: any link to #about-<id> opens its panel as a modal; focus stays inside until it closes.
-	document.addEventListener("click", (event) => {
-		const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#about-"]');
-		const panel = link && document.querySelector<HTMLDialogElement>(link.getAttribute("href") ?? "");
-		if (!panel) return;
-		event.preventDefault();
-		panel.showModal();
-	});
-
-	for (const panel of document.querySelectorAll<HTMLDialogElement>(".type-panel")) {
-		panel.querySelector("[data-close]")?.addEventListener("click", () => panel.close());
-		// The panel fills its box, so a click whose target is the dialog itself landed on the backdrop.
-		panel.addEventListener("click", (event) => {
-			const r = panel.getBoundingClientRect();
-			const inside = event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom;
-			if (!inside) panel.close();
-		});
-		// Keep Tab and Shift+Tab inside the panel.
-		panel.addEventListener("keydown", (event) => {
-			if (event.key !== "Tab") return;
-			const focusable = [...panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")].filter((el) => el.offsetParent !== null);
-			const first = focusable[0];
-			const last = focusable[focusable.length - 1];
-			if (!first || !last) return;
-			if (event.shiftKey && document.activeElement === first) {
-				event.preventDefault();
-				last.focus();
-			} else if (!event.shiftKey && document.activeElement === last) {
-				event.preventDefault();
-				first.focus();
-			}
-		});
-	}
 </script>
 
 <style>

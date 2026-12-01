@@ -1,15 +1,11 @@
 ---
 /**
- * Session type panel (#18, Figma "Overlay / Sidebar", 170:1163): a session type's description in a modal
- * <dialog> that slides in from the left. Desktop: the side margin plus columns 1–4 (560 at 1700); mobile: almost
- * full width, with a strip of the page left showing on the right. The slide is adapted from Graffiti's drawer,
- * which is popover-based and so cannot trap focus. Opened by any link to #about-<id> (What's on's script);
- * without JavaScript that link targets the dialog, which then shows in the page.
+ * Session type panel (#18): a session type's description in a Side panel. Opened by any link to #about-<id>.
  */
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import MdiArrowTopRight from "./MdiArrowTopRight.astro";
-import CloseIcon from "../assets/svg/close.svg";
+import SidePanel from "./SidePanel.astro";
 import { FULL_SCHEDULE } from "../scripts/schedule";
 
 interface Props {
@@ -21,17 +17,11 @@ const { id, data } = entry;
 const { Content } = await render(entry);
 ---
 
-<dialog class="type-panel" id={`about-${id}`} aria-labelledby={`about-${id}-title`}>
-	<div class="type-panel__head">
-		<div class="type-panel__info">
-			<h3 class="type-panel__name" id={`about-${id}-title`}>{data.name}</h3>
-			<p>{data.frequency}</p>
-			<p>{data.time}</p>
-		</div>
-		<button class="type-panel__close" type="button" data-close>
-			<span>Close</span>
-			<CloseIcon class="type-panel__close-icon" aria-hidden="true" />
-		</button>
+<SidePanel id={`about-${id}`} labelledby={`about-${id}-title`}>
+	<div class="type-panel__info" slot="head">
+		<h3 class="type-panel__name" id={`about-${id}-title`}>{data.name}</h3>
+		<p>{data.frequency}</p>
+		<p>{data.time}</p>
 	</div>
 	<div class="type-panel__body">
 		<Content />
@@ -40,76 +30,11 @@ const { Content } = await render(entry);
 		<span>Book {data.name}</span>
 		<MdiArrowTopRight class="type-panel__arrow" aria-hidden="true" />
 	</a>
-</dialog>
+</SidePanel>
 
 <style>
-	.type-panel {
-		position: fixed;
-		inset-block: 0;
-		inset-inline: 0 auto;
-		display: none;
-		flex-direction: column;
-		gap: calc(var(--space-l) + var(--space-s));
-		inline-size: calc(100% - var(--space-l));
-		max-inline-size: none;
-		block-size: 100dvh;
-		max-block-size: none;
-		margin: 0;
-		padding: var(--space-l) var(--space-s) var(--space-s);
-		border: 0;
-		border-inline-end: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		background: var(--azure-25);
-		color: var(--neutral-800);
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		opacity: 1;
-		scale: 1;
-		translate: -100% 0;
-		transition:
-			translate var(--duration-slow) var(--ease),
-			display var(--duration-slow) var(--ease) allow-discrete,
-			overlay var(--duration-slow) var(--ease) allow-discrete;
-	}
-
-	.type-panel[open] {
-		display: flex;
-		translate: none;
-
-		@starting-style {
-			translate: -100% 0;
-		}
-	}
-
-	.type-panel::backdrop {
-		background: color-mix(in srgb, var(--neutral-950) 8%, transparent);
-	}
-
-	/* Without JavaScript, About targets the panel: show it in the page. */
-	.type-panel:target:not([open]) {
-		position: static;
-		display: flex;
-		inline-size: auto;
-		block-size: auto;
-		margin-block-start: var(--space-l);
-		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		translate: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.type-panel {
-			transition: none;
-		}
-	}
-
-	.type-panel__head {
-		display: flex;
-		align-items: start;
-		gap: var(--space-s);
-	}
-
 	.type-panel__info {
 		display: flex;
-		flex: 1;
 		flex-direction: column;
 		gap: var(--space-3xs);
 		font-family: var(--font-display);
@@ -121,36 +46,6 @@ const { Content } = await render(entry);
 		color: var(--neutral-950);
 		font-size: inherit;
 		line-height: var(--line-height-flat);
-	}
-
-	/* Small to look at, 44px to hit. */
-	.type-panel__close {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2xs);
-		min-block-size: var(--size-target);
-		margin-block-start: calc((var(--size-target) - 1em) / -2);
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--neutral-800);
-		font-family: var(--font-display);
-		font-size: var(--step--1);
-		cursor: pointer;
-	}
-
-	.type-panel__close:hover span {
-		text-decoration: underline;
-	}
-
-	/* Without JavaScript there is nothing to close. */
-	.type-panel:not([open]) .type-panel__close {
-		display: none;
-	}
-
-	.type-panel__close-icon {
-		inline-size: var(--size-icon-s);
-		block-size: auto;
 	}
 
 	.type-panel__body {
@@ -193,12 +88,5 @@ const { Content } = await render(entry);
 		flex: none;
 		inline-size: var(--size-icon-s);
 		block-size: auto;
-	}
-
-	/* Desktop: the side margin plus columns 1–4 (560 at 1700). */
-	@media (min-width: 64em) {
-		.type-panel {
-			inline-size: calc(var(--space-s) + (100% - var(--space-s) * 2 - var(--gutter) * 11) / 3 + var(--gutter) * 3);
-		}
 	}
 </style>

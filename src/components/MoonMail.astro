@@ -1,15 +1,15 @@
 ---
 /**
- * Moon mail (#13, ADR 11): our own form posting to Kit form 10242133, with no Kit script. It sits in a native
- * <dialog> opened by any link to #moon-mail (the Newsletter banner's button); showModal() gives the focus
- * containment, Escape and focus return. Without JavaScript the link targets the dialog, which then shows in the
+ * Moon mail (#13, ADR 11): our own form posting to Kit form 10242133, with no Kit script. It sits in the Side
+ * panel, opened by any link to #moon-mail (the Newsletter banner's button); showModal() gives the focus
+ * containment, Escape and focus return. Without JavaScript the link targets the panel, which then shows in the
  * page under the banner, and the form posts to Kit, which shows its own success page.
  * With JavaScript (#22) a script submits with fetch, asking Kit for JSON (Kit allows any origin), and shows our own
  * messages: on success the form gives way to `success`, which takes focus; on failure `failed` shows as an alert
  * and the address stays for another try.
  */
 import MdiArrowRight from "./MdiArrowRight.astro";
-import CloseIcon from "../assets/svg/close.svg";
+import SidePanel from "./SidePanel.astro";
 
 const KIT_FORM = "https://app.kit.com/forms/10242133/subscriptions";
 
@@ -28,44 +28,36 @@ interface Props {
 const { title, intro, noSpam, label, placeholder, button, error, success, failed } = Astro.props;
 ---
 
-<dialog class="moon-mail" id="moon-mail" aria-labelledby="moon-mail-title">
-	<div class="moon-mail__panel">
-		<div class="moon-mail__header">
-			<h2 class="moon-mail__title" id="moon-mail-title">{title}</h2>
-			<button class="moon-mail__close" type="button" data-close>
-				<span>Close</span>
-				<CloseIcon class="moon-mail__close-icon" aria-hidden="true" />
-			</button>
-		</div>
-		<div class="moon-mail__intro">
-			<p>{intro}</p>
-			<p>{noSpam}</p>
-		</div>
-		<form class="moon-mail__form" action={KIT_FORM} method="post">
-			<div class="moon-mail__field">
-				<label class="moon-mail__label" for="moon-mail-email">{label}</label>
-				<input
-					class="moon-mail__input"
-					id="moon-mail-email"
-					type="email"
-					name="email_address"
-					required
-					autocomplete="email"
-					spellcheck="false"
-					autofocus
-					placeholder={placeholder}
-				/>
-				<p class="moon-mail__error" id="moon-mail-error" hidden>{error}</p>
-			</div>
-			<button class="moon-mail__submit" type="submit">
-				<span>{button}</span>
-				<MdiArrowRight class="moon-mail__arrow" aria-hidden="true" />
-			</button>
-			<p class="moon-mail__failed" role="alert" data-failed={failed}></p>
-		</form>
-		<p class="moon-mail__success" tabindex="-1" hidden>{success}</p>
+<SidePanel class="moon-mail" id="moon-mail" labelledby="moon-mail-title">
+	<h2 class="moon-mail__title" id="moon-mail-title" slot="head">{title}</h2>
+	<div class="moon-mail__intro">
+		<p>{intro}</p>
+		<p>{noSpam}</p>
 	</div>
-</dialog>
+	<form class="moon-mail__form" action={KIT_FORM} method="post">
+		<div class="moon-mail__field">
+			<label class="moon-mail__label" for="moon-mail-email">{label}</label>
+			<input
+				class="moon-mail__input"
+				id="moon-mail-email"
+				type="email"
+				name="email_address"
+				required
+				autocomplete="email"
+				spellcheck="false"
+				autofocus
+				placeholder={placeholder}
+			/>
+			<p class="moon-mail__error" id="moon-mail-error" hidden>{error}</p>
+		</div>
+		<button class="moon-mail__submit" type="submit">
+			<span>{button}</span>
+			<MdiArrowRight class="moon-mail__arrow" aria-hidden="true" />
+		</button>
+		<p class="moon-mail__failed" role="alert" data-failed={failed}></p>
+	</form>
+	<p class="moon-mail__success" tabindex="-1" hidden>{success}</p>
+</SidePanel>
 
 <script>
 	const dialog = document.querySelector<HTMLDialogElement>("#moon-mail");
@@ -76,18 +68,6 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 	const success = dialog?.querySelector<HTMLElement>(".moon-mail__success");
 
 	if (dialog && form && field && error && failed && success) {
-		for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#moon-mail"]')) {
-			link.addEventListener("click", (event) => {
-				event.preventDefault();
-				dialog.showModal();
-			});
-		}
-		dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
-		// A click on the backdrop lands on the dialog itself (the panel holds all the content).
-		dialog.addEventListener("click", (event) => {
-			if (event.target === dialog) dialog.close();
-		});
-
 		const failedMessage = failed.dataset.failed ?? "";
 		let sending = false;
 
@@ -153,114 +133,63 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 </script>
 
 <style>
-	/* Mobile: the panel spans the content width. */
-	.moon-mail {
-		inline-size: calc(100% - var(--space-s) * 2);
-		max-inline-size: none;
-		max-block-size: calc(100% - var(--space-s) * 2);
-		padding: 0;
-		border: 0;
-		background: var(--neutral-50);
-		color: var(--neutral-800);
-	}
-
-	.moon-mail::backdrop {
-		background: var(--neutral-950);
-	}
-
-	/* Without JavaScript, the link targets the dialog: show it in the page, under the banner. */
-	.moon-mail:target:not([open]) {
-		position: static;
-		display: block;
-		margin: var(--space-s) auto var(--space-3xl);
-		opacity: 1;
-		scale: 1;
-	}
-
-	.moon-mail__panel {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-l);
-		padding: var(--space-s);
-	}
-
-	.moon-mail__header {
-		display: flex;
-		justify-content: space-between;
-		align-items: start;
-		gap: var(--space-l);
-	}
-
+	/* The type follows the Session type panel: title and body at Step 0. */
 	.moon-mail__title {
 		color: var(--neutral-950);
-		font-size: var(--step-2);
-		letter-spacing: var(--tracking-compact);
+		font-size: var(--step-0);
+		line-height: var(--line-height-flat);
 	}
 
-	/* The close control reads small but has a 44px hit area. */
-	.moon-mail__close {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2xs);
-		min-block-size: var(--size-target);
-		margin-block-start: calc((var(--size-target) - 1em) / -2);
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--neutral-800);
-		font-family: var(--font-display);
-		font-size: var(--step--1);
-		cursor: pointer;
-	}
-
-	.moon-mail:not([open]) .moon-mail__close {
-		display: none;
-	}
-
-	.moon-mail__close:hover span {
-		text-decoration: underline;
-	}
-
-	.moon-mail__close-icon {
-		inline-size: var(--size-icon-s);
-		block-size: auto;
+	/* Without JavaScript the panel shows under the banner, and the footer follows. */
+	:global(.moon-mail:target:not([open])) {
+		margin: var(--space-s) var(--space-s) var(--space-3xl);
 	}
 
 	.moon-mail__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-s);
-		padding-inline-end: calc(var(--space-l) + var(--space-s));
 		font-size: var(--step-0);
 		line-height: var(--line-height-base);
 	}
 
-	.moon-mail__form,
+	.moon-mail__intro p {
+		text-wrap: pretty;
+	}
+
+	/* A column in a scrolling panel: the form keeps its height. */
+	.moon-mail__form {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: var(--space-l);
+	}
+
 	.moon-mail__field {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-s);
+		gap: var(--space-2xs);
 	}
 
 	.moon-mail__label {
-		color: var(--neutral-600);
 		font-family: var(--font-display);
-		font-size: var(--step-0);
-		font-weight: var(--font-weight-medium);
+		font-size: var(--step--1);
+		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-flat);
 	}
 
-	/* Neutral 800 border: 3:1 against the panel for a field boundary (WCAG 1.4.11). */
+	/* The panel's stroke in Azure 700: 4.7:1 on white, where Azure 500 misses the 3:1 a field boundary needs (WCAG 1.4.11). */
 	.moon-mail__input {
 		min-block-size: var(--size-field);
-		padding-inline: var(--space-s);
-		border: var(--stroke-width) var(--stroke-style) var(--neutral-800);
+		padding-inline: var(--space-2xs);
+		border: var(--stroke-width) var(--stroke-style) var(--azure-700);
 		border-radius: var(--radius);
-		background: var(--neutral-50);
+		background: var(--azure-25);
 		color: var(--neutral-800);
 		font-family: var(--font-display);
 		font-size: var(--step-0);
 		line-height: var(--line-height-base);
+		--focus-ring-color: var(--azure-700);
 	}
 
 	.moon-mail__input::placeholder {
@@ -289,16 +218,16 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 	.moon-mail__success {
 		color: var(--neutral-950);
 		font-family: var(--font-display);
-		font-size: var(--step-1);
+		font-size: var(--step-0);
 		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
+		line-height: var(--line-height-base);
 	}
 
 	.moon-mail__success:focus {
 		outline: none;
 	}
 
-	/* The Subscribe button: one module tall, Apricot 500, label top left and arrow top right. */
+	/* The Subscribe button: the shape of the Session type panel's Book button, filled Azure 700. */
 	.moon-mail__submit {
 		display: flex;
 		justify-content: space-between;
@@ -306,16 +235,17 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 		gap: var(--space-2xs);
 		min-block-size: var(--size-module);
 		padding: var(--space-2xs);
-		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		border: var(--stroke-width) var(--stroke-style) var(--azure-700);
 		border-radius: var(--radius);
-		background: var(--apricot-500);
-		color: var(--neutral-50);
+		background: var(--azure-700);
+		color: var(--azure-25);
 		font-family: var(--font-display);
 		font-size: var(--step-0);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-flat);
 		text-align: start;
 		cursor: pointer;
+		--focus-ring-color: var(--azure-700);
 	}
 
 	.moon-mail__submit:hover span {
@@ -329,14 +259,8 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 	}
 
 	.moon-mail__arrow {
-		inline-size: var(--size-icon);
+		flex: none;
+		inline-size: var(--size-icon-s);
 		block-size: auto;
-	}
-
-	/* Desktop: half the grid (six columns), centred. */
-	@media (min-width: 64em) {
-		.moon-mail {
-			inline-size: calc((100% - var(--space-s) * 2) / 2 - var(--gutter) / 2);
-		}
 	}
 </style>

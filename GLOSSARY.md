@@ -20,8 +20,12 @@ _Avoid_: Timetable, calendar
 The booking platform. All booking happens there; the site links out to it.
 
 **Session type panel**:
-The panel that opens from "About" on a session type in What's on, describing that session type.
+The Side panel that opens from "About" on a session type in What's on, describing that session type.
 _Avoid_: Sidebar
+
+**Side panel**:
+The panel that slides in from the left over the page. It holds the Session type panel and the Moon mail form.
+_Avoid_: Drawer, modal
 
 **Testimonial**:
 A quote from someone who has attended, signed with their initial.

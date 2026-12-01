@@ -1,0 +1,176 @@
+---
+/**
+ * Side panel (Figma "Overlay / Sidebar", 170:1163): a modal <dialog> that slides in from the left. It holds the
+ * Session type panel (#18) and Moon mail (#13, ADR 11). Desktop: the side margin plus columns 1–4 (560 at 1700);
+ * mobile: almost full width, with a strip of the page left showing on the right. The slide is adapted from
+ * Graffiti's drawer, which is popover-based and so cannot trap focus. The "head" slot sits beside Close; the
+ * default slot is the content. Opened by any link to its id; without JavaScript that link targets the dialog,
+ * which then shows in the page.
+ */
+import CloseIcon from "../assets/svg/close.svg";
+
+interface Props {
+	id: string;
+	/** The id of the heading, passed in the "head" slot, that names the panel. */
+	labelledby: string;
+	class?: string;
+}
+
+const { id, labelledby, class: className } = Astro.props;
+---
+
+<dialog class:list={["side-panel", className]} id={id} aria-labelledby={labelledby}>
+	<div class="side-panel__head">
+		<div class="side-panel__title">
+			<slot name="head" />
+		</div>
+		<button class="side-panel__close" type="button" data-close>
+			<span>Close</span>
+			<CloseIcon class="side-panel__close-icon" aria-hidden="true" />
+		</button>
+	</div>
+	<slot />
+</dialog>
+
+<script>
+	// Any link to a side panel's id opens it as a modal; focus stays inside until it closes.
+	document.addEventListener("click", (event) => {
+		const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+		const target = link && document.getElementById(link.hash.slice(1));
+		if (!(target instanceof HTMLDialogElement && target.matches(".side-panel"))) return;
+		event.preventDefault();
+		target.showModal();
+	});
+
+	/** Keep Tab and Shift+Tab inside the panel. */
+	const trap = (panel: HTMLElement, event: KeyboardEvent) => {
+		if (event.key !== "Tab") return;
+		const focusable = [
+			...panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled])"),
+		].filter((el) => el.offsetParent !== null);
+		const edge = event.shiftKey ? focusable[0] : focusable[focusable.length - 1];
+		const wrapTo = event.shiftKey ? focusable[focusable.length - 1] : focusable[0];
+		if (!wrapTo || document.activeElement !== edge) return;
+		event.preventDefault();
+		wrapTo.focus();
+	};
+
+	for (const panel of document.querySelectorAll<HTMLDialogElement>(".side-panel")) {
+		panel.querySelector("[data-close]")?.addEventListener("click", () => panel.close());
+		// A click on the backdrop targets the dialog itself, outside its box.
+		panel.addEventListener("click", (event) => {
+			if (event.target !== panel) return;
+			const r = panel.getBoundingClientRect();
+			const inside = event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom;
+			if (!inside) panel.close();
+		});
+		panel.addEventListener("keydown", (event) => trap(panel, event));
+	}
+</script>
+
+<style>
+	.side-panel {
+		position: fixed;
+		inset-block: 0;
+		inset-inline: 0 auto;
+		display: none;
+		flex-direction: column;
+		gap: calc(var(--space-l) + var(--space-s));
+		inline-size: calc(100% - var(--space-l));
+		max-inline-size: none;
+		block-size: 100dvh;
+		max-block-size: none;
+		margin: 0;
+		padding: var(--space-l) var(--space-s) var(--space-s);
+		border: 0;
+		border-inline-end: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		background: var(--azure-25);
+		color: var(--neutral-800);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		opacity: 1;
+		scale: 1;
+		translate: -100% 0;
+		transition:
+			translate var(--duration-slow) var(--ease),
+			display var(--duration-slow) var(--ease) allow-discrete,
+			overlay var(--duration-slow) var(--ease) allow-discrete;
+	}
+
+	.side-panel[open] {
+		display: flex;
+		translate: none;
+
+		@starting-style {
+			translate: -100% 0;
+		}
+	}
+
+	.side-panel::backdrop {
+		background: color-mix(in srgb, var(--neutral-950) 8%, transparent);
+	}
+
+	/* Without JavaScript, the link targets the panel: show it in the page. */
+	.side-panel:target:not([open]) {
+		position: static;
+		display: flex;
+		inline-size: auto;
+		block-size: auto;
+		margin-block-start: var(--space-l);
+		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+		translate: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.side-panel {
+			transition: none;
+		}
+	}
+
+	.side-panel__head {
+		display: flex;
+		align-items: start;
+		gap: var(--space-s);
+	}
+
+	.side-panel__title {
+		flex: 1;
+	}
+
+	/* Small to look at, 44px to hit. */
+	.side-panel__close {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		min-block-size: var(--size-target);
+		margin-block-start: calc((var(--size-target) - 1em) / -2);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--neutral-800);
+		font-family: var(--font-display);
+		font-size: var(--step--1);
+		cursor: pointer;
+	}
+
+	.side-panel__close:hover span {
+		text-decoration: underline;
+	}
+
+	/* Without JavaScript there is nothing to close. */
+	.side-panel:not([open]) .side-panel__close {
+		display: none;
+	}
+
+	.side-panel__close-icon {
+		inline-size: var(--size-icon-s);
+		block-size: auto;
+	}
+
+	/* Desktop: the side margin plus columns 1–4 (560 at 1700). */
+	@media (min-width: 64em) {
+		.side-panel {
+			inline-size: calc(var(--space-s) + (100% - var(--space-s) * 2 - var(--gutter) * 11) / 3 + var(--gutter) * 3);
+		}
+	}
+</style>
