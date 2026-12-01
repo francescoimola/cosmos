@@ -31,7 +31,7 @@ test.describe("Promo card", () => {
 		await expect(code).toHaveCSS("user-select", /auto|text|all/);
 	});
 
-	test("the copy button puts the code on the clipboard and announces Copied (#19)", async ({ page, context }) => {
+	test("the copy button puts the code on the clipboard and announces It's copied (#19)", async ({ page, context }) => {
 		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		const section = page.getByRole("region", { name: "Your first session’s on us" });
 		const button = section.getByRole("button", { name: "Copy the code FIRSTSESSION" });
@@ -40,7 +40,7 @@ test.describe("Promo card", () => {
 		expect(box?.height).toBeGreaterThanOrEqual(24);
 		await button.click();
 		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("FIRSTSESSION");
-		await expect(section.getByRole("status")).toHaveText("Copied");
+		await expect(section.getByRole("status")).toHaveText("It's copied");
 	});
 
 	test("is 256 tall and sits where the map puts it", async ({ page }, info) => {

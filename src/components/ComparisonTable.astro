@@ -103,7 +103,7 @@ const { labelledby, rows } = Astro.props;
 		font-weight: var(--font-weight-medium);
 	}
 
-	/* Mobile: answer on the left, its column's name and logo on the right, a rule above. */
+	/* Mobile: answer on the left, its column's name and logo on the right, a rule above the first. */
 	.comparison td {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -111,6 +111,12 @@ const { labelledby, rows } = Astro.props;
 		padding-block: var(--space-s) var(--space-l);
 		border-block-start: var(--stroke-width) var(--stroke-style) var(--azure-500);
 		font-size: var(--step--1);
+	}
+
+	/* The second answer sits right under the first, without a rule. */
+	.comparison td + td {
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 
 	.comparison__tag {
@@ -136,7 +142,7 @@ const { labelledby, rows } = Astro.props;
 
 	.comparison__tag .comparison__stones {
 		inline-size: auto;
-		block-size: var(--size-icon-s);
+		block-size: calc(var(--space-s) * 2);
 	}
 
 	.comparison__head {

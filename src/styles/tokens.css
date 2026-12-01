@@ -85,8 +85,13 @@
 	--ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 
 	/* Sizes (not spacing) */
-	--size-logo-icon: clamp(1rem, 0.5913rem + 1.7964vw, 2.5rem);
-	--size-wordmark: clamp(6.5831rem, 5.8691rem + 3.1385vw, 9.2037rem);
+	/* The logo symbol is never smaller than S + 3XS, so it grows on mobile and tablet; wide screens are unchanged. */
+	--logo-icon-base: clamp(1rem, 0.5913rem + 1.7964vw, 2.5rem);
+	--size-logo-icon: max(var(--logo-icon-base), calc(var(--space-s) + var(--space-3xs)));
+	/* The wordmark grows with the symbol, in their proportion at 364 (6.5831 : 1). */
+	--size-wordmark: calc(
+		clamp(6.5831rem, 5.8691rem + 3.1385vw, 9.2037rem) + (var(--size-logo-icon) - var(--logo-icon-base)) * 6.5831
+	);
 	--size-arrow-card: clamp(3.75rem, 2.8986rem + 3.7425vw, 6.875rem);
 	--size-icon: 1.5rem;
 	--size-icon-s: 0.75rem;

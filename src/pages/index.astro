@@ -186,7 +186,9 @@ const taglineRest = taglineWords.join(" ");
 		margin-block-end: calc(var(--space-s) * -1);
 	}
 
+	/* Its flat line height leaves less space above than the body lines have, so it gets a little more. */
 	.is-this-you__closing {
+		margin-block-start: var(--space-2xs);
 		font-family: var(--font-display);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-flat);
@@ -231,8 +233,24 @@ const taglineRest = taglineWords.join(" ");
 		flex-direction: column;
 		gap: var(--space-s);
 		margin: 0;
-		padding-inline-start: var(--space-s);
-		list-style: square;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Bulleted lists: a 5px square in the text colour, S before the text, centred on the first line. */
+	:is(.expect__list, .pricing__includes-list) > li {
+		--bullet-size: 0.3125rem;
+		display: flex;
+		gap: var(--space-s);
+	}
+
+	:is(.expect__list, .pricing__includes-list) > li::before {
+		content: "";
+		flex: none;
+		inline-size: var(--bullet-size);
+		block-size: var(--bullet-size);
+		margin-block-start: calc((1lh - var(--bullet-size)) / 2);
+		background: currentColor;
 	}
 
 	.expect :global(.expect__card) {
@@ -243,7 +261,7 @@ const taglineRest = taglineWords.join(" ");
 		margin-block-start: var(--space-s);
 	}
 
-	/* Pricing: Neutral 100 fill. Mobile: groups under a rule. */
+	/* Pricing: Neutral 100 fill. */
 	.pricing {
 		background: var(--color-surface);
 	}
@@ -252,8 +270,6 @@ const taglineRest = taglineWords.join(" ");
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-s);
-		padding-block-start: var(--space-s);
-		border-block-start: var(--stroke-width) var(--stroke-style) var(--azure-500);
 	}
 
 	.pricing__label {
@@ -295,8 +311,8 @@ const taglineRest = taglineWords.join(" ");
 		flex-direction: column;
 		gap: var(--space-3xs);
 		margin: 0;
-		padding-inline-start: var(--space-s);
-		list-style: square;
+		padding: 0;
+		list-style: none;
 	}
 
 	.pricing__notes {
@@ -440,8 +456,6 @@ const taglineRest = taglineWords.join(" ");
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
 			align-items: baseline;
-			padding: 0;
-			border: 0;
 		}
 
 		.pricing__label {
