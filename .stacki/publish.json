@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "defaultTarget": "github",
+  "githubAccount": "francescoimola",
+  "hosting": {
+    "provider": "netlify",
+    "siteId": "d50bcd3c-7d25-4d96-ae36-560b5633307a"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}
