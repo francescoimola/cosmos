@@ -1,12 +1,13 @@
 ---
 /**
- * Stones artwork (#12): the finished (State=Expanded) arrangement from Figma's Stones component, one drawing per
- * width. The box is the size the page draws; the stones spill past it (as in Figma) without taking space, so on
- * mobile they run under the start of "Is this you?". Decorative: hidden from assistive technology.
- * Scroll animation (#21): each stone starts where Figma's Compressed drawing has it (--gather, written into the SVGs
- * by scripts/stones-gather.mjs) and spreads to the finished arrangement as the box scrolls from a little past fully in
- * view (15% into its contain range) to the middle of the viewport. CSS view timeline where supported; elsewhere a small script scrubs the same
- * animation. With reduced motion, or with neither, the finished arrangement shows.
+ * Stones artwork (#12): Figma's Stones component, State=Expanded, one drawing per width. The box is the size the page
+ * draws; the stones spill past it (as in Figma) without taking space, so on mobile they run under the start of "Is this
+ * you?". Decorative: hidden from assistive technology.
+ * Arrival animation (#21): the stones start spread out (Expanded) and, once the box reaches the middle of the
+ * viewport, gather into Figma's Compressed arrangement (--gather, written into the SVGs by scripts/stones-gather.mjs)
+ * over 500ms, once.
+ * A CSS scroll trigger starts it where supported; elsewhere a small IntersectionObserver does. With reduced motion
+ * the stones show gathered, without the movement.
  */
 import Desktop from "../assets/stones/expanded-desktop.svg";
 import Mobile from "../assets/stones/expanded-mobile.svg";
@@ -24,23 +25,20 @@ const { class: className } = Astro.props;
 </div>
 
 <script>
-	// Fallback for browsers without view timelines: drive the paused animation by scroll position.
+	// Fallback for browsers without scroll triggers: start the animation when the box reaches the middle of the viewport.
 	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-	if (!CSS.supports("animation-timeline: view()") && motion.matches) {
-		for (const box of document.querySelectorAll<HTMLElement>(".stones")) {
-			box.dataset.fallback = "";
-			const update = () => {
-				const r = box.getBoundingClientRect();
-				const range = innerHeight - r.height; // the contain range: fully in view at the bottom to the top
-				const start = range * 0.85; // contain 15%
-				const end = range / 2; // contain 50%
-				const progress = Math.min(Math.max((start - r.top) / (start - end), 0), 1);
-				box.style.setProperty("--progress", String(progress));
-			};
-			update();
-			addEventListener("scroll", update, { passive: true });
-			addEventListener("resize", update);
-		}
+	if (!CSS.supports("timeline-trigger", "--t view() contain") && motion.matches) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					(entry.target as HTMLElement).dataset.arrived = "";
+					observer.unobserve(entry.target);
+				}
+			},
+			{ rootMargin: "-50% 0px" },
+		);
+		for (const box of document.querySelectorAll(".stones")) observer.observe(box);
 	}
 </script>
 
@@ -50,9 +48,11 @@ const { class: className } = Astro.props;
 		position: relative;
 		aspect-ratio: 332 / 110;
 		pointer-events: none;
+		/* Ease-out-quart */
+		--stones-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
 	}
 
-	/* The stones spread past the drawing's own box while they gather. */
+	/* The stones spread past the drawing's own box. */
 	.stones__art {
 		overflow: visible;
 	}
@@ -62,40 +62,41 @@ const { class: className } = Astro.props;
 		transform-origin: var(--gather-origin);
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) {
-			.stones {
-				view-timeline: --stones block;
-			}
-
-			/* Longhands: the minifier folds a shorthand plus animation-timeline into one invalid declaration. */
-			.stones :global([data-stone]) {
-				animation-name: stones-spread;
-				animation-duration: auto;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --stones;
-				animation-range: contain 15% contain 50%;
-			}
-		}
-
-		.stones[data-fallback] :global([data-stone]) {
-			animation-name: stones-spread;
-			animation-duration: 1s;
-			animation-timing-function: linear;
-			animation-fill-mode: both;
-			animation-play-state: paused;
-			animation-delay: calc(var(--progress, 1) * -1s);
-			animation-timeline: auto;
+	@media (prefers-reduced-motion: reduce) {
+		.stones :global([data-stone]) {
+			transform: var(--gather);
 		}
 	}
 
-	@keyframes stones-spread {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (timeline-trigger: --t view() contain) {
+			/* Fires when the box's centre reaches the middle of the viewport (and anywhere past it).
+			   Inset 0: view() would otherwise leave out the page's scroll-padding for the header. */
+			.stones {
+				timeline-trigger: --stones view(0px) contain 50% cover 100%;
+			}
+
+			/* Longhands: the minifier can fold a shorthand plus animation-trigger into one invalid declaration. */
+			.stones :global([data-stone]) {
+				animation-name: stones-gather;
+				animation-duration: 500ms;
+				animation-timing-function: var(--stones-ease);
+				animation-fill-mode: both;
+				animation-trigger: --stones play-forwards;
+			}
+		}
+
+		.stones[data-arrived] :global([data-stone]) {
+			animation: stones-gather 500ms var(--stones-ease) both;
+		}
+	}
+
+	@keyframes stones-gather {
 		from {
-			transform: var(--gather);
+			transform: none;
 		}
 		to {
-			transform: none;
+			transform: var(--gather);
 		}
 	}
 
