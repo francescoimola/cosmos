@@ -1,8 +1,8 @@
 # About page copy, edited in GitCMS (ADR 10).
 # Text fields: leave a blank line between paragraphs; email addresses become links.
 about:
-  title: "About"
-  description: "cosmos is a live online practice space for moving, resting and gathering, held over Zoom by Lauren O’Hara and Ami Robertson."
+  metaTitle: "About cosmos"
+  description: "cosmos is a live online practice space for moving, resting and gathering. Meet the people behind it and learn about its roots."
   lead: "cosmos is a live practice space for moving, resting and gathering, held online by Lauren and Ami. There are four regular sessions and a monthly membership, and your first time is free."
   peopleTitle: "Who’s behind cosmos"
   peopleIntro: "Your facilitators are two people with years of practising, teaching and living this stuff, and still just as bewildered by it all as you are."

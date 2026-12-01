@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
@@ -7,6 +7,9 @@ import FindSupport from "../components/FindSupport.astro";
 import site from "../data/site.json";
 import Base from "../layouts/Base.astro";
 import { slugify } from "../lib/slugify";
+
+const page = await getEntry("faqPage", "faq");
+if (!page) throw new Error("Missing src/content/pages/faq.yaml");
 
 const groups = (await getCollection("faq")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -26,10 +29,7 @@ const sections = await Promise.all(
 const last = sections.length - 1;
 ---
 
-<Base
-  title="Frequently asked questions"
-  description="Answers to common questions about cosmos sessions: what happens in a session, who it's for, prices and booking."
->
+<Base title={page.data.metaTitle} description={page.data.description}>
   <div class="page-title page-grid">
     <h1>Frequently asked questions</h1>
   </div>

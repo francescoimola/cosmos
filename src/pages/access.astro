@@ -14,7 +14,7 @@ const copy = page.data;
 const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title={copy.title} description={copy.description} theme="flamingo">
+<Base title={copy.metaTitle} description={copy.description} theme="flamingo">
 	<div class="page-title page-grid">
 		<h1>{copy.title}</h1>
 	</div>

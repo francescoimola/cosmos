@@ -10,7 +10,7 @@ import MusicPlayer from "../components/MusicPlayer.astro";
 import site from "../data/site.json";
 
 interface Props {
-  /** Page title. The site name is added after it. Leave empty on the homepage. */
+  /** Full page title, used as written (e.g. "FAQ | cosmos"). Leave empty on the homepage to use the site default. */
   title?: string;
   description?: string;
   /** Absolute or root-relative URL of a share image. Without one, the site-wide Open Graph image is used. */
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { title, description = site.defaultDescription, image = shareImage.src, theme = "lime" } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.defaultTitle;
+const fullTitle = title || site.defaultTitle;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefined;
 ---
