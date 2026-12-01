@@ -14,6 +14,15 @@ export const paragraphs = (text: string) =>
 		.map((p) => p.trim())
 		.filter(Boolean);
 
+/** The URL for a link target: named links resolve through the site's list, anything else is used as written. */
+const url = (target: string) => (target in namedLinks ? namedLinks[target] : target) || undefined;
+
+/** The segment for one match: a bare email becomes a mailto link, anything else is a link. */
+const segment = (label: string | undefined, target: string | undefined, email: string | undefined): Segment =>
+	email
+		? { text: email, href: `mailto:${email}` }
+		: { text: label ?? "", href: target ? url(target) : undefined };
+
 /**
  * Splits one paragraph into text and links: [text](url) links, named links, and bare email addresses.
  * A named link with no URL set yet renders as plain text.
@@ -24,9 +33,7 @@ export function segments(paragraph: string): Segment[] {
 	let last = 0;
 	for (const match of paragraph.matchAll(pattern)) {
 		if (match.index > last) out.push({ text: paragraph.slice(last, match.index) });
-		const [, label, target, email] = match;
-		if (email) out.push({ text: email, href: `mailto:${email}` });
-		else out.push({ text: label, href: (target in namedLinks ? namedLinks[target] : target) || undefined });
+		out.push(segment(match[1], match[2], match[3]));
 		last = match.index + match[0].length;
 	}
 	if (last < paragraph.length) out.push({ text: paragraph.slice(last) });

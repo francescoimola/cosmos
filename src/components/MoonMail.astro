@@ -72,8 +72,10 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 	const form = dialog?.querySelector<HTMLFormElement>("form");
 	const field = form?.querySelector<HTMLInputElement>("input[type=email]");
 	const error = dialog?.querySelector<HTMLElement>(".moon-mail__error");
+	const failed = dialog?.querySelector<HTMLElement>(".moon-mail__failed");
+	const success = dialog?.querySelector<HTMLElement>(".moon-mail__success");
 
-	if (dialog && form && field && error) {
+	if (dialog && form && field && error && failed && success) {
 		for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#moon-mail"]')) {
 			link.addEventListener("click", (event) => {
 				event.preventDefault();
@@ -86,6 +88,9 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 			if (event.target === dialog) dialog.close();
 		});
 
+		const failedMessage = failed.dataset.failed ?? "";
+		let sending = false;
+
 		// Our own error message, tied to the field, in place of the browser's bubble.
 		const showError = (show: boolean) => {
 			error.hidden = !show;
@@ -97,39 +102,49 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 				field.removeAttribute("aria-describedby");
 			}
 		};
-		const failed = form.querySelector<HTMLElement>(".moon-mail__failed");
-		const success = dialog.querySelector<HTMLElement>(".moon-mail__success");
-		let sending = false;
 
-		form.noValidate = true;
-		form.addEventListener("submit", async (event) => {
-			event.preventDefault();
-			if (!field.checkValidity()) {
-				showError(true);
-				field.focus();
-				return;
-			}
-			if (sending || !failed || !success) return;
-			sending = true;
-			form.setAttribute("aria-busy", "true");
-			failed.textContent = "";
+		/** The field is valid, or its error is shown and focus moved there. */
+		const valid = () => {
+			if (field.checkValidity()) return true;
+			showError(true);
+			field.focus();
+			return false;
+		};
+
+		/** Send the form to Kit. Throws when Kit can't take the address. */
+		const send = async () => {
+			const response = await fetch(form.action, {
+				method: "POST",
+				body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+				headers: { Accept: "application/json" },
+			});
+			const data: { status?: string } = await response.json().catch(() => ({}));
+			if (!response.ok || data.status === "failed") throw new Error(`Kit: ${response.status}`);
+		};
+
+		/** Send, then swap the form for the success note; on failure show our message. */
+		const attempt = async () => {
 			try {
-				const response = await fetch(form.action, {
-					method: "POST",
-					body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
-					headers: { Accept: "application/json" },
-				});
-				const data: { status?: string } = await response.json().catch(() => ({}));
-				if (!response.ok || data.status === "failed") throw new Error(`Kit: ${response.status}`);
+				await send();
 				form.hidden = true;
 				success.hidden = false;
 				success.focus();
 			} catch {
-				failed.textContent = failed.dataset.failed ?? "";
+				failed.textContent = failedMessage;
 			} finally {
 				sending = false;
 				form.removeAttribute("aria-busy");
 			}
+		};
+
+		form.noValidate = true;
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			if (!valid() || sending) return;
+			sending = true;
+			form.setAttribute("aria-busy", "true");
+			failed.textContent = "";
+			await attempt();
 		});
 		field.addEventListener("input", () => {
 			if (!error.hidden && field.checkValidity()) showError(false);

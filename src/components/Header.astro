@@ -105,22 +105,31 @@ const current = Astro.url.pathname;
     };
   };
 
-  const measure = () => {
-    if (!header) return;
-    if (!desktop.matches) {
-      for (const key of ["animated", "scrub", "compressed"])
-        delete header.dataset[key];
-      return;
-    }
+  type HeaderParts = {
+    h1: HTMLElement;
+    cosmos: HTMLElement;
+    nav: HTMLElement;
+    icon: SVGElement;
+  };
+
+  /** True when every element in `found` was found. */
+  const parts = (header: HTMLElement): HeaderParts | null => {
     const h1 = header.querySelector<HTMLElement>("h1");
     const cosmos = header.querySelector<HTMLElement>(".tagline__cosmos");
     const nav = header.querySelector<HTMLElement>(".site-nav");
     const icon = header.querySelector<SVGElement>(".site-header__icon");
-    if (!h1 || !cosmos || !nav || !icon) return;
+    const p = { h1, cosmos, nav, icon };
+    if (Object.values(p).includes(null)) return null;
+    return p as HeaderParts;
+  };
 
-    // Measure the Expanded layout: no animation, transition or Compressed state while reading the boxes.
-    header.dataset.measuring = "";
-    delete header.dataset.compressed;
+  /** Remove the animation state: the layout can't animate (mobile, or the header is gone). */
+  const clearState = (header: HTMLElement) => {
+    for (const key of ["animated", "scrub", "compressed"]) delete header.dataset[key];
+  };
+
+  /** All the CSS variables the animation reads, measured in the Expanded layout. */
+  const computeVars = (header: HTMLElement, { h1, cosmos, nav, icon }: HeaderParts) => {
     const style = getComputedStyle(header);
     const padTop = Number.parseFloat(style.paddingBlockStart);
     const padBottom = Number.parseFloat(style.paddingBlockEnd);
@@ -172,44 +181,70 @@ const current = Astro.url.pathname;
       "--move-y": targetY - (h1Box.y + originY),
       "--nav-y": padTop - navBox.y,
     };
+    return { vars, scale, iconScale: iconTarget / iconBox.width };
+  };
+
+  /** Write the measured variables onto the header's style. */
+  const applyVars = (
+    header: HTMLElement,
+    vars: Record<string, number>,
+    scale: number,
+    iconScale: number,
+  ) => {
     for (const [key, value] of Object.entries(vars))
       header.style.setProperty(key, `${value}px`);
     header.style.setProperty("--wordmark-scale", String(scale));
-    header.style.setProperty(
-      "--icon-scale",
-      String(iconTarget / iconBox.width),
-    );
+    header.style.setProperty("--icon-scale", String(iconScale));
+  };
 
-    header.dataset.animated = "";
-    const scrub =
-      CSS.supports("animation-timeline: scroll()") && !reduce.matches;
+  /** Scrub with the scroll where supported; otherwise switch at a threshold. */
+  const setScrub = (header: HTMLElement, scrub: boolean) => {
     if (scrub) header.dataset.scrub = "";
     else delete header.dataset.scrub;
-    update();
+  };
+
+  /** Where scroll-driven animation is supported and motion isn't reduced. */
+  const scrub = () => CSS.supports("animation-timeline: scroll()") && !reduce.matches;
+
+  const measure = () => {
+    if (!header) return;
+    if (!desktop.matches) {
+      clearState(header);
+      return;
+    }
+    const p = parts(header);
+    if (!p) return;
+
+    // Measure the Expanded layout: no animation, transition or Compressed state while reading the boxes.
+    header.dataset.measuring = "";
+    delete header.dataset.compressed;
+    const { vars, scale, iconScale } = computeVars(header, p);
+    applyVars(header, vars, scale, iconScale);
+
+    header.dataset.animated = "";
+    setScrub(header, scrub());
+    update(header);
     // Apply the state before transitions come back, so a resize doesn't replay the change.
     header.getBoundingClientRect();
     delete header.dataset.measuring;
   };
 
   // The threshold switch, for browsers without scroll-driven animation and for reduced motion.
-  const update = () => {
-    if (
-      !header ||
-      !("animated" in header.dataset) ||
-      "scrub" in header.dataset
-    ) {
-      if (header) delete header.dataset.compressed;
-      return;
-    }
-    const half =
-      Number.parseFloat(header.style.getPropertyValue("--collapse")) / 2;
-    if (window.scrollY > half) header.dataset.compressed = "";
+  const update = (header: HTMLElement) => {
+    const animating =
+      "animated" in header.dataset && !("scrub" in header.dataset);
+    const over =
+      animating &&
+      window.scrollY >
+        Number.parseFloat(header.style.getPropertyValue("--collapse")) / 2;
+    if (over) header.dataset.compressed = "";
     else delete header.dataset.compressed;
   };
 
   if (header) {
+    const bar = header;
     measure();
-    addEventListener("scroll", update, { passive: true });
+    addEventListener("scroll", () => update(bar), { passive: true });
     addEventListener("resize", measure);
     desktop.addEventListener("change", measure);
     reduce.addEventListener("change", measure);
@@ -380,6 +415,44 @@ const current = Astro.url.pathname;
       padding: var(--space-s) var(--space-s) calc(var(--space-l) * 2);
     }
 
+    .site-header__home {
+      align-items: start;
+    }
+
+    .site-header__wordmark {
+      justify-self: start;
+    }
+
+    .site-header__menu,
+    .site-nav__close {
+      display: none;
+    }
+
+    /* Compressed header: three pairs of links on the page columns. */
+    .site-nav,
+    .site-nav:target {
+      display: grid;
+      grid-column: 4 / -1;
+      grid-template-columns: subgrid;
+      padding: 0;
+      font-size: var(--step-1);
+      letter-spacing: var(--tracking-compact);
+    }
+
+    .site-nav ul {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: auto auto;
+      grid-auto-flow: column;
+      row-gap: var(--space-2xs);
+    }
+
+    .site-nav li {
+      grid-column: span 3;
+      white-space: nowrap;
+    }
+
     /* Expanded header: logo symbol on c1, tagline on c2–12, nav below on c4–12, in the brand colour.
        It is in flow, so it reserves its own room at any height. Without the animation (#17) it scrolls away. */
     .site-header[data-expanded] {
@@ -433,44 +506,6 @@ const current = Astro.url.pathname;
 
     .site-header[data-expanded] .site-nav {
       grid-row: 2;
-    }
-
-    .site-header__home {
-      align-items: start;
-    }
-
-    .site-header__wordmark {
-      justify-self: start;
-    }
-
-    .site-header__menu,
-    .site-nav__close {
-      display: none;
-    }
-
-    /* Compressed header: three pairs of links on the page columns. */
-    .site-nav,
-    .site-nav:target {
-      display: grid;
-      grid-column: 4 / -1;
-      grid-template-columns: subgrid;
-      padding: 0;
-      font-size: var(--step-1);
-      letter-spacing: var(--tracking-compact);
-    }
-
-    .site-nav ul {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-template-columns: subgrid;
-      grid-template-rows: auto auto;
-      grid-auto-flow: column;
-      row-gap: var(--space-2xs);
-    }
-
-    .site-nav li {
-      grid-column: span 3;
-      white-space: nowrap;
     }
 
     /* Header animation (#17). Measured in the script; see the note at the top. */

@@ -46,6 +46,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 				</div>
 			</div>
 			<div class="music-player__box music-player__playlist">
+				{/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when the list style is removed. */}
 				<ol class="music-player__tracks" role="list">
 					{tracks.map((track) => (
 						<li>
@@ -213,9 +214,10 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		});
 
 		// Called when we infer the visitor clicked inside the player (= pressed play).
+		// A real click needs a current track, the embed settled past its load window, and the hint not learned yet.
+		const reallyClicked = () => current && Date.now() - loadedAt >= 1500 && !learned;
 		const playerClicked = () => {
-			// Ignore focus grabs while the embed is still loading (not a real click).
-			if (!current || Date.now() - loadedAt < 1500 || learned) return;
+			if (!reallyClicked()) return;
 			learned = true;
 			hint.hidden = true;
 			try {
