@@ -34,3 +34,6 @@ playwright-report/
 
 # Netlify skills, installed and updated by the Netlify CLI
 .claude/skills/
+/.pincushion
+/.feedback
+.mcp.json
