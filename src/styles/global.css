@@ -78,6 +78,17 @@
 		color: var(--color-text);
 	}
 
+	/* A link that reads as text: the surrounding colour, underlined only on hover and for the current page. */
+	.link-quiet {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.link-quiet:hover,
+	.link-quiet[aria-current] {
+		text-decoration: underline;
+	}
+
 	/* Read by assistive technology, hidden on screen. */
 	.visually-hidden {
 		position: absolute;

@@ -109,7 +109,7 @@ const taglineRest = taglineWords.join(" ");
 	</div>
 
 	<section
-		class="home-section comparison-section"
+		class="section home-section comparison-section"
 		aria-labelledby="comparison-title"
 	>
 		<h2 id="comparison-title">{copy.comparisonTitle}</h2>
@@ -117,7 +117,7 @@ const taglineRest = taglineWords.join(" ");
 	</section>
 
 	<section
-		class="home-section testimonials"
+		class="section home-section testimonials"
 		aria-labelledby="testimonials-title"
 	>
 		<h2 class="testimonials__title" id="testimonials-title">
@@ -129,7 +129,7 @@ const taglineRest = taglineWords.join(" ");
 	<ImageSlot image={DSC06882} ratio="2 / 1" focus="50% 82%" />
 
 	<section
-		class="home-section expect"
+		class="section home-section expect"
 		id="what-to-expect"
 		aria-labelledby="expect-title"
 	>
@@ -180,7 +180,7 @@ const taglineRest = taglineWords.join(" ");
 	</section>
 
 	<section
-		class="home-section pricing"
+		class="section home-section pricing"
 		id="pricing"
 		aria-labelledby="pricing-title"
 	>
@@ -288,18 +288,21 @@ const taglineRest = taglineWords.join(" ");
 			line-height: var(--line-height-flat);
 		}
 
+		/* Homepage sections are `.section`s, with more room between their parts on mobile. */
 		.home-section {
-			display: flex;
-			flex-direction: column;
-			gap: var(--space-3xl);
-			padding-block: var(--space-s) var(--space-3xl);
-			padding-inline: var(--space-s);
+			row-gap: var(--space-3xl);
+			padding-block-start: var(--space-s);
 		}
 
 		/* Testimonials: Neutral 100 fill; title Step 3, TASA Bold. */
 		.testimonials {
-			gap: var(--space-l);
 			background: var(--color-surface);
+		}
+
+		@media (width < 59.1875em) {
+			.testimonials {
+				row-gap: var(--space-l);
+			}
 		}
 
 		.testimonials__title {
@@ -309,7 +312,7 @@ const taglineRest = taglineWords.join(" ");
 
 		/* What to expect, mobile: Info cards split by images, then the two Link cards. */
 		.expect {
-			gap: 0;
+			row-gap: 0;
 			padding-block: 0 var(--space-3xl);
 			padding-inline: 0;
 		}
@@ -423,8 +426,7 @@ const taglineRest = taglineWords.join(" ");
 
 		@media (width >= 59.1875em) {
 			/* One page grid per section; children line up on the 12 columns. */
-			.top,
-			.home-section {
+			.top {
 				display: grid;
 				grid-template-columns: repeat(
 					var(--grid-columns),
@@ -433,9 +435,6 @@ const taglineRest = taglineWords.join(" ");
 				column-gap: var(--gutter);
 				row-gap: var(--space-3xl);
 				align-items: baseline;
-			}
-
-			.top {
 				/* The Expanded header is in flow above (ADR 7), so only the gap below it is needed here. */
 				padding-block: var(--space-below-expanded) var(--space-3xl);
 				padding-inline: var(--space-s);
@@ -497,10 +496,6 @@ const taglineRest = taglineWords.join(" ");
 
 			.comparison-section {
 				align-items: start;
-			}
-
-			.comparison-section > h2 {
-				grid-column: 1 / span 3;
 			}
 
 			.comparison-section > :global(.comparison) {

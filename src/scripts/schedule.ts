@@ -168,7 +168,7 @@ const imageCell = (info: SessionTypeInfo | undefined) => {
 /** The name cell: a known session type's name opens its Session type panel (#18); otherwise the feed's name, plain. */
 const nameCell = (s: Session, info: SessionTypeInfo | undefined) => {
 	const cell = el("td", { class: "schedule__name", role: "cell" });
-	if (info) cell.append(el("a", { href: `#about-${info.id}` }, s.name));
+	if (info) cell.append(el("a", { class: "link-quiet", href: `#about-${info.id}` }, s.name));
 	else cell.textContent = s.name;
 	return cell;
 };

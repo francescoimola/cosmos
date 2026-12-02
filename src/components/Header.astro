@@ -30,15 +30,15 @@ const current = Astro.url.pathname;
 
 <header class="site-header" data-expanded={expanded ? "" : undefined}>
   <div class="site-header__bar">
-    <a class="site-header__home" href="/" aria-label="cosmos, home">
+    <a class="site-header__home link-quiet" href="/" aria-label="cosmos, home">
       <LogoIcon class="site-header__icon" aria-hidden="true" />
       <Wordmark class="site-header__wordmark" aria-hidden="true" />
     </a>
-    <a class="site-header__menu" href="#site-nav">
+    <a class="site-header__menu link-quiet" href="#site-nav">
       Menu
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a class="site-nav__close" href="#" aria-label="Close menu">
+      <a class="site-nav__close link-quiet" href="#" aria-label="Close menu">
         <CloseIcon aria-hidden="true" />
       </a>
       {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when the list style is removed. */}
@@ -46,6 +46,7 @@ const current = Astro.url.pathname;
         {site.navigation.map((item) => (
           <li>
             <a
+              class="link-quiet"
               href={item.href}
               aria-current={item.href === current ? "page" : undefined}
             >
@@ -292,15 +293,6 @@ const current = Astro.url.pathname;
       font-weight: var(--font-weight-bold);
     }
 
-    .site-header a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .site-header a:hover {
-      text-decoration: underline;
-    }
-
     .site-header__home {
       grid-column: 1 / 3;
       display: grid;
@@ -339,10 +331,6 @@ const current = Astro.url.pathname;
       margin: 0;
       padding: 0;
       list-style: none;
-    }
-
-    .site-nav [aria-current="page"] {
-      text-decoration: underline;
     }
 
     @media (width < 59.1875em) {

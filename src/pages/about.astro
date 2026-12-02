@@ -41,9 +41,9 @@ const copy = page.data;
 
 	<ImageSlot image={workTallRight} ratio="1 / 1" only="mobile" focus="50% 55%" />
 
-	<section class="block work" id="our-work" aria-labelledby="work-title">
+	<section class="section block work" id="our-work" aria-labelledby="work-title">
 		<h2 id="work-title">{copy.workTitle}</h2>
-		<div class="block__body flow">
+		<div class="section__body block__body flow">
 			<AnswerText text={copy.work} />
 			<p class="work__updated">{copy.workUpdated}</p>
 		</div>
@@ -59,9 +59,9 @@ const copy = page.data;
 
 	<ImageSlot image={workWide} ratio="1 / 1" only="mobile" />
 
-	<section class="block roots surface-dark" id="our-roots" aria-labelledby="roots-title">
+	<section class="section block roots surface-dark" id="our-roots" aria-labelledby="roots-title">
 		<h2 id="roots-title">{copy.rootsTitle}</h2>
-		<div class="block__body flow">
+		<div class="section__body block__body flow">
 			<AnswerText text={copy.roots} />
 		</div>
 
@@ -83,9 +83,9 @@ const copy = page.data;
 
 	<ImageSlot image={workTall} ratio="1 / 1" only="mobile" />
 
-	<section class="block deeper surface-dark" id="go-deeper" aria-labelledby="deeper-title">
+	<section class="section block deeper surface-dark" id="go-deeper" aria-labelledby="deeper-title">
 		<h2 id="deeper-title">{copy.deeperTitle}</h2>
-		<div class="block__body deeper__body">
+		<div class="section__body block__body deeper__body">
 			<p>{copy.deeperIntro}</p>
 			{
 				copy.deeper.map((item) => (
@@ -145,13 +145,9 @@ const copy = page.data;
 			margin-block-start: var(--space-l);
 		}
 
-		/* Sections after the introduction: a column on mobile, the page grid on desktop. */
+		/* Sections after the introduction are `.section`s; these are the differences. */
 		.block {
-			display: flex;
-			flex-direction: column;
-			gap: var(--space-s);
-			padding-block: var(--space-s) var(--space-3xl);
-			padding-inline: var(--space-s);
+			padding-block-start: var(--space-s);
 		}
 
 		.block__body {
@@ -264,15 +260,7 @@ const copy = page.data;
 			}
 
 			.block {
-				display: grid;
-				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-				column-gap: var(--gutter);
-				row-gap: var(--space-3xl);
 				align-items: start;
-			}
-
-			.block > h2 {
-				grid-column: 1 / span 3;
 			}
 
 			.work > h2,
@@ -281,7 +269,6 @@ const copy = page.data;
 			}
 
 			.block__body {
-				grid-column: 4 / span 6;
 				margin: 0;
 			}
 
