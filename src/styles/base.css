@@ -146,7 +146,7 @@ a:not([class]) {
 
 a:hover {
 	text-decoration: underline;
-	text-decoration-thickness: calc(var(--text-decoration-thickness) * 2);
+	text-decoration-thickness: calc(var(--text-decoration-thickness) * 1.5);
 }
 
 /* Focus: a ring for keyboard users only. */
