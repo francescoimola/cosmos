@@ -36,90 +36,167 @@ const taglineRest = taglineWords.join(" ");
 ---
 
 <Base theme="azure" description={copy.description}>
-	<h1 slot="tagline"><span class="tagline__cosmos">{taglineFirst}</span>{" "}<span class="tagline__rest">{taglineRest}</span></h1>
+	<h1 slot="tagline">
+		<span class="tagline__cosmos">{taglineFirst}</span>{" "}
+		<span class="tagline__rest">{taglineRest}</span>
+	</h1>
 
 	<div class="top">
-		<section class="top__row whats-on" id="whats-on" aria-labelledby="whats-on-title">
+		<section
+			class="top__row whats-on"
+			id="whats-on"
+			aria-labelledby="whats-on-title"
+		>
 			<h2 id="whats-on-title">{copy.whatsOnTitle}</h2>
 			<WhatsOn class="whats-on__body" />
 		</section>
 
-		{
-			promo && (
-				<section class="top__row first-session" aria-labelledby="first-session-title">
-					<h2 id="first-session-title">{copy.firstSessionTitle}</h2>
-					<PromoCard class="first-session__card" label={promo.label} code={promo.code} />
-				</section>
-			)
-		}
+		{promo && (
+			<section
+				class="top__row first-session"
+				aria-labelledby="first-session-title"
+			>
+				<h2 id="first-session-title">{copy.firstSessionTitle}</h2>
+				<PromoCard
+					class="first-session__card"
+					label={promo.label}
+					code={promo.code}
+				/>
+			</section>
+		)}
 
 		<div class="top__row artwork">
 			<Stones />
 		</div>
 
-		<section class="top__row is-this-you" aria-labelledby="is-this-you-title">
+		<section
+			class="top__row is-this-you"
+			aria-labelledby="is-this-you-title"
+		>
 			<div class="is-this-you__body">
-				<h2 class="module-title" id="is-this-you-title">{copy.isThisYouTitle}</h2>
-				{copy.isThisYou.map((line) => <p>{line}</p>)}
+				<h2 class="module-title" id="is-this-you-title">
+					{copy.isThisYouTitle}
+				</h2>
+				{copy.isThisYou.map((line) => (
+					<p>{line}</p>
+				))}
 				<p class="is-this-you__closing">{copy.isThisYouClosing}</p>
 			</div>
 		</section>
 	</div>
 
 	<div class="image-row">
-		<ImageSlot image={rowLeft} ratio="16 / 9" only="mobile" focus="50% 55%" />
+		<ImageSlot
+			image={rowLeft}
+			ratio="16 / 9"
+			only="mobile"
+			focus="50% 55%"
+		/>
 		<ImageSlot image={rowLeft} ratio="3 / 4" only="desktop" sizes="25vw" />
-		<ImageSlot image={rowMiddle} ratio="3 / 4" only="desktop" sizes="25vw" />
-		<ImageSlot class="image-row__wide" image={rowRight} ratio="3 / 2" only="desktop" sizes="50vw" />
+		<ImageSlot
+			image={rowMiddle}
+			ratio="3 / 4"
+			only="desktop"
+			sizes="25vw"
+		/>
+		<ImageSlot
+			class="image-row__wide"
+			image={rowRight}
+			ratio="3 / 2"
+			only="desktop"
+			sizes="50vw"
+		/>
 	</div>
 
-	<section class="home-section comparison-section" aria-labelledby="comparison-title">
+	<section
+		class="home-section comparison-section"
+		aria-labelledby="comparison-title"
+	>
 		<h2 id="comparison-title">{copy.comparisonTitle}</h2>
 		<ComparisonTable labelledby="comparison-title" rows={copy.comparison} />
 	</section>
 
-	<section class="home-section testimonials" aria-labelledby="testimonials-title">
-		<h2 class="testimonials__title" id="testimonials-title">{copy.testimonialsTitle}</h2>
+	<section
+		class="home-section testimonials"
+		aria-labelledby="testimonials-title"
+	>
+		<h2 class="testimonials__title" id="testimonials-title">
+			{copy.testimonialsTitle}
+		</h2>
 		<RunOn class="testimonials__run-on" testimonials={copy.testimonials} />
 	</section>
 
 	<ImageSlot image={DSC06882} ratio="2 / 1" focus="50% 82%" />
 
-	<section class="home-section expect" id="what-to-expect" aria-labelledby="expect-title">
+	<section
+		class="home-section expect"
+		id="what-to-expect"
+		aria-labelledby="expect-title"
+	>
 		<div class="expect__group expect__group--items">
-			<h2 class="expect__title" id="expect-title">{copy.expectTitle}</h2>
+			<h2 class="expect__title" id="expect-title">
+				{copy.expectTitle}
+			</h2>
 			<ul class="expect__list">
-				{copy.expect.map((item) => <li>{item}</li>)}
+				{copy.expect.map((item) => (
+					<li>{item}</li>
+				))}
 			</ul>
 		</div>
-		<ImageSlot class="expect__image" image={rowMiddle} ratio="16 / 9" only="mobile" focus="50% 40%" />
+		<ImageSlot
+			class="expect__image"
+			image={rowMiddle}
+			ratio="16 / 9"
+			only="mobile"
+			focus="50% 40%"
+		/>
 		<div class="expect__group expect__group--need">
 			<h3 class="expect__title">{copy.needTitle}</h3>
 			<p class="expect__details">{copy.need}</p>
 		</div>
-		<ImageSlot class="expect__image" image={rowRight} ratio="16 / 9" only="mobile" />
+		<ImageSlot
+			class="expect__image"
+			image={rowRight}
+			ratio="16 / 9"
+			only="mobile"
+		/>
 		<div class="expect__group expect__group--warning">
 			<h3 class="expect__title">{copy.warningTitle}</h3>
 			<p class="expect__details">{copy.warning}</p>
 		</div>
-		<LinkCard class="expect__card expect__card--access" tone="azure" title={copy.accessCard.title} href={copy.accessCard.href} />
-		<LinkCard class="expect__card expect__card--book" tone="image" image={inkwash} title={copy.bookCard.title} href={copy.bookCard.href} />
+		<LinkCard
+			class="expect__card expect__card--access"
+			tone="azure"
+			title={copy.accessCard.title}
+			href={copy.accessCard.href}
+		/>
+		<LinkCard
+			class="expect__card expect__card--book"
+			tone="image"
+			image={inkwash}
+			title={copy.bookCard.title}
+			href={copy.bookCard.href}
+		/>
 	</section>
 
-	<section class="home-section pricing" id="pricing" aria-labelledby="pricing-title">
-		<h2 class="module-title" id="pricing-title">{copy.pricingTitle}</h2>
+	<section
+		class="home-section pricing"
+		id="pricing"
+		aria-labelledby="pricing-title"
+	>
+		<h2 class="module-title" id="pricing-title">
+			{copy.pricingTitle}
+		</h2>
 
 		<div class="pricing__group">
 			<h3 class="pricing__label">{copy.dropInLabel}</h3>
 			<div class="pricing__options">
 				<PricingTier tier="drop-in" {...copy.dropIn} />
-				{
-					promo && (
-						<p class="pricing__note">
-							{copy.dropInNote} <strong>{promo.code}</strong>
-						</p>
-					)
-				}
+				{promo && (
+					<p class="pricing__note">
+						{copy.dropInNote} <strong>{promo.code}</strong>
+					</p>
+				)}
 			</div>
 		</div>
 
@@ -129,10 +206,14 @@ const taglineRest = taglineWords.join(" ");
 				<div class="pricing__includes">
 					<p class="pricing__includes-label">{copy.includesLabel}</p>
 					<ul class="pricing__includes-list">
-						{copy.includes.map((item) => <li>{item}</li>)}
+						{copy.includes.map((item) => (
+							<li>{item}</li>
+						))}
 					</ul>
 				</div>
-				{copy.tiers.map((tier, i) => <PricingTier tier={tierKeys[i] ?? "supporter"} {...tier} />)}
+				{copy.tiers.map((tier, i) => (
+					<PricingTier tier={tierKeys[i] ?? "supporter"} {...tier} />
+				))}
 			</div>
 		</div>
 
@@ -143,7 +224,11 @@ const taglineRest = taglineWords.join(" ");
 
 	<FindSupport />
 
-	<NewsletterBanner title={copy.newsletterTitle} button={copy.newsletterButton} moonMail={copy.moonMail} />
+	<NewsletterBanner
+		title={copy.newsletterTitle}
+		button={copy.newsletterButton}
+		moonMail={copy.moonMail}
+	/>
 </Base>
 
 <style>
@@ -336,12 +421,15 @@ const taglineRest = taglineWords.join(" ");
 			display: block;
 		}
 
-		@media (width >= 64em) {
+		@media (width >= 59.1875em) {
 			/* One page grid per section; children line up on the 12 columns. */
 			.top,
 			.home-section {
 				display: grid;
-				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+				grid-template-columns: repeat(
+					var(--grid-columns),
+					minmax(0, 1fr)
+				);
 				column-gap: var(--gutter);
 				row-gap: var(--space-3xl);
 				align-items: baseline;
@@ -387,7 +475,10 @@ const taglineRest = taglineWords.join(" ");
 			/* On the page grid, with the gutter at the sides and between: c1–3, c4–6 and c7–12. */
 			.image-row {
 				display: grid;
-				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+				grid-template-columns: repeat(
+					var(--grid-columns),
+					minmax(0, 1fr)
+				);
 				column-gap: var(--gutter);
 				padding-inline: var(--space-s);
 			}
@@ -484,7 +575,6 @@ const taglineRest = taglineWords.join(" ");
 				display: grid;
 				grid-column: 1 / -1;
 				grid-template-columns: subgrid;
-				align-items: baseline;
 			}
 
 			.pricing__label {

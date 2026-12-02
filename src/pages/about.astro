@@ -30,7 +30,7 @@ const copy = page.data;
 			copy.people.map((person) => (
 				<article class="person" aria-labelledby={`person-${slugify(person.name)}`}>
 					<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
-					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(width >= 64em) 50vw, 100vw" />
+					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(width >= 59.1875em) 50vw, 100vw" />
 					<div class="person__bio flow">
 						<AnswerText text={person.bio} />
 					</div>
@@ -227,7 +227,7 @@ const copy = page.data;
 			margin-block-end: var(--space-3xs);
 		}
 
-		@media (width >= 64em) {
+		@media (width >= 59.1875em) {
 			.intro {
 				display: grid;
 				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));

@@ -26,7 +26,7 @@ const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.
 	{
 		tone === "image" &&
 			(image ? (
-				<Image class="link-card__image" src={image} alt="" style={`object-position: ${focus}`} loading="lazy" widths={[400, 820, 1640]} sizes="(width >= 64em) 50vw, 100vw" />
+				<Image class="link-card__image" src={image} alt="" style={`object-position: ${focus}`} loading="lazy" widths={[400, 820, 1640]} sizes="(width >= 59.1875em) 50vw, 100vw" />
 			) : (
 				<span class="link-card__image" data-todo="image" aria-hidden="true" />
 			))
@@ -102,7 +102,7 @@ const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.
 		}
 
 		/* Desktop: title at the top left, arrow at the top right, fixed height. */
-		@media (width >= 64em) {
+		@media (width >= 59.1875em) {
 			.link-card {
 				flex-direction: row;
 				justify-content: space-between;

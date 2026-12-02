@@ -16,8 +16,8 @@ import { todoLink } from "../lib/todo-link";
 
 // Desktop: the image is as wide as the page. Mobile: as wide as the enlargement below (sky 265%, rocks 367%).
 const widths = [480, 800, 1200, 1700, 2560, 3400];
-const skySizes = "(width >= 64em) 100vw, 265vw";
-const rocksSizes = "(width >= 64em) 100vw, 367vw";
+const skySizes = "(width >= 59.1875em) 100vw, 265vw";
+const rocksSizes = "(width >= 59.1875em) 100vw, 367vw";
 const year = new Date().getFullYear();
 const current = Astro.url.pathname;
 ---
@@ -234,7 +234,7 @@ const current = Astro.url.pathname;
     /* Tablet: a square scene, much shorter than the phone framing at this width. The art keeps the phone
        framing's shape, centred and trimmed equally top and bottom, so the wordmark stays centred and sits against
        the rocks as in Figma. */
-    @media (width >= 36em) and (width < 64em) {
+    @media (width >= 36em) and (width < 59.1875em) {
       .site-footer__scene {
         aspect-ratio: 1 / 1;
         max-block-size: none;
@@ -247,7 +247,7 @@ const current = Astro.url.pathname;
       }
     }
 
-    @media (width >= 64em) {
+    @media (width >= 59.1875em) {
       .site-footer__scene {
         aspect-ratio: 1700 / 816;
         max-block-size: none;

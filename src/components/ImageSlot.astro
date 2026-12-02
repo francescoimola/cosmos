@@ -13,11 +13,11 @@ type Ratio = "16 / 9" | "2 / 1" | "3 / 2" | "1 / 1" | "3 / 4" | "2 / 3" | "9 / 1
 type Props = {
 	image?: ImageMetadata;
 	ratio: Ratio;
-	/** A different ratio below 64em, if the crop changes on mobile. */
+	/** A different ratio below 59.1875em, if the crop changes on mobile. */
 	mobileRatio?: Ratio;
 	/** The focus point kept in view when the photo is cropped, as "x% y%" (object-position). Centred by default. */
 	focus?: string;
-	/** A different focus point below 64em. Falls back to `focus`. */
+	/** A different focus point below 59.1875em. Falls back to `focus`. */
 	mobileFocus?: string;
 	sizes?: string;
 	class?: string;
@@ -85,7 +85,7 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}; --foc
 			display: none;
 		}
 
-		@media (width >= 64em) {
+		@media (width >= 59.1875em) {
 			.image-slot {
 				aspect-ratio: var(--ratio);
 				object-position: var(--focus);

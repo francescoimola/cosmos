@@ -96,15 +96,15 @@ Scrolling is the exception: keep `overflow-x` and `overflow-y` (and `overscroll-
 
 ## One breakpoint
 
-Mobile styles come first. The desktop layout starts at 64em, always written like this:
+Mobile styles come first. The desktop layout starts at 59.1875em, always written like this:
 
 ```css
-@media (width >= 64em) {
+@media (width >= 59.1875em) {
 	/* desktop */
 }
 ```
 
-Not `min-width`, not a different number, not a custom media query. For the odd mobile-only rule: `@media (width < 64em)`.
+Not `min-width`, not a different number, not a custom media query. For the odd mobile-only rule: `@media (width < 59.1875em)`.
 
 Users who ask for reduced motion get the finished state, with no animation:
 

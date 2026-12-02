@@ -51,7 +51,7 @@ Not a full AAA audit. To confirm in the manual pass:
 
 ## Still to do (#23)
 
-- Layout sweep from 320 to 1920 (320, 360, 390, 414, 600, 768, 900, 1023, 1024, 1280, 1440, 1700, 1920) for overflow and text past the edge. Covers 1.4.10 Reflow.
+- Layout sweep from 320 to 1920 (320, 360, 390, 414, 600, 768, 900, 946, 947, 1280, 1440, 1700, 1920) for overflow and text past the edge. Covers 1.4.10 Reflow.
 - 2.4.11 Focus Not Obscured: check `scroll-padding-top: var(--clearance-header)` clears the fixed header on the desktop homepage and the mobile bar.
 - Keyboard and screen reader pass: Session type panel, Moon mail modal, View selector, music player.
 - About CLS: Polypane measured a layout shift of 0.29 to 0.63 on About, in every pane, all on `body` (it moves 8px up shortly after load). Not seen on the homepage. Cause not found yet.

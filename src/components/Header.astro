@@ -68,7 +68,7 @@ const current = Astro.url.pathname;
   const header = document.querySelector<HTMLElement>(
     ".site-header[data-expanded]",
   );
-  const desktop = matchMedia("(width >= 64em)");
+  const desktop = matchMedia("(width >= 59.1875em)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   /** A length token in px, resolved by the browser. */
@@ -345,7 +345,7 @@ const current = Astro.url.pathname;
       text-decoration: underline;
     }
 
-    @media (width < 64em) {
+    @media (width < 59.1875em) {
       /* Figma Header, State=MenuOpen (448:3382): one centred column with room above and below.
          The links are further apart than in Figma (S): S + 2XS. */
       .site-nav ul {
@@ -398,7 +398,7 @@ const current = Astro.url.pathname;
       }
     }
 
-    @media (width >= 64em) {
+    @media (width >= 59.1875em) {
       .site-header__bar {
         grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
         align-items: start;

@@ -18,7 +18,7 @@ The CSS starts from cu.css (https://cu.harrycresswell.com/), a CUBE CSS foundati
 - Graffiti (`@drop-in/graffiti`) is installed. Only its accordion (`details`), dialog and dropdown menu sections are used, copied unedited into `src/styles/vendor/graffiti/` without Graffiti's settings block (its own colours, spacing and dark mode). Every variable they read is set from our tokens in `src/styles/graffiti-map.css`, so Graffiti never brings its own values. Its core, themes, utilities and other components are never imported. When a ticket needs another Graffiti section (forms for the Moon mail form, for example), copy that section the same way and map its variables first.
 - Cascade layers keep the order explicit: `normalize`, then `base`, then `graffiti`; our own unlayered styles (compositions in `global.css`, blocks in components) sit above all three. (Replaced by the 2 December 2026 amendment below: all our styles go in layers.)
 - CUBE CSS stays the method: compositions in `global.css` (`.page-grid`, `.section`, `.flow`), blocks in components, utilities only where needed.
-- Desktop layout starts at 64em: below that, the mobile layout applies.
+- Desktop layout starts at 59.1875em (947px; it was 64em, 1024px, until 2 December 2026): below that, the mobile layout applies.
 
 ## Amendment: cu.css replaced (29 November 2026)
 
@@ -37,4 +37,4 @@ This amends the layer setup above, as settled in [Which CSS conventions do we ad
 - The layer order becomes `normalize, base, graffiti, compositions, blocks, utilities`. Our own styles move out of the unlayered space into the last three layers: compositions and utilities in `global.css`, blocks in each component's `<style>`. Only tokens stay unlayered.
 - Base stays below Graffiti, so our element defaults never override Graffiti's components.
 - With the order explicit, a utility always beats a block and a block always beats base, whatever the selector. Nothing needs `!important` or a heavier selector to win.
-- The conventions that go with this (tokens only, hex colours in `tokens.css` only, logical properties, the breakpoint written `@media (width >= 64em)`) are written for day-to-day use in `docs/guides/css.md`.
+- The conventions that go with this (tokens only, hex colours in `tokens.css` only, logical properties, the breakpoint written `@media (width >= 59.1875em)`) are written for day-to-day use in `docs/guides/css.md`.

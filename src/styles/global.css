@@ -1,7 +1,7 @@
 /*
 	Entry stylesheet. Order: layers, tokens, fonts, normalize.css, our base, Graffiti components, then our
 	compositions and utilities. Every rule sits in a cascade layer; the order is declared once, in layers.css
-	(ADR 9, docs/guides/css.md). Blocks live with their components, in `@layer blocks`. Desktop layout starts at 64em.
+	(ADR 9, docs/guides/css.md). Blocks live with their components, in `@layer blocks`. Desktop layout starts at 59.1875em.
 */
 @import "./layers.css";
 @import "./tokens-fluid.css";
@@ -41,7 +41,7 @@
 		padding-block-end: var(--space-3xl);
 	}
 
-	@media (width >= 64em) {
+	@media (width >= 59.1875em) {
 		.flow {
 			--flow-space: var(--space-para);
 		}

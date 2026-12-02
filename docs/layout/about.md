@@ -22,7 +22,7 @@ Header component. Desktop `State=Scrolled`, mobile `State=MenuClosed`.
 
 ## 2. Image (mobile only, 1:1)
 
-The three mobile-only images (this one and sections 4 and 6) reuse the three desktop photos from Our work (1 December 2026): the figure, then the sea, then the lights. All three are 1:1 below 64em (changed the same day from 2:3, 9:16 and 16:9).
+The three mobile-only images (this one and sections 4 and 6) reuse the three desktop photos from Our work (1 December 2026): the figure, then the sea, then the lights. All three are 1:1 below 59.1875em (changed the same day from 2:3, 9:16 and 16:9).
 
 A full-width image between sections. See open questions.
 
