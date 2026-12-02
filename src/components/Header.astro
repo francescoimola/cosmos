@@ -279,17 +279,9 @@ const current = Astro.url.pathname;
       color: var(--color-text-invert);
     }
 
-    /* Mobile: the tagline is the first thing on the page, in flow below the bar. */
-    .site-header__tagline {
-      padding-block: var(--clearance-hero) 0;
-      padding-inline: var(--space-s);
-    }
-
     .site-header__tagline :global(h1) {
       max-inline-size: none;
-      color: var(--color-brand);
       font-family: var(--font-title);
-      font-size: var(--step-3);
       font-weight: var(--font-weight-bold);
     }
 
@@ -327,13 +319,17 @@ const current = Astro.url.pathname;
       display: block;
     }
 
-    .site-nav ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
     @media (width < 59.1875em) {
+      /* The tagline is the first thing on the page, in flow below the bar. */
+      .site-header__tagline {
+        padding-block-start: var(--clearance-hero);
+        padding-inline: var(--space-s);
+      }
+
+      .site-header__tagline :global(h1) {
+        color: var(--color-brand);
+      }
+
       /* Figma Header, State=MenuOpen (448:3382): one centred column with room above and below.
          The links are further apart than in Figma (S): S + 2XS. */
       .site-nav ul {
@@ -356,7 +352,7 @@ const current = Astro.url.pathname;
       /* On short screens (landscape, zoomed in) the open menu scrolls, as the bar is fixed. */
       .site-header__bar:has(.site-nav:target) {
         max-block-size: 100dvb;
-        overflow-block: auto;
+        overflow-y: auto;
         overscroll-behavior: contain;
       }
 
@@ -387,12 +383,20 @@ const current = Astro.url.pathname;
     }
 
     @media (width >= 59.1875em) {
-      .site-header__bar {
+      /* The Compressed bar and the Expanded header share the page grid, padding and fill. */
+      .site-header__bar,
+      .site-header[data-expanded] {
         grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-        align-items: start;
+        column-gap: var(--gutter);
         /* 2XL = L × 2 (ADR 3) */
         padding-block: var(--space-s) calc(var(--space-l) * 2);
         padding-inline: var(--space-s);
+        background: var(--color-brand);
+        color: var(--color-text-invert);
+      }
+
+      .site-header__bar {
+        align-items: start;
       }
 
       .site-header__home {
@@ -423,7 +427,6 @@ const current = Astro.url.pathname;
         display: grid;
         grid-column: 1 / -1;
         grid-template-columns: subgrid;
-        grid-template-rows: auto auto;
         row-gap: var(--space-2xs);
       }
 
@@ -460,15 +463,7 @@ const current = Astro.url.pathname;
         position: relative;
         z-index: 10;
         display: grid;
-        grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-        grid-template-rows: auto auto;
-        column-gap: var(--gutter);
         row-gap: var(--space-l);
-        /* 2XL = L × 2 (ADR 3) */
-        padding-block: var(--space-s) calc(var(--space-l) * 2);
-        padding-inline: var(--space-s);
-        background: var(--color-brand);
-        color: var(--color-text-invert);
       }
 
       .site-header[data-expanded] .site-header__bar {
@@ -497,13 +492,10 @@ const current = Astro.url.pathname;
       .site-header[data-expanded] .site-header__tagline {
         grid-column: 2 / -1;
         grid-row: 1;
-        padding: 0;
       }
 
       .site-header[data-expanded] .site-header__tagline :global(h1) {
         color: inherit;
-        font-size: var(--step-3);
-        letter-spacing: var(--tracking-compact);
       }
 
       .site-header[data-expanded] .site-nav {
