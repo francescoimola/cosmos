@@ -137,7 +137,7 @@ const taglineRest = taglineWords.join(" ");
 			<h2 class="expect__title" id="expect-title">
 				{copy.expectTitle}
 			</h2>
-			<ul class="expect__list">
+			<ul class="expect__list" role="list">
 				{copy.expect.map((item) => (
 					<li>{item}</li>
 				))}
@@ -205,7 +205,7 @@ const taglineRest = taglineWords.join(" ");
 			<div class="pricing__options">
 				<div class="pricing__includes">
 					<p class="pricing__includes-label">{copy.includesLabel}</p>
-					<ul class="pricing__includes-list">
+					<ul class="pricing__includes-list" role="list">
 						{copy.includes.map((item) => (
 							<li>{item}</li>
 						))}
@@ -246,18 +246,16 @@ const taglineRest = taglineWords.join(" ");
 		}
 
 		/* Mobile: every block is a column with S at the sides and 3XL below. */
-		.top {
-			display: flex;
-			flex-direction: column;
-			gap: var(--space-3xl);
-			padding-block: var(--space-3xl);
-			padding-inline: var(--space-s);
-		}
-
+		.top,
 		.top__row {
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-3xl);
+		}
+
+		.top {
+			padding-block: var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		.first-session {
@@ -276,7 +274,6 @@ const taglineRest = taglineWords.join(" ");
 		}
 
 		.is-this-you__body .module-title {
-			min-block-size: var(--size-module);
 			margin-block-end: calc(var(--space-s) * -1);
 		}
 
@@ -313,7 +310,7 @@ const taglineRest = taglineWords.join(" ");
 		/* What to expect, mobile: Info cards split by images, then the two Link cards. */
 		.expect {
 			row-gap: 0;
-			padding-block: 0 var(--space-3xl);
+			padding-block-start: 0;
 			padding-inline: 0;
 		}
 
@@ -333,9 +330,6 @@ const taglineRest = taglineWords.join(" ");
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-s);
-			margin: 0;
-			padding: 0;
-			list-style: none;
 		}
 
 		/* Bulleted lists: a 5px square in the text colour, S before the text, centred on the first line. */
@@ -367,7 +361,9 @@ const taglineRest = taglineWords.join(" ");
 			background: var(--color-surface);
 		}
 
-		.pricing__group {
+		.pricing__group,
+		.pricing__options,
+		.pricing__includes {
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-s);
@@ -376,12 +372,6 @@ const taglineRest = taglineWords.join(" ");
 		.pricing__label {
 			font-size: var(--step-1);
 			font-weight: var(--font-weight-medium);
-		}
-
-		.pricing__options {
-			display: flex;
-			flex-direction: column;
-			gap: var(--space-s);
 		}
 
 		.pricing__note,
@@ -395,15 +385,11 @@ const taglineRest = taglineWords.join(" ");
 		}
 
 		.pricing__includes {
-			display: flex;
-			flex-direction: column;
-			gap: var(--space-s);
 			padding-block: var(--space-l);
 			font-family: var(--font-display);
 		}
 
 		.pricing__includes-label {
-			color: var(--color-text);
 			font-weight: var(--font-weight-semibold);
 		}
 
@@ -411,17 +397,10 @@ const taglineRest = taglineWords.join(" ");
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-3xs);
-			margin: 0;
-			padding: 0;
-			list-style: none;
 		}
 
 		.pricing__notes {
 			--flow-space: var(--space-s);
-		}
-
-		.image-row {
-			display: block;
 		}
 
 		@media (width >= 59.1875em) {
@@ -521,7 +500,7 @@ const taglineRest = taglineWords.join(" ");
 			   details c4–6 with their Link card c7–12. */
 			.expect {
 				row-gap: calc(var(--space-l) * 2);
-				padding-block: var(--space-s) var(--space-3xl);
+				padding-block-start: var(--space-s);
 				padding-inline: var(--space-s);
 				align-items: start;
 			}
