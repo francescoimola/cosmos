@@ -17,6 +17,7 @@
 		"vinyasa",
 	],
 	"cSpell.language": "en-GB",
+	"stylelint.validate": ["css", "astro"],
 	"[astro]": {
 		"editor.defaultFormatter": "astro-build.astro-vscode"
 	}

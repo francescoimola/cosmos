@@ -13,7 +13,7 @@ Francesco is a freelance web designer building the website for Cosmos, an online
 - Read only the files you need. Start with `docs/layout/README.md`, then the map for the page in question. Don't re-read files already read in the session.
 - Figma: prefer `get_metadata` on specific node IDs over `get_design_context` or full screenshots. Screenshot only when layout can't be checked from metadata.
 - Don't spawn subagents unless a task is clearly independent and large.
-- Checks: there is no automated browser test suite (Playwright was removed on 1 December 2026). Check work in Polypane, all panes, with its overflow, console and accessibility tools, plus `pnpm typecheck`. Don't add Playwright or drive a browser through the Playwright MCP.
+- Checks: there is no automated browser test suite (Playwright was removed on 1 December 2026). Check work in Polypane, all panes, with its overflow, console and accessibility tools, plus `pnpm typecheck`. Run `pnpm lint:css` on changed CSS (Stylelint with stylelint-config-modern; Biome stays the formatter). Don't add Playwright or drive a browser through the Playwright MCP.
 - If a decision needs deeper reasoning (a trade-off that affects the architecture), say so and suggest a stronger model or higher effort before going further.
 
 ## Where things are
