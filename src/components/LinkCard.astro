@@ -1,11 +1,11 @@
 ---
 /**
- * Link card (Half): a whole-card link with a title and an up-right arrow.
+ * Link card (Half): a whole-card link with a title and a right arrow.
  * `tone="image"` sits on a picture with light text (a placeholder fill until one is supplied);
  * `tone="azure"` is an outline in Azure. Without an href it links to "#" (data-todo="link").
  */
 import { Image } from "astro:assets";
-import MdiArrowTopRight from "./MdiArrowTopRight.astro";
+import MdiArrowRight from "./MdiArrowRight.astro";
 import { todoLink } from "../lib/todo-link";
 
 interface Props {
@@ -32,7 +32,7 @@ const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.
 			))
 	}
 	<span class="link-card__title">{title}</span>
-	<MdiArrowTopRight class="link-card__arrow" aria-hidden="true" />
+	<MdiArrowRight class="link-card__arrow" aria-hidden="true" />
 </a>
 
 <style>
