@@ -129,6 +129,10 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			pointer-events: none;
 		}
 
+		.view-selector__control:has(option[value="schedule"]:checked)::before {
+			background: var(--color-schedule);
+		}
+
 		/* 1.414: as wide as the diagonal of a 2XS square. */
 		.view-selector__chevron {
 			position: absolute;
@@ -143,10 +147,6 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		/* A hidden view stays hidden whatever its own display. */
 		[data-view][hidden] {
 			display: none;
-		}
-
-		.view-selector__control:has(option[value="schedule"]:checked)::before {
-			background: var(--color-schedule);
 		}
 
 		.view-selector select {
@@ -301,27 +301,8 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			flex-direction: column;
 		}
 
-		/* Text takes three fifths and Book two, the same in every session (subgrid). */
-		.schedule :global(tbody) {
-			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-			gap: var(--space-s) var(--space-2xs);
-		}
-
-		.schedule :global(.schedule__head) {
-			position: absolute;
-			inline-size: 1px;
-			block-size: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-
 		.schedule :global(.schedule__row) {
 			display: grid;
-			grid-column: 1 / -1;
-			grid-template-columns: subgrid;
-			row-gap: var(--space-3xs);
 			color: var(--neutral-800);
 		}
 
@@ -332,34 +313,19 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			font-weight: inherit;
 		}
 
-		.schedule :global(.schedule__image-cell) {
-			display: none;
-		}
-
-		.schedule :global(.schedule__name) {
-			grid-column: 1;
+		.schedule :global(.schedule__row .schedule__name) {
 			font-size: var(--step-0);
 			font-weight: var(--font-weight-semibold);
 			line-height: var(--line-height-flat);
 		}
 
-		.schedule :global(.schedule__date),
-		.schedule :global(.schedule__time),
-		.schedule :global(.schedule__type) {
+		.schedule :global(.schedule__row :is(.schedule__date, .schedule__time, .schedule__type)) {
 			font-family: var(--font-base);
 			font-size: var(--step--1);
 			line-height: var(--line-height-base);
 		}
 
-		.schedule :global(.schedule__row .schedule__date),
-		.schedule :global(.schedule__row .schedule__time),
-		.schedule :global(.schedule__row .schedule__type) {
-			grid-column: 1;
-		}
-
 		.schedule :global(.schedule__row .schedule__book) {
-			grid-column: 2;
-			grid-row: 1 / span 4;
 			display: flex;
 		}
 
@@ -389,29 +355,58 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			block-size: auto;
 		}
 
-		/* Desktop: Figma's Schedule table. Eight equal columns: image, session (three), date, time, type, Book. */
+		@media (width < 59.1875em) {
+			/* Text takes three fifths and Book two, the same in every session (subgrid). */
+			.schedule :global(tbody) {
+				display: grid;
+				grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+				gap: var(--space-s) var(--space-2xs);
+			}
+
+			.schedule :global(.schedule__head) {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			.schedule :global(.schedule__row) {
+				grid-column: 1 / -1;
+				grid-template-columns: subgrid;
+				row-gap: var(--space-3xs);
+			}
+
+			.schedule :global(.schedule__row > *) {
+				grid-column: 1;
+			}
+
+			.schedule :global(.schedule__row .schedule__book) {
+				grid-column: 2;
+				grid-row: 1 / span 4;
+			}
+
+			.schedule :global(.schedule__image-cell) {
+				display: none;
+			}
+		}
+
 		@media (width >= 59.1875em) {
+			/* Schedule: Figma's Schedule table. Eight equal columns: image, session (three), date, time, type, Book. */
 			.schedule :global(thead) {
 				margin-block-end: var(--space-3xs);
 			}
 
 			.schedule :global(tbody) {
-				display: flex;
 				gap: var(--space-2xs);
 				padding-block-start: var(--space-2xs);
 			}
 
 			.schedule :global(.schedule__head),
 			.schedule :global(.schedule__row) {
-				position: static;
-				inline-size: auto;
-				block-size: auto;
-				overflow: visible;
-				clip-path: none;
-				white-space: normal;
 				display: grid;
 				grid-template-columns: repeat(8, minmax(0, 1fr));
-				grid-template-rows: auto;
 				column-gap: var(--space-2xs);
 				align-items: start;
 			}
@@ -425,48 +420,25 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 				line-height: var(--line-height-flat);
 			}
 
-			.schedule :global(.schedule__image-cell) {
-				display: block;
-				grid-column: 1;
-			}
-
-			/* One line per session: undo the stacked layout (same specificity, later in the file). */
-			.schedule :global(.schedule__row .schedule__date),
-			.schedule :global(.schedule__row .schedule__time),
-			.schedule :global(.schedule__row .schedule__type) {
-				grid-row: 1;
-			}
-
 			.schedule :global(.schedule__name) {
 				grid-column: 2 / span 3;
 			}
 
-			.schedule :global(.schedule__row .schedule__date),
-			.schedule :global(.schedule__head .schedule__date) {
+			.schedule :global(.schedule__date) {
 				grid-column: 5;
 			}
 
-			.schedule :global(.schedule__row .schedule__time),
-			.schedule :global(.schedule__head .schedule__time) {
+			.schedule :global(.schedule__time) {
 				grid-column: 6;
 			}
 
-			.schedule :global(.schedule__row .schedule__type),
-			.schedule :global(.schedule__head .schedule__type) {
+			.schedule :global(.schedule__type) {
 				grid-column: 7;
 			}
 
-			.schedule :global(.schedule__row .schedule__book),
-			.schedule :global(.schedule__head .schedule__book) {
+			.schedule :global(.schedule__book) {
 				grid-column: 8;
-				grid-row: 1;
 				align-self: stretch;
-			}
-
-			.schedule :global(.schedule__head > *) {
-				font-family: var(--font-display);
-				font-size: inherit;
-				line-height: var(--line-height-flat);
 			}
 
 			.schedule :global(.schedule__image) {
@@ -477,10 +449,8 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 				background: var(--color-placeholder);
 				object-fit: cover;
 			}
-		}
 
-		/* Desktop: three session types side by side on the page columns (c4–6, c7–9, c10–12). */
-		@media (width >= 59.1875em) {
+			/* Three session types side by side on the page columns (c4–6, c7–9, c10–12). */
 			.session-types {
 				display: grid;
 				grid-template-columns: repeat(3, minmax(0, 1fr));
