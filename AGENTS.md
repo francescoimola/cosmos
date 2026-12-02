@@ -21,6 +21,7 @@ Francesco is a freelance web designer building the website for Cosmos, an online
 - `GLOSSARY.md`: project terms. Use them in issues, docs and code names.
 - `docs/layout/`: layout maps per page, at mobile (364) and desktop (1700), from the "(harmonised)" Figma frames. The README there has the Figma file key (`EI7D66i82mNne5zRHSD6w0`, page V1) and the frame IDs.
 - `docs/adr/`: decisions. Don't reopen an accepted ADR without saying so.
+- `docs/guides/css.md`: CSS conventions (layers, tokens, logical properties, the breakpoint). Read it before writing any CSS.
 - `archive/`: earlier prototypes. Not part of the site build, except where an ADR points at one as reference.
 
 ## Constraints
