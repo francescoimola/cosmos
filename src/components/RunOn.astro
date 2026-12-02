@@ -95,124 +95,128 @@ const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: pa
 </script>
 
 <style>
-	.run-on {
-		display: flex;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-	}
+	@import "../styles/layers.css";
 
-	/* Mobile: the controls L below the strip. */
-	.run-on-group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-l);
-	}
+	@layer blocks {
+		.run-on {
+			display: flex;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+		}
 
-	.run-on-group[data-only="desktop"] {
-		display: none;
-	}
+		/* Mobile: the controls L below the strip. */
+		.run-on-group {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-l);
+		}
 
-	/* Every page fills the strip; the strip is as tall as the tallest page. Each page clips its own glyphs, so a
-	   letter overhanging the start of a line (the hook of a j) can't show on the page before. */
-	.run-on__page {
-		flex: 0 0 100%;
-		overflow: clip;
-		max-width: none;
-		margin: 0;
-		scroll-snap-align: start;
-		color: var(--neutral-950);
-		font-size: var(--step-2);
-		line-height: var(--line-height-base);
-		text-wrap: pretty;
-	}
-
-	.run-on__initial {
-		margin-inline-end: var(--space-s);
-		font-family: var(--font-display);
-		font-size: var(--step-1);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-	}
-
-	[data-tone="azure"] {
-		color: var(--azure-800);
-	}
-
-	[data-tone="apricot"] {
-		color: var(--apricot-800);
-	}
-
-	[data-tone="aquamarine"] {
-		color: var(--aquamarine-800);
-	}
-
-	[data-tone="flamingo"] {
-		color: var(--flamingo-800);
-	}
-
-	[data-tone="lime"] {
-		color: var(--lime-800);
-	}
-
-	/* Previous ends where Next begins, an S apart; Previous at 40% while there is nothing before. */
-	.pagination {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--space-s);
-	}
-
-	.pagination[hidden] {
-		display: none;
-	}
-
-	/* Text-sized to look at, 44px tall to hit, without moving the line. */
-	.pagination__button {
-		min-block-size: var(--size-target);
-		margin-block: calc((1lh - var(--size-target)) / 2);
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--neutral-950);
-		font-family: var(--font-display);
-		font-size: var(--step-0);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-		text-decoration: underline;
-		text-decoration-thickness: var(--stroke-width);
-		text-underline-offset: 0.15em;
-		cursor: pointer;
-	}
-
-	.pagination__button[data-step="-1"] {
-		justify-self: end;
-	}
-
-	.pagination__button[data-step="1"] {
-		justify-self: start;
-	}
-
-	.pagination__button[aria-disabled="true"] {
-		opacity: 0.4;
-		text-decoration: none;
-		cursor: default;
-	}
-
-	@media (min-width: 64em) {
-		.run-on-group[data-only="mobile"] {
+		.run-on-group[data-only="desktop"] {
 			display: none;
 		}
 
-		/* Desktop: the controls 3XL below, on columns 5–8. */
-		.run-on-group[data-only="desktop"] {
-			display: flex;
-			gap: var(--space-3xl);
+		/* Every page fills the strip; the strip is as tall as the tallest page. Each page clips its own glyphs, so a
+		   letter overhanging the start of a line (the hook of a j) can't show on the page before. */
+		.run-on__page {
+			flex: 0 0 100%;
+			overflow: clip;
+			max-width: none;
+			margin: 0;
+			scroll-snap-align: start;
+			color: var(--neutral-950);
+			font-size: var(--step-2);
+			line-height: var(--line-height-base);
+			text-wrap: pretty;
 		}
 
+		.run-on__initial {
+			margin-inline-end: var(--space-s);
+			font-family: var(--font-display);
+			font-size: var(--step-1);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
+		}
+
+		[data-tone="azure"] {
+			color: var(--azure-800);
+		}
+
+		[data-tone="apricot"] {
+			color: var(--apricot-800);
+		}
+
+		[data-tone="aquamarine"] {
+			color: var(--aquamarine-800);
+		}
+
+		[data-tone="flamingo"] {
+			color: var(--flamingo-800);
+		}
+
+		[data-tone="lime"] {
+			color: var(--lime-800);
+		}
+
+		/* Previous ends where Next begins, an S apart; Previous at 40% while there is nothing before. */
 		.pagination {
-			inline-size: calc((100% - var(--gutter) * 11) / 3 + var(--gutter) * 3);
-			margin-inline: auto;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--space-s);
+		}
+
+		.pagination[hidden] {
+			display: none;
+		}
+
+		/* Text-sized to look at, 44px tall to hit, without moving the line. */
+		.pagination__button {
+			min-block-size: var(--size-target);
+			margin-block: calc((1lh - var(--size-target)) / 2);
+			padding: 0;
+			border: 0;
+			background: none;
+			color: var(--neutral-950);
+			font-family: var(--font-display);
+			font-size: var(--step-0);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
+			text-decoration: underline;
+			text-decoration-thickness: var(--stroke-width);
+			text-underline-offset: 0.15em;
+			cursor: pointer;
+		}
+
+		.pagination__button[data-step="-1"] {
+			justify-self: end;
+		}
+
+		.pagination__button[data-step="1"] {
+			justify-self: start;
+		}
+
+		.pagination__button[aria-disabled="true"] {
+			opacity: 0.4;
+			text-decoration: none;
+			cursor: default;
+		}
+
+		@media (min-width: 64em) {
+			.run-on-group[data-only="mobile"] {
+				display: none;
+			}
+
+			/* Desktop: the controls 3XL below, on columns 5–8. */
+			.run-on-group[data-only="desktop"] {
+				display: flex;
+				gap: var(--space-3xl);
+			}
+
+			.pagination {
+				inline-size: calc((100% - var(--gutter) * 11) / 3 + var(--gutter) * 3);
+				margin-inline: auto;
+			}
 		}
 	}
 </style>

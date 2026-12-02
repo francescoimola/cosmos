@@ -1,6 +1,6 @@
 /*
 	Base: our reset and element defaults, written to the design (ADR 9).
-	Layer order: normalize.css, then this, then Graffiti's components, then our unlayered styles.
+	Layer order (layers.css): normalize.css, then this, then Graffiti's components, then our compositions, blocks and utilities.
 	The reset follows Andy Bell's modern CSS reset, as cu.css (Harry Cresswell, MIT) did before it.
 */
 
@@ -72,6 +72,8 @@ button {
 	}
 }
 
+/* !important inside layers runs backwards: in this early layer it beats the animation and transition rules of every
+   later layer, important or not. That is what the reset needs. */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

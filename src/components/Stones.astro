@@ -43,98 +43,102 @@ const { class: className } = Astro.props;
 </script>
 
 <style>
-	/* Mobile: 332 × 110 at 364, the full content width. */
-	.stones {
-		position: relative;
-		aspect-ratio: 332 / 110;
-		pointer-events: none;
-		/* Ease-out-quart */
-		--stones-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
-	}
+	@import "../styles/layers.css";
 
-	/* The stones spread past the drawing's own box. */
-	.stones__art {
-		overflow: visible;
-	}
-
-	.stones :global([data-stone]) {
-		transform-box: view-box;
-		transform-origin: var(--gather-origin);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.stones :global([data-stone]) {
-			transform: var(--gather);
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
-		@supports (timeline-trigger: --t view() contain) {
-			/* Fires when the box's centre reaches the middle of the viewport (and anywhere past it).
-			   Inset 0: view() would otherwise leave out the page's scroll-padding for the header. */
-			.stones {
-				/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
-				timeline-trigger: --stones view(0px) contain 50% cover 100%;
-			}
-
-			/* Longhands: the minifier can fold a shorthand plus animation-trigger into one invalid declaration. */
-			.stones :global([data-stone]) {
-				animation-name: stones-gather;
-				animation-duration: 500ms;
-				animation-timing-function: var(--stones-ease);
-				animation-fill-mode: both;
-				/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
-				animation-trigger: --stones play-forwards;
-			}
-		}
-
-		.stones[data-arrived] :global([data-stone]) {
-			animation: stones-gather 500ms var(--stones-ease) both;
-		}
-	}
-
-	@keyframes stones-gather {
-		from {
-			transform: none;
-		}
-		to {
-			transform: var(--gather);
-		}
-	}
-
-	/* Figma's overflow of the drawing around the box, per variant (insets -6.8% top, -1.7% right, -209.67% bottom). */
-	.stones__art {
-		position: absolute;
-		inset-block-start: -6.8%;
-		inset-inline-start: 0;
-		inline-size: 101.7%;
-		block-size: 316.47%;
-		max-inline-size: none;
-	}
-
-	/* Insets -6.8% top, -13.58% right, -143.15% bottom, -14.36% left. */
-	.stones__art[data-only="desktop"] {
-		display: none;
-		inset-inline-start: -14.36%;
-		inline-size: 127.94%;
-		block-size: 249.95%;
-	}
-
-	/* Desktop: 1257 × 392 at 1700, centred in the content width. */
-	@media (min-width: 64em) {
+	@layer blocks {
+		/* Mobile: 332 × 110 at 364, the full content width. */
 		.stones {
-			justify-self: center;
-			inline-size: calc(100% * 1257 / 1660);
-			aspect-ratio: 1257 / 392;
+			position: relative;
+			aspect-ratio: 332 / 110;
+			pointer-events: none;
+			/* Ease-out-quart */
+			--stones-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
 		}
 
-		.stones__art[data-only="mobile"] {
-			display: none;
+		/* The stones spread past the drawing's own box. */
+		.stones__art {
+			overflow: visible;
 		}
 
+		.stones :global([data-stone]) {
+			transform-box: view-box;
+			transform-origin: var(--gather-origin);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.stones :global([data-stone]) {
+				transform: var(--gather);
+			}
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
+			@supports (timeline-trigger: --t view() contain) {
+				/* Fires when the box's centre reaches the middle of the viewport (and anywhere past it).
+				   Inset 0: view() would otherwise leave out the page's scroll-padding for the header. */
+				.stones {
+					/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
+					timeline-trigger: --stones view(0px) contain 50% cover 100%;
+				}
+
+				/* Longhands: the minifier can fold a shorthand plus animation-trigger into one invalid declaration. */
+				.stones :global([data-stone]) {
+					animation-name: stones-gather;
+					animation-duration: 500ms;
+					animation-timing-function: var(--stones-ease);
+					animation-fill-mode: both;
+					/* biome-ignore lint/correctness/noUnknownProperty: CSS Animation Triggers spec, not in Biome's CSS data yet. */
+					animation-trigger: --stones play-forwards;
+				}
+			}
+
+			.stones[data-arrived] :global([data-stone]) {
+				animation: stones-gather 500ms var(--stones-ease) both;
+			}
+		}
+
+		@keyframes stones-gather {
+			from {
+				transform: none;
+			}
+			to {
+				transform: var(--gather);
+			}
+		}
+
+		/* Figma's overflow of the drawing around the box, per variant (insets -6.8% top, -1.7% right, -209.67% bottom). */
+		.stones__art {
+			position: absolute;
+			inset-block-start: -6.8%;
+			inset-inline-start: 0;
+			inline-size: 101.7%;
+			block-size: 316.47%;
+			max-inline-size: none;
+		}
+
+		/* Insets -6.8% top, -13.58% right, -143.15% bottom, -14.36% left. */
 		.stones__art[data-only="desktop"] {
-			display: block;
+			display: none;
+			inset-inline-start: -14.36%;
+			inline-size: 127.94%;
+			block-size: 249.95%;
+		}
+
+		/* Desktop: 1257 × 392 at 1700, centred in the content width. */
+		@media (min-width: 64em) {
+			.stones {
+				justify-self: center;
+				inline-size: calc(100% * 1257 / 1660);
+				aspect-ratio: 1257 / 392;
+			}
+
+			.stones__art[data-only="mobile"] {
+				display: none;
+			}
+
+			.stones__art[data-only="desktop"] {
+				display: block;
+			}
 		}
 	}
 </style>

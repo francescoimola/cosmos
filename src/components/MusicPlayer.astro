@@ -231,359 +231,363 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 </script>
 
 <style>
-	/*
-		One box that unfolds: the panel (player and playlist) above, the bar always visible below.
-		The widget carries its own ink and paper pair, taken from the tokens. Hover and focus fill with the
-		page colour's 700 shade, with white text.
-		Its frame uses the site's stroke (brand colour, following the page theme), so it reads as ours.
-	*/
-	.music-player {
-		--ink: var(--color-heading);
-		--paper: var(--azure-25);
-		/* The Bandcamp slim embed is 42px tall; the slot adds the frame's stroke. */
-		--slot-h: 42px;
-		/* One playlist row, from its line height and padding. */
-		--row: calc(1.4 * var(--step--1) + 2 * var(--space-2xs));
+	@import "../styles/layers.css";
 
-		position: fixed;
-		inset-inline-end: var(--space-s);
-		inset-block-end: var(--space-s);
-		/* Top of the page except the session type panel (when What's on is built,
-		   that panel must sit above this, e.g. 30). Header is 10. */
-		z-index: 20;
-		inline-size: min(23.5rem, calc(100vw - 2 * var(--space-s)));
-		font-family: var(--font-display);
-		font-size: var(--step--1);
-		line-height: 1.4;
-		font-variant-numeric: tabular-nums;
-		color: var(--color-text);
-	}
+	@layer blocks {
+		/*
+			One box that unfolds: the panel (player and playlist) above, the bar always visible below.
+			The widget carries its own ink and paper pair, taken from the tokens. Hover and focus fill with the
+			page colour's 700 shade, with white text.
+			Its frame uses the site's stroke (brand colour, following the page theme), so it reads as ours.
+		*/
+		.music-player {
+			--ink: var(--color-heading);
+			--paper: var(--azure-25);
+			/* The Bandcamp slim embed is 42px tall; the slot adds the frame's stroke. */
+			--slot-h: 42px;
+			/* One playlist row, from its line height and padding. */
+			--row: calc(1.4 * var(--step--1) + 2 * var(--space-2xs));
 
-	.music-player__box {
-		background: var(--paper);
-		border: var(--stroke-width) var(--stroke-style) var(--stroke-color);
-	}
-	/* Folding panel. Sits above the bar, so the bar never moves. Only its top edge moves: a clip folds
-	   down to the bar and back up, and nothing inside changes size or place. */
-	.music-player__panel {
-		clip-path: inset(100% 0 0 0);
-		visibility: hidden;
-		/* Close: fold down, then hide (visibility flips at the end). */
-		transition:
-			clip-path var(--duration-slow) var(--ease),
-			visibility 0s var(--duration-slow);
-	}
+			position: fixed;
+			inset-inline-end: var(--space-s);
+			inset-block-end: var(--space-s);
+			/* Top of the page except the session type panel (when What's on is built,
+			   that panel must sit above this, e.g. 30). Header is 10. */
+			z-index: 20;
+			inline-size: min(23.5rem, calc(100vw - 2 * var(--space-s)));
+			font-family: var(--font-display);
+			font-size: var(--step--1);
+			line-height: 1.4;
+			font-variant-numeric: tabular-nums;
+			color: var(--color-text);
+		}
 
-	.music-player--open .music-player__panel {
-		clip-path: inset(0 0 0 0);
-		visibility: visible;
-		/* Open: show, then unfold. */
-		transition:
-			clip-path var(--duration-slow) var(--ease),
-			visibility 0s;
-	}
-
-	.music-player__inner {
-		display: flex;
-		flex-direction: column;
-	}
-
-	/* The closed panel keeps its room above the bar, so clicks there must reach the page. */
-	.music-player {
-		pointer-events: none;
-	}
-
-	.music-player__bar,
-	.music-player--open .music-player__panel {
-		pointer-events: auto;
-	}
-
-	/* Player, playlist and bar form one stacked unit: no gaps, and each box overlaps the
-	   previous one by a stroke so borders never double up. */
-	.music-player__playlist {
-		margin-block-start: calc(-1 * var(--stroke-width));
-		margin-block-end: calc(-1 * var(--stroke-width));
-	}
-
-	@media (prefers-reduced-motion: reduce) {
+		.music-player__box {
+			background: var(--paper);
+			border: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+		}
+		/* Folding panel. Sits above the bar, so the bar never moves. Only its top edge moves: a clip folds
+		   down to the bar and back up, and nothing inside changes size or place. */
 		.music-player__panel {
-			transition: none;
+			clip-path: inset(100% 0 0 0);
+			visibility: hidden;
+			/* Close: fold down, then hide (visibility flips at the end). */
+			transition:
+				clip-path var(--duration-slow) var(--ease),
+				visibility 0s var(--duration-slow);
 		}
-	}
 
-	/* The bar: always visible, it's the closed state. */
-	.music-player__bar {
-		display: flex;
-	}
+		.music-player--open .music-player__panel {
+			clip-path: inset(0 0 0 0);
+			visibility: visible;
+			/* Open: show, then unfold. */
+			transition:
+				clip-path var(--duration-slow) var(--ease),
+				visibility 0s;
+		}
 
-	.music-player__off {
-		all: unset;
-		cursor: pointer;
-		display: flex;
-		align-items: center;
-		gap: 1ch;
-		min-block-size: var(--size-target);
-		padding: 0 var(--space-2xs);
-		text-transform: uppercase;
-	}
+		.music-player__inner {
+			display: flex;
+			flex-direction: column;
+		}
 
-	.music-player__toggle {
-		all: unset;
-		cursor: pointer;
-		display: flex;
-		flex: 1;
-		align-items: center;
-		gap: 1ch;
-		min-block-size: var(--row);
-		min-inline-size: 0;
-		padding: 0 var(--space-2xs);
-		white-space: nowrap;
-	}
+		/* The closed panel keeps its room above the bar, so clicks there must reach the page. */
+		.music-player {
+			pointer-events: none;
+		}
 
-	.music-player__label {
-		min-inline-size: 0;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		font-weight: var(--font-weight-medium);
-		color: var(--color-text);
-	}
+		.music-player__bar,
+		.music-player--open .music-player__panel {
+			pointer-events: auto;
+		}
 
-	/* Closed, it points up, the way the panel opens. Open, it points down. */
-	.music-player__chev {
-		flex: none;
-		inline-size: 1ch;
-		block-size: auto;
-		transform: rotate(180deg);
-	}
+		/* Player, playlist and bar form one stacked unit: no gaps, and each box overlaps the
+		   previous one by a stroke so borders never double up. */
+		.music-player__playlist {
+			margin-block-start: calc(-1 * var(--stroke-width));
+			margin-block-end: calc(-1 * var(--stroke-width));
+		}
 
-	.music-player--open .music-player__chev {
-		transform: none;
-	}
+		@media (prefers-reduced-motion: reduce) {
+			.music-player__panel {
+				transition: none;
+			}
+		}
 
-	.music-player__off {
-		display: none;
-		flex: none;
-		border-inline-start: var(--stroke-width) var(--stroke-style)
-			var(--stroke-color);
-	}
+		/* The bar: always visible, it's the closed state. */
+		.music-player__bar {
+			display: flex;
+		}
 
-	.music-player--on .music-player__off {
-		display: flex;
-	}
-
-	/* Phones: a slimmer bar that covers less of the page, whether or not a track is playing.
-	   About 27px, still over the 24px target size AA asks for (WCAG 2.5.8). */
-	@media (width < 64em) {
-		.music-player__toggle,
 		.music-player__off {
-			min-block-size: calc(1.4 * var(--step--1) + 2 * var(--space-3xs));
-		}
-	}
-
-	.music-player__toggle:hover,
-	.music-player__toggle:focus-visible,
-	.music-player__off:hover,
-	.music-player__off:focus-visible {
-		background: var(--color-brand-strong);
-		color: var(--paper);
-	}
-
-	/* The label has a colour of its own; on the fill it follows the button. */
-	.music-player__toggle:is(:hover, :focus-visible) .music-player__label {
-		color: inherit;
-	}
-
-	.music-player__power {
-		inline-size: 1em;
-		block-size: 1em;
-	}
-
-	/* First-time hint: small, dimmed, floating on the page just above the player, on a patch
-	   of the page colour so it stays legible over page text. */
-	.music-player__hint {
-		align-self: flex-start;
-		margin: 0 0 var(--space-3xs);
-		padding: 0 var(--space-3xs);
-		background: var(--color-canvas);
-		color: color-mix(in srgb, var(--color-text) 70%, var(--color-canvas));
-	}
-
-	.music-player__hint[hidden] {
-		display: none;
-	}
-
-	/* Player slot: its height holds the iframe at its full size, frame included. */
-	.music-player__slot {
-		position: relative;
-		flex: none;
-		block-size: calc(var(--slot-h) + 2 * var(--stroke-width));
-	}
-
-	.music-player__embed {
-		display: block;
-		inline-size: 100%;
-		block-size: 100%;
-		border: 0;
-	}
-
-	/* Hide the empty iframe before a track is picked. (Not "visibility: visible" when on:
-	   that would override the closed panel's hidden and leave the player showing after the
-	   widget is folded.) */
-	.music-player:not(.music-player--on) .music-player__embed {
-		visibility: hidden;
-	}
-
-	.music-player__empty {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		opacity: 0.5;
-		background: repeating-linear-gradient(
-			-45deg,
-			transparent 0 6px,
-			color-mix(in srgb, var(--ink) 10%, transparent) 6px 7px
-		);
-	}
-
-	.music-player--on .music-player__empty {
-		display: none;
-	}
-
-	/* Sources footer: a tinted band, so it reads as frame, not as another row. */
-	.music-player__note {
-		--tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
-		background: var(--tint);
-		padding: var(--space-3xs) var(--space-2xs) var(--space-l)
-			var(--space-2xs);
-		border-block-start: var(--stroke-width) var(--stroke-style)
-			var(--stroke-color);
-		color: color-mix(in srgb, var(--ink) 65%, var(--tint));
-	}
-
-	.music-player__note p {
-		margin: 0;
-	}
-
-	.music-player__note a {
-		color: var(--ink);
-		text-underline-offset: 0.15em;
-		white-space: nowrap;
-	}
-
-	.music-player__note a:hover,
-	.music-player__note a:focus-visible {
-		background: var(--color-brand-strong);
-		color: var(--paper);
-		text-decoration: none;
-		outline: none;
-	}
-
-	/* Desktop: once a track is loaded, the playlist recedes slightly when the pointer leaves
-	   the widget (after a pause) and returns on hover. Only the contents dim; the box stays
-	   solid, so it reads "at rest", not "disabled". */
-	@media (hover: hover) and (pointer: fine) {
-		.music-player__tracks > li {
-			transition: opacity var(--duration-slow) var(--ease);
+			all: unset;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			gap: 1ch;
+			min-block-size: var(--size-target);
+			padding: 0 var(--space-2xs);
+			text-transform: uppercase;
 		}
 
-		.music-player--on:not(:hover):not(:focus-within)
-			.music-player__tracks
-			> li {
-			opacity: 0.72;
-			transition-delay: 800ms;
+		.music-player__toggle {
+			all: unset;
+			cursor: pointer;
+			display: flex;
+			flex: 1;
+			align-items: center;
+			gap: 1ch;
+			min-block-size: var(--row);
+			min-inline-size: 0;
+			padding: 0 var(--space-2xs);
+			white-space: nowrap;
 		}
-	}
 
-	/* Playlist. Long lists scroll inside the widget instead of growing past the screen.
-	   Height = what's left of the viewport after the rest of the widget (~20rem), capped at
-	   ~8.5 rows (the half row hints there's more) and never below ~3.5. */
-	.music-player__tracks {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		counter-reset: track;
-		max-block-size: clamp(
-			calc(3.5 * var(--row)),
-			calc(100vh - 20rem),
-			calc(8.5 * var(--row))
-		);
-		/* Small viewport units, where they exist (ADR 9). */
-		@supports (inline-size: 100dvw) {
-			max-block-size: clamp(
-				calc(3.5 * var(--row)),
-				calc(100dvh - 20rem),
-				calc(8.5 * var(--row))
+		.music-player__label {
+			min-inline-size: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font-weight: var(--font-weight-medium);
+			color: var(--color-text);
+		}
+
+		/* Closed, it points up, the way the panel opens. Open, it points down. */
+		.music-player__chev {
+			flex: none;
+			inline-size: 1ch;
+			block-size: auto;
+			transform: rotate(180deg);
+		}
+
+		.music-player--open .music-player__chev {
+			transform: none;
+		}
+
+		.music-player__off {
+			display: none;
+			flex: none;
+			border-inline-start: var(--stroke-width) var(--stroke-style)
+				var(--stroke-color);
+		}
+
+		.music-player--on .music-player__off {
+			display: flex;
+		}
+
+		/* Phones: a slimmer bar that covers less of the page, whether or not a track is playing.
+		   About 27px, still over the 24px target size AA asks for (WCAG 2.5.8). */
+		@media (width < 64em) {
+			.music-player__toggle,
+			.music-player__off {
+				min-block-size: calc(1.4 * var(--step--1) + 2 * var(--space-3xs));
+			}
+		}
+
+		.music-player__toggle:hover,
+		.music-player__toggle:focus-visible,
+		.music-player__off:hover,
+		.music-player__off:focus-visible {
+			background: var(--color-brand-strong);
+			color: var(--paper);
+		}
+
+		/* The label has a colour of its own; on the fill it follows the button. */
+		.music-player__toggle:is(:hover, :focus-visible) .music-player__label {
+			color: inherit;
+		}
+
+		.music-player__power {
+			inline-size: 1em;
+			block-size: 1em;
+		}
+
+		/* First-time hint: small, dimmed, floating on the page just above the player, on a patch
+		   of the page colour so it stays legible over page text. */
+		.music-player__hint {
+			align-self: flex-start;
+			margin: 0 0 var(--space-3xs);
+			padding: 0 var(--space-3xs);
+			background: var(--color-canvas);
+			color: color-mix(in srgb, var(--color-text) 70%, var(--color-canvas));
+		}
+
+		.music-player__hint[hidden] {
+			display: none;
+		}
+
+		/* Player slot: its height holds the iframe at its full size, frame included. */
+		.music-player__slot {
+			position: relative;
+			flex: none;
+			block-size: calc(var(--slot-h) + 2 * var(--stroke-width));
+		}
+
+		.music-player__embed {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+			border: 0;
+		}
+
+		/* Hide the empty iframe before a track is picked. (Not "visibility: visible" when on:
+		   that would override the closed panel's hidden and leave the player showing after the
+		   widget is folded.) */
+		.music-player:not(.music-player--on) .music-player__embed {
+			visibility: hidden;
+		}
+
+		.music-player__empty {
+			position: absolute;
+			inset: 0;
+			display: grid;
+			place-items: center;
+			opacity: 0.5;
+			background: repeating-linear-gradient(
+				-45deg,
+				transparent 0 6px,
+				color-mix(in srgb, var(--ink) 10%, transparent) 6px 7px
 			);
 		}
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		scrollbar-width: thin;
-		scrollbar-color: var(--ink) transparent;
-	}
 
-	.music-player__tracks li {
-		counter-increment: track;
-	}
+		.music-player--on .music-player__empty {
+			display: none;
+		}
 
-	/* Dimmed by default, so the numbers and names read as one quiet column. */
-	.music-player__artist,
-	.music-player__time {
-		opacity: 0.6;
-	}
+		/* Sources footer: a tinted band, so it reads as frame, not as another row. */
+		.music-player__note {
+			--tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
+			background: var(--tint);
+			padding: var(--space-3xs) var(--space-2xs) var(--space-l)
+				var(--space-2xs);
+			border-block-start: var(--stroke-width) var(--stroke-style)
+				var(--stroke-color);
+			color: color-mix(in srgb, var(--ink) 65%, var(--tint));
+		}
 
-	.music-player__artist::before {
-		content: "\2014 ";
-	}
+		.music-player__note p {
+			margin: 0;
+		}
 
-	.music-player__no::before {
-		content: counter(track, decimal-leading-zero);
-	}
+		.music-player__note a {
+			color: var(--ink);
+			text-underline-offset: 0.15em;
+			white-space: nowrap;
+		}
 
-	.music-player__pick {
-		all: unset;
-		box-sizing: border-box;
-		cursor: pointer;
-		display: grid;
-		grid-template-columns: 2.5ch 1fr auto;
-		gap: 1ch;
-		align-items: center;
-		inline-size: 100%;
-		min-block-size: var(--row);
-		padding: var(--space-2xs);
-		border-block-end: var(--stroke-width) var(--stroke-style)
-			var(--stroke-color);
-	}
+		.music-player__note a:hover,
+		.music-player__note a:focus-visible {
+			background: var(--color-brand-strong);
+			color: var(--paper);
+			text-decoration: none;
+			outline: none;
+		}
 
-	.music-player__pick:hover,
-	.music-player__pick:focus-visible {
-		background: var(--color-brand-strong);
-		color: var(--paper);
-	}
+		/* Desktop: once a track is loaded, the playlist recedes slightly when the pointer leaves
+		   the widget (after a pause) and returns on hover. Only the contents dim; the box stays
+		   solid, so it reads "at rest", not "disabled". */
+		@media (hover: hover) and (pointer: fine) {
+			.music-player__tracks > li {
+				transition: opacity var(--duration-slow) var(--ease);
+			}
 
-	/* Dimmed text would drop below AA on the fill. */
-	.music-player__pick:is(:hover, :focus-visible)
-		:is(.music-player__artist, .music-player__time) {
-		opacity: 1;
-	}
+			.music-player--on:not(:hover):not(:focus-within)
+				.music-player__tracks
+				> li {
+				opacity: 0.72;
+				transition-delay: 800ms;
+			}
+		}
 
-	/* Colour as identifier: the loaded track is the one brand-coloured thing. The deep shade
-	   keeps the small white text at AA contrast on every page theme. */
-	.music-player__pick[aria-pressed="true"] {
-		background: var(--color-brand-deep);
-		color: var(--color-text-invert);
-	}
+		/* Playlist. Long lists scroll inside the widget instead of growing past the screen.
+		   Height = what's left of the viewport after the rest of the widget (~20rem), capped at
+		   ~8.5 rows (the half row hints there's more) and never below ~3.5. */
+		.music-player__tracks {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			counter-reset: track;
+			max-block-size: clamp(
+				calc(3.5 * var(--row)),
+				calc(100vh - 20rem),
+				calc(8.5 * var(--row))
+			);
+			/* Small viewport units, where they exist (ADR 9). */
+			@supports (inline-size: 100dvw) {
+				max-block-size: clamp(
+					calc(3.5 * var(--row)),
+					calc(100dvh - 20rem),
+					calc(8.5 * var(--row))
+				);
+			}
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+			scrollbar-color: var(--ink) transparent;
+		}
 
-	.music-player__pick[aria-pressed="true"] .music-player__name,
-	.music-player__pick[aria-pressed="true"] .music-player__artist {
-		opacity: 0.85;
-	}
+		.music-player__tracks li {
+			counter-increment: track;
+		}
 
-	.music-player__pick[aria-pressed="true"] .music-player__no::before {
-		content: "\266A";
-	}
+		/* Dimmed by default, so the numbers and names read as one quiet column. */
+		.music-player__artist,
+		.music-player__time {
+			opacity: 0.6;
+		}
 
-	.music-player__tracks li:last-child .music-player__pick {
-		border-block-end: 0;
+		.music-player__artist::before {
+			content: "\2014 ";
+		}
+
+		.music-player__no::before {
+			content: counter(track, decimal-leading-zero);
+		}
+
+		.music-player__pick {
+			all: unset;
+			box-sizing: border-box;
+			cursor: pointer;
+			display: grid;
+			grid-template-columns: 2.5ch 1fr auto;
+			gap: 1ch;
+			align-items: center;
+			inline-size: 100%;
+			min-block-size: var(--row);
+			padding: var(--space-2xs);
+			border-block-end: var(--stroke-width) var(--stroke-style)
+				var(--stroke-color);
+		}
+
+		.music-player__pick:hover,
+		.music-player__pick:focus-visible {
+			background: var(--color-brand-strong);
+			color: var(--paper);
+		}
+
+		/* Dimmed text would drop below AA on the fill. */
+		.music-player__pick:is(:hover, :focus-visible)
+			:is(.music-player__artist, .music-player__time) {
+			opacity: 1;
+		}
+
+		/* Colour as identifier: the loaded track is the one brand-coloured thing. The deep shade
+		   keeps the small white text at AA contrast on every page theme. */
+		.music-player__pick[aria-pressed="true"] {
+			background: var(--color-brand-deep);
+			color: var(--color-text-invert);
+		}
+
+		.music-player__pick[aria-pressed="true"] .music-player__name,
+		.music-player__pick[aria-pressed="true"] .music-player__artist {
+			opacity: 0.85;
+		}
+
+		.music-player__pick[aria-pressed="true"] .music-player__no::before {
+			content: "\266A";
+		}
+
+		.music-player__tracks li:last-child .music-player__pick {
+			border-block-end: 0;
+		}
 	}
 </style>

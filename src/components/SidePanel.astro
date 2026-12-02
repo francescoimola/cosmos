@@ -69,108 +69,112 @@ const { id, labelledby, class: className } = Astro.props;
 </script>
 
 <style>
-	.side-panel {
-		position: fixed;
-		inset-block: 0;
-		inset-inline: 0 auto;
-		display: none;
-		flex-direction: column;
-		gap: calc(var(--space-l) + var(--space-s));
-		inline-size: calc(100% - var(--space-l));
-		max-inline-size: none;
-		block-size: 100dvh;
-		max-block-size: none;
-		margin: 0;
-		padding: var(--space-l) var(--space-s) var(--space-s);
-		border: 0;
-		border-inline-end: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		background: var(--azure-25);
-		color: var(--neutral-800);
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		opacity: 1;
-		scale: 1;
-		translate: -100% 0;
-		transition:
-			translate var(--duration-slow) var(--ease),
-			display var(--duration-slow) var(--ease) allow-discrete,
-			overlay var(--duration-slow) var(--ease) allow-discrete;
-	}
+	@import "../styles/layers.css";
 
-	.side-panel[open] {
-		display: flex;
-		translate: none;
-
-		@starting-style {
+	@layer blocks {
+		.side-panel {
+			position: fixed;
+			inset-block: 0;
+			inset-inline: 0 auto;
+			display: none;
+			flex-direction: column;
+			gap: calc(var(--space-l) + var(--space-s));
+			inline-size: calc(100% - var(--space-l));
+			max-inline-size: none;
+			block-size: 100dvh;
+			max-block-size: none;
+			margin: 0;
+			padding: var(--space-l) var(--space-s) var(--space-s);
+			border: 0;
+			border-inline-end: var(--stroke-width) var(--stroke-style) var(--azure-500);
+			background: var(--azure-25);
+			color: var(--neutral-800);
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			opacity: 1;
+			scale: 1;
 			translate: -100% 0;
+			transition:
+				translate var(--duration-slow) var(--ease),
+				display var(--duration-slow) var(--ease) allow-discrete,
+				overlay var(--duration-slow) var(--ease) allow-discrete;
 		}
-	}
 
-	.side-panel::backdrop {
-		background: color-mix(in srgb, var(--neutral-950) 8%, transparent);
-	}
+		.side-panel[open] {
+			display: flex;
+			translate: none;
 
-	/* Without JavaScript, the link targets the panel: show it in the page. */
-	.side-panel:target:not([open]) {
-		position: static;
-		display: flex;
-		inline-size: auto;
-		block-size: auto;
-		margin-block-start: var(--space-l);
-		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		translate: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.side-panel {
-			transition: none;
+			@starting-style {
+				translate: -100% 0;
+			}
 		}
-	}
 
-	.side-panel__head {
-		display: flex;
-		align-items: start;
-		gap: var(--space-s);
-	}
+		.side-panel::backdrop {
+			background: color-mix(in srgb, var(--neutral-950) 8%, transparent);
+		}
 
-	.side-panel__title {
-		flex: 1;
-	}
+		/* Without JavaScript, the link targets the panel: show it in the page. */
+		.side-panel:target:not([open]) {
+			position: static;
+			display: flex;
+			inline-size: auto;
+			block-size: auto;
+			margin-block-start: var(--space-l);
+			border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+			translate: none;
+		}
 
-	/* Small to look at, 44px to hit. */
-	.side-panel__close {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2xs);
-		min-block-size: var(--size-target);
-		margin-block-start: calc((var(--size-target) - 1em) / -2);
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--neutral-800);
-		font-family: var(--font-display);
-		font-size: var(--step--1);
-		cursor: pointer;
-	}
+		@media (prefers-reduced-motion: reduce) {
+			.side-panel {
+				transition: none;
+			}
+		}
 
-	.side-panel__close:hover span {
-		text-decoration: underline;
-	}
+		.side-panel__head {
+			display: flex;
+			align-items: start;
+			gap: var(--space-s);
+		}
 
-	/* Without JavaScript there is nothing to close. */
-	.side-panel:not([open]) .side-panel__close {
-		display: none;
-	}
+		.side-panel__title {
+			flex: 1;
+		}
 
-	.side-panel__close-icon {
-		inline-size: var(--size-icon-s);
-		block-size: auto;
-	}
+		/* Small to look at, 44px to hit. */
+		.side-panel__close {
+			display: flex;
+			align-items: center;
+			gap: var(--space-2xs);
+			min-block-size: var(--size-target);
+			margin-block-start: calc((var(--size-target) - 1em) / -2);
+			padding: 0;
+			border: 0;
+			background: none;
+			color: var(--neutral-800);
+			font-family: var(--font-display);
+			font-size: var(--step--1);
+			cursor: pointer;
+		}
 
-	/* Desktop: the side margin plus columns 1–4 (560 at 1700). */
-	@media (min-width: 64em) {
-		.side-panel {
-			inline-size: calc(var(--space-s) + (100% - var(--space-s) * 2 - var(--gutter) * 11) / 3 + var(--gutter) * 3);
+		.side-panel__close:hover span {
+			text-decoration: underline;
+		}
+
+		/* Without JavaScript there is nothing to close. */
+		.side-panel:not([open]) .side-panel__close {
+			display: none;
+		}
+
+		.side-panel__close-icon {
+			inline-size: var(--size-icon-s);
+			block-size: auto;
+		}
+
+		/* Desktop: the side margin plus columns 1–4 (560 at 1700). */
+		@media (min-width: 64em) {
+			.side-panel {
+				inline-size: calc(var(--space-s) + (100% - var(--space-s) * 2 - var(--gutter) * 11) / 3 + var(--gutter) * 3);
+			}
 		}
 	}
 </style>

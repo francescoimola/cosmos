@@ -32,106 +32,110 @@ const { tier, price, unit, name, description, button, href } = Astro.props;
 </article>
 
 <style>
-	.tier {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-		padding: var(--space-s);
-		border: var(--stroke-width) var(--stroke-style) var(--tier-stroke, transparent);
-		background: var(--tier-fill, transparent);
-		color: var(--tier-text, var(--color-text));
-		/* The button follows the tier: its outline and label colours. */
-		--color-brand: var(--tier-button, var(--neutral-50));
-		--color-heading: var(--tier-heading, var(--neutral-50));
-	}
+	@import "../styles/layers.css";
 
-	.tier[data-tier="drop-in"] {
-		--tier-fill: var(--azure-500);
-		--tier-text: var(--neutral-50);
-	}
-
-	.tier[data-tier="reduced"] {
-		--tier-stroke: var(--lime-700);
-		--tier-button: var(--lime-700);
-		--tier-heading: var(--neutral-950);
-	}
-
-	.tier[data-tier="standard"] {
-		--tier-fill: var(--lime-600);
-		--tier-text: var(--neutral-50);
-	}
-
-	.tier[data-tier="supporter"] {
-		--tier-fill: var(--lime-900);
-		--tier-text: var(--neutral-50);
-	}
-
-	.tier__price {
-		color: var(--color-heading);
-		font-family: var(--font-display);
-		font-weight: var(--font-weight-medium);
-		line-height: var(--line-height-flat);
-	}
-
-	.tier__amount {
-		font-size: var(--step-2);
-	}
-
-	.tier:not([data-tier="drop-in"]) .tier__price {
-		display: none;
-	}
-
-	.tier__about {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-	}
-
-	.tier__name {
-		color: var(--color-heading);
-		font-family: var(--font-display);
-		font-size: var(--step-0);
-		font-weight: var(--font-weight-medium);
-		line-height: var(--line-height-flat);
-	}
-
-	.tier__description {
-		font-size: var(--step--1);
-	}
-
-	.tier :global(.tier__button) {
-		margin-block-start: var(--space-3xl);
-	}
-
-	@media (min-width: 64em) {
+	@layer blocks {
 		.tier {
-			display: grid;
-			grid-template-columns: repeat(9, minmax(0, 1fr));
-			column-gap: var(--gutter);
-			align-items: start;
-			/* XL = L + S (ADR 3) */
-			padding: var(--space-s) var(--space-s) calc(var(--space-l) + var(--space-s));
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+			padding: var(--space-s);
+			border: var(--stroke-width) var(--stroke-style) var(--tier-stroke, transparent);
+			background: var(--tier-fill, transparent);
+			color: var(--tier-text, var(--color-text));
+			/* The button follows the tier: its outline and label colours. */
+			--color-brand: var(--tier-button, var(--neutral-50));
+			--color-heading: var(--tier-heading, var(--neutral-50));
+		}
+
+		.tier[data-tier="drop-in"] {
+			--tier-fill: var(--azure-500);
+			--tier-text: var(--neutral-50);
+		}
+
+		.tier[data-tier="reduced"] {
+			--tier-stroke: var(--lime-700);
+			--tier-button: var(--lime-700);
+			--tier-heading: var(--neutral-950);
+		}
+
+		.tier[data-tier="standard"] {
+			--tier-fill: var(--lime-600);
+			--tier-text: var(--neutral-50);
+		}
+
+		.tier[data-tier="supporter"] {
+			--tier-fill: var(--lime-900);
+			--tier-text: var(--neutral-50);
 		}
 
 		.tier__price {
-			grid-column: 1 / span 3;
+			color: var(--color-heading);
+			font-family: var(--font-display);
+			font-weight: var(--font-weight-medium);
+			line-height: var(--line-height-flat);
+		}
+
+		.tier__amount {
+			font-size: var(--step-2);
 		}
 
 		.tier:not([data-tier="drop-in"]) .tier__price {
-			display: block;
+			display: none;
 		}
 
 		.tier__about {
-			grid-column: 4 / span 3;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+		}
+
+		.tier__name {
+			color: var(--color-heading);
+			font-family: var(--font-display);
+			font-size: var(--step-0);
+			font-weight: var(--font-weight-medium);
+			line-height: var(--line-height-flat);
 		}
 
 		.tier__description {
-			font-size: var(--step-0);
+			font-size: var(--step--1);
 		}
 
 		.tier :global(.tier__button) {
-			grid-column: 7 / span 3;
-			margin: 0;
+			margin-block-start: var(--space-3xl);
+		}
+
+		@media (min-width: 64em) {
+			.tier {
+				display: grid;
+				grid-template-columns: repeat(9, minmax(0, 1fr));
+				column-gap: var(--gutter);
+				align-items: start;
+				/* XL = L + S (ADR 3) */
+				padding: var(--space-s) var(--space-s) calc(var(--space-l) + var(--space-s));
+			}
+
+			.tier__price {
+				grid-column: 1 / span 3;
+			}
+
+			.tier:not([data-tier="drop-in"]) .tier__price {
+				display: block;
+			}
+
+			.tier__about {
+				grid-column: 4 / span 3;
+			}
+
+			.tier__description {
+				font-size: var(--step-0);
+			}
+
+			.tier :global(.tier__button) {
+				grid-column: 7 / span 3;
+				margin: 0;
+			}
 		}
 	}
 </style>

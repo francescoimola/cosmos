@@ -32,60 +32,64 @@ const texture = await getImage({ src: inkwash, width: 1920, format: "webp" });
 <MoonMail {...moonMail} />
 
 <style>
-	.newsletter {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-l);
-		padding: var(--space-3xl) var(--space-s);
-		/* The colour shows while the texture loads. */
-		background: var(--azure-900) var(--texture) center / cover;
-		color: var(--neutral-50);
-	}
+	@import "../styles/layers.css";
 
-	.newsletter__title {
-		color: inherit;
-		font-size: var(--step-1);
-		letter-spacing: var(--tracking-compact);
-		text-align: center;
-	}
-
-	.newsletter__moon {
-		inline-size: var(--size-moon);
-		block-size: auto;
-		color: var(--neutral-50);
-	}
-
-	.newsletter__link {
-		display: flex;
-		align-items: center;
-		gap: var(--space-s);
-		padding: var(--space-2xs) var(--space-s);
-		border: var(--stroke-width) var(--stroke-style) currentColor;
-		font-family: var(--font-display);
-		font-size: var(--step-1);
-		line-height: var(--line-height-flat);
-		text-decoration: none;
-	}
-
-	.newsletter__link:hover span {
-		text-decoration: underline;
-		text-decoration-thickness: var(--stroke-width);
-		text-underline-offset: 0.15em;
-	}
-
-	.newsletter__arrow {
-		inline-size: var(--size-icon);
-		block-size: auto;
-	}
-
-	/* Desktop: one centred row, the moon between the title and the link, 3XL tall above and below. */
-	@media (min-width: 64em) {
+	@layer blocks {
 		.newsletter {
-			flex-direction: row;
-			gap: calc(var(--space-l) * 2);
-			min-block-size: calc(var(--size-module) * 6);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: var(--space-l);
+			padding: var(--space-3xl) var(--space-s);
+			/* The colour shows while the texture loads. */
+			background: var(--azure-900) var(--texture) center / cover;
+			color: var(--neutral-50);
+		}
+
+		.newsletter__title {
+			color: inherit;
+			font-size: var(--step-1);
+			letter-spacing: var(--tracking-compact);
+			text-align: center;
+		}
+
+		.newsletter__moon {
+			inline-size: var(--size-moon);
+			block-size: auto;
+			color: var(--neutral-50);
+		}
+
+		.newsletter__link {
+			display: flex;
+			align-items: center;
+			gap: var(--space-s);
+			padding: var(--space-2xs) var(--space-s);
+			border: var(--stroke-width) var(--stroke-style) currentColor;
+			font-family: var(--font-display);
+			font-size: var(--step-1);
+			line-height: var(--line-height-flat);
+			text-decoration: none;
+		}
+
+		.newsletter__link:hover span {
+			text-decoration: underline;
+			text-decoration-thickness: var(--stroke-width);
+			text-underline-offset: 0.15em;
+		}
+
+		.newsletter__arrow {
+			inline-size: var(--size-icon);
+			block-size: auto;
+		}
+
+		/* Desktop: one centred row, the moon between the title and the link, 3XL tall above and below. */
+		@media (min-width: 64em) {
+			.newsletter {
+				flex-direction: row;
+				gap: calc(var(--space-l) * 2);
+				min-block-size: calc(var(--size-module) * 6);
+			}
 		}
 	}
 </style>

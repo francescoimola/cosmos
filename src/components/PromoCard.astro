@@ -72,132 +72,136 @@ const { label, code, class: className } = Astro.props;
 </script>
 
 <style>
-	/* Mobile: centred, the label and code 2XS apart. */
-	.promo {
-		position: relative;
-		isolation: isolate;
-		overflow: clip;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-2xs);
-		block-size: var(--size-promo);
-		padding: var(--space-2xs);
-		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		color: var(--neutral-50);
-		font-family: var(--font-display);
-		line-height: var(--line-height-flat);
-		text-align: center;
-	}
+	@import "../styles/layers.css";
 
-	/* Behind the text. Figma's framing: on phones the photo is drawn 1232 × 616, 41% across and 72.5% down. */
-	.promo__photo {
-		position: absolute;
-		z-index: -1;
-		inset-block-start: 72.5%;
-		inset-inline-start: 41%;
-		inline-size: max(100%, calc(var(--size-promo) * 4.8125));
-		max-inline-size: none;
-		block-size: auto;
-		translate: -41% -72.5%;
-	}
-
-	/* The <picture> is display: contents, so its <source> would otherwise count as a flex item. */
-	.promo :global(source) {
-		display: none;
-	}
-
-	.promo__label {
-		font-size: var(--step-0);
-	}
-
-	.promo__code-row {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2xs);
-		font-size: var(--step-2);
-		font-weight: var(--font-weight-semibold);
-		letter-spacing: var(--tracking-compact);
-	}
-
-	.promo__code {
-		display: grid;
-	}
-
-	.promo__code-text {
-		user-select: all;
-	}
-
-	.promo__copied {
-		user-select: none;
-	}
-
-	.promo__code > * {
-		grid-area: 1 / 1;
-	}
-
-	.promo__copied,
-	.promo__code[data-copied] .promo__code-text {
-		visibility: hidden;
-	}
-
-	.promo__code[data-copied] .promo__copied {
-		visibility: visible;
-	}
-
-	@media (scripting: enabled) {
-		.promo__code {
-			cursor: pointer;
+	@layer blocks {
+		/* Mobile: centred, the label and code 2XS apart. */
+		.promo {
+			position: relative;
+			isolation: isolate;
+			overflow: clip;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: var(--space-2xs);
+			block-size: var(--size-promo);
+			padding: var(--space-2xs);
+			border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+			color: var(--neutral-50);
+			font-family: var(--font-display);
+			line-height: var(--line-height-flat);
+			text-align: center;
 		}
-	}
 
-	/* The icon keeps its drawn size; the button around it is a 44px target that doesn't move the row. */
-	.promo__copy {
-		display: grid;
-		flex: none;
-		place-items: center;
-		min-inline-size: var(--size-target);
-		min-block-size: var(--size-target);
-		margin-block: calc((var(--size-icon-copy) - var(--size-target)) / 2);
-		margin-inline: calc((var(--size-icon-copy) - var(--size-target)) / 2);
-		padding: 0;
-		border: 0;
-		background: none;
-		color: inherit;
-		cursor: pointer;
-		--focus-ring-color: var(--neutral-50);
-	}
+		/* Behind the text. Figma's framing: on phones the photo is drawn 1232 × 616, 41% across and 72.5% down. */
+		.promo__photo {
+			position: absolute;
+			z-index: -1;
+			inset-block-start: 72.5%;
+			inset-inline-start: 41%;
+			inline-size: max(100%, calc(var(--size-promo) * 4.8125));
+			max-inline-size: none;
+			block-size: auto;
+			translate: -41% -72.5%;
+		}
 
-	@media (scripting: none) {
-		.promo__copy {
+		/* The <picture> is display: contents, so its <source> would otherwise count as a flex item. */
+		.promo :global(source) {
 			display: none;
 		}
-	}
 
-	.promo__icon {
-		inline-size: auto;
-		block-size: var(--size-icon-copy);
-	}
-
-	/* Desktop: label at the top left, code at the bottom left. */
-	@media (min-width: 64em) {
-		/* Desktop: as wide as the card, 72.5% down. */
-		.promo__photo {
-			inset-inline-start: 50%;
-			inline-size: 100%;
-			translate: -50% -72.5%;
-		}
-
-		.promo {
-			align-items: start;
-			justify-content: space-between;
-			padding: var(--space-s) var(--space-2xs);
-			text-align: start;
+		.promo__label {
+			font-size: var(--step-0);
 		}
 
 		.promo__code-row {
-			gap: var(--space-s);
+			display: flex;
+			align-items: center;
+			gap: var(--space-2xs);
+			font-size: var(--step-2);
+			font-weight: var(--font-weight-semibold);
+			letter-spacing: var(--tracking-compact);
+		}
+
+		.promo__code {
+			display: grid;
+		}
+
+		.promo__code-text {
+			user-select: all;
+		}
+
+		.promo__copied {
+			user-select: none;
+		}
+
+		.promo__code > * {
+			grid-area: 1 / 1;
+		}
+
+		.promo__copied,
+		.promo__code[data-copied] .promo__code-text {
+			visibility: hidden;
+		}
+
+		.promo__code[data-copied] .promo__copied {
+			visibility: visible;
+		}
+
+		@media (scripting: enabled) {
+			.promo__code {
+				cursor: pointer;
+			}
+		}
+
+		/* The icon keeps its drawn size; the button around it is a 44px target that doesn't move the row. */
+		.promo__copy {
+			display: grid;
+			flex: none;
+			place-items: center;
+			min-inline-size: var(--size-target);
+			min-block-size: var(--size-target);
+			margin-block: calc((var(--size-icon-copy) - var(--size-target)) / 2);
+			margin-inline: calc((var(--size-icon-copy) - var(--size-target)) / 2);
+			padding: 0;
+			border: 0;
+			background: none;
+			color: inherit;
+			cursor: pointer;
+			--focus-ring-color: var(--neutral-50);
+		}
+
+		@media (scripting: none) {
+			.promo__copy {
+				display: none;
+			}
+		}
+
+		.promo__icon {
+			inline-size: auto;
+			block-size: var(--size-icon-copy);
+		}
+
+		/* Desktop: label at the top left, code at the bottom left. */
+		@media (min-width: 64em) {
+			/* Desktop: as wide as the card, 72.5% down. */
+			.promo__photo {
+				inset-inline-start: 50%;
+				inline-size: 100%;
+				translate: -50% -72.5%;
+			}
+
+			.promo {
+				align-items: start;
+				justify-content: space-between;
+				padding: var(--space-s) var(--space-2xs);
+				text-align: start;
+			}
+
+			.promo__code-row {
+				gap: var(--space-s);
+			}
 		}
 	}
 </style>

@@ -36,76 +36,80 @@ const { href, title, tone, image, focus = "50% 50%", class: className } = Astro.
 </a>
 
 <style>
-	.link-card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-l);
-		padding: var(--space-s);
-		border: var(--stroke-width) var(--stroke-style) currentColor;
-		overflow: clip;
-		font-family: var(--font-display);
-		font-size: var(--step-2);
-		font-weight: var(--font-weight-semibold);
-		letter-spacing: var(--tracking-compact);
-		line-height: var(--line-height-flat);
-		text-decoration: none;
-	}
+	@import "../styles/layers.css";
 
-	.link-card[data-tone="image"] {
-		border-color: var(--azure-500);
-		/* Only seen while the picture loads, so the light title stays readable. */
-		background: var(--azure-900);
-		color: var(--neutral-50);
-	}
-
-	/* Azure 800 text: at Step 2 on phones, Azure 700 on the page colour falls just short of AA. */
-	.link-card[data-tone="azure"] {
-		border-color: var(--azure-500);
-		color: var(--azure-800);
-	}
-
-	.link-card__image {
-		position: absolute;
-		inset: 0;
-		inline-size: 100%;
-		block-size: 100%;
-		object-fit: cover;
-	}
-
-	span.link-card__image {
-		background: var(--color-placeholder);
-	}
-
-	.link-card__title,
-	.link-card__arrow {
-		position: relative;
-	}
-
-	.link-card__title {
-		max-width: 20ch;
-		text-wrap: balance;
-	}
-
-	.link-card__arrow {
-		inline-size: var(--size-arrow-card);
-		block-size: auto;
-	}
-
-	.link-card:hover .link-card__title {
-		text-decoration: underline;
-		text-decoration-thickness: var(--stroke-width);
-		text-underline-offset: 0.15em;
-	}
-
-	/* Desktop: title at the top left, arrow at the top right, fixed height. */
-	@media (min-width: 64em) {
+	@layer blocks {
 		.link-card {
-			flex-direction: row;
-			justify-content: space-between;
-			align-items: start;
-			min-block-size: calc(var(--size-module) * 2);
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-l);
 			padding: var(--space-s);
+			border: var(--stroke-width) var(--stroke-style) currentColor;
+			overflow: clip;
+			font-family: var(--font-display);
+			font-size: var(--step-2);
+			font-weight: var(--font-weight-semibold);
+			letter-spacing: var(--tracking-compact);
+			line-height: var(--line-height-flat);
+			text-decoration: none;
+		}
+
+		.link-card[data-tone="image"] {
+			border-color: var(--azure-500);
+			/* Only seen while the picture loads, so the light title stays readable. */
+			background: var(--azure-900);
+			color: var(--neutral-50);
+		}
+
+		/* Azure 800 text: at Step 2 on phones, Azure 700 on the page colour falls just short of AA. */
+		.link-card[data-tone="azure"] {
+			border-color: var(--azure-500);
+			color: var(--azure-800);
+		}
+
+		.link-card__image {
+			position: absolute;
+			inset: 0;
+			inline-size: 100%;
+			block-size: 100%;
+			object-fit: cover;
+		}
+
+		span.link-card__image {
+			background: var(--color-placeholder);
+		}
+
+		.link-card__title,
+		.link-card__arrow {
+			position: relative;
+		}
+
+		.link-card__title {
+			max-width: 20ch;
+			text-wrap: balance;
+		}
+
+		.link-card__arrow {
+			inline-size: var(--size-arrow-card);
+			block-size: auto;
+		}
+
+		.link-card:hover .link-card__title {
+			text-decoration: underline;
+			text-decoration-thickness: var(--stroke-width);
+			text-underline-offset: 0.15em;
+		}
+
+		/* Desktop: title at the top left, arrow at the top right, fixed height. */
+		@media (min-width: 64em) {
+			.link-card {
+				flex-direction: row;
+				justify-content: space-between;
+				align-items: start;
+				min-block-size: calc(var(--size-module) * 2);
+				padding: var(--space-s);
+			}
 		}
 	}
 </style>

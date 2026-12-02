@@ -66,102 +66,106 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 </Base>
 
 <style>
-	.page-title {
-		padding-block: var(--clearance-header) var(--space-3xl);
-	}
+	@import "../styles/layers.css";
 
-	.page-title h1 {
-		grid-column: 1 / -1;
-	}
+	@layer blocks {
+		.page-title {
+			padding-block: var(--clearance-header) var(--space-3xl);
+		}
 
-	/* Mobile: one column of blocks, 3XL apart. */
-	.access {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xl);
-		padding: 0 var(--space-s) var(--space-3xl);
-	}
-
-	/* Heading, then content XL below it (S gap plus L margin). */
-	.access__block {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-	}
-
-	.access__content {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-		margin-block-start: var(--space-l);
-	}
-
-	.access__limitations {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-		margin-block-end: var(--space-l);
-	}
-
-	.access__limitation {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2xs);
-	}
-
-	.access__buttons {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-	}
-
-	@media (min-width: 64em) {
 		.page-title h1 {
-			grid-column: 4 / span 5;
-		}
-
-		/* Desktop: one grid, rows 3XL apart. Headings on c1–3, content on c4–9 (accordions to c12). */
-		.access {
-			display: grid;
-			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-			column-gap: var(--gutter);
-			row-gap: var(--space-3xl);
-			padding-block-start: var(--space-s);
-		}
-
-		.access__block {
-			display: grid;
 			grid-column: 1 / -1;
-			grid-template-columns: subgrid;
-			/* The h2 and the first line beside it share a baseline. */
-			align-items: baseline;
 		}
 
-		.access__block > h2 {
-			grid-column: 1 / span 3;
+		/* Mobile: one column of blocks, 3XL apart. */
+		.access {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xl);
+			padding: 0 var(--space-s) var(--space-3xl);
+		}
+
+		/* Heading, then content XL below it (S gap plus L margin). */
+		.access__block {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
 		}
 
 		.access__content {
-			grid-column: 4 / span 6;
-			gap: var(--space-para);
-			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+			margin-block-start: var(--space-l);
 		}
 
-
 		.access__limitations {
-			gap: var(--space-para);
-			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+			margin-block-end: var(--space-l);
+		}
+
+		.access__limitation {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-2xs);
 		}
 
 		.access__buttons {
-			display: grid;
-			grid-column: 4 / span 6;
-			grid-template-columns: repeat(6, minmax(0, 1fr));
-			column-gap: var(--gutter);
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
 		}
 
-		.access__buttons > :global(*) {
-			grid-column: span 3;
+		@media (min-width: 64em) {
+			.page-title h1 {
+				grid-column: 4 / span 5;
+			}
+
+			/* Desktop: one grid, rows 3XL apart. Headings on c1–3, content on c4–9 (accordions to c12). */
+			.access {
+				display: grid;
+				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+				column-gap: var(--gutter);
+				row-gap: var(--space-3xl);
+				padding-block-start: var(--space-s);
+			}
+
+			.access__block {
+				display: grid;
+				grid-column: 1 / -1;
+				grid-template-columns: subgrid;
+				/* The h2 and the first line beside it share a baseline. */
+				align-items: baseline;
+			}
+
+			.access__block > h2 {
+				grid-column: 1 / span 3;
+			}
+
+			.access__content {
+				grid-column: 4 / span 6;
+				gap: var(--space-para);
+				margin: 0;
+			}
+
+
+			.access__limitations {
+				gap: var(--space-para);
+				margin: 0;
+			}
+
+			.access__buttons {
+				display: grid;
+				grid-column: 4 / span 6;
+				grid-template-columns: repeat(6, minmax(0, 1fr));
+				column-gap: var(--gutter);
+			}
+
+			.access__buttons > :global(*) {
+				grid-column: span 3;
+			}
 		}
 	}
 </style>

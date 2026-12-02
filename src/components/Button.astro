@@ -26,52 +26,56 @@ const Arrow = isExternal(href) ? MdiArrowTopRight : MdiArrowRight;
 </a>
 
 <style>
-	.button {
-		display: flex;
-		justify-content: space-between;
-		align-items: start;
-		gap: var(--space-2xs);
-		min-block-size: var(--size-module);
-		padding: var(--space-2xs);
-		border: var(--stroke-width) var(--stroke-style) var(--color-brand);
-		border-radius: var(--radius);
-		background-color: var(--color-brand);
-		color: var(--color-text-invert);
-		font-family: var(--font-display);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-		text-align: start;
-		text-decoration: none;
-		text-wrap: balance;
-		--focus-ring-color: var(--color-brand);
-	}
+	@import "../styles/layers.css";
 
-	/* The tone swaps the colour of the fill or outline. */
-	.button[data-tone="flamingo"] {
-		--color-brand: var(--flamingo-600);
-	}
+	@layer blocks {
+		.button {
+			display: flex;
+			justify-content: space-between;
+			align-items: start;
+			gap: var(--space-2xs);
+			min-block-size: var(--size-module);
+			padding: var(--space-2xs);
+			border: var(--stroke-width) var(--stroke-style) var(--color-brand);
+			border-radius: var(--radius);
+			background-color: var(--color-brand);
+			color: var(--color-text-invert);
+			font-family: var(--font-display);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
+			text-align: start;
+			text-decoration: none;
+			text-wrap: balance;
+			--focus-ring-color: var(--color-brand);
+		}
 
-	/* Outline buttons show the surface behind them (canvas, or a pricing tier's fill). */
-	.button[data-variant="outline"] {
-		background-color: transparent;
-		color: var(--color-heading);
-	}
+		/* The tone swaps the colour of the fill or outline. */
+		.button[data-tone="flamingo"] {
+			--color-brand: var(--flamingo-600);
+		}
 
-	/* One hover for both variants: a small lift, no colour change, label underlined. */
-	.button:hover,
-	.button:focus {
-		transform: translateY(-2px);
-		text-decoration: none;
-	}
+		/* Outline buttons show the surface behind them (canvas, or a pricing tier's fill). */
+		.button[data-variant="outline"] {
+			background-color: transparent;
+			color: var(--color-heading);
+		}
 
-	.button:hover .button__label {
-		text-decoration: underline;
-		text-decoration-thickness: var(--stroke-width);
-		text-underline-offset: 0.15em;
-	}
+		/* One hover for both variants: a small lift, no colour change, label underlined. */
+		.button:hover,
+		.button:focus {
+			transform: translateY(-2px);
+			text-decoration: none;
+		}
 
-	.button__arrow {
-		inline-size: var(--size-icon);
-		block-size: auto;
+		.button:hover .button__label {
+			text-decoration: underline;
+			text-decoration-thickness: var(--stroke-width);
+			text-underline-offset: 0.15em;
+		}
+
+		.button__arrow {
+			inline-size: var(--size-icon);
+			block-size: auto;
+		}
 	}
 </style>

@@ -1,9 +1,9 @@
 /*
-	Entry stylesheet. Order: tokens, fonts, normalize.css, our base, Graffiti components, then our compositions.
-	Cascade layers: normalize first, then base, then Graffiti; our unlayered styles sit above all three (ADR 9).
-	Blocks live with their components. Desktop layout starts at 64em.
+	Entry stylesheet. Order: layers, tokens, fonts, normalize.css, our base, Graffiti components, then our
+	compositions and utilities. Every rule sits in a cascade layer; the order is declared once, in layers.css
+	(ADR 9, docs/guides/css.md). Blocks live with their components, in `@layer blocks`. Desktop layout starts at 64em.
 */
-@layer normalize, base, graffiti;
+@import "./layers.css";
 @import "./tokens-fluid.css";
 @import "./tokens.css";
 @import "./fonts.css";
@@ -14,77 +14,77 @@
 @import "./vendor/graffiti/dialog.css" layer(graffiti);
 @import "./vendor/graffiti/dropdown.css" layer(graffiti);
 
-/* A section on a dark fill: light text, for our styles and Graffiti alike. */
-.surface-dark {
-	--color-text: var(--neutral-100);
-	--color-heading: var(--neutral-50);
-	--stroke-color: var(--neutral-100);
-	--fg: var(--color-heading);
-	--fg-7: var(--color-text);
-	color: var(--color-text);
-}
-
-/* Compositions */
-
-/* The page grid: 12 columns, gutter S, side margins S (ADR 4). Used only where items sit side by side. */
-.page-grid {
-	display: grid;
-	grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-	column-gap: var(--gutter);
-	padding-inline: var(--space-s);
-}
-
-/* Running text: paragraphs one line apart (S on mobile, Para on desktop). */
-.flow {
-	--flow-space: var(--space-s);
-}
-
-.flow > * + * {
-	margin-block-start: var(--flow-space);
-}
-
-/* A page section: S at the sides, 3XL at the bottom (ADR 3). Mobile is a column; desktop is the page grid. */
-.section {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-s);
-	padding-inline: var(--space-s);
-	padding-block-end: var(--space-3xl);
-}
-
-@media (min-width: 64em) {
-	.flow {
-		--flow-space: var(--space-para);
-	}
-
-	.section {
+@layer compositions {
+	/* The page grid: 12 columns, gutter S, side margins S (ADR 4). Used only where items sit side by side. */
+	.page-grid {
 		display: grid;
 		grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
 		column-gap: var(--gutter);
-		row-gap: var(--space-3xl);
-		/* The h2 and the first line beside it (lead or first question) share a baseline. */
-		align-items: baseline;
-		padding-block-start: var(--space-s);
+		padding-inline: var(--space-s);
 	}
 
-	.section > h2 {
-		grid-column: 1 / span 3;
+	/* Running text: paragraphs one line apart (S on mobile, Para on desktop). */
+	.flow {
+		--flow-space: var(--space-s);
 	}
 
-	/* Content ends on column 9, so accordion toggles line up with the third nav column's edge. */
-	.section__body {
-		grid-column: 4 / span 6;
+	.flow > * + * {
+		margin-block-start: var(--flow-space);
+	}
+
+	/* A page section: S at the sides, 3XL at the bottom (ADR 3). Mobile is a column; desktop is the page grid. */
+	.section {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		padding-inline: var(--space-s);
+		padding-block-end: var(--space-3xl);
+	}
+
+	@media (min-width: 64em) {
+		.flow {
+			--flow-space: var(--space-para);
+		}
+
+		.section {
+			display: grid;
+			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+			column-gap: var(--gutter);
+			row-gap: var(--space-3xl);
+			/* The h2 and the first line beside it (lead or first question) share a baseline. */
+			align-items: baseline;
+			padding-block-start: var(--space-s);
+		}
+
+		.section > h2 {
+			grid-column: 1 / span 3;
+		}
+
+		/* Content ends on column 9, so accordion toggles line up with the third nav column's edge. */
+		.section__body {
+			grid-column: 4 / span 6;
+		}
 	}
 }
 
-/* Utilities */
+@layer utilities {
+	/* A section on a dark fill: light text, for our styles and Graffiti alike. */
+	.surface-dark {
+		--color-text: var(--neutral-100);
+		--color-heading: var(--neutral-50);
+		--stroke-color: var(--neutral-100);
+		--fg: var(--color-heading);
+		--fg-7: var(--color-text);
+		color: var(--color-text);
+	}
 
-/* Read by assistive technology, hidden on screen. */
-.visually-hidden {
-	position: absolute;
-	inline-size: 1px;
-	block-size: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
+	/* Read by assistive technology, hidden on screen. */
+	.visually-hidden {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 }

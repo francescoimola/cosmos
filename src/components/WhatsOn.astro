@@ -102,415 +102,419 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 </script>
 
 <style>
-	.whats-on {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xl);
-	}
+	@import "../styles/layers.css";
 
-	/* View selector, closed: a dot, the current view and a chevron. A native select underneath. */
-	.view-selector__control {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-	}
-
-	.view-selector__control::before {
-		content: "";
-		position: absolute;
-		inset-inline-start: 0;
-		inline-size: var(--space-2xs);
-		block-size: var(--space-2xs);
-		border-radius: 50%;
-		background: var(--color-live);
-		pointer-events: none;
-	}
-
-	/* 1.414: as wide as the diagonal of a 2XS square. */
-	.view-selector__chevron {
-		position: absolute;
-		inset-inline-end: 0;
-		inset-block-start: 50%;
-		inline-size: calc(var(--space-2xs) * 1.414);
-		block-size: auto;
-		transform: translateY(-50%);
-		pointer-events: none;
-	}
-
-	/* A hidden view stays hidden whatever its own display. */
-	[data-view][hidden] {
-		display: none;
-	}
-
-	.view-selector__control:has(option[value="schedule"]:checked)::before {
-		background: var(--color-schedule);
-	}
-
-	.view-selector select {
-		appearance: none;
-		min-inline-size: calc(var(--size-module) * 1.25);
-		min-block-size: var(--size-target-min);
-		/* Chrome would otherwise leave the view's name at the top of the box, styled or not. */
-		align-items: center;
-		padding-block: 0;
-		padding-inline: var(--space-s) var(--space-l);
-		border: 0;
-		background: none;
-		color: var(--color-text);
-		font-family: var(--font-display);
-		font-size: var(--step--1);
-		line-height: var(--line-height-flat);
-		cursor: pointer;
-	}
-
-	/* The open list, where the select can be styled (Figma View selector, State=Open). Elsewhere it is native. */
-	@supports (appearance: base-select) {
-		.view-selector select,
-		.view-selector ::picker(select) {
-			appearance: base-select;
-		}
-
-		.view-selector select::picker-icon {
-			display: none;
-		}
-
-		.view-selector ::picker(select) {
-			margin-block-start: var(--space-2xs);
-			padding: var(--space-3xs);
-			border: var(--stroke-width) var(--stroke-style) var(--neutral-100);
-			background: var(--color-canvas);
-		}
-
-		.view-selector option {
+	@layer blocks {
+		.whats-on {
 			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xl);
+		}
+
+		/* View selector, closed: a dot, the current view and a chevron. A native select underneath. */
+		.view-selector__control {
+			position: relative;
+			display: inline-flex;
 			align-items: center;
-			gap: var(--space-2xs);
-			padding: var(--space-2xs);
-			color: var(--color-text);
-			font-family: var(--font-display);
-			font-size: var(--step--1);
-			line-height: var(--line-height-base);
 		}
 
-		.view-selector option::checkmark {
-			display: none;
-		}
-
-		.view-selector option::before {
+		.view-selector__control::before {
 			content: "";
+			position: absolute;
+			inset-inline-start: 0;
 			inline-size: var(--space-2xs);
 			block-size: var(--space-2xs);
 			border-radius: 50%;
 			background: var(--color-live);
+			pointer-events: none;
 		}
 
-		.view-selector option[value="schedule"]::before {
+		/* 1.414: as wide as the diagonal of a 2XS square. */
+		.view-selector__chevron {
+			position: absolute;
+			inset-inline-end: 0;
+			inset-block-start: 50%;
+			inline-size: calc(var(--space-2xs) * 1.414);
+			block-size: auto;
+			transform: translateY(-50%);
+			pointer-events: none;
+		}
+
+		/* A hidden view stays hidden whatever its own display. */
+		[data-view][hidden] {
+			display: none;
+		}
+
+		.view-selector__control:has(option[value="schedule"]:checked)::before {
 			background: var(--color-schedule);
 		}
 
-		.view-selector option:checked,
-		.view-selector option:hover {
-			background: var(--neutral-100);
-		}
-	}
-
-	.session-types {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-l);
-	}
-
-	.session-type {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-		max-width: none;
-	}
-
-	/* Mobile: name on the left, frequency and time on the right. */
-	.session-type__info {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		column-gap: var(--space-3xs);
-		font-family: var(--font-display);
-		line-height: var(--line-height-flat);
-	}
-
-	.session-type__name {
-		font-size: var(--step-0);
-	}
-
-	.session-type__when {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xs);
-		font-size: var(--step--1);
-	}
-
-	.session-type__about {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		margin-block-start: calc(var(--space-2xs) * -1);
-		padding-block: var(--space-2xs);
-		color: var(--color-heading);
-		font-family: var(--font-display);
-		font-size: var(--step--1);
-		font-weight: var(--font-weight-semibold);
-		text-decoration: none;
-	}
-
-	.session-type__about:hover span {
-		text-decoration: underline;
-	}
-
-	.session-type__arrow {
-		inline-size: var(--space-s);
-		block-size: auto;
-	}
-
-	/*
-		Schedule (#9), drawn by script, so its parts are styled with :global inside .schedule.
-		Below 64em: the heading row is for screen readers only; each session stacks name, date, time and type
-		in one column, with an outlined Book box on the right. Explicit roles keep the table semantics.
-	*/
-	.schedule {
-		display: flex;
-		flex-direction: column;
-		align-items: start;
-		gap: var(--space-s);
-		font-family: var(--font-display);
-	}
-
-	.schedule__fallback,
-	.schedule :global(.schedule__full) {
-		font-size: var(--step--1);
-	}
-
-	.schedule :global(.schedule__table) {
-		display: block;
-		inline-size: 100%;
-	}
-
-	.schedule :global(thead),
-	.schedule :global(tbody) {
-		display: flex;
-		flex-direction: column;
-	}
-
-	/* Text takes three fifths and Book two, the same in every session (subgrid). */
-	.schedule :global(tbody) {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		gap: var(--space-s) var(--space-2xs);
-	}
-
-	.schedule :global(.schedule__head) {
-		position: absolute;
-		inline-size: 1px;
-		block-size: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-	}
-
-	.schedule :global(.schedule__row) {
-		display: grid;
-		grid-column: 1 / -1;
-		grid-template-columns: subgrid;
-		row-gap: var(--space-3xs);
-		color: var(--neutral-800);
-	}
-
-	.schedule :global(td),
-	.schedule :global(th) {
-		padding: 0;
-		text-align: start;
-		font-weight: inherit;
-	}
-
-	.schedule :global(.schedule__image-cell) {
-		display: none;
-	}
-
-	.schedule :global(.schedule__name) {
-		grid-column: 1;
-		font-size: var(--step-0);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-	}
-
-	.schedule :global(.schedule__name a) {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.schedule :global(.schedule__name a:hover) {
-		text-decoration: underline;
-	}
-
-	.schedule :global(.schedule__date),
-	.schedule :global(.schedule__time),
-	.schedule :global(.schedule__type) {
-		font-family: var(--font-base);
-		font-size: var(--step--1);
-		line-height: var(--line-height-base);
-	}
-
-	.schedule :global(.schedule__row .schedule__date),
-	.schedule :global(.schedule__row .schedule__time),
-	.schedule :global(.schedule__row .schedule__type) {
-		grid-column: 1;
-	}
-
-	.schedule :global(.schedule__row .schedule__book) {
-		grid-column: 2;
-		grid-row: 1 / span 4;
-		display: flex;
-	}
-
-	.schedule :global(.schedule__book-link) {
-		display: flex;
-		justify-content: space-between;
-		align-items: start;
-		gap: var(--space-2xs);
-		inline-size: 100%;
-		padding: var(--space-2xs);
-		border: var(--stroke-width) var(--stroke-style) var(--azure-500);
-		color: var(--neutral-950);
-		font-family: var(--font-display);
-		font-size: var(--step-0);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-		text-decoration: none;
-	}
-
-	.schedule :global(.schedule__book-link:hover) {
-		text-decoration: underline;
-	}
-
-	.schedule :global(.schedule__arrow) {
-		flex: none;
-		inline-size: var(--size-icon-s);
-		block-size: auto;
-	}
-
-	/* Desktop: Figma's Schedule table. Eight equal columns: image, session (three), date, time, type, Book. */
-	@media (min-width: 64em) {
-		.schedule :global(thead) {
-			margin-block-end: var(--space-3xs);
+		.view-selector select {
+			appearance: none;
+			min-inline-size: calc(var(--size-module) * 1.25);
+			min-block-size: var(--size-target-min);
+			/* Chrome would otherwise leave the view's name at the top of the box, styled or not. */
+			align-items: center;
+			padding-block: 0;
+			padding-inline: var(--space-s) var(--space-l);
+			border: 0;
+			background: none;
+			color: var(--color-text);
+			font-family: var(--font-display);
+			font-size: var(--step--1);
+			line-height: var(--line-height-flat);
+			cursor: pointer;
 		}
 
+		/* The open list, where the select can be styled (Figma View selector, State=Open). Elsewhere it is native. */
+		@supports (appearance: base-select) {
+			.view-selector select,
+			.view-selector ::picker(select) {
+				appearance: base-select;
+			}
+
+			.view-selector select::picker-icon {
+				display: none;
+			}
+
+			.view-selector ::picker(select) {
+				margin-block-start: var(--space-2xs);
+				padding: var(--space-3xs);
+				border: var(--stroke-width) var(--stroke-style) var(--neutral-100);
+				background: var(--color-canvas);
+			}
+
+			.view-selector option {
+				display: flex;
+				align-items: center;
+				gap: var(--space-2xs);
+				padding: var(--space-2xs);
+				color: var(--color-text);
+				font-family: var(--font-display);
+				font-size: var(--step--1);
+				line-height: var(--line-height-base);
+			}
+
+			.view-selector option::checkmark {
+				display: none;
+			}
+
+			.view-selector option::before {
+				content: "";
+				inline-size: var(--space-2xs);
+				block-size: var(--space-2xs);
+				border-radius: 50%;
+				background: var(--color-live);
+			}
+
+			.view-selector option[value="schedule"]::before {
+				background: var(--color-schedule);
+			}
+
+			.view-selector option:checked,
+			.view-selector option:hover {
+				background: var(--neutral-100);
+			}
+		}
+
+		.session-types {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-l);
+		}
+
+		.session-type {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+			max-width: none;
+		}
+
+		/* Mobile: name on the left, frequency and time on the right. */
+		.session-type__info {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: var(--space-3xs);
+			font-family: var(--font-display);
+			line-height: var(--line-height-flat);
+		}
+
+		.session-type__name {
+			font-size: var(--step-0);
+		}
+
+		.session-type__when {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xs);
+			font-size: var(--step--1);
+		}
+
+		.session-type__about {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-block-start: calc(var(--space-2xs) * -1);
+			padding-block: var(--space-2xs);
+			color: var(--color-heading);
+			font-family: var(--font-display);
+			font-size: var(--step--1);
+			font-weight: var(--font-weight-semibold);
+			text-decoration: none;
+		}
+
+		.session-type__about:hover span {
+			text-decoration: underline;
+		}
+
+		.session-type__arrow {
+			inline-size: var(--space-s);
+			block-size: auto;
+		}
+
+		/*
+			Schedule (#9), drawn by script, so its parts are styled with :global inside .schedule.
+			Below 64em: the heading row is for screen readers only; each session stacks name, date, time and type
+			in one column, with an outlined Book box on the right. Explicit roles keep the table semantics.
+		*/
+		.schedule {
+			display: flex;
+			flex-direction: column;
+			align-items: start;
+			gap: var(--space-s);
+			font-family: var(--font-display);
+		}
+
+		.schedule__fallback,
+		.schedule :global(.schedule__full) {
+			font-size: var(--step--1);
+		}
+
+		.schedule :global(.schedule__table) {
+			display: block;
+			inline-size: 100%;
+		}
+
+		.schedule :global(thead),
 		.schedule :global(tbody) {
 			display: flex;
-			gap: var(--space-2xs);
-			padding-block-start: var(--space-2xs);
+			flex-direction: column;
 		}
 
-		.schedule :global(.schedule__head),
-		.schedule :global(.schedule__row) {
-			position: static;
-			inline-size: auto;
-			block-size: auto;
-			overflow: visible;
-			clip-path: none;
-			white-space: normal;
+		/* Text takes three fifths and Book two, the same in every session (subgrid). */
+		.schedule :global(tbody) {
 			display: grid;
-			grid-template-columns: repeat(8, minmax(0, 1fr));
-			grid-template-rows: auto;
-			column-gap: var(--space-2xs);
-			align-items: start;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			gap: var(--space-s) var(--space-2xs);
 		}
 
 		.schedule :global(.schedule__head) {
-			padding-block: var(--space-2xs);
-			background: var(--azure-500);
-			color: var(--neutral-50);
-			font-size: var(--step--1);
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.schedule :global(.schedule__row) {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			row-gap: var(--space-3xs);
+			color: var(--neutral-800);
+		}
+
+		.schedule :global(td),
+		.schedule :global(th) {
+			padding: 0;
+			text-align: start;
+			font-weight: inherit;
+		}
+
+		.schedule :global(.schedule__image-cell) {
+			display: none;
+		}
+
+		.schedule :global(.schedule__name) {
+			grid-column: 1;
+			font-size: var(--step-0);
 			font-weight: var(--font-weight-semibold);
 			line-height: var(--line-height-flat);
 		}
 
-		.schedule :global(.schedule__image-cell) {
-			display: block;
-			grid-column: 1;
+		.schedule :global(.schedule__name a) {
+			color: inherit;
+			text-decoration: none;
 		}
 
-		/* One line per session: undo the stacked layout (same specificity, later in the file). */
+		.schedule :global(.schedule__name a:hover) {
+			text-decoration: underline;
+		}
+
+		.schedule :global(.schedule__date),
+		.schedule :global(.schedule__time),
+		.schedule :global(.schedule__type) {
+			font-family: var(--font-base);
+			font-size: var(--step--1);
+			line-height: var(--line-height-base);
+		}
+
 		.schedule :global(.schedule__row .schedule__date),
 		.schedule :global(.schedule__row .schedule__time),
 		.schedule :global(.schedule__row .schedule__type) {
-			grid-row: 1;
+			grid-column: 1;
 		}
 
-		.schedule :global(.schedule__name) {
-			grid-column: 2 / span 3;
-		}
-
-		.schedule :global(.schedule__row .schedule__date),
-		.schedule :global(.schedule__head .schedule__date) {
-			grid-column: 5;
-		}
-
-		.schedule :global(.schedule__row .schedule__time),
-		.schedule :global(.schedule__head .schedule__time) {
-			grid-column: 6;
-		}
-
-		.schedule :global(.schedule__row .schedule__type),
-		.schedule :global(.schedule__head .schedule__type) {
-			grid-column: 7;
-		}
-
-		.schedule :global(.schedule__row .schedule__book),
-		.schedule :global(.schedule__head .schedule__book) {
-			grid-column: 8;
-			grid-row: 1;
-			align-self: stretch;
-		}
-
-		.schedule :global(.schedule__head > *) {
-			font-family: var(--font-display);
-			font-size: inherit;
-			line-height: var(--line-height-flat);
-		}
-
-		.schedule :global(.schedule__image) {
-			display: block;
-			inline-size: 100%;
-			block-size: calc(var(--space-l) + var(--space-s));
-			border: var(--stroke-width) var(--stroke-style) var(--azure-500);
-			background: var(--color-placeholder);
-			object-fit: cover;
-		}
-	}
-
-	/* Desktop: three session types side by side on the page columns (c4–6, c7–9, c10–12). */
-	@media (min-width: 64em) {
-		.session-types {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--gutter);
-		}
-
-		.session-type {
-			gap: 0;
-		}
-
-		.session-type__info {
+		.schedule :global(.schedule__row .schedule__book) {
+			grid-column: 2;
+			grid-row: 1 / span 4;
 			display: flex;
-			flex-direction: column;
-			gap: var(--space-3xs);
-			margin-block-end: var(--space-l);
 		}
 
-		.session-type__when {
+		.schedule :global(.schedule__book-link) {
+			display: flex;
+			justify-content: space-between;
+			align-items: start;
+			gap: var(--space-2xs);
+			inline-size: 100%;
+			padding: var(--space-2xs);
+			border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+			color: var(--neutral-950);
+			font-family: var(--font-display);
 			font-size: var(--step-0);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
+			text-decoration: none;
 		}
 
-		.session-type__about {
-			margin: 0;
-			padding-block: var(--space-3xs);
+		.schedule :global(.schedule__book-link:hover) {
+			text-decoration: underline;
+		}
+
+		.schedule :global(.schedule__arrow) {
+			flex: none;
+			inline-size: var(--size-icon-s);
+			block-size: auto;
+		}
+
+		/* Desktop: Figma's Schedule table. Eight equal columns: image, session (three), date, time, type, Book. */
+		@media (min-width: 64em) {
+			.schedule :global(thead) {
+				margin-block-end: var(--space-3xs);
+			}
+
+			.schedule :global(tbody) {
+				display: flex;
+				gap: var(--space-2xs);
+				padding-block-start: var(--space-2xs);
+			}
+
+			.schedule :global(.schedule__head),
+			.schedule :global(.schedule__row) {
+				position: static;
+				inline-size: auto;
+				block-size: auto;
+				overflow: visible;
+				clip-path: none;
+				white-space: normal;
+				display: grid;
+				grid-template-columns: repeat(8, minmax(0, 1fr));
+				grid-template-rows: auto;
+				column-gap: var(--space-2xs);
+				align-items: start;
+			}
+
+			.schedule :global(.schedule__head) {
+				padding-block: var(--space-2xs);
+				background: var(--azure-500);
+				color: var(--neutral-50);
+				font-size: var(--step--1);
+				font-weight: var(--font-weight-semibold);
+				line-height: var(--line-height-flat);
+			}
+
+			.schedule :global(.schedule__image-cell) {
+				display: block;
+				grid-column: 1;
+			}
+
+			/* One line per session: undo the stacked layout (same specificity, later in the file). */
+			.schedule :global(.schedule__row .schedule__date),
+			.schedule :global(.schedule__row .schedule__time),
+			.schedule :global(.schedule__row .schedule__type) {
+				grid-row: 1;
+			}
+
+			.schedule :global(.schedule__name) {
+				grid-column: 2 / span 3;
+			}
+
+			.schedule :global(.schedule__row .schedule__date),
+			.schedule :global(.schedule__head .schedule__date) {
+				grid-column: 5;
+			}
+
+			.schedule :global(.schedule__row .schedule__time),
+			.schedule :global(.schedule__head .schedule__time) {
+				grid-column: 6;
+			}
+
+			.schedule :global(.schedule__row .schedule__type),
+			.schedule :global(.schedule__head .schedule__type) {
+				grid-column: 7;
+			}
+
+			.schedule :global(.schedule__row .schedule__book),
+			.schedule :global(.schedule__head .schedule__book) {
+				grid-column: 8;
+				grid-row: 1;
+				align-self: stretch;
+			}
+
+			.schedule :global(.schedule__head > *) {
+				font-family: var(--font-display);
+				font-size: inherit;
+				line-height: var(--line-height-flat);
+			}
+
+			.schedule :global(.schedule__image) {
+				display: block;
+				inline-size: 100%;
+				block-size: calc(var(--space-l) + var(--space-s));
+				border: var(--stroke-width) var(--stroke-style) var(--azure-500);
+				background: var(--color-placeholder);
+				object-fit: cover;
+			}
+		}
+
+		/* Desktop: three session types side by side on the page columns (c4–6, c7–9, c10–12). */
+		@media (min-width: 64em) {
+			.session-types {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				column-gap: var(--gutter);
+			}
+
+			.session-type {
+				gap: 0;
+			}
+
+			.session-type__info {
+				display: flex;
+				flex-direction: column;
+				gap: var(--space-3xs);
+				margin-block-end: var(--space-l);
+			}
+
+			.session-type__when {
+				font-size: var(--step-0);
+			}
+
+			.session-type__about {
+				margin: 0;
+				padding-block: var(--space-3xs);
+			}
 		}
 	}
 </style>

@@ -73,81 +73,85 @@ const last = sections.length - 1;
 </Base>
 
 <style>
-  .page-title {
-    padding-block: var(--clearance-header) var(--space-3xl);
-  }
+  @import "../styles/layers.css";
 
-  .page-title h1 {
-    grid-column: 1 / -1;
-  }
+  @layer blocks {
+    .page-title {
+      padding-block: var(--clearance-header) var(--space-3xl);
+    }
 
-  /* Heading to content matches Access: S gap plus L margin. */
-  .faq-group__questions {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-    margin-block-start: var(--space-l);
-  }
-
-  /* Lead and questions sit L apart (S gap plus S margin). */
-  .faq-group__lead {
-    margin-block: 0 var(--space-s);
-  }
-
-  .faq-group__lead :global(p) {
-    font-size: var(--step-0);
-  }
-
-  .faq-more {
-    margin-block-start: calc(var(--space-3xl) - var(--space-s));
-  }
-
-  .faq-links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-    margin-block-start: calc(var(--space-3xl) - var(--space-s));
-  }
-
-  @media (min-width: 64em) {
     .page-title h1 {
-      grid-column: 4 / span 5;
+      grid-column: 1 / -1;
     }
 
+    /* Heading to content matches Access: S gap plus L margin. */
     .faq-group__questions {
-      gap: var(--space-para);
-      margin-block-start: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+      margin-block-start: var(--space-l);
     }
 
+    /* Lead and questions sit L apart (S gap plus S margin). */
     .faq-group__lead {
-      margin-block: 0 calc(var(--space-l) - var(--space-para));
+      margin-block: 0 var(--space-s);
     }
 
-    .faq-more,
-    .faq-links {
-      margin: 0;
+    .faq-group__lead :global(p) {
+      font-size: var(--step-0);
     }
 
     .faq-more {
-      grid-column: 4 / span 6;
+      margin-block-start: calc(var(--space-3xl) - var(--space-s));
     }
 
-    /* The buttons sit on the page columns: Access first on desktop (c4–6), About second (c7–9). */
     .faq-links {
-      display: grid;
-      grid-column: 4 / span 6;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      column-gap: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+      margin-block-start: calc(var(--space-3xl) - var(--space-s));
     }
 
-    .faq-links :global(.faq-links__access) {
-      grid-column: 1 / span 3;
-      grid-row: 1;
-    }
+    @media (min-width: 64em) {
+      .page-title h1 {
+        grid-column: 4 / span 5;
+      }
 
-    .faq-links :global(.faq-links__about) {
-      grid-column: 4 / span 3;
-      grid-row: 1;
+      .faq-group__questions {
+        gap: var(--space-para);
+        margin-block-start: 0;
+      }
+
+      .faq-group__lead {
+        margin-block: 0 calc(var(--space-l) - var(--space-para));
+      }
+
+      .faq-more,
+      .faq-links {
+        margin: 0;
+      }
+
+      .faq-more {
+        grid-column: 4 / span 6;
+      }
+
+      /* The buttons sit on the page columns: Access first on desktop (c4–6), About second (c7–9). */
+      .faq-links {
+        display: grid;
+        grid-column: 4 / span 6;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        column-gap: var(--gutter);
+      }
+
+      .faq-links :global(.faq-links__access) {
+        grid-column: 1 / span 3;
+        grid-row: 1;
+      }
+
+      .faq-links :global(.faq-links__about) {
+        grid-column: 4 / span 3;
+        grid-row: 1;
+      }
     }
   }
 </style>

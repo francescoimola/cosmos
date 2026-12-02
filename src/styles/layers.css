@@ -1,0 +1,7 @@
+/*
+	The cascade layer order, written once. A later layer always beats an earlier one, whatever the selector.
+	global.css and every component and page <style> starts by importing this file. The build can put any of
+	those stylesheets first, and layers are ranked in the order they first appear, so each one has to state
+	the order itself (ADR 9, docs/guides/css.md).
+*/
+@layer normalize, base, graffiti, compositions, blocks, utilities;

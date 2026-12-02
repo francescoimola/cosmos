@@ -31,41 +31,45 @@ const { id, label } = Astro.props;
 </script>
 
 <style>
-	/* Graffiti indents the answer by --pad-m; the design keeps it flush. */
-	.accordion {
-		--pad-m: 0;
-	}
+	@import "../styles/layers.css";
 
-	/* Answers are tighter than running text: S between paragraphs at every width, not Para.
-	   (Figma uses 0.8em, which isn't a token; S is the closest.) */
-	.accordion__content {
-		--flow-space: var(--space-s);
-	}
+	@layer blocks {
+		/* Graffiti indents the answer by --pad-m; the design keeps it flush. */
+		.accordion {
+			--pad-m: 0;
+		}
 
-	/* The paragraphs are slotted from the pages, so they need :global
-	   to be reached by this component's scoped styles.*/
-	.accordion__content > :global(p:first-of-type) {
-		margin-block-start: var(--space-2xs);
-	}
+		/* Answers are tighter than running text: S between paragraphs at every width, not Para.
+		   (Figma uses 0.8em, which isn't a token; S is the closest.) */
+		.accordion__content {
+			--flow-space: var(--space-s);
+		}
 
-	.accordion > summary {
-		justify-content: space-between;
-		font-family: var(--font-display);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-		text-wrap: balance;
-	}
+		/* The paragraphs are slotted from the pages, so they need :global
+		   to be reached by this component's scoped styles.*/
+		.accordion__content > :global(p:first-of-type) {
+			margin-block-start: var(--space-2xs);
+		}
 
-	/* Only the label underlines on hover, not the +/− toggle. */
-	.accordion > summary:hover .accordion__label {
-		text-decoration: underline;
-		text-decoration-thickness: var(--stroke-width);
-		text-underline-offset: 0.15em;
-	}
+		.accordion > summary {
+			justify-content: space-between;
+			font-family: var(--font-display);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
+			text-wrap: balance;
+		}
 
-	/* Graffiti's +/− toggle, thinner to match the design. */
-	.accordion > summary::after {
-		color: var(--color-heading);
-		font-weight: var(--font-weight-regular);
+		/* Only the label underlines on hover, not the +/− toggle. */
+		.accordion > summary:hover .accordion__label {
+			text-decoration: underline;
+			text-decoration-thickness: var(--stroke-width);
+			text-underline-offset: 0.15em;
+		}
+
+		/* Graffiti's +/− toggle, thinner to match the design. */
+		.accordion > summary::after {
+			color: var(--color-heading);
+			font-weight: var(--font-weight-regular);
+		}
 	}
 </style>

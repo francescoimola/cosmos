@@ -20,7 +20,7 @@ Graffiti's accordion, dialog and dropdown styles sit in `src/styles/vendor/graff
 
 ## Cascade layers
 
-The layer order is declared once, at the top of `src/styles/global.css`:
+The layer order is declared once, in `src/styles/layers.css`:
 
 ```css
 @layer normalize, base, graffiti, compositions, blocks, utilities;
@@ -32,10 +32,12 @@ A later layer always wins over an earlier one, whatever the selector. So:
 - A utility always wins over a block.
 - Base sits below Graffiti on purpose: our element defaults never override Graffiti's components.
 
-Put every rule in its layer. In a component:
+Put every rule in its layer. In a component, import the order first, then wrap the rules:
 
 ```astro
 <style>
+	@import "../styles/layers.css";
+
 	@layer blocks {
 		.price-card {
 			padding: var(--space-s);
@@ -44,7 +46,11 @@ Put every rule in its layer. In a component:
 </style>
 ```
 
+The import is not optional. The build can put any stylesheet first, and layers rank in the order they first appear, so a component that only says `@layer blocks` can end up at the bottom of the order and lose to base. Stating the order in every stylesheet makes it the same wherever the stylesheet lands.
+
 Tokens (`:root` custom properties) don't need a layer. Nothing else is left unlayered: unlayered styles beat every layer, which is exactly the surprise layers are there to prevent.
+
+`!important` is rare, and each use says why in a comment. Inside layers it runs backwards: an `!important` declaration in an earlier layer beats one in a later layer. The reduced-motion reset in `base.css` relies on that.
 
 ## Tokens only
 

@@ -147,351 +147,355 @@ const taglineRest = taglineWords.join(" ");
 </Base>
 
 <style>
-	/* Homepage section titles are Step 2 (the inner pages use Step 1). */
-	:global(main) h2 {
-		font-size: var(--step-2);
-	}
+	@import "../styles/layers.css";
 
-	/* A title one module tall: the next item starts 3XL below its top. */
-	.module-title {
-		min-block-size: var(--size-module);
-	}
-
-	/* Mobile: every block is a column with S at the sides and 3XL below. */
-	.top {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xl);
-		padding: var(--space-3xl) var(--space-s);
-	}
-
-	.top__row {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xl);
-	}
-
-	.first-session {
-		gap: var(--space-l);
-	}
-
-	/* Painted over the Stones, which spill into it. */
-	.is-this-you {
-		position: relative;
-	}
-
-	.is-this-you__body {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-	}
-
-	.is-this-you__body .module-title {
-		min-block-size: var(--size-module);
-		margin-block-end: calc(var(--space-s) * -1);
-	}
-
-	/* Its flat line height leaves less space above than the body lines have, so it gets a little more. */
-	.is-this-you__closing {
-		margin-block-start: var(--space-2xs);
-		font-family: var(--font-display);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-flat);
-	}
-
-	.home-section {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xl);
-		padding: var(--space-s) var(--space-s) var(--space-3xl);
-	}
-
-	/* Testimonials: Neutral 100 fill; title Step 3, TASA Bold. */
-	.testimonials {
-		gap: var(--space-l);
-		background: var(--color-surface);
-	}
-
-	.testimonials__title {
-		font-size: var(--step-3);
-		font-weight: var(--font-weight-bold);
-	}
-
-	/* What to expect, mobile: Info cards split by images, then the two Link cards. */
-	.expect {
-		gap: 0;
-		padding: 0 0 var(--space-3xl);
-	}
-
-	.expect__group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-l);
-		padding: var(--space-s) var(--space-s) var(--space-3xl);
-	}
-
-	.expect__title {
-		font-size: var(--step-2);
-	}
-
-	.expect__list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	/* Bulleted lists: a 5px square in the text colour, S before the text, centred on the first line. */
-	:is(.expect__list, .pricing__includes-list) > li {
-		--bullet-size: 0.3125rem;
-		display: flex;
-		gap: var(--space-s);
-	}
-
-	:is(.expect__list, .pricing__includes-list) > li::before {
-		content: "";
-		flex: none;
-		inline-size: var(--bullet-size);
-		block-size: var(--bullet-size);
-		margin-block-start: calc((1lh - var(--bullet-size)) / 2);
-		background: currentColor;
-	}
-
-	.expect :global(.expect__card) {
-		margin-inline: var(--space-s);
-	}
-
-	.expect :global(.expect__card--book) {
-		margin-block-start: var(--space-s);
-	}
-
-	/* Pricing: Neutral 100 fill. */
-	.pricing {
-		background: var(--color-surface);
-	}
-
-	.pricing__group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-	}
-
-	.pricing__label {
-		font-size: var(--step-1);
-		font-weight: var(--font-weight-medium);
-	}
-
-	.pricing__options {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-	}
-
-	.pricing__note,
-	.pricing__notes {
-		font-size: var(--step--1);
-	}
-
-	.pricing__note strong {
-		font-family: var(--font-display);
-		font-weight: var(--font-weight-semibold);
-	}
-
-	.pricing__includes {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-s);
-		padding-block: var(--space-l);
-		font-family: var(--font-display);
-	}
-
-	.pricing__includes-label {
-		color: var(--color-text);
-		font-weight: var(--font-weight-semibold);
-	}
-
-	.pricing__includes-list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xs);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.pricing__notes {
-		--flow-space: var(--space-s);
-	}
-
-	.image-row {
-		display: block;
-	}
-
-	@media (min-width: 64em) {
-		/* One page grid per section; children line up on the 12 columns. */
-		.top,
-		.home-section {
-			display: grid;
-			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-			column-gap: var(--gutter);
-			row-gap: var(--space-3xl);
-			align-items: baseline;
+	@layer blocks {
+		/* Homepage section titles are Step 2 (the inner pages use Step 1). */
+		:global(main) h2 {
+			font-size: var(--step-2);
 		}
 
+		/* A title one module tall: the next item starts 3XL below its top. */
+		.module-title {
+			min-block-size: var(--size-module);
+		}
+
+		/* Mobile: every block is a column with S at the sides and 3XL below. */
 		.top {
-			/* The Expanded header is in flow above (ADR 7), so only the gap below it is needed here. */
-			padding: var(--space-below-expanded) var(--space-s) var(--space-3xl);
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xl);
+			padding: var(--space-3xl) var(--space-s);
 		}
 
 		.top__row {
-			display: grid;
-			grid-column: 1 / -1;
-			grid-template-columns: subgrid;
-			/* The mobile gap would otherwise widen the subgrid's gutters. */
-			column-gap: var(--gutter);
-			align-items: baseline;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xl);
 		}
 
-		.top__row > h2 {
-			grid-column: 1 / span 3;
-		}
-
-		.whats-on > :global(.whats-on__body),
-		.first-session > :global(.first-session__card) {
-			grid-column: 4 / -1;
-		}
-
-		/* The title and the card share a top edge. */
 		.first-session {
-			align-items: start;
+			gap: var(--space-l);
+		}
+
+		/* Painted over the Stones, which spill into it. */
+		.is-this-you {
+			position: relative;
 		}
 
 		.is-this-you__body {
-			grid-column: 4 / span 5;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
 		}
 
-		.artwork > :global(.stones) {
-			grid-column: 1 / -1;
+		.is-this-you__body .module-title {
+			min-block-size: var(--size-module);
+			margin-block-end: calc(var(--space-s) * -1);
 		}
 
-		/* On the page grid, with the gutter at the sides and between: c1–3, c4–6 and c7–12. */
-		.image-row {
-			display: grid;
-			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-			column-gap: var(--gutter);
-			padding-inline: var(--space-s);
+		/* Its flat line height leaves less space above than the body lines have, so it gets a little more. */
+		.is-this-you__closing {
+			margin-block-start: var(--space-2xs);
+			font-family: var(--font-display);
+			font-weight: var(--font-weight-semibold);
+			line-height: var(--line-height-flat);
 		}
 
-		.image-row :global(.image-slot) {
-			grid-column: span 3;
+		.home-section {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xl);
+			padding: var(--space-s) var(--space-s) var(--space-3xl);
 		}
 
-		/* The two portraits set the row's height; the wide photo fills it, cropping a sliver rather than standing taller. */
-		.image-row :global(.image-row__wide) {
-			grid-column: span 6;
-			aspect-ratio: auto;
-			block-size: 0;
-			min-block-size: 100%;
-		}
-
-		.comparison-section {
-			align-items: start;
-		}
-
-		.comparison-section > h2 {
-			grid-column: 1 / span 3;
-		}
-
-		.comparison-section > :global(.comparison) {
-			grid-column: 4 / -1;
-		}
-
-		/* Testimonials: 3XL above on desktop. Title c4–9, centred. */
+		/* Testimonials: Neutral 100 fill; title Step 3, TASA Bold. */
 		.testimonials {
-			padding-block-start: var(--space-3xl);
+			gap: var(--space-l);
+			background: var(--color-surface);
 		}
 
 		.testimonials__title {
-			grid-column: 4 / span 6;
-			text-align: center;
-			max-width: none;
+			font-size: var(--step-3);
+			font-weight: var(--font-weight-bold);
 		}
 
-		.testimonials > :global(.testimonials__run-on) {
-			grid-column: 1 / -1;
-		}
-
-		/* What to expect, desktop: one grid. Titles c1–3; the list across c4–12 in three columns;
-		   details c4–6 with their Link card c7–12. */
+		/* What to expect, mobile: Info cards split by images, then the two Link cards. */
 		.expect {
-			row-gap: calc(var(--space-l) * 2);
-			padding: var(--space-s) var(--space-s) var(--space-3xl);
-			align-items: start;
+			gap: 0;
+			padding: 0 0 var(--space-3xl);
 		}
 
 		.expect__group {
-			display: contents;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-l);
+			padding: var(--space-s) var(--space-s) var(--space-3xl);
 		}
 
-		.expect__group > .expect__title {
-			grid-column: 1 / span 3;
+		.expect__title {
+			font-size: var(--step-2);
 		}
 
 		.expect__list {
-			display: grid;
-			grid-column: 4 / -1;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--gutter);
-			row-gap: var(--space-s);
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+			margin: 0;
+			padding: 0;
+			list-style: none;
 		}
 
-		.expect__details {
-			grid-column: 4 / span 3;
+		/* Bulleted lists: a 5px square in the text colour, S before the text, centred on the first line. */
+		:is(.expect__list, .pricing__includes-list) > li {
+			--bullet-size: 0.3125rem;
+			display: flex;
+			gap: var(--space-s);
 		}
 
-		.expect__group--need > *,
-		.expect :global(.expect__card--book) {
-			grid-row: 2;
-		}
-
-		.expect__group--warning > *,
-		.expect :global(.expect__card--access) {
-			grid-row: 3;
+		:is(.expect__list, .pricing__includes-list) > li::before {
+			content: "";
+			flex: none;
+			inline-size: var(--bullet-size);
+			block-size: var(--bullet-size);
+			margin-block-start: calc((1lh - var(--bullet-size)) / 2);
+			background: currentColor;
 		}
 
 		.expect :global(.expect__card) {
-			grid-column: 7 / -1;
-			margin: 0;
+			margin-inline: var(--space-s);
 		}
 
-		/* Pricing: title c1–6; each group label c1–3 beside its options c4–12; notes c1–3. */
-		.pricing > h2 {
-			grid-column: 1 / span 6;
+		.expect :global(.expect__card--book) {
+			margin-block-start: var(--space-s);
+		}
+
+		/* Pricing: Neutral 100 fill. */
+		.pricing {
+			background: var(--color-surface);
 		}
 
 		.pricing__group {
-			display: grid;
-			grid-column: 1 / -1;
-			grid-template-columns: subgrid;
-			align-items: baseline;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
 		}
 
 		.pricing__label {
-			grid-column: 1 / span 3;
+			font-size: var(--step-1);
+			font-weight: var(--font-weight-medium);
 		}
 
 		.pricing__options {
-			grid-column: 4 / -1;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+		}
+
+		.pricing__note,
+		.pricing__notes {
+			font-size: var(--step--1);
+		}
+
+		.pricing__note strong {
+			font-family: var(--font-display);
+			font-weight: var(--font-weight-semibold);
 		}
 
 		.pricing__includes {
-			padding-block: 0 var(--space-l);
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-s);
+			padding-block: var(--space-l);
+			font-family: var(--font-display);
+		}
+
+		.pricing__includes-label {
+			color: var(--color-text);
+			font-weight: var(--font-weight-semibold);
+		}
+
+		.pricing__includes-list {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3xs);
+			margin: 0;
+			padding: 0;
+			list-style: none;
 		}
 
 		.pricing__notes {
-			grid-column: 1 / span 3;
+			--flow-space: var(--space-s);
+		}
+
+		.image-row {
+			display: block;
+		}
+
+		@media (min-width: 64em) {
+			/* One page grid per section; children line up on the 12 columns. */
+			.top,
+			.home-section {
+				display: grid;
+				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+				column-gap: var(--gutter);
+				row-gap: var(--space-3xl);
+				align-items: baseline;
+			}
+
+			.top {
+				/* The Expanded header is in flow above (ADR 7), so only the gap below it is needed here. */
+				padding: var(--space-below-expanded) var(--space-s) var(--space-3xl);
+			}
+
+			.top__row {
+				display: grid;
+				grid-column: 1 / -1;
+				grid-template-columns: subgrid;
+				/* The mobile gap would otherwise widen the subgrid's gutters. */
+				column-gap: var(--gutter);
+				align-items: baseline;
+			}
+
+			.top__row > h2 {
+				grid-column: 1 / span 3;
+			}
+
+			.whats-on > :global(.whats-on__body),
+			.first-session > :global(.first-session__card) {
+				grid-column: 4 / -1;
+			}
+
+			/* The title and the card share a top edge. */
+			.first-session {
+				align-items: start;
+			}
+
+			.is-this-you__body {
+				grid-column: 4 / span 5;
+			}
+
+			.artwork > :global(.stones) {
+				grid-column: 1 / -1;
+			}
+
+			/* On the page grid, with the gutter at the sides and between: c1–3, c4–6 and c7–12. */
+			.image-row {
+				display: grid;
+				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+				column-gap: var(--gutter);
+				padding-inline: var(--space-s);
+			}
+
+			.image-row :global(.image-slot) {
+				grid-column: span 3;
+			}
+
+			/* The two portraits set the row's height; the wide photo fills it, cropping a sliver rather than standing taller. */
+			.image-row :global(.image-row__wide) {
+				grid-column: span 6;
+				aspect-ratio: auto;
+				block-size: 0;
+				min-block-size: 100%;
+			}
+
+			.comparison-section {
+				align-items: start;
+			}
+
+			.comparison-section > h2 {
+				grid-column: 1 / span 3;
+			}
+
+			.comparison-section > :global(.comparison) {
+				grid-column: 4 / -1;
+			}
+
+			/* Testimonials: 3XL above on desktop. Title c4–9, centred. */
+			.testimonials {
+				padding-block-start: var(--space-3xl);
+			}
+
+			.testimonials__title {
+				grid-column: 4 / span 6;
+				text-align: center;
+				max-width: none;
+			}
+
+			.testimonials > :global(.testimonials__run-on) {
+				grid-column: 1 / -1;
+			}
+
+			/* What to expect, desktop: one grid. Titles c1–3; the list across c4–12 in three columns;
+			   details c4–6 with their Link card c7–12. */
+			.expect {
+				row-gap: calc(var(--space-l) * 2);
+				padding: var(--space-s) var(--space-s) var(--space-3xl);
+				align-items: start;
+			}
+
+			.expect__group {
+				display: contents;
+			}
+
+			.expect__group > .expect__title {
+				grid-column: 1 / span 3;
+			}
+
+			.expect__list {
+				display: grid;
+				grid-column: 4 / -1;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				column-gap: var(--gutter);
+				row-gap: var(--space-s);
+			}
+
+			.expect__details {
+				grid-column: 4 / span 3;
+			}
+
+			.expect__group--need > *,
+			.expect :global(.expect__card--book) {
+				grid-row: 2;
+			}
+
+			.expect__group--warning > *,
+			.expect :global(.expect__card--access) {
+				grid-row: 3;
+			}
+
+			.expect :global(.expect__card) {
+				grid-column: 7 / -1;
+				margin: 0;
+			}
+
+			/* Pricing: title c1–6; each group label c1–3 beside its options c4–12; notes c1–3. */
+			.pricing > h2 {
+				grid-column: 1 / span 6;
+			}
+
+			.pricing__group {
+				display: grid;
+				grid-column: 1 / -1;
+				grid-template-columns: subgrid;
+				align-items: baseline;
+			}
+
+			.pricing__label {
+				grid-column: 1 / span 3;
+			}
+
+			.pricing__options {
+				grid-column: 4 / -1;
+			}
+
+			.pricing__includes {
+				padding-block: 0 var(--space-l);
+			}
+
+			.pricing__notes {
+				grid-column: 1 / span 3;
+			}
 		}
 	}
 </style>

@@ -59,41 +59,45 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}; --foc
 }
 
 <style>
-	.image-slot {
-		display: block;
-		inline-size: 100%;
-		block-size: auto;
-		aspect-ratio: var(--ratio-mobile);
-		object-fit: cover;
-		object-position: var(--focus-mobile);
-	}
+	@import "../styles/layers.css";
 
-	/* The <picture> is display: contents, so without this its <source> would be a flex or grid item of the parent,
-	   adding a gap or taking a cell. :global because Picture's <source> doesn't carry this component's scope. */
-	:global(.image-slot__picture > source) {
-		display: none;
-	}
-
-	div.image-slot {
-		background: var(--color-placeholder);
-	}
-
-	.image-slot[data-only="desktop"] {
-		display: none;
-	}
-
-	@media (min-width: 64em) {
+	@layer blocks {
 		.image-slot {
-			aspect-ratio: var(--ratio);
-			object-position: var(--focus);
+			display: block;
+			inline-size: 100%;
+			block-size: auto;
+			aspect-ratio: var(--ratio-mobile);
+			object-fit: cover;
+			object-position: var(--focus-mobile);
+		}
+
+		/* The <picture> is display: contents, so without this its <source> would be a flex or grid item of the parent,
+		   adding a gap or taking a cell. :global because Picture's <source> doesn't carry this component's scope. */
+		:global(.image-slot__picture > source) {
+			display: none;
+		}
+
+		div.image-slot {
+			background: var(--color-placeholder);
 		}
 
 		.image-slot[data-only="desktop"] {
-			display: block;
+			display: none;
 		}
 
-		.image-slot[data-only="mobile"] {
-			display: none;
+		@media (min-width: 64em) {
+			.image-slot {
+				aspect-ratio: var(--ratio);
+				object-position: var(--focus);
+			}
+
+			.image-slot[data-only="desktop"] {
+				display: block;
+			}
+
+			.image-slot[data-only="mobile"] {
+				display: none;
+			}
 		}
 	}
 </style>
