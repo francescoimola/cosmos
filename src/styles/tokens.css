@@ -241,7 +241,7 @@
 	--focus-ring-offset: 2px;
 	--focus-ring-style: solid;
 	--stroke-style: solid;
-	--stroke-width: var(--text-decoration-thickness);
+	--stroke-width: 0.08em;
 	--stroke-color: var(--color-brand);
 	--radius: 0;
 	--shadow: none;
@@ -307,4 +307,11 @@
 	--color-brand-deep: var(--flamingo-1000);
 	--color-brand-strong: var(--flamingo-700);
 	--stroke-color: var(--color-brand);
+}
+
+/* Firefox rounds underline thickness down to whole pixels, so 0.08em shows as a hairline. Give it a 2px floor. */
+@supports (-moz-orient: inline) {
+	:root {
+		--text-decoration-thickness: 2px;
+	}
 }

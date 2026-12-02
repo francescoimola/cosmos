@@ -87,6 +87,8 @@
 	.link-quiet:hover,
 	.link-quiet[aria-current] {
 		text-decoration: underline;
+		text-decoration-thickness: var(--text-decoration-thickness);
+		text-underline-offset: 0.15em;
 	}
 
 	/* Read by assistive technology, hidden on screen. */
