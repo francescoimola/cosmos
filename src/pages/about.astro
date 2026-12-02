@@ -18,7 +18,7 @@ const copy = page.data;
 ---
 
 <Base title={copy.metaTitle} description={copy.description} theme="apricot">
-	<section class="intro" aria-labelledby="people-title">
+	<section class="section intro" aria-labelledby="people-title">
 		<h1 class="intro__lead">{copy.lead}</h1>
 
 		<div class="intro__people-heading">
@@ -66,7 +66,7 @@ const copy = page.data;
 		</div>
 
 		<h3 class="roots__label">{copy.lineageLabel}</h3>
-		<ul class="roots__lineage">
+		<ul class="roots__lineage" role="list">
 			{
 				copy.lineage.map((teacher) => (
 					<li class="teacher">
@@ -102,13 +102,9 @@ const copy = page.data;
 	@import "../styles/layers.css";
 
 	@layer blocks {
-		/* Introduction and the two of us */
+		/* Introduction and the two of us. All sections here are `.section`s; these rules are the differences. */
 		.intro {
-			display: flex;
-			flex-direction: column;
-			gap: var(--space-s);
-			padding-block: var(--clearance-header) var(--space-3xl);
-			padding-inline: var(--space-s);
+			padding-block-start: var(--clearance-header);
 		}
 
 		.intro__lead {
@@ -125,7 +121,6 @@ const copy = page.data;
 		.intro h2,
 		.block h2 {
 			font-size: var(--step-2);
-			letter-spacing: var(--tracking-compact);
 		}
 
 		.intro__people-heading {
@@ -145,7 +140,6 @@ const copy = page.data;
 			margin-block-start: var(--space-l);
 		}
 
-		/* Sections after the introduction are `.section`s; these are the differences. */
 		.block {
 			padding-block-start: var(--space-s);
 		}
@@ -180,10 +174,7 @@ const copy = page.data;
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: var(--space-s);
-			margin-block: 0 var(--space-l);
-			margin-inline: 0;
-			padding: 0;
-			list-style: none;
+			margin-block-end: var(--space-l);
 		}
 
 		.teacher {
@@ -225,11 +216,7 @@ const copy = page.data;
 
 		@media (width >= 59.1875em) {
 			.intro {
-				display: grid;
-				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-				column-gap: var(--gutter);
 				row-gap: var(--space-s);
-				align-items: start;
 			}
 
 			.intro__lead {
@@ -238,11 +225,6 @@ const copy = page.data;
 
 			.intro__people-heading {
 				grid-column: 1 / span 6;
-				margin: 0;
-			}
-
-			.intro__people-heading p {
-				margin-block-end: var(--space-l);
 			}
 
 			.person {
@@ -259,6 +241,7 @@ const copy = page.data;
 				order: -1;
 			}
 
+			.intro,
 			.block {
 				align-items: start;
 			}
