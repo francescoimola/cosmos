@@ -18,7 +18,7 @@ html {
 	text-size-adjust: none;
 	color-scheme: light;
 	/* The header floats over the page, so anchored content lands below it. */
-	scroll-padding-top: var(--clearance-header);
+	scroll-padding-block-start: var(--clearance-header);
 }
 
 body,
@@ -48,7 +48,7 @@ ol[role="list"] {
 img,
 picture {
 	display: block;
-	max-width: 100%;
+	max-inline-size: 100%;
 }
 
 svg {
@@ -92,7 +92,7 @@ button {
 /* Type */
 
 body {
-	min-block-size: 100vh;
+	min-block-size: 100vb;
 	background: var(--color-canvas);
 	color: var(--color-text);
 	font-family: var(--font-base);
@@ -103,7 +103,7 @@ body {
 
 /* One Step per role (ADR 4): page title Step 3, section title Step 1, card title Step 0. */
 :is(h1, h2, h3) {
-	max-width: var(--measure-compact);
+	max-inline-size: var(--measure-compact);
 	color: var(--color-heading);
 	font-family: var(--font-display);
 	font-weight: var(--font-weight-semibold);
@@ -126,7 +126,7 @@ h3 {
 p,
 li,
 blockquote {
-	max-width: var(--measure-longform);
+	max-inline-size: var(--measure-longform);
 }
 
 :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, span, a, button) {

@@ -106,14 +106,15 @@ const { tier, price, unit, name, description, button, href } = Astro.props;
 			margin-block-start: var(--space-3xl);
 		}
 
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.tier {
 				display: grid;
 				grid-template-columns: repeat(9, minmax(0, 1fr));
 				column-gap: var(--gutter);
 				align-items: start;
 				/* XL = L + S (ADR 3) */
-				padding: var(--space-s) var(--space-s) calc(var(--space-l) + var(--space-s));
+				padding-block: var(--space-s) calc(var(--space-l) + var(--space-s));
+				padding-inline: var(--space-s);
 			}
 
 			.tier__price {

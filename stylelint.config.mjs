@@ -19,6 +19,12 @@ export default {
 					`Named colour "${name}". Use a colour token from src/styles/tokens.css`,
 			},
 		],
+		// `overflow-block` and `overflow-inline` need Chrome 135 or Safari 26, which is not widely available
+		// yet. Keep `overflow-x` and `overflow-y` (and their `overscroll-behavior` pair) until it is.
+		"property-layout-mappings": [
+			"flow-relative",
+			{ ignoreProperties: [/^overflow-[xy]$/, /^overscroll-behavior-[xy]$/] },
+		],
 		"function-disallowed-list": [
 			["rgb", "hsl", "hwb", "lab", "lch", "oklab"],
 			{

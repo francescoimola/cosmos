@@ -26,7 +26,7 @@ const { label, code, class: className } = Astro.props;
 		formats={["avif"]}
 		fallbackFormat="webp"
 		widths={[800, 1232, 1700, 2560]}
-		sizes="(min-width: 64em) 75vw, 1232px"
+		sizes="(width >= 64em) 75vw, 1232px"
 		loading="lazy"
 		pictureAttributes={{ style: "display: contents" }}
 	/>
@@ -184,7 +184,7 @@ const { label, code, class: className } = Astro.props;
 		}
 
 		/* Desktop: label at the top left, code at the bottom left. */
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			/* Desktop: as wide as the card, 72.5% down. */
 			.promo__photo {
 				inset-inline-start: 50%;
@@ -195,7 +195,8 @@ const { label, code, class: className } = Astro.props;
 			.promo {
 				align-items: start;
 				justify-content: space-between;
-				padding: var(--space-s) var(--space-2xs);
+				padding-block: var(--space-s);
+				padding-inline: var(--space-2xs);
 				text-align: start;
 			}
 

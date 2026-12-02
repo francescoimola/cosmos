@@ -30,7 +30,7 @@ const copy = page.data;
 			copy.people.map((person) => (
 				<article class="person" aria-labelledby={`person-${slugify(person.name)}`}>
 					<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
-					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(min-width: 64em) 50vw, 100vw" />
+					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(width >= 64em) 50vw, 100vw" />
 					<div class="person__bio flow">
 						<AnswerText text={person.bio} />
 					</div>
@@ -107,11 +107,12 @@ const copy = page.data;
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-s);
-			padding: var(--clearance-header) var(--space-s) var(--space-3xl);
+			padding-block: var(--clearance-header) var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		.intro__lead {
-			max-width: none;
+			max-inline-size: none;
 			margin-block-end: var(--space-3xl);
 			color: var(--color-brand);
 			font-family: var(--font-title);
@@ -149,7 +150,8 @@ const copy = page.data;
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-s);
-			padding: var(--space-s) var(--space-s) var(--space-3xl);
+			padding-block: var(--space-s) var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		.block__body {
@@ -182,7 +184,8 @@ const copy = page.data;
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: var(--space-s);
-			margin: 0 0 var(--space-l);
+			margin-block: 0 var(--space-l);
+			margin-inline: 0;
 			padding: 0;
 			list-style: none;
 		}
@@ -192,7 +195,8 @@ const copy = page.data;
 			flex-direction: column;
 			gap: var(--space-3xs);
 			min-block-size: var(--size-module);
-			padding: var(--space-2xs) var(--space-2xs) var(--space-l);
+			padding-block: var(--space-2xs) var(--space-l);
+			padding-inline: var(--space-2xs);
 			border: var(--stroke-width) solid var(--neutral-100);
 		}
 
@@ -223,7 +227,7 @@ const copy = page.data;
 			margin-block-end: var(--space-3xs);
 		}
 
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.intro {
 				display: grid;
 				grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));

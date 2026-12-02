@@ -81,10 +81,11 @@ const { id, labelledby, class: className } = Astro.props;
 			gap: calc(var(--space-l) + var(--space-s));
 			inline-size: calc(100% - var(--space-l));
 			max-inline-size: none;
-			block-size: 100dvh;
+			block-size: 100dvb;
 			max-block-size: none;
 			margin: 0;
-			padding: var(--space-l) var(--space-s) var(--space-s);
+			padding-block: var(--space-l) var(--space-s);
+			padding-inline: var(--space-s);
 			border: 0;
 			border-inline-end: var(--stroke-width) var(--stroke-style) var(--azure-500);
 			background: var(--azure-25);
@@ -171,7 +172,7 @@ const { id, labelledby, class: className } = Astro.props;
 		}
 
 		/* Desktop: the side margin plus columns 1–4 (560 at 1700). */
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.side-panel {
 				inline-size: calc(var(--space-s) + (100% - var(--space-s) * 2 - var(--gutter) * 11) / 3 + var(--gutter) * 3);
 			}

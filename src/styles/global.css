@@ -41,7 +41,7 @@
 		padding-block-end: var(--space-3xl);
 	}
 
-	@media (min-width: 64em) {
+	@media (width >= 64em) {
 		.flow {
 			--flow-space: var(--space-para);
 		}

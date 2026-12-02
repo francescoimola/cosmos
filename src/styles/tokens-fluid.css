@@ -1,20 +1,20 @@
 /* Generated from the Utopia scales in ADR 3 and ADR 4 (364px to 1700px). Edit the generator values, not these numbers.
    Utopia also generates XL and 2XL; they are left out on purpose and written as formulas where used: XL = L + S, 2XL = L × 2 (ADR 3). */
 :root {
-	--step-0: clamp(1rem, 0.9319rem + 0.2994vw, 1.25rem);
-	--step-1: clamp(1.2rem, 1.0454rem + 0.6796vw, 1.7675rem);
-	--step-2: clamp(1.44rem, 1.1514rem + 1.2686vw, 2.4992rem);
-	--step-3: clamp(1.728rem, 1.236rem + 2.1628vw, 3.5339rem);
-	--step-4: clamp(2.0736rem, 1.2771rem + 3.5011vw, 4.997rem);
-	--step--1: clamp(0.8333rem, 0.8195rem + 0.0607vw, 0.884rem);
+	--step-0: clamp(1rem, 0.9319rem + 0.2994vi, 1.25rem);
+	--step-1: clamp(1.2rem, 1.0454rem + 0.6796vi, 1.7675rem);
+	--step-2: clamp(1.44rem, 1.1514rem + 1.2686vi, 2.4992rem);
+	--step-3: clamp(1.728rem, 1.236rem + 2.1628vi, 3.5339rem);
+	--step-4: clamp(2.0736rem, 1.2771rem + 3.5011vi, 4.997rem);
+	--step--1: clamp(0.8333rem, 0.8195rem + 0.0607vi, 0.884rem);
 
-	--space-3xs: clamp(0.25rem, 0.233rem + 0.0749vw, 0.3125rem);
-	--space-2xs: clamp(0.5rem, 0.4659rem + 0.1497vw, 0.625rem);
-	--space-s: clamp(1rem, 0.9319rem + 0.2994vw, 1.25rem);
-	--space-l: clamp(2rem, 1.8638rem + 0.5988vw, 2.5rem);
-	--space-3xl: clamp(6rem, 5.5913rem + 1.7964vw, 7.5rem);
-	--space-para: clamp(1.2rem, 1.1183rem + 0.3593vw, 1.5rem);
+	--space-3xs: clamp(0.25rem, 0.233rem + 0.0749vi, 0.3125rem);
+	--space-2xs: clamp(0.5rem, 0.4659rem + 0.1497vi, 0.625rem);
+	--space-s: clamp(1rem, 0.9319rem + 0.2994vi, 1.25rem);
+	--space-l: clamp(2rem, 1.8638rem + 0.5988vi, 2.5rem);
+	--space-3xl: clamp(6rem, 5.5913rem + 1.7964vi, 7.5rem);
+	--space-para: clamp(1.2rem, 1.1183rem + 0.3593vi, 1.5rem);
 
-	--clearance-header: clamp(6rem, 3.5479rem + 10.7784vw, 15rem);
-	--clearance-hero: clamp(6rem, 1.5045rem + 19.7605vw, 22.5rem);
+	--clearance-header: clamp(6rem, 3.5479rem + 10.7784vi, 15rem);
+	--clearance-hero: clamp(6rem, 1.5045rem + 19.7605vi, 22.5rem);
 }

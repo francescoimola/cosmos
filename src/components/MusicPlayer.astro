@@ -254,7 +254,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			/* Top of the page except the session type panel (when What's on is built,
 			   that panel must sit above this, e.g. 30). Header is 10. */
 			z-index: 20;
-			inline-size: min(23.5rem, calc(100vw - 2 * var(--space-s)));
+			inline-size: min(23.5rem, calc(100vi - 2 * var(--space-s)));
 			font-family: var(--font-display);
 			font-size: var(--step--1);
 			line-height: 1.4;
@@ -326,7 +326,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			align-items: center;
 			gap: 1ch;
 			min-block-size: var(--size-target);
-			padding: 0 var(--space-2xs);
+			padding-block: 0;
+			padding-inline: var(--space-2xs);
 			text-transform: uppercase;
 		}
 
@@ -339,7 +340,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			gap: 1ch;
 			min-block-size: var(--row);
 			min-inline-size: 0;
-			padding: 0 var(--space-2xs);
+			padding-block: 0;
+			padding-inline: var(--space-2xs);
 			white-space: nowrap;
 		}
 
@@ -405,8 +407,10 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		   of the page colour so it stays legible over page text. */
 		.music-player__hint {
 			align-self: flex-start;
-			margin: 0 0 var(--space-3xs);
-			padding: 0 var(--space-3xs);
+			margin-block: 0 var(--space-3xs);
+			margin-inline: 0;
+			padding-block: 0;
+			padding-inline: var(--space-3xs);
 			background: var(--color-canvas);
 			color: color-mix(in srgb, var(--color-text) 70%, var(--color-canvas));
 		}
@@ -457,8 +461,8 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		.music-player__note {
 			--tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
 			background: var(--tint);
-			padding: var(--space-3xs) var(--space-2xs) var(--space-l)
-				var(--space-2xs);
+			padding-block: var(--space-3xs) var(--space-l);
+			padding-inline: var(--space-2xs);
 			border-block-start: var(--stroke-width) var(--stroke-style)
 				var(--stroke-color);
 			color: color-mix(in srgb, var(--ink) 65%, var(--tint));
@@ -508,18 +512,18 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			counter-reset: track;
 			max-block-size: clamp(
 				calc(3.5 * var(--row)),
-				calc(100vh - 20rem),
+				calc(100vb - 20rem),
 				calc(8.5 * var(--row))
 			);
 			/* Small viewport units, where they exist (ADR 9). */
 			@supports (inline-size: 100dvw) {
 				max-block-size: clamp(
 					calc(3.5 * var(--row)),
-					calc(100dvh - 20rem),
+					calc(100dvb - 20rem),
 					calc(8.5 * var(--row))
 				);
 			}
-			overflow-y: auto;
+			overflow-block: auto;
 			overscroll-behavior: contain;
 			scrollbar-width: thin;
 			scrollbar-color: var(--ink) transparent;

@@ -165,7 +165,8 @@ const taglineRest = taglineWords.join(" ");
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-3xl);
-			padding: var(--space-3xl) var(--space-s);
+			padding-block: var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		.top__row {
@@ -206,7 +207,8 @@ const taglineRest = taglineWords.join(" ");
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-3xl);
-			padding: var(--space-s) var(--space-s) var(--space-3xl);
+			padding-block: var(--space-s) var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		/* Testimonials: Neutral 100 fill; title Step 3, TASA Bold. */
@@ -223,14 +225,16 @@ const taglineRest = taglineWords.join(" ");
 		/* What to expect, mobile: Info cards split by images, then the two Link cards. */
 		.expect {
 			gap: 0;
-			padding: 0 0 var(--space-3xl);
+			padding-block: 0 var(--space-3xl);
+			padding-inline: 0;
 		}
 
 		.expect__group {
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-l);
-			padding: var(--space-s) var(--space-s) var(--space-3xl);
+			padding-block: var(--space-s) var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		.expect__title {
@@ -332,7 +336,7 @@ const taglineRest = taglineWords.join(" ");
 			display: block;
 		}
 
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			/* One page grid per section; children line up on the 12 columns. */
 			.top,
 			.home-section {
@@ -345,7 +349,8 @@ const taglineRest = taglineWords.join(" ");
 
 			.top {
 				/* The Expanded header is in flow above (ADR 7), so only the gap below it is needed here. */
-				padding: var(--space-below-expanded) var(--space-s) var(--space-3xl);
+				padding-block: var(--space-below-expanded) var(--space-3xl);
+				padding-inline: var(--space-s);
 			}
 
 			.top__row {
@@ -419,7 +424,7 @@ const taglineRest = taglineWords.join(" ");
 			.testimonials__title {
 				grid-column: 4 / span 6;
 				text-align: center;
-				max-width: none;
+				max-inline-size: none;
 			}
 
 			.testimonials > :global(.testimonials__run-on) {
@@ -430,7 +435,8 @@ const taglineRest = taglineWords.join(" ");
 			   details c4–6 with their Link card c7–12. */
 			.expect {
 				row-gap: calc(var(--space-l) * 2);
-				padding: var(--space-s) var(--space-s) var(--space-3xl);
+				padding-block: var(--space-s) var(--space-3xl);
+				padding-inline: var(--space-s);
 				align-items: start;
 			}
 

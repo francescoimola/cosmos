@@ -58,7 +58,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 						</p>
 					</div>
 					{/* Desktop: four columns less the gaps, about 23.5vw from 1024 to 1700. The first is in the first screen at both sizes. */}
-					<ImageSlot image={data.image} focus={data.imageFocus} mobileFocus={data.imageMobileFocus} ratio="2 / 1" sizes="(min-width: 64em) 23.5vw, 100vw" priority={i === 0} />
+					<ImageSlot image={data.image} focus={data.imageFocus} mobileFocus={data.imageMobileFocus} ratio="2 / 1" sizes="(width >= 64em) 23.5vw, 100vw" priority={i === 0} />
 					<a class="session-type__about" href={`#about-${id}`} aria-label={`About ${data.name}`}>
 						<span>About</span>
 						<MdiArrowRight class="session-type__arrow" aria-hidden="true" />
@@ -227,7 +227,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-s);
-			max-width: none;
+			max-inline-size: none;
 		}
 
 		/* Mobile: name on the left, frequency and time on the right. */
@@ -399,7 +399,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		}
 
 		/* Desktop: Figma's Schedule table. Eight equal columns: image, session (three), date, time, type, Book. */
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.schedule :global(thead) {
 				margin-block-end: var(--space-3xs);
 			}
@@ -489,7 +489,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		}
 
 		/* Desktop: three session types side by side on the page columns (c4–6, c7–9, c10–12). */
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.session-types {
 				display: grid;
 				grid-template-columns: repeat(3, minmax(0, 1fr));

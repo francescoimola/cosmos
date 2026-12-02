@@ -145,7 +145,8 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 
 		/* Without JavaScript the panel shows under the banner, and the footer follows. */
 		:global(.moon-mail:target:not([open])) {
-			margin: var(--space-s) var(--space-s) var(--space-3xl);
+			margin-block: var(--space-s) var(--space-3xl);
+			margin-inline: var(--space-s);
 		}
 
 		.moon-mail__intro {

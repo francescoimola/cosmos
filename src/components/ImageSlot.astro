@@ -85,7 +85,7 @@ const style = `--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio}; --foc
 			display: none;
 		}
 
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.image-slot {
 				aspect-ratio: var(--ratio);
 				object-position: var(--focus);

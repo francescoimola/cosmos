@@ -90,6 +90,8 @@ Write sizes and sides by flow, not by screen direction. It's the same result in 
 | `top`, `left` | `inset-block-start`, `inset-inline-start` |
 | `100vw`, `100dvh` | `100vi`, `100dvb` |
 
+Scrolling is the exception: keep `overflow-x` and `overflow-y` (and `overscroll-behavior-x`), because `overflow-inline` and `overflow-block` need Chrome 135 or Safari 26 and a scrolling panel that stops scrolling is worse than a physical name. Move to the logical names once they are widely available.
+
 `padding: var(--space-s)` with one value is fine. With two or more values, split it into `padding-block` and `padding-inline`.
 
 ## One breakpoint

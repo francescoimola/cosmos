@@ -82,7 +82,8 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 			display: flex;
 			flex-direction: column;
 			gap: var(--space-3xl);
-			padding: 0 var(--space-s) var(--space-3xl);
+			padding-block: 0 var(--space-3xl);
+			padding-inline: var(--space-s);
 		}
 
 		/* Heading, then content XL below it (S gap plus L margin). */
@@ -118,7 +119,7 @@ const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.d
 			gap: var(--space-s);
 		}
 
-		@media (min-width: 64em) {
+		@media (width >= 64em) {
 			.page-title h1 {
 				grid-column: 4 / span 5;
 			}

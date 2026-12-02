@@ -89,28 +89,28 @@
 
 	/* Sizes (not spacing) */
 	/* The logo symbol is never smaller than S + 3XS, so it grows on mobile and tablet; wide screens are unchanged. */
-	--logo-icon-base: clamp(1rem, 0.5913rem + 1.7964vw, 2.5rem);
+	--logo-icon-base: clamp(1rem, 0.5913rem + 1.7964vi, 2.5rem);
 	--size-logo-icon: max(var(--logo-icon-base), calc(var(--space-s) + var(--space-3xs)));
 	/* The wordmark grows with the symbol, in their proportion at 364 (6.5831 : 1). */
 	--size-wordmark: calc(
-		clamp(6.5831rem, 5.8691rem + 3.1385vw, 9.2037rem) + (var(--size-logo-icon) - var(--logo-icon-base)) * 6.5831
+		clamp(6.5831rem, 5.8691rem + 3.1385vi, 9.2037rem) + (var(--size-logo-icon) - var(--logo-icon-base)) * 6.5831
 	);
-	--size-arrow-card: clamp(3.75rem, 2.8986rem + 3.7425vw, 6.875rem);
+	--size-arrow-card: clamp(3.75rem, 2.8986rem + 3.7425vi, 6.875rem);
 	--size-icon: 1.5rem;
 	--size-icon-s: 0.75rem;
 	--size-module: var(--space-3xl);
 	/* The moon on the Newsletter banner: 64 at 364, 116 at 1700. */
-	--size-moon: clamp(4rem, 3.1144rem + 3.8922vw, 7.25rem);
+	--size-moon: clamp(4rem, 3.1144rem + 3.8922vi, 7.25rem);
 	/* The promo card: 256 tall at every width. Its copy icon: 18.8 tall at 364, 30 at 1700. */
 	--size-promo: 16rem;
-	--size-icon-copy: clamp(1.1765rem, 0.9859rem + 0.8368vw, 1.875rem);
+	--size-icon-copy: clamp(1.1765rem, 0.9859rem + 0.8368vi, 1.875rem);
 	/* Text field height (7 baselines) and the smallest hit area for small controls (WCAG 2.5.8 asks 24; we use 44). */
 	--size-field: 3.5rem;
 	--size-target: 2.75rem;
 	/* The WCAG 2.5.8 minimum itself, only where 44 would break a tight text list (post-footer links, desktop). */
 	--size-target-min: 1.5rem;
 	/* The large logo symbol in the Expanded header (desktop only): 48 at 1024, 80 at 1700. */
-	--size-logo-expanded: clamp(3rem, -0.0296rem + 4.7337vw, 5rem);
+	--size-logo-expanded: clamp(3rem, -0.0296rem + 4.7337vi, 5rem);
 
 	/* Between the Expanded header and "What's on": the same 40px at every desktop width (ADR 3). */
 	--space-below-expanded: 2.5rem;
