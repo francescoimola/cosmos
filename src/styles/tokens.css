@@ -3,35 +3,197 @@
 	Values come from the Figma variables (light mode). Space and type steps are in tokens-fluid.css.
 */
 :root {
-	/* Colour primitives */
-	--neutral-50: #f6f6ec;
-	--neutral-100: #e8e9de;
-	--neutral-600: #64645b;
-	--neutral-800: #2e2e26;
-	--neutral-950: #0c0c05;
-	--lime-700: #358602;
+	/*
+		Colour primitives: the whole shared Figma colour collection, light mode, in hex.
+		Source: "Mode 1.tokens.json" (brand palettes) and "Mode 1.tokens 2.json" (Neutral and status palettes), exported from the Cosmos Brand Identity file.
+		Copy new values straight from the export; don't round or adjust them here.
+	*/
+	--lime-25: #ffffff;
+	--lime-50: #e8ffe1;
+	--lime-100: #bfffa9;
+	--lime-200: #84ff50;
+	--lime-250: #68f703;
+	--lime-300: #62e908;
+	--lime-400: #57d005;
+	--lime-500: #49b100;
 	--lime-600: #42a204;
+	--lime-700: #358602;
 	--lime-800: #266202;
 	--lime-900: #164200;
 	--lime-1000: #082200;
-	--flamingo-600: #ff3b82;
-	--flamingo-700: #dc0267;
-	--flamingo-800: #a2004a;
-	--flamingo-1000: #380115;
-	--amber-250: #ffd484;
+
+	--iris-25: #ffffff;
+	--iris-50: #f8f8fe;
+	--iris-100: #ecedff;
+	--iris-200: #e0e3fe;
+	--iris-250: #d3d7ff;
+	--iris-300: #c5cafe;
+	--iris-400: #acb1ff;
+	--iris-500: #8f91fe;
+	--iris-600: #817fff;
+	--iris-700: #6b5aff;
+	--iris-800: #5204ee;
+	--iris-900: #3403a0;
+	--iris-1000: #180055;
+
+	--apricot-25: #ffffff;
+	--apricot-50: #fff7f4;
+	--apricot-100: #feebe1;
+	--apricot-200: #fedece;
+	--apricot-250: #fed0b9;
+	--apricot-300: #febfa0;
+	--apricot-400: #ffb86d;
 	--apricot-500: #fc7104;
+	--apricot-600: #e76704;
 	--apricot-700: #bf5503;
 	--apricot-800: #8e3d02;
 	--apricot-900: #602700;
 	--apricot-1000: #341201;
+
+	--flamingo-25: #ffffff;
+	--flamingo-50: #fef7f8;
+	--flamingo-100: #ffe9ed;
+	--flamingo-200: #ffdbe2;
+	--flamingo-250: #ffcdd7;
+	--flamingo-300: #ffbbca;
+	--flamingo-400: #ff99b1;
+	--flamingo-500: #ff6593;
+	--flamingo-600: #ff3b82;
+	--flamingo-700: #dc0267;
+	--flamingo-800: #a2004a;
+	--flamingo-900: #6c0330;
+	--flamingo-1000: #380115;
+
+	--aquamarine-25: #ffffff;
+	--aquamarine-50: #e3fff5;
+	--aquamarine-100: #a9ffe5;
+	--aquamarine-200: #28ffd2;
+	--aquamarine-250: #0af4c8;
+	--aquamarine-300: #0fe6bd;
+	--aquamarine-400: #0dcea9;
+	--aquamarine-500: #06b090;
+	--aquamarine-600: #02a083;
+	--aquamarine-700: #01846c;
 	--aquamarine-800: #05614f;
+	--aquamarine-900: #014134;
+	--aquamarine-1000: #01221a;
+
 	--azure-25: #ffffff;
+	--azure-50: #f4f9ff;
+	--azure-100: #e4f0fe;
+	--azure-200: #d2e6fe;
+	--azure-250: #c0dcff;
+	--azure-300: #abd0ff;
+	--azure-400: #82bbfe;
 	--azure-500: #489eff;
+	--azure-600: #208efe;
 	--azure-700: #0374d9;
 	--azure-800: #0155a2;
 	--azure-900: #02386e;
 	--azure-1000: #001c3d;
-	--apricot-50: #fff7f4;
+
+	--coral-25: #ffffff;
+	--coral-50: #fef7f5;
+	--coral-100: #feeae6;
+	--coral-200: #ffddd6;
+	--coral-250: #ffcfc6;
+	--coral-300: #ffbdb2;
+	--coral-400: #ff9d8c;
+	--coral-500: #ff6c58;
+	--coral-600: #fe4935;
+	--coral-700: #df1501;
+	--coral-800: #a50f02;
+	--coral-900: #6e0600;
+	--coral-1000: #390201;
+
+	--byzantium-25: #ffffff;
+	--byzantium-50: #fff6fb;
+	--byzantium-100: #ffe8f6;
+	--byzantium-200: #ffdaf2;
+	--byzantium-250: #ffcaed;
+	--byzantium-300: #ffb7e7;
+	--byzantium-400: #ff92de;
+	--byzantium-500: #fe55d4;
+	--byzantium-600: #fc03ce;
+	--byzantium-700: #d004a9;
+	--byzantium-800: #99017d;
+	--byzantium-900: #660152;
+	--byzantium-1000: #35002a;
+
+	--amber-25: #ffffff;
+	--amber-50: #fef8ec;
+	--amber-100: #ffeccc;
+	--amber-200: #ffe0a9;
+	--amber-250: #ffd484;
+	--amber-300: #ffc346;
+	--amber-400: #eaac00;
+	--amber-500: #c89306;
+	--amber-600: #b88601;
+	--amber-700: #986e04;
+	--amber-800: #705104;
+	--amber-900: #4c3502;
+	--amber-1000: #291b01;
+
+	--neutral-50: #f6f6ec;
+	--neutral-100: #e8e9de;
+	--neutral-200: #d5d5cb;
+	--neutral-300: #bebfb5;
+	--neutral-400: #9f9f95;
+	--neutral-500: #818177;
+	--neutral-600: #64645b;
+	--neutral-700: #484840;
+	--neutral-800: #2e2e26;
+	--neutral-900: #17170f;
+	--neutral-950: #0c0c05;
+
+	/* Status palettes: Success, Warning, Error, Info. */
+	--success-50: #e5fde6;
+	--success-100: #cdf4ce;
+	--success-200: #aee5b0;
+	--success-300: #8ed192;
+	--success-400: #64b46a;
+	--success-500: #45944c;
+	--success-600: #24762f;
+	--success-700: #11571d;
+	--success-800: #01390b;
+	--success-900: #001d02;
+	--success-950: #020f03;
+
+	--warning-50: #fff2da;
+	--warning-100: #ffe2b9;
+	--warning-200: #f9cc91;
+	--warning-300: #e8b369;
+	--warning-400: #ce9131;
+	--warning-500: #ae7200;
+	--warning-600: #8e5400;
+	--warning-700: #6a3b00;
+	--warning-800: #482400;
+	--warning-900: #270f00;
+	--warning-950: #150800;
+
+	--error-50: #ffebe9;
+	--error-100: #ffd7d3;
+	--error-200: #ffbdb7;
+	--error-300: #ffa09b;
+	--error-400: #e67b76;
+	--error-500: #c35c58;
+	--error-600: #a23e3c;
+	--error-700: #792828;
+	--error-800: #531415;
+	--error-900: #2e0506;
+	--error-950: #190404;
+
+	--info-50: #dafcff;
+	--info-100: #b9f3ff;
+	--info-200: #8ee2ff;
+	--info-300: #62cef0;
+	--info-400: #00b0d7;
+	--info-500: #0090b6;
+	--info-600: #007197;
+	--info-700: #005371;
+	--info-800: #00364d;
+	--info-900: #001b2a;
+	--info-950: #000e17;
 
 	/* Colour, semantic */
 	--color-text: var(--neutral-800);
@@ -45,9 +207,12 @@
 	--color-brand-strong: var(--lime-700);
 	--color-highlight: var(--azure-500);
 	/* The dot in the View selector. */
-	--color-live: #64b46a;
+	--color-live: var(--success-400);
 	/* The Schedule's dot in the View selector. */
-	--color-schedule: #ff6c58;
+	--color-schedule: var(--coral-500);
+	/* Messages in forms. The 600 shades give text 4.5:1 or better on white and on Neutral 50. */
+	--color-error: var(--error-600);
+	--color-success: var(--success-600);
 	/* Stands in for photos not supplied yet. Works on light and dark surfaces. */
 	--color-placeholder: color-mix(in srgb, currentColor 15%, transparent);
 
