@@ -117,6 +117,26 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 </aside>
 
 <script>
+	// Saved per visitor. Storage can throw (private mode, blocked), so failures are ignored.
+	const store = {
+		get(key: string) {
+			try {
+				return localStorage.getItem(key) === "1";
+			} catch {
+				return false;
+			}
+		},
+		set(key: string, on: boolean) {
+			try {
+				localStorage.setItem(key, on ? "1" : "0");
+			} catch {}
+		},
+	};
+
+	// Single-track embed: only the track id is needed. Slim bar, light.
+	const embedUrl = (track: string) =>
+		`https://bandcamp.com/EmbeddedPlayer/track=${track}/size=small/bgcol=ffffff/linkcol=000000/transparent=true`;
+
 	for (const root of document.querySelectorAll<HTMLElement>(
 		".music-player",
 	)) {
@@ -124,78 +144,55 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		const toggle = root.querySelector<HTMLButtonElement>(
 			".music-player__toggle",
 		);
+		const off = root.querySelector<HTMLButtonElement>(".music-player__off");
 		const iframe = root.querySelector<HTMLIFrameElement>(
 			".music-player__embed",
 		);
 		const hint = root.querySelector<HTMLElement>(".music-player__hint");
-		if (!(panel && toggle && iframe && hint)) continue;
-		const trackButtons = () =>
-			root.querySelectorAll<HTMLButtonElement>("[data-track]");
+		if (!(panel && toggle && off && iframe && hint)) continue;
+		// Server-rendered and never change, so found once.
+		const picks = root.querySelectorAll<HTMLButtonElement>("[data-track]");
 
-		let current: string | null = null;
 		// True once the visitor has clicked into the player; remembered across visits.
-		let learned = false;
-		let loadedAt = 0; // When the embed was last loaded.
-		try {
-			learned = localStorage.getItem("player-learned") === "1";
-		} catch {}
-
-		// Single-track embed: only the track id is needed. Slim bar, light.
-		const embedUrl = (track: string) =>
-			`https://bandcamp.com/EmbeddedPlayer/track=${track}/size=small/bgcol=ffffff/linkcol=000000/transparent=true`;
+		let learned = store.get("player-learned");
+		let loadedAt = 0; // When the embed was last loaded; 0 while off.
 
 		// Open / close (closed by default; each visitor's choice is remembered).
 		const setOpen = (open: boolean) => {
 			root.classList.toggle("music-player--open", open);
 			toggle.setAttribute("aria-expanded", String(open));
 			panel.inert = !open; // Hidden content can't be tabbed into.
-			try {
-				localStorage.setItem("player-open", open ? "1" : "0");
-			} catch {}
+			store.set("player-open", open);
 		};
-		try {
-			setOpen(localStorage.getItem("player-open") === "1");
-		} catch {
-			setOpen(false);
-		}
+		setOpen(store.get("player-open"));
 		toggle.addEventListener("click", () =>
 			setOpen(!root.classList.contains("music-player--open")),
 		);
 
-		// Pick a song: the embed loads (only now, not on page load).
-		const load = (track: string) => {
-			current = track;
-			iframe.src = embedUrl(track);
-			root.classList.add("music-player--on");
-			hint.hidden = learned;
-			loadedAt = Date.now();
-			for (const button of trackButtons()) {
-				button.setAttribute(
+		// Pick a track (the embed loads only now, not on page load), or null to stop.
+		const play = (track: string | null) => {
+			if (track) iframe.src = embedUrl(track);
+			else iframe.removeAttribute("src"); // Stops audio.
+			root.classList.toggle("music-player--on", Boolean(track));
+			hint.hidden = learned || !track;
+			loadedAt = track ? Date.now() : 0;
+			for (const pick of picks)
+				pick.setAttribute(
 					"aria-pressed",
-					String(button.dataset.track === track),
+					String(pick.dataset.track === track),
 				);
-			}
 		};
 		panel.addEventListener("click", (event) => {
-			const button =
+			const pick =
 				event.target instanceof Element
-					? event.target.closest("[data-track]")
+					? event.target.closest<HTMLElement>("[data-track]")
 					: null;
-			if (button instanceof HTMLButtonElement && button.dataset.track)
-				load(button.dataset.track);
+			if (pick?.dataset.track) play(pick.dataset.track);
 		});
+		off.addEventListener("click", () => play(null));
 
-		root.querySelector(".music-player__off")?.addEventListener(
-			"click",
-			() => {
-				iframe.removeAttribute("src"); // Stops audio.
-				root.classList.remove("music-player--on");
-				hint.hidden = true;
-				current = null;
-				for (const button of trackButtons())
-					button.setAttribute("aria-pressed", "false");
-			},
-		);
+		// The hint only needs to learn once, so returning visitors skip all of this.
+		if (learned) continue;
 
 		// We can't see clicks inside the Bandcamp iframe, so we infer them.
 		// Browsers differ here, so three signals are combined; any one is enough.
@@ -208,16 +205,13 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		});
 
 		// Called when we infer the visitor clicked inside the player (= pressed play).
-		// A real click needs a current track, the embed settled past its load window, and the hint not learned yet.
-		const reallyClicked = () =>
-			current && Date.now() - loadedAt >= 1500 && !learned;
+		// A real click needs a loaded track, the embed settled past its load window, and the hint not learned yet.
 		const playerClicked = () => {
-			if (!reallyClicked()) return;
+			if (learned || !loadedAt || Date.now() - loadedAt < 1500) return;
 			learned = true;
 			hint.hidden = true;
-			try {
-				localStorage.setItem("player-learned", "1");
-			} catch {}
+			store.set("player-learned", true);
+			clearInterval(poll); // Nothing left to detect.
 		};
 		// Clicking into the iframe blurs our window; either focus moved to the iframe
 		// (Chrome, Firefox) or the pointer was over it when it happened.
@@ -229,7 +223,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			});
 		});
 		// Some browsers move focus without firing blur, so also check now and then.
-		setInterval(() => {
+		const poll = setInterval(() => {
 			if (!hint.hidden && document.activeElement === iframe)
 				playerClicked();
 		}, 500);
@@ -269,7 +263,6 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		background: var(--paper);
 		border: var(--stroke-width) var(--stroke-style) var(--stroke-color);
 	}
-
 	/* Folding panel. Sits above the bar, so the bar never moves. Only its top edge moves: a clip folds
 	   down to the bar and back up, and nothing inside changes size or place. */
 	.music-player__panel {
@@ -321,8 +314,6 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 	/* The bar: always visible, it's the closed state. */
 	.music-player__bar {
 		display: flex;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
 	}
 
 	.music-player__off {
@@ -333,6 +324,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		gap: 1ch;
 		min-block-size: var(--size-target);
 		padding: 0 var(--space-2xs);
+		text-transform: uppercase;
 	}
 
 	.music-player__toggle {
@@ -353,7 +345,6 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		font-weight: var(--font-weight-medium);
-		text-transform: none;
 		color: var(--color-text);
 	}
 
@@ -447,7 +438,6 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		inset: 0;
 		display: grid;
 		place-items: center;
-		text-transform: uppercase;
 		opacity: 0.5;
 		background: repeating-linear-gradient(
 			-45deg,
