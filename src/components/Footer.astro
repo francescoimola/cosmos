@@ -212,9 +212,8 @@ const current = Astro.url.pathname;
       gap: var(--space-2xs);
     }
 
-    /* Beats the base list padding, which `ul[role="list"]` alone does not. */
-    .site-footer__contact,
-    .post-footer__nav ul {
+    /* The contact list has a class and no `role="list"`, so base.css does not reset it. */
+    .site-footer__contact {
       margin: 0;
       padding: 0;
       list-style: none;

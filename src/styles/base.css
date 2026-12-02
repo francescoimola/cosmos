@@ -41,7 +41,7 @@ ol[role="list"] {
 	padding: 0;
 }
 
-:is(ul, ol):not([class]) {
+:is(ul, ol):not([class], [role="list"]) {
 	padding-inline-start: 1.7ch;
 }
 
