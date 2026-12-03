@@ -51,7 +51,7 @@ Not a full AAA audit. To confirm in the manual pass:
 
 ## Still to do (#23)
 
-- 2.4.11 Focus Not Obscured on the mobile bar at 364 (desktop done).
+- 2.4.11 Focus Not Obscured on the mobile bar at 364: checked by hand by Francesco on 3 December 2026, done.
 - Screen reader pass: not done, see below.
 
 ## Screen reader pass (not done)
