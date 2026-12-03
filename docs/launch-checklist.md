@@ -21,3 +21,4 @@ It builds the site and lists every placeholder left, then fails until there are 
 - Access: the second button's label reads "How work is imperfect, here's how". Confirm the wording.
 - About footer: the Figma footer photo has an apricot tint on About. Supply a baked version if wanted.
 - Colour contrast: no automated test guards it. Run Polypane's accessibility audit (WCAG AA) on all four pages, in all panes, and compare the failures with the accepted pairs in `docs/accessibility-report.md`. Any other failure is a bug. Then run a dedicated contrast check on the accepted pairs.
+- Screen reader: we can't test with one. After launch, ask for feedback from screen reader users and fix what is reported. See `docs/accessibility-report.md`.
