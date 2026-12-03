@@ -1,22 +1,22 @@
-<svg preserveAspectRatio="none" width="1728.88" height="1680.49" viewBox="0 0 1728.88 1680.49" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg preserveAspectRatio="none" width="1728.88" height="1680.49" viewBox="0 0 1728.88 1680.49" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <g data-stone="orange" style="--gather: translate(-71.96px, -1.71px) rotate(60.2deg); --gather-origin: 876.29px 296.46px">
-<use xlink:href="#stones-mx-stroke0_0_25" fill="#FC7104"/>
+<use href="#stones-mx-stroke0_0_25" fill="#FC7104"/>
 </g>
 <g data-stone="blue" style="--gather: translate(-93.37px, -445.88px) rotate(12.4deg); --gather-origin: 1296.82px 756.05px">
-<use xlink:href="#stones-mx-stroke2_0_25" fill="#489EFF"/>
+<use href="#stones-mx-stroke2_0_25" fill="#489EFF"/>
 </g>
 <g data-stone="red" style="--gather: translate(1.61px, -206.88px) rotate(-90.1deg) scale(0.998); --gather-origin: 474.24px 680.36px">
-<use xlink:href="#stones-mx-stroke4_0_25" fill="#FE4935"/>
+<use href="#stones-mx-stroke4_0_25" fill="#FE4935"/>
 </g>
 <g data-stone="yellow" style="--gather: translate(-154.59px, -781.9px) rotate(-60.5deg); --gather-origin: 1571.82px 1156.75px">
-<use xlink:href="#stones-mx-stroke6_0_25" fill="#FFC346"/>
+<use href="#stones-mx-stroke6_0_25" fill="#FFC346"/>
 </g>
 <g data-stone="green" style="--gather: translate(112.52px, -1131.62px) rotate(80.8deg); --gather-origin: 234.96px 1510.8px">
-<use xlink:href="#stones-mx-stroke8_0_25" fill="#49B100"/>
+<use href="#stones-mx-stroke8_0_25" fill="#49B100"/>
 </g>
 <g data-stone="pink" style="--gather: translate(125.63px, -940.12px) rotate(91.1deg); --gather-origin: 329.26px 1092.12px">
-<use xlink:href="#stones-mx-stroke10_0_25" fill="#FE55D4"/>
+<use href="#stones-mx-stroke10_0_25" fill="#FE55D4"/>
 </g>
 </g>
 <defs>
