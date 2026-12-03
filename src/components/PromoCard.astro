@@ -4,6 +4,7 @@
  * The copy button (#19), or a click on the code, puts the code on the clipboard; the code then reads "It's copied"
  * and a status announces it. This needs JavaScript, so without it the button is hidden (the code stays selectable).
  * The photo is decorative and framed as in Figma (Promo card, 456:2289 and 456:2551).
+ * On phones it is drawn 1232px wide, so 1848 and 2156 cover 1.5x and 1.75x screens (2560 covers 2x and up).
  */
 import { Picture } from "astro:assets";
 import cliff from "../assets/images/rocks-cliff.png";
@@ -25,7 +26,7 @@ const { label, code, class: className } = Astro.props;
 		alt=""
 		formats={["avif"]}
 		fallbackFormat="webp"
-		widths={[800, 1232, 1700, 2560]}
+		widths={[800, 1232, 1700, 1848, 2156, 2560]}
 		sizes="(width >= 59.1875em) 75vw, 1232px"
 		loading="lazy"
 		pictureAttributes={{ style: "display: contents" }}
