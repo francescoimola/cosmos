@@ -93,7 +93,7 @@ Components: Newsletter CTA Banner (#02386e), Footer, Post-footer credits (#001c3
 4. **Find support copy:** the mobile copy (two paragraphs), on the homepage and the FAQ.
 5. **Testimonials:** title TASA Bold at Step 3. Fill at both widths (1 December 2026); 3XL top padding on desktop only.
 6. **Membership tier copy:** the mobile frame's copy (Reduced £15, Standard £29, Supporter £55, each with its own description). On mobile the price shows only in the button.
-7. **Contrast** (post-launch check): Azure 500 with off-white (header, mobile tagline, Drop-in tier) and off-white on Lime 600 (Standard tier) are below AA; listed in `tests/a11y.spec.ts`. The Schedule's heading row (off-white on Azure 500, #9) is the same pair and is listed too.
+7. **Contrast** (fixed 3 December 2026): the header, mobile tagline, Drop-in tier and Schedule heading row use Azure AA (`--azure-aa`) instead of Azure 500, and the Standard tier uses Lime AA instead of Lime 600, all with white text. See `docs/accessibility-report.md`.
 
 Pricing and Membership were merged into one Pricing section in Figma on 30 November 2026: Pricing title, then Drop-in, then Membership, then the notes, rows 3XL apart on desktop.
 

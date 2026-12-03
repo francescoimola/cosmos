@@ -68,10 +68,10 @@
 }
 
 @layer utilities {
-	/* A section on a dark fill: light text, for our styles and Graffiti alike. */
+	/* A section on a dark fill: white text (AA on Apricot 700 needs it), for our styles and Graffiti alike. */
 	.surface-dark {
-		--color-text: var(--neutral-100);
-		--color-heading: var(--neutral-50);
+		--color-text: var(--color-text-invert);
+		--color-heading: var(--color-text-invert);
 		--stroke-color: var(--neutral-100);
 		--fg: var(--color-heading);
 		--fg-7: var(--color-text);

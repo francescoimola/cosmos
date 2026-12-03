@@ -36,9 +36,9 @@ const Arrow = isExternal(href) ? MdiArrowTopRight : MdiArrowRight;
 			gap: var(--space-2xs);
 			min-block-size: var(--size-module);
 			padding: var(--space-2xs);
-			border: var(--stroke-width) var(--stroke-style) var(--color-brand);
+			border: var(--stroke-width) var(--stroke-style) var(--color-brand-strong);
 			border-radius: var(--radius);
-			background-color: var(--color-brand);
+			background-color: var(--color-brand-strong);
 			color: var(--color-text-invert);
 			font-family: var(--font-display);
 			font-weight: var(--font-weight-semibold);
@@ -52,10 +52,12 @@ const Arrow = isExternal(href) ? MdiArrowTopRight : MdiArrowRight;
 		/* The tone swaps the colour of the fill or outline. */
 		.button[data-tone="flamingo"] {
 			--color-brand: var(--flamingo-600);
+			--color-brand-strong: var(--flamingo-aa);
 		}
 
 		/* Outline buttons show the surface behind them (canvas, or a pricing tier's fill). */
 		.button[data-variant="outline"] {
+			border-color: var(--color-brand);
 			background-color: transparent;
 			color: var(--color-heading);
 		}

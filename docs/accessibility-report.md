@@ -15,28 +15,26 @@ Automated checks find only part of all issues. A manual keyboard and screen read
 
 | Page | axe (AA) | Other checks |
 | --- | --- | --- |
-| Homepage | Only accepted contrast pairs fail | No console errors. Placeholder `#` links (known) |
-| About | Only accepted contrast pairs fail | CLS 0.63 at 1280 (see below) |
-| FAQ | Only accepted contrast pairs fail | Clean |
-| Access | Only accepted contrast pairs fail | Placeholder `#` links (known) |
+| Homepage | Clean (after the 3 December contrast fixes) | No console errors. Placeholder `#` links (known) |
+| About | Clean (after the 3 December contrast fixes) | CLS 0.63 at 1280 (see below) |
+| FAQ | Clean (after the 3 December contrast fixes) | Clean |
+| Access | Clean (after the 3 December contrast fixes) | Placeholder `#` links (known) |
 
 No failures for names, roles, landmarks, headings, form labels or focus order.
 
-### Accepted contrast pairs
+### Contrast fixes (3 December 2026)
 
-Accepted by Francesco on 29 and 30 November 2026, to check with a dedicated contrast tool. Any other contrast failure is a bug.
+The pairs accepted on 29 and 30 November are fixed. Every brand fill behind light text, and brand-coloured text on the canvas, now uses an AA shade with pure white text. Each AA shade is the brand colour made darker in OKLCH lightness only (same chroma and hue), just far enough for white text to reach 4.5:1. `scripts/colour-tokens.mjs` (`pnpm colours`) computes them from the hex palette and writes them, with the whole palette in OKLCH, into `tokens.css`.
 
-| Where | Selector | Pair | Ratio |
+| Where | Before | Now | White text |
 | --- | --- | --- | --- |
-| Header (desktop nav, mobile Menu) | `.site-header` | Off-white on Azure 500 / Apricot 500 / Lime 700 / Flamingo 600 | 2.53 / 2.57 / 4.23 / 3.11 |
-| Filled buttons | `.button` | Off-white on the page's brand colour | 2.57 to 4.23 |
-| About lead | `.intro__lead` | Apricot 500 on off-white | 2.57 |
-| About, Our roots | `.roots` | Light text on Apricot 700 | 3.79 and 4.27 |
-| Homepage mobile tagline | `.tagline` | Azure 500 on off-white | 2.53 |
-| Pricing tiers | `.tier` | Off-white on Azure 500 (Drop-in) and Lime 600 (Standard) | 2.53 and 3.01 |
-| Schedule heading row | `.schedule__head` | Off-white on Azure 500 | 2.53 (not in the audit: the Schedule view is closed on load) |
+| Homepage header, mobile tagline, Drop-in tier, Schedule heading row | Azure 500 `#489eff` | Azure AA `#1b77d5` | 4.52 |
+| About header, buttons, lead | Apricot 500 `#fc7104` | Apricot AA `#c35600` | 4.51 |
+| Access header, flamingo buttons | Flamingo 600 `#ff3b82` | Flamingo AA `#e5156d` | 4.51 |
+| FAQ header, buttons; Standard tier | Lime 700 / Lime 600 | Lime AA `#358701` | 4.55 |
+| About, Our roots and Go deeper | Neutral 50 and 100 text on Apricot 700 | White text, same fill | 4.65 |
 
-Because these fail, the site does not yet conform to 1.4.3 Contrast (Minimum).
+Text on the brand fills changed from off-white (Neutral 50) to white (`--color-text-invert`). Re-checked in Polypane at 364, 947 and 1700 on all four pages: no axe failures, no console errors, no overflow. The Schedule heading row only renders once the Schedule view is chosen, so it wasn't audited in the browser: it uses Azure AA with white text, 4.52:1 by the generator's check.
 
 ### HTML validation notes (kept on purpose)
 

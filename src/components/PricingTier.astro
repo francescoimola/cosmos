@@ -44,13 +44,13 @@ const { tier, price, unit, name, description, button, href } = Astro.props;
 			background: var(--tier-fill, transparent);
 			color: var(--tier-text, var(--color-text));
 			/* The button follows the tier: its outline and label colours. */
-			--color-brand: var(--tier-button, var(--neutral-50));
-			--color-heading: var(--tier-heading, var(--neutral-50));
+			--color-brand: var(--tier-button, var(--color-text-invert));
+			--color-heading: var(--tier-heading, var(--color-text-invert));
 		}
 
 		.tier[data-tier="drop-in"] {
-			--tier-fill: var(--azure-500);
-			--tier-text: var(--neutral-50);
+			--tier-fill: var(--azure-aa);
+			--tier-text: var(--color-text-invert);
 		}
 
 		.tier[data-tier="reduced"] {
@@ -60,8 +60,8 @@ const { tier, price, unit, name, description, button, href } = Astro.props;
 		}
 
 		.tier[data-tier="standard"] {
-			--tier-fill: var(--lime-600);
-			--tier-text: var(--neutral-50);
+			--tier-fill: var(--lime-aa);
+			--tier-text: var(--color-text-invert);
 		}
 
 		.tier[data-tier="supporter"] {

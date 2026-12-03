@@ -26,40 +26,83 @@ const copy = page.data;
 			<p>{copy.peopleIntro}</p>
 		</div>
 
-		{
-			copy.people.map((person) => (
-				<article class="person" aria-labelledby={`person-${slugify(person.name)}`}>
-					<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
-					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(width >= 59.1875em) 50vw, 100vw" />
-					<div class="person__bio flow">
-						<AnswerText text={person.bio} />
-					</div>
-				</article>
-			))
-		}
+		{copy.people.map((person) => (
+			<article
+				class="person"
+				aria-labelledby={`person-${slugify(person.name)}`}
+			>
+				<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
+				<ImageSlot
+					image={person.portrait}
+					focus={person.portraitFocus}
+					mobileFocus={person.portraitMobileFocus}
+					class="person__portrait"
+					ratio="3 / 2"
+					sizes="(width >= 59.1875em) 50vw, 100vw"
+				/>
+				<div class="person__bio flow">
+					<AnswerText text={person.bio} />
+				</div>
+			</article>
+		))}
 	</section>
 
-	<ImageSlot image={workTallRight} ratio="1 / 1" only="mobile" focus="50% 55%" />
+	<ImageSlot
+		image={workTallRight}
+		ratio="1 / 1"
+		only="mobile"
+		focus="50% 55%"
+	/>
 
-	<section class="section block work" id="our-work" aria-labelledby="work-title">
+	<section
+		class="section block work"
+		id="our-work"
+		aria-labelledby="work-title"
+	>
 		<h2 id="work-title">{copy.workTitle}</h2>
 		<div class="section__body block__body flow">
 			<AnswerText text={copy.work} />
 			<p class="work__updated">{copy.workUpdated}</p>
 		</div>
 		<div class="work__images">
-			<ImageSlot image={workWide} ratio="3 / 2" only="desktop" sizes="50vw" />
-			<ImageSlot image={workTall} ratio="3 / 4" only="desktop" sizes="25vw" />
-			<ImageSlot image={workTallRight} ratio="3 / 4" only="desktop" sizes="25vw" />
+			<ImageSlot
+				image={workWide}
+				ratio="3 / 2"
+				only="desktop"
+				sizes="50vw"
+			/>
+			<ImageSlot
+				image={workTall}
+				ratio="3 / 4"
+				only="desktop"
+				sizes="25vw"
+			/>
+			<ImageSlot
+				image={workTallRight}
+				ratio="3 / 4"
+				only="desktop"
+				sizes="25vw"
+			/>
 		</div>
 		<div class="work__buttons">
-			{copy.workButtons.map((b, i) => <Button href={linkUrl(b.href) ?? ""} variant={i === 0 ? "primary" : "secondary"}>{b.label}</Button>)}
+			{copy.workButtons.map((b, i) => (
+				<Button
+					href={linkUrl(b.href) ?? ""}
+					variant={i === 0 ? "primary" : "secondary"}
+				>
+					{b.label}
+				</Button>
+			))}
 		</div>
 	</section>
 
 	<ImageSlot image={workWide} ratio="1 / 1" only="mobile" />
 
-	<section class="section block roots surface-dark" id="our-roots" aria-labelledby="roots-title">
+	<section
+		class="section block roots surface-dark"
+		id="our-roots"
+		aria-labelledby="roots-title"
+	>
 		<h2 id="roots-title">{copy.rootsTitle}</h2>
 		<div class="section__body block__body flow">
 			<AnswerText text={copy.roots} />
@@ -67,14 +110,12 @@ const copy = page.data;
 
 		<h3 class="roots__label">{copy.lineageLabel}</h3>
 		<ul class="roots__lineage" role="list">
-			{
-				copy.lineage.map((teacher) => (
-					<li class="teacher">
-						<span class="teacher__name">{teacher.name}</span>
-						<span class="teacher__note">{teacher.note}</span>
-					</li>
-				))
-			}
+			{copy.lineage.map((teacher) => (
+				<li class="teacher">
+					<span class="teacher__name">{teacher.name}</span>
+					<span class="teacher__note">{teacher.note}</span>
+				</li>
+			))}
 		</ul>
 
 		<h3 class="roots__label">{copy.inspirationsLabel}</h3>
@@ -83,17 +124,19 @@ const copy = page.data;
 
 	<ImageSlot image={workTall} ratio="1 / 1" only="mobile" />
 
-	<section class="section block deeper surface-dark" id="go-deeper" aria-labelledby="deeper-title">
+	<section
+		class="section block deeper surface-dark"
+		id="go-deeper"
+		aria-labelledby="deeper-title"
+	>
 		<h2 id="deeper-title">{copy.deeperTitle}</h2>
 		<div class="section__body block__body deeper__body">
 			<p>{copy.deeperIntro}</p>
-			{
-				copy.deeper.map((item) => (
-					<Accordion id={slugify(item.question)} label={item.question}>
-						<AnswerText text={item.answer} />
-					</Accordion>
-				))
-			}
+			{copy.deeper.map((item) => (
+				<Accordion id={slugify(item.question)} label={item.question}>
+					<AnswerText text={item.answer} />
+				</Accordion>
+			))}
 		</div>
 	</section>
 </Base>
@@ -110,7 +153,7 @@ const copy = page.data;
 		.intro__lead {
 			max-inline-size: none;
 			margin-block-end: var(--space-3xl);
-			color: var(--color-brand);
+			color: var(--color-brand-strong);
 			font-family: var(--font-title);
 			font-size: var(--step-4);
 			font-weight: var(--font-weight-bold);
@@ -163,7 +206,7 @@ const copy = page.data;
 		}
 
 		.roots {
-			background: var(--apricot-700);
+			background: var(--apricot-800);
 		}
 
 		.roots__label {

@@ -10,9 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:launch": "astro build && node scripts/check-launch.mjs",
+    "check:launch": "node scripts/colour-tokens.mjs --check && astro build && node scripts/check-launch.mjs",
     "typecheck": "astro check",
-    "lint:css": "stylelint \"src/**/*.{css,astro}\""
+    "lint:css": "node scripts/colour-tokens.mjs --check && stylelint \"src/**/*.{css,astro}\"",
+    "colours": "node scripts/colour-tokens.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
