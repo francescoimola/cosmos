@@ -109,12 +109,18 @@ const current = Astro.url.pathname;
     // Leaving the phone layout resets the state, so the menu isn't open when the layout comes back.
     phone.addEventListener("change", () => setOpen(false, false));
 
-    // Opened by the link before the script ran (#site-nav in the address): hand over to data-open.
-    menu.setAttribute("aria-expanded", "false");
-    if (location.hash === "#site-nav" && phone.matches) {
-      history.replaceState(null, "", location.pathname + location.search);
+    // The link opens the menu with :target. Hand that over to data-open, so Escape and Close can shut it.
+    const takeOver = () => {
+      if (location.hash !== "#site-nav" || !phone.matches) return;
+      // replaceState would leave :target matching, so the menu couldn't close; an empty fragment clears it.
+      const { scrollX, scrollY } = window;
+      location.replace("#");
+      scrollTo(scrollX, scrollY);
       setOpen(true);
-    }
+    };
+    menu.setAttribute("aria-expanded", "false");
+    takeOver();
+    addEventListener("hashchange", takeOver);
   }
 </script>
 
