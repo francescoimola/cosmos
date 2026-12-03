@@ -6,9 +6,27 @@
  * column header already names it for assistive technology). Explicit roles keep the table semantics when
  * the CSS changes the table's display (Safari drops them otherwise).
  */
-import StonesCosmos from "../assets/svg/stones-cosmos.svg";
-import StonesUsual from "../assets/svg/stones-usual.svg";
-import Wordmark from "../assets/svg/wordmark.svg";
+import stonesCosmosRaw from "../assets/svg/stones-cosmos.svg?raw";
+import stonesUsualRaw from "../assets/svg/stones-usual.svg?raw";
+import wordmarkRaw from "../assets/svg/wordmark.svg?raw";
+
+/**
+ * Each graphic is written once, as a <symbol> in a hidden sprite, and drawn with <use> wherever it
+ * appears. Inlining the file per row repeated about 400 KB of path data across the table (#44).
+ * The outer <svg> keeps the file's width, height and viewBox, so sizing is the same as before.
+ */
+function parse(raw: string, id: string) {
+	const open = raw.match(/<svg\b([^>]*)>/);
+	if (!open) throw new Error(`ComparisonTable: no <svg> element in ${id}`);
+	const attr = (name: string) => open[1].match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
+	const inner = raw.slice(open.index! + open[0].length, raw.lastIndexOf("</svg>"));
+	return { id, inner, width: attr("width"), height: attr("height"), viewBox: attr("viewBox") };
+}
+const graphics = {
+	stonesCosmos: parse(stonesCosmosRaw, "comparison-stones-cosmos"),
+	stonesUsual: parse(stonesUsualRaw, "comparison-stones-usual"),
+	wordmark: parse(wordmarkRaw, "comparison-wordmark"),
+};
 
 interface Props {
 	labelledby: string;
@@ -17,20 +35,28 @@ interface Props {
 const { labelledby, rows } = Astro.props;
 ---
 
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+	{
+		Object.values(graphics).map((g) => (
+			<symbol id={g.id} viewBox={g.viewBox} set:html={g.inner} />
+		))
+	}
+</svg>
+
 <table class="comparison" role="table" aria-labelledby={labelledby}>
 	<thead role="rowgroup">
 		<tr role="row">
 			<td role="cell"></td>
 			<th role="columnheader" scope="col">
 				<span class="comparison__head">
-					<StonesCosmos class="comparison__stones" aria-hidden="true" />
-					<Wordmark class="comparison__wordmark" aria-hidden="true" />
+					<svg class="comparison__stones" width={graphics.stonesCosmos.width} height={graphics.stonesCosmos.height} viewBox={graphics.stonesCosmos.viewBox} aria-hidden="true"><use href={`#${graphics.stonesCosmos.id}`} /></svg>
+					<svg class="comparison__wordmark" width={graphics.wordmark.width} height={graphics.wordmark.height} viewBox={graphics.wordmark.viewBox} aria-hidden="true"><use href={`#${graphics.wordmark.id}`} /></svg>
 					<span class="visually-hidden">cosmos</span>
 				</span>
 			</th>
 			<th role="columnheader" scope="col">
 				<span class="comparison__head">
-					<StonesUsual class="comparison__stones" aria-hidden="true" />
+					<svg class="comparison__stones" width={graphics.stonesUsual.width} height={graphics.stonesUsual.height} viewBox={graphics.stonesUsual.viewBox} aria-hidden="true"><use href={`#${graphics.stonesUsual.id}`} /></svg>
 					<span class="comparison__name">Wellness as usual</span>
 				</span>
 			</th>
@@ -44,15 +70,15 @@ const { labelledby, rows } = Astro.props;
 					<td role="cell">
 						<span class="comparison__text">{row.cosmos}</span>
 						<span class="comparison__tag" aria-hidden="true">
-							<Wordmark class="comparison__wordmark" />
-							<StonesCosmos class="comparison__stones" />
+							<svg class="comparison__wordmark" width={graphics.wordmark.width} height={graphics.wordmark.height} viewBox={graphics.wordmark.viewBox} aria-hidden="true"><use href={`#${graphics.wordmark.id}`} /></svg>
+							<svg class="comparison__stones" width={graphics.stonesCosmos.width} height={graphics.stonesCosmos.height} viewBox={graphics.stonesCosmos.viewBox} aria-hidden="true"><use href={`#${graphics.stonesCosmos.id}`} /></svg>
 						</span>
 					</td>
 					<td role="cell">
 						<span class="comparison__text">{row.usual}</span>
 						<span class="comparison__tag" aria-hidden="true">
 							<span class="comparison__name">Wellness as usual</span>
-							<StonesUsual class="comparison__stones" />
+							<svg class="comparison__stones" width={graphics.stonesUsual.width} height={graphics.stonesUsual.height} viewBox={graphics.stonesUsual.viewBox} aria-hidden="true"><use href={`#${graphics.stonesUsual.id}`} /></svg>
 						</span>
 					</td>
 				</tr>
