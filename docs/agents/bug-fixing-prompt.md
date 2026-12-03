@@ -28,7 +28,7 @@ Give each subagent a short, self-contained brief: the file paths, the question o
 
 How to work on a bug:
 1. Reproduce it. Start the dev server in background mode with `astro dev --background`. Check it with `astro dev status` and read errors with `astro dev logs`. Use the astrotation tools to check for any feedback or errors the dev server has flagged.
-2. Look at the page in Polypane, not in Playwright or any built-in preview. Use the all-panes view at 364px (mobile) and 1700px (desktop). Use the Polypane tools for overflow, console errors and accessibility. Take a snapshot before and after each change.
+2. Look at the page in Polypane, not in any built-in preview. Use the all-panes view at 364px (mobile) and 1700px (desktop). Use the Polypane tools for overflow, console errors and accessibility. Take a snapshot before and after each change.
 3. Find the root cause before you change code. Say what you think is wrong and how you'll confirm it.
 4. Record the failing measurement, then make the smallest fix. Keep the design as it is in Figma unless I say otherwise.
 5. Check the fix in Polypane at both widths (the same measurement now passes, no overflow, no console errors, accessibility clean), then run `pnpm typecheck`.

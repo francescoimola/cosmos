@@ -20,4 +20,4 @@ It builds the site and lists every placeholder left, then fails until there are 
 - Code formatting: `npx biome check src` reports format errors. Before launch, either set Biome's formatter to match the existing style and format once in its own commit, or turn the formatter off where it disagrees. See section A of `docs/reports/biome-2026-12-01.md`.
 - Access: the second button's label reads "How work is imperfect, here's how". Confirm the wording.
 - About footer: the Figma footer photo has an apricot tint on About. Supply a baked version if wanted.
-- Colour contrast: no automated test guards it since Playwright was removed. Run Polypane's accessibility audit (WCAG AA) on all four pages, in all panes, and compare the failures with the accepted pairs in `docs/accessibility-report.md`. Any other failure is a bug. Then run a dedicated contrast check on the accepted pairs.
+- Colour contrast: no automated test guards it. Run Polypane's accessibility audit (WCAG AA) on all four pages, in all panes, and compare the failures with the accepted pairs in `docs/accessibility-report.md`. Any other failure is a bug. Then run a dedicated contrast check on the accepted pairs.
