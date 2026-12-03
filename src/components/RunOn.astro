@@ -89,8 +89,9 @@ const strips = (["mobile", "desktop"] as const).map((size) => ({ size, pages: pa
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(update);
 		});
+		// The markup already shows page 1, so there is no update() here: reading the strip's geometry straight after
+		// unhiding the nav forced a layout during load. A restored scroll position fires a scroll event instead.
 		nav.hidden = false;
-		update();
 	}
 </script>
 
