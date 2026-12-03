@@ -36,6 +36,7 @@ const taglineRest = taglineWords.join(" ");
 ---
 
 <Base theme="azure" description={copy.description}>
+	<link slot="head" rel="preload" href="/fonts/alte-haas-grotesk-bold.woff2" as="font" type="font/woff2" crossorigin />
 	<h1 slot="tagline">
 		<span class="tagline__cosmos">{taglineFirst}</span>{" "}
 		<span class="tagline__rest">{taglineRest}</span>
