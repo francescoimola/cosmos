@@ -51,7 +51,11 @@ Not a full AAA audit. To confirm in the manual pass:
 
 ## Still to do (#23)
 
-- Layout sweep from 320 to 1920 (320, 360, 390, 414, 600, 768, 900, 946, 947, 1280, 1440, 1700, 1920) for overflow and text past the edge. Covers 1.4.10 Reflow.
-- 2.4.11 Focus Not Obscured: check `scroll-padding-top: var(--clearance-header)` clears the fixed header on the desktop homepage and the mobile bar.
+- ~~Layout sweep~~ Done on 3 December 2026 (see below).
+- 2.4.11 Focus Not Obscured: desktop checked on 3 December 2026 (every focusable element outside the header, focused in turn at 1700: none ends up under the header; `scroll-padding-top` is 240px). Still to do: the mobile bar at 364. The scripted check timed out in the Mobile Phone pane, so do it by hand.
 - Keyboard and screen reader pass: Session type panel, Moon mail modal, View selector, music player.
 - About CLS: Polypane measured a layout shift of 0.29 to 0.63 on About, in every pane, all on `body` (it moves 8px up shortly after load). Not seen on the homepage. Cause not found yet.
+
+## Layout sweep (3 December 2026)
+
+All four pages at 320, 360, 390, 414, 600, 768, 900, 946, 947, 1280, 1440, 1700 and 1920 (dev server, each page in an iframe of that width). The document never scrolls sideways: `scrollWidth` equals `clientWidth` in every case. Elements that extend past the viewport are all decorative and clipped by their container: the homepage promo photo and run-on quote below 947, and the footer layer images on About, FAQ and Access below 947. No text is cut off. Covers 1.4.10 Reflow at the page level.
