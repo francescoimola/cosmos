@@ -54,8 +54,18 @@ Not a full AAA audit. To confirm in the manual pass:
 - ~~Layout sweep~~ Done on 3 December 2026 (see below).
 - 2.4.11 Focus Not Obscured: desktop checked on 3 December 2026 (every focusable element outside the header, focused in turn at 1700: none ends up under the header; `scroll-padding-top` is 240px). Still to do: the mobile bar at 364. The scripted check timed out in the Mobile Phone pane, so do it by hand.
 - Keyboard and screen reader pass: Session type panel, Moon mail modal, View selector, music player.
-- About CLS: Polypane measured a layout shift of 0.29 to 0.63 on About, in every pane, all on `body` (it moves 8px up shortly after load). Not seen on the homepage. Cause not found yet.
+- ~~About CLS~~ No longer reproduces (3 December 2026, see Performance).
 
 ## Layout sweep (3 December 2026)
 
 All four pages at 320, 360, 390, 414, 600, 768, 900, 946, 947, 1280, 1440, 1700 and 1920 (dev server, each page in an iframe of that width). The document never scrolls sideways: `scrollWidth` equals `clientWidth` in every case. Elements that extend past the viewport are all decorative and clipped by their container: the homepage promo photo and run-on quote below 947, and the footer layer images on About, FAQ and Access below 947. No text is cut off. Covers 1.4.10 Reflow at the page level.
+
+## Performance (3 December 2026)
+
+Production build served by `astro preview`, Lighthouse on mobile and Polypane's layout-shift observer.
+
+- **About CLS:** 0 at 364 and 1700. The earlier 0.29 to 0.63 no longer appears (the Header work since 1 December most likely fixed it). One shift of 0.094 remains at 947 wide and 420 tall: the fixed Music player grows from its bar to its full height about 1.5 seconds after load. It is a fixed overlay, so no page content moves, and it does not show at 364 or 1700.
+- **Scores (mobile, About):** performance 100, accessibility 96, best practices 100, SEO 92. The Lighthouse tool failed on the other pages, so those were checked by resource weight only.
+- **Weight:** About loads 274 KB; the homepage 1.1 MB, of which 549 KB was the newsletter texture. Photos are AVIF in responsive sizes, fonts are three subsetted WOFF2 files (109 KB), one script of 2.4 KB.
+- **Fixed:** newsletter texture to WebP quality 60, 549 KB down to 369 KB, no visible change.
+- **Ticketed:** the homepage HTML is 613 KB raw (68 KB with Brotli, which Netlify serves) because the Comparison table inlines the same Stones and Wordmark SVGs 18 times (409 KB). Worth moving to one `<symbol>` each, but it touches the shared SVG components and needs a visual check.

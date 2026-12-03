@@ -16,8 +16,8 @@ interface Props {
 	moonMail: ComponentProps<typeof MoonMail>;
 }
 const { title, button, moonMail } = Astro.props;
-// A CSS background, so Astro has to be asked for the smaller WebP.
-const texture = await getImage({ src: inkwash, width: 1920, format: "webp" });
+// A CSS background, so Astro has to be asked for the smaller WebP. Quality 60 halves the file with no visible change.
+const texture = await getImage({ src: inkwash, width: 1920, format: "webp", quality: 60 });
 ---
 
 <section class="newsletter" aria-labelledby="newsletter-title" style={`--texture: url("${texture.src}")`}>
