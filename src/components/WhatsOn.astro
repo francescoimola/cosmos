@@ -60,7 +60,7 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 					{/* Desktop: four columns less the gaps, about 23.5vw from 947 to 1700. The first is in the first screen at both sizes. */}
 					{/* The photo opens the same panel as About. It is a mouse and touch shortcut: the About link is the one for keyboards and screen readers. */}
 					<a class="session-type__image" href={`#about-${id}`} tabindex="-1" aria-hidden="true">
-						<ImageSlot image={data.image} focus={data.imageFocus} mobileFocus={data.imageMobileFocus} ratio="2 / 1" sizes="(width >= 59.1875em) 23.5vw, 100vw" priority={i === 0} />
+						<ImageSlot image={data.image} focus={data.imageFocus} mobileFocus={data.imageMobileFocus} ratio="2 / 1" mobileRatio="4 / 3" sizes="(width >= 59.1875em) 23.5vw, 100vw" priority={i === 0} />
 					</a>
 					<a class="session-type__about" href={`#about-${id}`} aria-label={`About ${data.name}`}>
 						<span>About</span>
