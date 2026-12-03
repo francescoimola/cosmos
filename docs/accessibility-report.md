@@ -80,4 +80,4 @@ Every newer feature the CSS uses (cascade layers, nesting, `subgrid`, `color-mix
 
 **Gap:** Chrome 109 (the last Chrome for Windows 7 and 8) and UC Browser 15.5 lack CSS nesting and `subgrid`; Chrome 109 also lacks `color-mix()`. We use nesting in 21 rules and `subgrid` in the Header, What's on, Comparison table, Access and homepage layouts, so on those two browsers hover and focus styles, and the grid alignment of those layouts, would be missing. The build only prefixes and minifies, so nothing is lowered for them. ADR 9 says newer CSS is an enhancement with small fallbacks, which does not hold for nesting and `subgrid` here.
 
-Decision for Francesco: drop them from the targets (for example `not chrome < 125` and `not and_uc > 0`), or support them (lower nesting and `color-mix()` at build time, and write a non-subgrid layout for each `subgrid` use).
+Decision (Francesco, 3 December 2026): drop them. The targets now end with `not chrome < 125, not and_uc > 0`, which leaves 175 versions with floors of Chrome and Edge 125, Firefox 126, Safari and iOS 17.5. Recorded in ADR 9.

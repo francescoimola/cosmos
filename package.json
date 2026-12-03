@@ -34,6 +34,8 @@
   },
   "browserslist": [
     ">0.3%",
-    "baseline widely available with downstream"
+    "baseline widely available with downstream",
+    "not chrome < 125",
+    "not and_uc > 0"
   ]
 }

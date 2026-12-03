@@ -118,7 +118,7 @@ Users who ask for reduced motion get the finished state, with no animation:
 
 The build doesn't rewrite modern CSS for older browsers: autoprefixer adds prefixes and cssnano minifies, nothing more. Whatever you write is what browsers get.
 
-The site supports `>0.3%, baseline widely available with downstream` (in `package.json`, under `browserslist`). Before using a feature, check it on [Baseline](https://web.dev/baseline) or [Can I use](https://caniuse.com):
+The site supports `>0.3%, baseline widely available with downstream, not chrome < 125, not and_uc > 0` (in `package.json`, under `browserslist`). The last two drop Chrome 109 and UC Browser, which lack nesting and `subgrid` (ADR 9). Before using a feature, check it on [Baseline](https://web.dev/baseline) or [Can I use](https://caniuse.com):
 
 - **Widely available**: use it.
 - **Newly available or limited**: only as an enhancement. The page must still work and look right without it. Where CSS can't get there, a small script fills the gap (ADR 9).

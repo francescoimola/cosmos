@@ -27,7 +27,7 @@ Francesco is a freelance web designer building the website for Cosmos, an online
 ## Constraints
 
 - Accessibility: WCAG 2.2 AA, checked before launch. Note any AAA criteria the site already meets, but don't chase AAA.
-- Browser support (browserslist): `>0.3%, baseline widely available with downstream`. Newer CSS is an enhancement, with small script fallbacks (ADR 9).
+- Browser support (browserslist): `>0.3%, baseline widely available with downstream, not chrome < 125, not and_uc > 0` (Chrome 109 and UC Browser are dropped, ADR 9). Newer CSS is an enhancement, with small script fallbacks (ADR 9).
 - No analytics and no cookies for now.
 - Light mode only.
 - Hosting: Netlify, deploying from `main`. DNS stays at Squarespace. See `docs/guides/netlify-and-domain.md`.

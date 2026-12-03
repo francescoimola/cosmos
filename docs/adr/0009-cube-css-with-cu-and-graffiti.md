@@ -1,6 +1,6 @@
 # 9. CSS foundation: CUBE CSS, normalize.css and our own base, extended with Graffiti
 
-Status: accepted, 29 November 2026; amended 29 November 2026 (cu.css replaced) and 2 December 2026 (layers for all our styles), see below
+Status: accepted, 29 November 2026; amended 29 November 2026 (cu.css replaced), 2 December 2026 (layers for all our styles) and 3 December 2026 (browser targets), see below
 
 The CSS starts from cu.css (https://cu.harrycresswell.com/), a CUBE CSS foundation, and borrows components from Graffiti (https://github.com/stolinski/graffiti) wherever Graffiti already solves an element well (dialogs, selects, accordions and so on). We don't hand-roll what either already does well.
 
@@ -38,3 +38,11 @@ This amends the layer setup above, as settled in [Which CSS conventions do we ad
 - Base stays below Graffiti, so our element defaults never override Graffiti's components.
 - With the order explicit, a utility always beats a block and a block always beats base, whatever the selector. Nothing needs `!important` or a heavier selector to win.
 - The conventions that go with this (tokens only, hex colours in `tokens.css` only, logical properties, the breakpoint written `@media (width >= 59.1875em)`) are written for day-to-day use in `docs/guides/css.md`.
+
+## Amendment: browser targets (3 December 2026)
+
+Found in the pre-launch review (#23). `>0.3%` alone pulls in Chrome 109 (the last Chrome for Windows 7 and 8) and UC Browser 15.5. Neither supports CSS nesting or `subgrid`, and Chrome 109 lacks `color-mix()`. We use nesting in 21 rules and `subgrid` in five layouts, and the build doesn't lower them, so those browsers would lose hover and focus styles and the grid alignment.
+
+- The targets become `>0.3%, baseline widely available with downstream, not chrome < 125, not and_uc > 0`. Francesco chose to drop the two browsers rather than lower nesting and write non-subgrid layouts.
+- Nesting and `subgrid` count as widely available for our targets and need no fallback. Newer features still need `@supports` or a fallback.
+- The floors are now Chrome and Edge 125, Firefox 126, Safari and iOS 17.5.
