@@ -25,4 +25,10 @@ questions:
   - question: "What if I can’t make it?"
     answer: |
       Cancel 24 hours or more before the session. If you dropped in, you’ll get a refund. If you’re a member, the session is credited back, and you can still watch the recording. Life happens, so if you need to cancel later than that, \[get in touch]\(mailto:hello@wearecosmos.co.uk) anyway.
+
+      This is a second paragraph.
+
+      [This is a link](https://example.com/) added using the gitgms popup toolbar.
+
+      This **word** should be bold.
 ---
