@@ -59,6 +59,29 @@
           "required": true
         },
         {
+          "name": "oneOff",
+          "type": "object",
+          "label": "What's on: one-off sessions",
+          "description": "A one-off session is one in the Schedule whose name on Junocal doesn't exactly match any of the session types. If a regular session shows as one-off, check the two names are spelled the same.",
+          "required": false,
+          "fields": [
+            {
+              "name": "label",
+              "type": "text",
+              "label": "Type label",
+              "description": "Shown in the Schedule's Type column, where other sessions show their type. Keep it to a word or two.",
+              "required": true
+            },
+            {
+              "name": "tooltip",
+              "type": "text",
+              "label": "Note on the session name",
+              "description": "The small note that appears when someone points at or taps the name of a one-off session. Keep it to a sentence or two.",
+              "required": true
+            }
+          ]
+        },
+        {
           "name": "firstSessionTitle",
           "type": "text",
           "label": "First session: heading",

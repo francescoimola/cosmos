@@ -13,6 +13,7 @@
 @import "./vendor/graffiti/accordion.css" layer(graffiti);
 @import "./vendor/graffiti/dialog.css" layer(graffiti);
 @import "./vendor/graffiti/dropdown.css" layer(graffiti);
+@import "./vendor/graffiti/tooltip.css" layer(graffiti);
 
 @layer compositions {
 	/* The page grid: 12 columns, gutter S, side margins S (ADR 4). Used only where items sit side by side. */

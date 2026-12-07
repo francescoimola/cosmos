@@ -24,7 +24,7 @@ Feed verified 25 November 2026. Re-check its shape (see Reference) before buildi
 
 1. **Start from the demo.** `archive/junocal/prototype/junocal-demo.html` already does parts 1 and 3: `normalize()`, a fetch that follows `next`, hiding past sessions, timezone formatting and the fallback. Move that logic into one plain-JS module with no framework imports.
 2. **Model the session type in the CMS.** Fields: `name` (must match the feed's `name` exactly, `®` included) and `description`. Optional: images and price copy. Today's names: `Shake the Dust®`, `Community Circle`, `Rest Session`.
-3. **Add the join.** A feed name with no CMS entry still renders, with the feed's name, time and Book link, and no About link to the Session type panel.
+3. **Add the join.** A feed name with no CMS entry is a **One-off session**. It still renders, with the feed's name, time and Book link. Its Type column shows the "One-off" label, and its name opens a tooltip instead of a Session type panel. Both texts are in the Homepage content (#52).
 4. **Lay it out** as the WhatsOnType component in the layout maps. The View selector switches between two views:
    - **Session types** (the default): the three session types, built from the CMS at build time. Needs no feed and no JavaScript.
    - **Schedule**: the upcoming sessions from the feed, in date order, at most eight. Below them, a small left-aligned "Full schedule" text link to the same address. Nothing fancy.

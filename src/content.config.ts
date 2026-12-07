@@ -307,6 +307,8 @@ const homePage = defineCollection({
 			whatsOnTitle: z.string(),
 			/** The link shown in the Schedule view until the schedule loads, or if it can't. */
 			scheduleFallback: z.string(),
+			/** A One-off session in the Schedule: its Type column label, and the tooltip on its name. */
+			oneOff: z.object({ label: z.string(), tooltip: z.string() }),
 			firstSessionTitle: z.string(),
 			/** The promo card (#10). One switch and one code, shared with the Pricing note. */
 			promo: z.object({ show: z.boolean(), label: z.string(), code: z.string(), photo: photo(image) }),

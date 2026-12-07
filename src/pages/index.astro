@@ -46,7 +46,7 @@ const { left, middle, right } = copy.photoRow;
 			aria-labelledby="whats-on-title"
 		>
 			<h2 id="whats-on-title">{copy.whatsOnTitle}</h2>
-			<WhatsOn class="whats-on__body" scheduleFallback={copy.scheduleFallback} />
+			<WhatsOn class="whats-on__body" scheduleFallback={copy.scheduleFallback} oneOff={copy.oneOff} />
 		</section>
 
 		{promo && (
