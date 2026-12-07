@@ -15,7 +15,7 @@ Feed verified 25 November 2026. Re-check its shape (see Reference) before buildi
 
 ## Parts
 
-1. **Fallback markup.** The What's on container ships with a plain link to `https://junocal.com/cosmos`. Visitors see it before the script runs, without JavaScript, and when the feed fails.
+1. **Fallback markup.** The What's on container ships with a plain link to the full schedule (the "Full schedule link" site setting, `https://junocal.com/cosmos`). Visitors see it before the script runs, without JavaScript, and when the feed fails.
 2. **Session type data in the page.** At build time, the CMS session types are written into the page as JSON, keyed by name.
 3. **Schedule script.** In the browser: fetch the feed (following `next` if it's ever set), `normalize()` each item, drop sessions that have already started, join each to its session type by name, and render. The fallback is replaced only after rendering succeeds.
 4. **Feed check** (optional, low priority). A daily GitHub Actions job that fetches the feed, runs the same `normalize()` and alerts on failure.
@@ -27,7 +27,7 @@ Feed verified 25 November 2026. Re-check its shape (see Reference) before buildi
 3. **Add the join.** A feed name with no CMS entry still renders, with the feed's name, time and Book link, and no About link to the Session type panel.
 4. **Lay it out** as the WhatsOnType component in the layout maps. The View selector switches between two views:
    - **Session types** (the default): the three session types, built from the CMS at build time. Needs no feed and no JavaScript.
-   - **Schedule**: the upcoming sessions from the feed, in date order, at most eight. Below them, a small left-aligned "Full schedule" text link to `https://junocal.com/cosmos`. Nothing fancy.
+   - **Schedule**: the upcoming sessions from the feed, in date order, at most eight. Below them, a small left-aligned "Full schedule" text link to the same address. Nothing fancy.
      Check both at 320px wide.
 5. **Test the fallback.** Block `junocal.com` in devtools. The fallback link should stay, and nothing else on the page should break.
 

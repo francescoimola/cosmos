@@ -24,6 +24,13 @@
       "required": false
     },
     {
+      "name": "fullScheduleUrl",
+      "type": "url",
+      "label": "Full schedule link",
+      "description": "The full web address of the whole schedule on Junocal, starting https://. Used by Full schedule under the Schedule, by the link shown if the Schedule can't load, and by the Book button of any session type without its own booking link. The Booking card on the homepage has its own link.",
+      "required": true
+    },
+    {
       "name": "instagramUrl",
       "type": "url",
       "label": "Instagram link",

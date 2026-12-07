@@ -7,7 +7,6 @@
 import { newTab } from "../lib/todo-link";
 
 export const FEED = "https://junocal.com/api/feeds/cosmos/schedule";
-export const FULL_SCHEDULE = "https://junocal.com/cosmos";
 const MAX_SESSIONS = 8;
 
 interface Session {
@@ -201,14 +200,20 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
  * changes the cells' display. A known session type's name opens its Session type panel (#18); a session with no
  * CMS entry shows its feed name without a link.
  */
-const render = (sessions: Session[], timezone: string, types: Record<string, SessionTypeInfo>, arrow: string) => {
+const render = (
+	sessions: Session[],
+	timezone: string,
+	types: Record<string, SessionTypeInfo>,
+	arrow: string,
+	fullSchedule: string,
+) => {
 	const table = el("table", { class: "schedule__table", role: "table", "aria-label": "Upcoming sessions" });
 	const thead = el("thead", { role: "rowgroup" });
 	thead.append(head());
 	const body = el("tbody", { role: "rowgroup" });
 	for (const s of sessions) body.append(row(s, timezone, types, arrow));
 	table.append(thead, body);
-	const full = el("a", { class: "schedule__full", href: FULL_SCHEDULE, ...newTab(FULL_SCHEDULE) }, "Full schedule");
+	const full = el("a", { class: "schedule__full", href: fullSchedule, ...newTab(fullSchedule) }, "Full schedule");
 	return [table, full];
 };
 
@@ -219,10 +224,14 @@ const typesJson = (container: HTMLElement) =>
 /** The arrow markup from the template. */
 const arrowMarkup = (container: HTMLElement) => container.querySelector("template")?.innerHTML ?? "";
 
-/** What the container carries from the page: the CMS session types and the arrow template, written in at build time. */
+/**
+ * What the container carries from the page, written in at build time: the CMS session types, the arrow template and
+ * the full schedule's address.
+ */
 const prepared = (container: HTMLElement) => ({
 	types: JSON.parse(typesJson(container)),
 	arrow: arrowMarkup(container),
+	fullSchedule: container.dataset.fullSchedule ?? "",
 });
 
 /** Swap the fallback link for the rendered table. */
@@ -236,11 +245,11 @@ const swapIn = (container: HTMLElement, nodes: Node[]) => {
 // fallow-ignore-next-line unused-export
 export const mount = async (container: HTMLElement) => {
 	try {
-		const { types, arrow } = prepared(container);
+		const { types, arrow, fullSchedule } = prepared(container);
 		const { timezone, sessions } = await load(container.dataset.feed || FEED);
 		const list = upcoming(sessions, new Date());
 		if (!list.length) throw new Error("No upcoming sessions");
-		swapIn(container, render(list, timezone, types, arrow));
+		swapIn(container, render(list, timezone, types, arrow, fullSchedule));
 	} catch (err) {
 		container.dataset.state = "fallback";
 		console.warn("Junocal schedule unavailable, showing the fallback link:", err);

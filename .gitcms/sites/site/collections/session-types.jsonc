@@ -43,6 +43,13 @@
       "required": true
     },
     {
+      "name": "bookingUrl",
+      "type": "url",
+      "label": "Booking link",
+      "description": "Optional. Where the Book button goes in this session type's About panel, as a full web address starting https://. Left empty, it goes to the full schedule (set in Site settings).",
+      "required": false
+    },
+    {
       "name": "photo",
       "type": "object",
       "label": "Photo",

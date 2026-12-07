@@ -55,7 +55,7 @@
           "name": "scheduleFallback",
           "type": "text",
           "label": "What's on: schedule link",
-          "description": "Shown in the Schedule view while the schedule loads, or if it can't. It links to the full schedule on Junocal.",
+          "description": "Shown in the Schedule view while the schedule loads, or if it can't. It links to the full schedule on Junocal, whose address is in Site settings.",
           "required": true
         },
         {
