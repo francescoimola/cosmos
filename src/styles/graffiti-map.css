@@ -26,7 +26,7 @@
 
 	/* Shape */
 	--border-1: var(--stroke-width) var(--stroke-style) var(--stroke-color);
-	--br-s: var(--radius);
+	--br-s: var(--radius-tooltip);
 	--br-m: var(--radius);
 	--br-xxl: var(--radius);
 	--shadow-3: var(--shadow);
