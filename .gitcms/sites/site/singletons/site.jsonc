@@ -31,11 +31,28 @@
       "required": true
     },
     {
-      "name": "instagramUrl",
-      "type": "url",
-      "label": "Instagram link",
-      "description": "The full web address of the Instagram profile, shown in the footer.",
-      "required": false
+      "name": "socialLinks",
+      "type": "list",
+      "label": "Social links",
+      "description": "The footer's links to cosmos elsewhere, such as Instagram, shown above the contact email. Five or fewer looks best. New links go to the end, and the list can't be reordered here.",
+      "required": false,
+      "itemLabel": "{label}",
+      "fields": [
+        {
+          "name": "label",
+          "type": "title",
+          "label": "Name",
+          "description": "The words shown in the footer, for example Instagram.",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "url",
+          "label": "Web address",
+          "description": "The full web address of the profile, starting https://.",
+          "required": true
+        }
+      ]
     },
     {
       "name": "defaultTitle",

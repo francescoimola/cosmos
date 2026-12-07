@@ -11,7 +11,7 @@ pnpm check:launch
 It builds the site and lists every placeholder left, then fails until there are none:
 
 - **Images** (`data-todo="image"`): grey boxes at the right ratio, standing in for photos. Supply the photo to the `ImageSlot` in that position.
-- **Links** (`data-todo="link"`): links pointing at `#` until their address is known. Set them in `src/data/site.json` (Instagram, Terms of Business and Privacy notice, the designer credit) or in the page's YAML in `src/content/pages/`.
+- **Links** (`data-todo="link"`): links pointing at `#` until their address is known. Set them in `src/data/site.json` (Terms of Business and Privacy notice, the designer credit) or in the page's YAML in `src/content/pages/`.
 - **Copy notes**: any `[bracketed note]` left in `src/content/`, for copy still to come from the client.
 
 ## Also check by hand
