@@ -15,6 +15,13 @@ const blank = (value: unknown) => (typeof value === "string" && value.trim() ===
 
 const optionalText = z.preprocess(blank, z.string().optional());
 
+/** A full web address, such as a booking page. Anything else fails the build with a plain message. */
+const webAddress = z.url({
+	protocol: /^https$/,
+	error: "Write the full web address, starting https://, for example https://junocal.com/cosmos.",
+});
+const optionalWebAddress = z.preprocess(blank, webAddress.optional());
+
 /**
  * A photo's focus point: the part that stays in view when the photo is cropped. Two percentages, across from the left
  * then down from the top, for example "50% 30%". The whole line from focalpointgenerator.dev,
@@ -146,6 +153,8 @@ const siteSettings = defineCollection({
 			termsUrl: z.string(),
 			designerUrl: z.string(),
 			supportResourcesUrl: z.string(),
+			/** The whole schedule on Junocal: "Full schedule", the Schedule fallback and the Session type panel fallback. */
+			fullScheduleUrl: webAddress,
 			/** The Find support banner on the homepage and the FAQ. The whole banner is one link, so its text has none. */
 			findSupport: z.object({ title: z.string(), text: z.string() }),
 			/** The footer's invitation, and the link after it that opens an email to `email`. */
@@ -350,6 +359,8 @@ const sessionTypes = defineCollection({
 			order: z.number(),
 			frequency: z.string(),
 			time: z.string(),
+			/** Where the Session type panel's Book button goes. Empty: the full schedule (`fullScheduleUrl`). */
+			bookingUrl: optionalWebAddress,
 			/** Optional: until one is set, a placeholder box shows. */
 			photo: photo(image, { optional: true }),
 		}),
