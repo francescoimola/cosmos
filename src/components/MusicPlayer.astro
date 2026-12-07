@@ -403,7 +403,11 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			color: color-mix(in srgb, var(--ink) 65%, var(--tint));
 		}
 
-		/* The note's paragraph and links are rendered by AnswerText, hence :global. */
+		/* The note's paragraphs and links are rendered by AnswerText, hence :global. */
+		.music-player__note :global(p + p) {
+			margin-block-start: var(--space-3xs);
+		}
+
 		.music-player__note :global(a) {
 			color: var(--ink);
 			text-underline-offset: 0.15em;

@@ -6,7 +6,7 @@
       "name": "tracks",
       "type": "list",
       "label": "Tracks",
-      "description": "The playlist in the music player, on every page, played in the order listed. We recommend six tracks at most. The player can show more, but the phone layout is designed for six, and few people listen to them all.",
+      "description": "The playlist in the music player, on every page, shown in this order. Tracks can't be moved up or down, so to change the order, retype the details in the places you want them. We recommend six tracks at most. The player can show more, but the phone layout is designed for six, and few people listen to them all.",
       "required": false,
       "itemLabel": "{title}",
       "fields": [
@@ -15,7 +15,7 @@
           "type": "text",
           "label": "Bandcamp embed code",
           "required": true,
-          "description": "On Bandcamp, open the page for the track, choose Share / Embed, then copy the whole embed code and paste it here. It has to be one track, not a whole album. Without a track, the preview fails and the site won't update until it's fixed."
+          "description": "On Bandcamp, open the page for the track, choose Share / Embed, then copy the whole embed code and paste it here. It has to be one track, not a whole album. If the code has no track in it, the preview fails and the site won't update until it's fixed."
         },
         {
           "name": "title",
