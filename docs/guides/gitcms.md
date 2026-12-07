@@ -5,7 +5,7 @@ Lauren and Ami edit content in GitCMS (ADR 10). The config lives in `.gitcms/`; 
 ## Limits to design around
 
 - `text` holds one line. Paragraphs need `richtext`.
-- No cap on a collection's entries, no minimum or maximum on list items, and no way to stop editors creating, deleting, adding or removing. The build checks limits instead (ADR 12).
+- No cap on a collection's entries, no minimum or maximum on list items, and no way to stop editors creating, deleting, adding or removing. The build checks limits instead (ADR 12): list limits with `limitedList` in `src/content.config.ts`, collection counts in `src/lib/collections.ts`, which pages must use to load those collections.
 - No read-only field option. To lock a value, leave it out of the config or keep it in code. The config format (create-gitcms 0.5.0) does accept `hidden: true` on a field, but the docs don't describe it, so it isn't relied on.
 - Image fields have no alt text. Every photo in the schema is built with `photo()` in `src/content.config.ts`: an object holding the image, its required description (`alt`) and its focus points. In the config, each is an `object` field with the same four fields.
 - String lists (`- "…"`) are generated as `multiselect` tag pickers, which freeze the current lines as options. Model them as lists of objects with one field (`- text: "…"`) instead.

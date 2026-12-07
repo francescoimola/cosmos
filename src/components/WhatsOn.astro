@@ -7,11 +7,11 @@
  * Where `appearance: base-select` is supported, the select's open list follows the design; elsewhere it is native.
  */
 import { getImage } from "astro:assets";
-import { getCollection } from "astro:content";
 import MdiArrowRight from "./MdiArrowRight.astro";
 import MdiArrowTopRight from "./MdiArrowTopRight.astro";
 import MdiChevronDown from "./MdiChevronDown.astro";
 import { FEED, FULL_SCHEDULE, type SessionTypeInfo } from "../scripts/schedule";
+import { getSessionTypes } from "../lib/collections";
 import { newTab } from "../lib/todo-link";
 import ImageSlot from "./ImageSlot.astro";
 import SessionTypePanel from "./SessionTypePanel.astro";
@@ -22,7 +22,7 @@ interface Props {
 	class?: string;
 }
 const { scheduleFallback, class: className } = Astro.props;
-const types = (await getCollection("sessionTypes")).sort((a, b) => a.data.order - b.data.order);
+const types = await getSessionTypes();
 
 // What the Schedule needs from the CMS, keyed by the Junocal name. "<" is escaped so the JSON can't close its script.
 const byName: Record<string, SessionTypeInfo> = {};

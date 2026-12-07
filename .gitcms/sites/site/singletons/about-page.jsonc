@@ -61,6 +61,7 @@
           "name": "people",
           "type": "list",
           "label": "People",
+          "description": "Exactly 2 people: the layout was designed for two. Edit them, but don't add or remove any. With any other number, the preview fails and the site won't update until it's put right.",
           "required": false,
           "itemLabel": "{name}",
           "fields": [
@@ -139,7 +140,7 @@
           "name": "workButtons",
           "type": "list",
           "label": "Our work: buttons",
-          "description": "The first is the filled button.",
+          "description": "The first is the filled button. Exactly 2 buttons: the layout was designed for two. Edit them, but don't add or remove any. With any other number, the preview fails and the site won't update until it's put right.",
           "required": false,
           "itemLabel": "{label}",
           "fields": [
@@ -346,6 +347,7 @@
           "name": "deeper",
           "type": "list",
           "label": "Go deeper: questions",
+          "description": "At most 5 questions: the layout was designed for up to five. Edit or remove them, but don't add more. If there are more, the preview fails and the site won't update until the extra is removed.",
           "required": false,
           "itemLabel": "{question}",
           "fields": [
