@@ -9,12 +9,11 @@ Francesco is a freelance web designer building the website for Cosmos, an online
 
 ## Effort and token use
 
-- Work at moderate effort by default. Keep reasoning focused on the question in front of you.
 - Read only the files you need. Start with `docs/layout/README.md`, then the map for the page in question. Don't re-read files already read in the session.
 - Figma: prefer `get_metadata` on specific node IDs over `get_design_context` or full screenshots. Screenshot only when layout can't be checked from metadata.
 - Don't spawn subagents unless a task is clearly independent and large.
 - After starting background agents, end the turn. Act only on their hand-back messages.
-- Checks: there is no automated browser test suite. Check work in Polypane, all panes, with its overflow, console and accessibility tools, plus `pnpm typecheck`. Run `pnpm lint:css` on changed CSS (Stylelint with stylelint-config-modern; Biome stays the formatter). Don't add a browser test suite or drive a browser outside Polypane.
+- Checks: there is no automated browser test suite. Check work in Polypane, all panes, with its overflow, console and accessibility tools, plus `pnpm check` (types, CSS lint, GitCMS config, build). It is also Netlify's build command, so a failing check fails the deploy. CSS lint is Stylelint with stylelint-config-modern; Biome stays the formatter. Don't add a browser test suite or drive a browser outside Polypane.
 - If a decision needs deeper reasoning (a trade-off that affects the architecture), say so and suggest a stronger model or higher effort before going further.
 
 ## Where things are
@@ -22,6 +21,8 @@ Francesco is a freelance web designer building the website for Cosmos, an online
 - `GLOSSARY.md`: project terms. Use them in issues, docs and code names.
 - `docs/layout/`: layout maps per page, at mobile (364) and desktop (1700), from the "(harmonised)" Figma frames. The README there has the Figma file key (`EI7D66i82mNne5zRHSD6w0`, page V1) and the frame IDs.
 - `docs/adr/`: decisions. Don't reopen an accepted ADR without saying so.
+- `docs/guides/gitcms.md`: what GitCMS can and can't do. Read it before changing `.gitcms/` or the content schema.
+- `CODING_STANDARDS.md`: the rules code review holds changes to.
 - `docs/guides/css.md`: CSS conventions (layers, tokens, logical properties, the breakpoint). Read it before writing any CSS.
 - `archive/`: earlier prototypes. Not part of the site build, except where an ADR points at one as reference.
 
