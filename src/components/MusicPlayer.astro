@@ -3,16 +3,16 @@
  * Music player: a floating bar, bottom right, that unfolds into a Bandcamp player and its playlist.
  * Behaviour is the reference prototype (docs/integrations/bandcamp-player-prototype.html): closed by
  * default, the embed loads only when a track is picked, and each visitor's open state and "learned the
- * player" hint are remembered. The tracks and the note come from GitCMS (src/data/music-player.json).
+ * player" hint are remembered. The tracks and the note come from GitCMS (src/content/music-player/).
  */
-import { getEntry } from "astro:content";
+import { getPlaylist } from "../lib/collections";
 import AnswerText from "./AnswerText.astro";
 import MdiChevronDown from "./MdiChevronDown.astro";
 import MdiPower from "./MdiPower.astro";
 
-const player = await getEntry("musicPlayer", "player");
-if (!player) throw new Error("Music player: src/data/music-player.json is missing.");
-const { tracks, note } = player.data;
+const playlist = await getPlaylist();
+const { tracks } = playlist.data;
+const note = playlist.body?.trim();
 
 const panelId = `music-panel-${crypto.randomUUID()}`;
 ---
@@ -55,9 +55,11 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 						</li>
 					))}
 				</ol>
-				<footer class="music-player__note">
-					<AnswerText text={note} />
-				</footer>
+				{note && (
+					<footer class="music-player__note">
+						<AnswerText text={note} />
+					</footer>
+				)}
 			</div>
 		</div>
 	</div>

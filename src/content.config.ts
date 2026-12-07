@@ -184,13 +184,14 @@ const track = z
 	});
 
 /**
- * The music player's playlist and the note under it (src/data/music-player.json), shown on every page.
+ * The music player, shown on every page: one entry (src/content/music-player/playlist.md) holding the tracks, with
+ * the note under the playlist as its body. An entry rather than site data, because GitCMS can only reorder lists in
+ * entries. Load it with getPlaylist() in src/lib/collections.ts, which checks there is exactly one.
  * Six tracks at most is advice in the GitCMS help text, not a check (ADR 12).
  */
 const musicPlayer = defineCollection({
-	loader: file("./src/data/music-player.json", { parser: (text) => ({ player: JSON.parse(text) }) }),
-	/** `note` is rich text. */
-	schema: z.object({ tracks: z.array(track), note: z.string() }),
+	loader: glob({ pattern: "*.md", base: "./src/content/music-player" }),
+	schema: z.object({ tracks: z.array(track) }),
 });
 
 /**

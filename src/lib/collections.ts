@@ -33,3 +33,15 @@ export async function getQuestionGroups(collection: keyof typeof groupCounts) {
 	}
 	return groups.sort((a, b) => a.data.order - b.data.order);
 }
+
+/** The music player's playlist. There is exactly one, and its tracks are edited inside it. */
+export async function getPlaylist() {
+	const playlists = await getCollection("musicPlayer");
+	const [playlist] = playlists;
+	if (!playlist || playlists.length !== 1) {
+		throw new Error(
+			`Music player: there are ${playlists.length} playlists, and the site needs exactly 1. Change the tracks inside one playlist, rather than adding or deleting playlists. Please put back or remove playlists to make 1, or ask Francesco.`,
+		);
+	}
+	return playlist;
+}
