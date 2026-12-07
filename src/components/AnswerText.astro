@@ -3,7 +3,7 @@
  * Renders rich text from the content files: paragraphs, links, email addresses and emphasis (src/lib/answer-text.ts).
  * `noLinks` keeps links as plain text, for text that sits inside a link already.
  */
-import { paragraphs, segments } from "../lib/answer-text";
+import { paragraphs, runs } from "../lib/answer-text";
 import { newTab } from "../lib/todo-link";
 
 interface Props {
@@ -16,10 +16,13 @@ const { text, noLinks = false } = Astro.props;
 {
 	paragraphs(text).map((p) => (
 		<p>
-			{segments(p).map((s) => {
-				const inner = s.strong ? <strong>{s.text}</strong> : s.em ? <em>{s.text}</em> : s.text;
-				return s.href && !noLinks ? (
-					<a href={s.href} {...newTab(s.href)}>
+			{runs(p).map((run) => {
+				const inner = run.parts.map((s) => {
+					const words = s.em ? <em>{s.text}</em> : s.text;
+					return s.strong ? <strong>{words}</strong> : words;
+				});
+				return run.href && !noLinks ? (
+					<a href={run.href} {...newTab(run.href)}>
 						{inner}
 					</a>
 				) : (

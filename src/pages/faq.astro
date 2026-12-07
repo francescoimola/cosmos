@@ -30,7 +30,7 @@ const sections = await Promise.all(
 const last = sections.length - 1;
 ---
 
-<Base title={copy.search.title} description={copy.search.description} image={copy.search.image}>
+<Base search={copy.search}>
   <div class="page-title page-grid">
     <h1>{copy.title}</h1>
   </div>

@@ -31,10 +31,10 @@ const graphics = {
 interface Props {
 	labelledby: string;
 	/** The second column's name, "Wellness as usual". The first column is the cosmos logo. */
-	usual: string;
+	usualHeading: string;
 	rows: { label: string; cosmos: string; usual: string }[];
 }
-const { labelledby, usual, rows } = Astro.props;
+const { labelledby, usualHeading, rows } = Astro.props;
 ---
 
 <svg class="visually-hidden" aria-hidden="true" focusable="false">
@@ -59,7 +59,7 @@ const { labelledby, usual, rows } = Astro.props;
 			<th role="columnheader" scope="col">
 				<span class="comparison__head">
 					<svg class="comparison__stones" width={graphics.stonesUsual.width} height={graphics.stonesUsual.height} viewBox={graphics.stonesUsual.viewBox} aria-hidden="true"><use href={`#${graphics.stonesUsual.id}`} /></svg>
-					<span class="comparison__name">{usual}</span>
+					<span class="comparison__name">{usualHeading}</span>
 				</span>
 			</th>
 		</tr>
@@ -79,7 +79,7 @@ const { labelledby, usual, rows } = Astro.props;
 					<td role="cell">
 						<span class="comparison__text">{row.usual}</span>
 						<span class="comparison__tag" aria-hidden="true">
-							<span class="comparison__name">{usual}</span>
+							<span class="comparison__name">{usualHeading}</span>
 							<svg class="comparison__stones" width={graphics.stonesUsual.width} height={graphics.stonesUsual.height} viewBox={graphics.stonesUsual.viewBox} aria-hidden="true"><use href={`#${graphics.stonesUsual.id}`} /></svg>
 						</span>
 					</td>

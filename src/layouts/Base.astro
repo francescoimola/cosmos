@@ -10,11 +10,11 @@ import Header from "../components/Header.astro";
 import MusicPlayer from "../components/MusicPlayer.astro";
 
 interface Props {
-  /** Full page title, used as written (e.g. "FAQ | cosmos"). Without one, the site's default title is used. */
-  title?: string;
-  description?: string;
-  /** The picture link previews show. Without one, the site's default share image is used. */
-  image?: ImageMetadata;
+  /**
+   * The page's Search and sharing fields. `title` is used as written (e.g. "FAQ | cosmos"); any field left empty
+   * falls back to the site's default.
+   */
+  search?: { title?: string; description?: string; image?: ImageMetadata };
   /** Colour theme: the header, buttons and post-footer follow it. A "tagline" slot (homepage h1) gives the Expanded header. */
   theme?: "lime" | "apricot" | "azure" | "flamingo";
 }
@@ -22,10 +22,10 @@ interface Props {
 const settings = await getEntry("siteSettings", "site");
 if (!settings) throw new Error("Missing src/data/site.json");
 const defaults = settings.data;
-const { title, description, image, theme = "lime" } = Astro.props;
-const fullTitle = title || defaults.defaultTitle;
-const fullDescription = description || defaults.defaultDescription;
-const shareImage = image ?? defaults.defaultShareImage;
+const { search = {}, theme = "lime" } = Astro.props;
+const fullTitle = search.title || defaults.defaultTitle;
+const fullDescription = search.description || defaults.defaultDescription;
+const shareImage = search.image ?? defaults.defaultShareImage;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imageUrl = Astro.site ? new URL(shareImage.src, Astro.site).href : undefined;
 ---

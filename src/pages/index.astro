@@ -32,7 +32,7 @@ const taglineRest = taglineWords.join(" ");
 const { left, middle, right } = copy.photoRow;
 ---
 
-<Base theme="azure" description={copy.search.description} title={copy.search.title} image={copy.search.image}>
+<Base theme="azure" search={copy.search}>
 	<link slot="head" rel="preload" href="/fonts/alte-haas-grotesk-bold.woff2" as="font" type="font/woff2" crossorigin />
 	<h1 slot="tagline">
 		<span class="tagline__cosmos">{taglineFirst}</span>{" "}
@@ -109,7 +109,7 @@ const { left, middle, right } = copy.photoRow;
 		<h2 id="comparison-title">{copy.comparisonTitle}</h2>
 		<ComparisonTable
 			labelledby="comparison-title"
-			usual={copy.comparisonUsual}
+			usualHeading={copy.comparisonUsual}
 			rows={copy.comparison}
 		/>
 	</section>

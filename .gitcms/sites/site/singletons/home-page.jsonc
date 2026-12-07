@@ -325,7 +325,7 @@
           "name": "testimonials",
           "type": "list",
           "label": "Testimonials",
-          "description": "Shown in this order. Colours follow the position in the list.",
+          "description": "Shown in this order, 5 to a page on desktop and 3 on phones. Colours follow the position in the list.",
           "required": false,
           "itemLabel": "{initial}: {quote}",
           "fields": [
@@ -500,7 +500,7 @@
               "name": "unit",
               "type": "text",
               "label": "Per",
-              "description": "For example: / session.",
+              "description": "For example: / session",
               "required": true
             },
             {
@@ -570,14 +570,14 @@
               "name": "price",
               "type": "text",
               "label": "Price",
-              "description": "For example: £10.",
+              "description": "For example: £15.",
               "required": true
             },
             {
               "name": "unit",
               "type": "text",
               "label": "Per",
-              "description": "For example: / session.",
+              "description": "For example: / mo",
               "required": true
             },
             {
