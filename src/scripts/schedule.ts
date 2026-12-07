@@ -5,6 +5,7 @@
  */
 
 import { newTab } from "../lib/todo-link";
+import { tooltip } from "./tooltip";
 
 export const FEED = "https://junocal.com/api/feeds/cosmos/schedule";
 const MAX_SESSIONS = 8;
@@ -164,16 +165,24 @@ const imageCell = (info: SessionTypeInfo | undefined) => {
 	return cell;
 };
 
-/** The name cell: a known session type's name opens its Session type panel (#18); otherwise the feed's name, plain. */
-const nameCell = (s: Session, info: SessionTypeInfo | undefined) => {
+/** A One-off session's name: a button, with the CMS's tooltip text as its description (#52). */
+const oneOffName = (name: string, text: string, tipId: string) => {
+	const button = el("button", { type: "button", class: "link-quiet schedule__one-off", "aria-describedby": tipId }, name);
+	const tip = el("span", { class: "tip", role: "tooltip", id: tipId }, text);
+	return tooltip(button, tip);
+};
+
+/** The name cell: a session type's name opens its Session type panel (#18); a One-off session's shows a tooltip. */
+const nameCell = (s: Session, info: SessionTypeInfo | undefined, tooltipText: string, tipId: string) => {
 	const cell = el("td", { class: "schedule__name", role: "cell" });
-	if (info) cell.append(el("a", { class: "link-quiet", href: `#about-${info.id}` }, s.name));
-	else cell.textContent = s.name;
+	cell.append(
+		info ? el("a", { class: "link-quiet", href: `#about-${info.id}` }, s.name) : oneOffName(s.name, tooltipText, tipId),
+	);
 	return cell;
 };
 
-/** One session's row. */
-const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo>, arrow: string) => {
+/** One session's row. A name matching no session type makes it a One-off session. `index` keeps tooltip ids apart. */
+const row = (s: Session, index: number, timezone: string, { types, arrow, oneOff }: Prepared) => {
 	const info = types[s.name];
 	const date = formatDate(s.start, timezone);
 	const tr = el("tr", { class: "schedule__row", role: "row" });
@@ -186,10 +195,10 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
 
 	tr.append(
 		imageCell(info),
-		nameCell(s, info),
+		nameCell(s, info, oneOff.tooltip, `one-off-tip-${index}`),
 		el("td", { class: "schedule__date", role: "cell" }, date),
 		el("td", { class: "schedule__time", role: "cell" }, formatTimes(s, timezone)),
-		el("td", { class: "schedule__type", role: "cell" }, info?.type ?? ""),
+		el("td", { class: "schedule__type", role: "cell" }, info ? info.type : oneOff.label),
 		bookCell,
 	);
 	return tr;
@@ -197,15 +206,15 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
 
 /**
  * The Schedule as a table. Explicit roles keep it a table for screen readers when the mobile layout
- * changes the cells' display. A known session type's name opens its Session type panel (#18); a session with no
- * CMS entry shows its feed name without a link.
+ * changes the cells' display.
  */
-const render = (sessions: Session[], timezone: string, { types, arrow, fullSchedule }: ReturnType<typeof prepared>) => {
+const render = (sessions: Session[], timezone: string, page: Prepared) => {
+	const { fullSchedule } = page;
 	const table = el("table", { class: "schedule__table", role: "table", "aria-label": "Upcoming sessions" });
 	const thead = el("thead", { role: "rowgroup" });
 	thead.append(head());
 	const body = el("tbody", { role: "rowgroup" });
-	for (const s of sessions) body.append(row(s, timezone, types, arrow));
+	body.append(...sessions.map((s, i) => row(s, i, timezone, page)));
 	table.append(thead, body);
 	const full = el("a", { class: "schedule__full", href: fullSchedule, ...newTab(fullSchedule) }, "Full schedule");
 	return [table, full];
@@ -219,14 +228,17 @@ const typesJson = (container: HTMLElement) =>
 const arrowMarkup = (container: HTMLElement) => container.querySelector("template")?.innerHTML ?? "";
 
 /**
- * What the container carries from the page, written in at build time: the CMS session types, the arrow template and
- * the full schedule's address.
+ * What the container carries from the page, written in at build time: the CMS session types, the arrow template,
+ * the full schedule's address and the One-off session texts.
  */
 const prepared = (container: HTMLElement) => ({
 	types: JSON.parse(typesJson(container)) as Record<string, SessionTypeInfo>,
 	arrow: arrowMarkup(container),
 	fullSchedule: container.dataset.fullSchedule ?? "",
+	oneOff: { label: container.dataset.oneOffLabel ?? "", tooltip: container.dataset.oneOffTooltip ?? "" },
 });
+
+type Prepared = ReturnType<typeof prepared>;
 
 /** Swap the fallback link for the rendered table. */
 const swapIn = (container: HTMLElement, nodes: Node[]) => {

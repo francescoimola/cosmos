@@ -1,6 +1,6 @@
 /*
 	Graffiti's variables, set from our tokens (ADR 9). Graffiti inherits our values; it never sets its own.
-	Only the accordion, dialog and dropdown sections are vendored (src/styles/vendor/graffiti/). When another
+	Only the accordion, dialog, dropdown and tooltip sections are vendored (src/styles/vendor/graffiti/). When another
 	section is added, map every variable it reads here first.
 */
 :root {
@@ -19,14 +19,17 @@
 	--pad-xl: var(--space-l);
 	--pad-xxl: calc(var(--space-l) + var(--space-s)); /* XL */
 	--vs-base: 0;
+	--vs-xs: var(--space-3xs);
 
 	/* Type */
 	--fw-semibold: var(--font-weight-semibold);
 
 	/* Shape */
 	--border-1: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+	--br-s: var(--radius);
 	--br-m: var(--radius);
 	--br-xxl: var(--radius);
+	--shadow-3: var(--shadow);
 	--shadow-4: var(--shadow);
 	--shadow-5: var(--shadow);
 

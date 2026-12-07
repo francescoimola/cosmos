@@ -16,7 +16,7 @@ Every rule belongs to one of these kinds, and each kind has a place:
 | Blocks | One component's own look | The `<style>` block in that component's `.astro` file |
 | Utilities | One job, used anywhere: `.visually-hidden` | `src/styles/global.css` |
 
-Graffiti's accordion, dialog and dropdown styles sit in `src/styles/vendor/graffiti/`. Never edit them: set the variables they read in `src/styles/graffiti-map.css` instead.
+Graffiti's accordion, dialog, dropdown and tooltip styles sit in `src/styles/vendor/graffiti/`. Never edit them: set the variables they read in `src/styles/graffiti-map.css` instead.
 
 ## Cascade layers
 

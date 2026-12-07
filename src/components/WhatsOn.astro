@@ -3,7 +3,7 @@
  * What's on (#8, #9, #18). The View selector switches in place between Session types (the default, built from
  * the CMS at build time) and the Schedule (loaded live from Junocal when first shown, src/scripts/schedule.ts).
  * Names keep Junocal's spelling, ® included. "About" opens the Session type panel; the Schedule's session names do
- * too. Without JavaScript both views show, one after the other, and About shows the description in the page.
+ * too, except a One-off session's, which shows a tooltip instead (#52). Without JavaScript both views show, one after the other, and About shows the description in the page.
  * Where `appearance: base-select` is supported, the select's open list follows the design; elsewhere it is native.
  */
 import { getImage } from "astro:assets";
@@ -20,9 +20,11 @@ import SessionTypePanel from "./SessionTypePanel.astro";
 interface Props {
 	/** The Schedule view's link to Junocal, shown until the schedule loads, or if it can't. */
 	scheduleFallback: string;
+	/** A One-off session's Type column label and its name's tooltip. */
+	oneOff: { label: string; tooltip: string };
 	class?: string;
 }
-const { scheduleFallback, class: className } = Astro.props;
+const { scheduleFallback, oneOff, class: className } = Astro.props;
 const types = await getSessionTypes();
 const { fullScheduleUrl } = site;
 
@@ -75,7 +77,15 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 		}
 	</ul>
 
-	<div class="schedule" data-schedule data-view="schedule" data-feed={FEED} data-full-schedule={fullScheduleUrl}>
+	<div
+		class="schedule"
+		data-schedule
+		data-view="schedule"
+		data-feed={FEED}
+		data-full-schedule={fullScheduleUrl}
+		data-one-off-label={oneOff.label}
+		data-one-off-tooltip={oneOff.tooltip}
+	>
 		<p class="schedule__fallback"><a href={fullScheduleUrl} {...newTab(fullScheduleUrl)}>{scheduleFallback}</a></p>
 		<script type="application/json" set:html={typesJson} />
 		<template><MdiArrowTopRight class="schedule__arrow" aria-hidden="true" /></template>
@@ -329,6 +339,59 @@ const typesJson = JSON.stringify(byName).replace(/</g, "\\u003c");
 			font-size: var(--step-0);
 			font-weight: var(--font-weight-semibold);
 			line-height: var(--line-height-flat);
+		}
+
+		/* A One-off session's name (#52): a button that looks like the other names. */
+		.schedule :global(.schedule__one-off) {
+			padding: 0;
+			border: 0;
+			background: none;
+			font: inherit;
+			letter-spacing: inherit;
+			text-align: start;
+		}
+
+		/*
+			Its tooltip: Graffiti's look, placed above the name's start edge. Graffiti places it with anchor positioning,
+			which our oldest browsers lack, so it is placed the ordinary way here. It shows only when the script says so
+			(src/scripts/tooltip.ts), so that Esc and a second tap can hide it while the pointer or focus is still there.
+		*/
+		.schedule :global(.tooltip) {
+			position: relative;
+		}
+
+		.schedule :global(.tooltip .tip) {
+			position-area: none;
+			inset-block-end: calc(100% + var(--space-3xs));
+			inset-inline-start: 0;
+			z-index: 1;
+			margin: 0;
+			color: var(--color-text);
+			font-family: var(--font-base);
+			font-size: var(--step--1);
+			font-weight: var(--font-weight-regular);
+			line-height: var(--line-height-base);
+			text-align: start;
+			opacity: 0;
+			visibility: hidden;
+			transition:
+				opacity var(--duration-fast) var(--ease),
+				visibility var(--duration-fast);
+		}
+
+		.schedule :global(.tooltip[data-open] .tip) {
+			opacity: 1;
+			visibility: visible;
+			pointer-events: auto;
+		}
+
+		/* Covers the gap below, so the pointer can move from the name onto the tooltip without losing it. */
+		.schedule :global(.tooltip .tip::after) {
+			content: "";
+			position: absolute;
+			inset-inline: 0;
+			inset-block-start: 100%;
+			block-size: calc(var(--space-3xs) + var(--stroke-width));
 		}
 
 		.schedule :global(.schedule__row :is(.schedule__date, .schedule__time, .schedule__type)) {

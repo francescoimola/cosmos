@@ -5,6 +5,9 @@ home:
   tagline: "cosmos hosts movement and rest sessions for people dying to rediscover what it’s like to feel alive."
   whatsOnTitle: "What’s on"
   scheduleFallback: "See the schedule and book on Junocal"
+  oneOff:
+    label: "One-off"
+    tooltip: "This session is hosted on a one-off basis. To learn more, click Book."
   firstSessionTitle: "Your first session’s on us"
   promo:
     show: true
