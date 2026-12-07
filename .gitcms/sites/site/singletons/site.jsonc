@@ -20,7 +20,7 @@
       "name": "supportResourcesUrl",
       "type": "url",
       "label": "Support resources link",
-      "description": "The full web address of the support resources page. The Find support banner and the resources buttons go here, and so does any link in a text whose address is support-resources.",
+      "description": "The full web address of the support resources page. The Find support banner and the resources buttons on the FAQ and Access pages go here. If it changes, also update any link to it in the page texts and the About page buttons.",
       "required": false
     },
     {

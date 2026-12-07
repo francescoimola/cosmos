@@ -153,7 +153,7 @@
               "name": "href",
               "type": "text",
               "label": "Link",
-              "description": "A full web address, a page of this site such as /access/, or support-resources for the support resources page set in Site settings.",
+              "description": "A full web address, or a page of this site such as /access/.",
               "required": false
             }
           ]

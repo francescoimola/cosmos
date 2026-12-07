@@ -1,16 +1,9 @@
-import site from "../data/site.json";
-
 /*
  * Rich text from GitCMS (tested in #47): Markdown, with a blank line between paragraphs, links as [text](url) from
  * the toolbar, and bold as **text**. Markdown typed by hand is escaped (\[text]\(url)), and an escaped character
  * shows as written. The site renders paragraphs, links and emphasis only: headings, lists and quotes are
  * flattened to their text (a numbered item keeps its number), and images are dropped.
  */
-
-/** Named link targets editors can use instead of a URL: [text](support-resources). */
-const namedLinks: Record<string, string> = {
-	"support-resources": site.supportResourcesUrl,
-};
 
 export type Segment = { text: string; href?: string; strong?: boolean; em?: boolean };
 
@@ -29,16 +22,6 @@ export const paragraphs = (text: string) =>
 				.trim(),
 		)
 		.filter(Boolean);
-
-/**
- * The URL for a link target: named links resolve through the site's list, anything else is used as written.
- * The editor's link button may tidy a bare name into an address ("https://support-resources/"), so a named
- * link is recognised in that form too.
- */
-export const linkUrl = (target: string) => {
-	const name = target.replace(/^https?:\/\//, "").replace(/\/$/, "");
-	return (name in namedLinks ? namedLinks[name] : target) || undefined;
-};
 
 /** A backslash before punctuation: the character shows as written. */
 const ESCAPE = /\\([!-/:-@[-`{-~])/;
@@ -63,7 +46,7 @@ const INLINE = new RegExp(
 );
 
 /**
- * Splits one paragraph into text, links and emphasis. A named link with no URL set yet renders as plain text.
+ * Splits one paragraph into text, links and emphasis.
  * A link's words and emphasised words are split again, so bold words can be a link and a link can hold bold words.
  */
 export function segments(paragraph: string): Segment[] {
@@ -83,8 +66,7 @@ export function segments(paragraph: string): Segment[] {
 		else if (whole.startsWith("!")) {
 			// An image: dropped.
 		} else if (label) {
-			const href = linkUrl(target);
-			for (const inner of segments(label)) push(href ? { ...inner, href } : inner);
+			for (const inner of segments(label)) push({ ...inner, href: target });
 		} else if (email) push({ text: email, href: `mailto:${email}` });
 		else if (boldItalic) {
 			for (const inner of segments(boldItalic)) push({ ...inner, strong: true, em: true });
