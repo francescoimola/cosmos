@@ -12,6 +12,8 @@
     "astro": "astro",
     "check:launch": "astro build && node scripts/check-launch.mjs",
     "typecheck": "astro check",
+    "check": "pnpm typecheck && pnpm lint:css && pnpm check:cms && pnpm build",
+    "check:cms": "pnpm dlx create-gitcms@0.5.0 check",
     "lint:css": "stylelint \"src/**/*.{css,astro}\""
   },
   "dependencies": {
