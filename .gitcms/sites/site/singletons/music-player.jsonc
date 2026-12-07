@@ -1,0 +1,42 @@
+{
+  "label": "Music player",
+  "file": "src/data/music-player.json",
+  "fields": [
+    {
+      "name": "tracks",
+      "type": "list",
+      "label": "Tracks",
+      "description": "The playlist in the music player, on every page, played in the order listed. We recommend six tracks at most. The player can show more, but the phone layout is designed for six, and few people listen to them all.",
+      "required": false,
+      "itemLabel": "{title}",
+      "fields": [
+        {
+          "name": "embedCode",
+          "type": "text",
+          "label": "Bandcamp embed code",
+          "required": true,
+          "description": "On Bandcamp, open the page for the track, choose Share / Embed, then copy the whole embed code and paste it here. It has to be one track, not a whole album. Without a track, the preview fails and the site won't update until it's fixed."
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title",
+          "required": true
+        },
+        {
+          "name": "artist",
+          "type": "text",
+          "label": "Artist",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "type": "richtext",
+      "label": "Note under the playlist",
+      "required": true,
+      "description": "One short paragraph. To add a link, select the words and use the link button."
+    }
+  ]
+}

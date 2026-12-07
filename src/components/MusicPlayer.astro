@@ -3,31 +3,16 @@
  * Music player: a floating bar, bottom right, that unfolds into a Bandcamp player and its playlist.
  * Behaviour is the reference prototype (docs/integrations/bandcamp-player-prototype.html): closed by
  * default, the embed loads only when a track is picked, and each visitor's open state and "learned the
- * player" hint are remembered. The tracks come from the curator's Bandcamp embeds; durations are
- * filled in when known, and the tracks move to GitCMS later.
+ * player" hint are remembered. The tracks and the note come from GitCMS (src/data/music-player.json).
  */
+import { getEntry } from "astro:content";
+import AnswerText from "./AnswerText.astro";
 import MdiChevronDown from "./MdiChevronDown.astro";
 import MdiPower from "./MdiPower.astro";
 
-interface Track {
-	id: string;
-	title: string;
-	artist: string;
-	time?: string;
-}
-
-const tracks: Track[] = [
-	{ id: "1215687006", title: "Sen Am", artist: "Duval Timothy" },
-	{ id: "4076249504", title: "Tayi Bebba", artist: "Clap! Clap!" },
-	{ id: "3740680174", title: "Night Safari", artist: "Populous" },
-	{
-		id: "2363833907",
-		title: "Spinning Away",
-		artist: "Brian Eno & John Cale",
-	},
-	{ id: "2665562313", title: "Time Will Tell", artist: "Blood Orange" },
-	{ id: "705556062", title: "Moon Water", artist: "Bon Iver" },
-];
+const player = await getEntry("musicPlayer", "player");
+if (!player) throw new Error("Music player: src/data/music-player.json is missing.");
+const { tracks, note } = player.data;
 
 const panelId = `music-panel-${crypto.randomUUID()}`;
 ---
@@ -66,30 +51,12 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 										{track.artist}
 									</span>
 								</span>
-								{track.time && (
-									<span class="music-player__time">
-										{track.time}
-									</span>
-								)}
 							</button>
 						</li>
 					))}
 				</ol>
-				<!-- Placeholder copy and links, as in the prototype. -->
 				<footer class="music-player__note">
-					<p>
-						Website playlists rotate seasonally. Playing from{" "}
-						<a
-							href="https://bandcamp.com"
-							target="_blank"
-							rel="noopener"
-						>
-							Bandcamp
-						</a>
-						, where all proceeds benefit artists directly. The
-						cosmos: Winter '26 playlist was curated by our friend
-						and designer Francesco Imola.
-					</p>
+					<AnswerText text={note} />
 				</footer>
 			</div>
 		</div>
@@ -436,13 +403,13 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			color: color-mix(in srgb, var(--ink) 65%, var(--tint));
 		}
 
-		.music-player__note a {
+		/* The note's paragraph and links are rendered by AnswerText, hence :global. */
+		.music-player__note :global(a) {
 			color: var(--ink);
 			text-underline-offset: 0.15em;
-			white-space: nowrap;
 		}
 
-		.music-player__note a:is(:hover, :focus-visible) {
+		.music-player__note :global(a:is(:hover, :focus-visible)) {
 			background: var(--color-brand-strong);
 			color: var(--paper);
 			text-decoration: none;
@@ -494,8 +461,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		}
 
 		/* Dimmed by default, so the numbers and names read as one quiet column. */
-		.music-player__artist,
-		.music-player__time {
+		.music-player__artist {
 			opacity: 0.6;
 		}
 
@@ -512,7 +478,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 			box-sizing: border-box;
 			cursor: pointer;
 			display: grid;
-			grid-template-columns: 2.5ch 1fr auto;
+			grid-template-columns: 2.5ch 1fr;
 			gap: 1ch;
 			align-items: center;
 			inline-size: 100%;
@@ -536,8 +502,7 @@ const panelId = `music-panel-${crypto.randomUUID()}`;
 		}
 
 		/* Dimmed text would drop below AA on the fill. */
-		.music-player__pick:is(:hover, :focus-visible)
-			:is(.music-player__artist, .music-player__time) {
+		.music-player__pick:is(:hover, :focus-visible) .music-player__artist {
 			opacity: 1;
 		}
 
