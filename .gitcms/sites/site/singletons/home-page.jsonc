@@ -1,36 +1,69 @@
 {
-  "label": "Home page",
+  "label": "Homepage",
   "file": "src/content/pages/home.yaml",
   "fields": [
     {
       "name": "home",
       "type": "object",
-      "label": "Home",
+      "label": "Homepage",
       "required": false,
       "fields": [
         {
-          "name": "description",
-          "type": "richtext",
-          "label": "Description",
-          "required": false
+          "name": "search",
+          "type": "object",
+          "label": "Search and sharing",
+          "description": "The homepage's search title is usually left empty, so it uses the default in Site settings.",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "text",
+              "label": "Search title",
+              "description": "Optional. The page's name in search results, browser tabs and link previews, used exactly as written. Left empty, the default search title in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "Search description",
+              "description": "Optional. A sentence or two about the page, shown under its name in search results and link previews. Left empty, the default in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "image",
+              "type": "image",
+              "label": "Share image",
+              "description": "Optional. The picture shown when someone shares a link to this page. Left empty, the default share image in Site settings is used.",
+              "required": false
+            }
+          ]
         },
         {
           "name": "tagline",
-          "type": "richtext",
+          "type": "text",
           "label": "Tagline",
-          "required": false
+          "description": "The homepage's main heading, in the big header. Its length shapes the header on desktop, so keep it close to the length it is now, and check the preview on a wide screen.",
+          "required": true
         },
         {
           "name": "whatsOnTitle",
           "type": "text",
-          "label": "Whats On Title",
-          "required": false
+          "label": "What's on: heading",
+          "required": true
+        },
+        {
+          "name": "scheduleFallback",
+          "type": "text",
+          "label": "What's on: schedule link",
+          "description": "Shown in the Schedule view while the schedule loads, or if it can't. It links to the full schedule on Junocal.",
+          "required": true
         },
         {
           "name": "firstSessionTitle",
           "type": "text",
-          "label": "First Session Title",
-          "required": false
+          "label": "First session: heading",
+          "description": "Shown only while the promo is switched on.",
+          "required": true
         },
         {
           "name": "promo",
@@ -41,107 +74,309 @@
             {
               "name": "show",
               "type": "boolean",
-              "label": "Show",
+              "label": "Show the promo",
+              "description": "Switches off both the promo card and the code under Drop-in.",
               "required": false,
               "default": true
             },
             {
               "name": "label",
               "type": "text",
-              "label": "Label",
-              "required": false
+              "label": "Card wording",
+              "description": "Shown above the code on the card.",
+              "required": true
             },
             {
               "name": "code",
               "type": "text",
               "label": "Code",
-              "required": false
+              "description": "The Junocal discount code. Shown on the card and under Drop-in.",
+              "required": true
+            },
+            {
+              "name": "photo",
+              "type": "object",
+              "label": "Card photo",
+              "description": "The photo behind the card's text. Keep the focus point on a calm, dark area so the light text stays readable.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
             }
           ]
         },
         {
           "name": "isThisYouTitle",
           "type": "text",
-          "label": "Is This You Title",
-          "required": false
+          "label": "Is this you: heading",
+          "required": true
         },
         {
           "name": "isThisYou",
-          "type": "multiselect",
-          "label": "Is This You",
+          "type": "list",
+          "label": "Is this you: lines",
           "required": false,
-          "options": [
-            "You want to move, dance, or rest at your own pace, and without anyone judging what you should look like.",
-            "You'd rather get better at feeling than feel better.",
-            "You're curious but new to all of this. Come as you are, and we'll figure it out together.",
-            "You've finished training, left a community or outgrown a studio and miss practising with others.",
-            "You've often felt out of place because of your body, your identity, your health or how your brain works, and you want a space that’s trying to do better."
-          ],
-          "allowCustom": true,
-          "color": "blue"
+          "itemLabel": "{text}",
+          "fields": [
+            {
+              "name": "text",
+              "type": "text",
+              "label": "Text",
+              "required": true
+            }
+          ]
         },
         {
           "name": "isThisYouClosing",
-          "type": "richtext",
-          "label": "Is This You Closing",
-          "required": false
+          "type": "text",
+          "label": "Is this you: closing line",
+          "required": true
+        },
+        {
+          "name": "photoRow",
+          "type": "object",
+          "label": "Row of photos",
+          "description": "On desktop the three photos sit in a row after Is this you. On phones they're spread out down the page.",
+          "required": false,
+          "fields": [
+            {
+              "name": "left",
+              "type": "object",
+              "label": "Left photo",
+              "description": "Desktop: on the left. Phones: after Is this you.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "middle",
+              "type": "object",
+              "label": "Middle photo",
+              "description": "Desktop: in the middle. Phones: after the What to expect list.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "right",
+              "type": "object",
+              "label": "Right photo",
+              "description": "Desktop: the wide one on the right. Phones: after What you'll need.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "comparisonTitle",
           "type": "text",
-          "label": "Comparison Title",
-          "required": false
+          "label": "Comparison: heading",
+          "required": true
+        },
+        {
+          "name": "comparisonUsual",
+          "type": "text",
+          "label": "Comparison: second column heading",
+          "description": "The first column's heading is the cosmos logo.",
+          "required": true
         },
         {
           "name": "comparison",
           "type": "list",
-          "label": "Comparison",
+          "label": "Comparison: rows",
           "required": false,
           "itemLabel": "{label}",
           "fields": [
             {
               "name": "label",
-              "type": "text",
-              "label": "Label",
-              "required": false
+              "type": "title",
+              "label": "Topic",
+              "required": true
             },
             {
               "name": "cosmos",
-              "type": "richtext",
-              "label": "Cosmos",
-              "required": false
+              "type": "text",
+              "label": "cosmos",
+              "required": true
             },
             {
               "name": "usual",
               "type": "text",
-              "label": "Usual",
-              "required": false
+              "label": "Wellness as usual",
+              "required": true
             }
           ]
         },
         {
           "name": "testimonialsTitle",
           "type": "text",
-          "label": "Testimonials Title",
-          "required": false
+          "label": "Testimonials: heading",
+          "required": true
         },
         {
           "name": "testimonials",
           "type": "list",
           "label": "Testimonials",
+          "description": "Shown in this order, 5 to a page on desktop and 3 on phones. Colours follow the position in the list.",
           "required": false,
-          "itemLabel": "{initial}",
+          "itemLabel": "{initial}: {quote}",
           "fields": [
             {
               "name": "quote",
-              "type": "richtext",
+              "type": "text",
               "label": "Quote",
-              "required": false
+              "description": "Without quote marks: they're added on the page.",
+              "required": true
             },
             {
               "name": "initial",
               "type": "text",
               "label": "Initial",
+              "description": "The person's initial, shown after the quote.",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "mainPhoto",
+          "type": "object",
+          "label": "Large photo",
+          "description": "The full-width photo before What to expect.",
+          "required": false,
+          "fields": [
+            {
+              "name": "image",
+              "type": "image",
+              "label": "Photo",
+              "required": true
+            },
+            {
+              "name": "alt",
+              "type": "text",
+              "label": "Description (alt text)",
+              "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+              "required": true
+            },
+            {
+              "name": "focus",
+              "type": "text",
+              "label": "Focus point",
+              "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+              "required": false
+            },
+            {
+              "name": "mobileFocus",
+              "type": "text",
+              "label": "Focus point on phones",
+              "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
               "required": false
             }
           ]
@@ -149,65 +384,68 @@
         {
           "name": "expectTitle",
           "type": "text",
-          "label": "Expect Title",
-          "required": false
+          "label": "What to expect: heading",
+          "required": true
         },
         {
           "name": "expect",
-          "type": "multiselect",
-          "label": "Expect",
+          "type": "list",
+          "label": "What to expect: list",
+          "description": "On desktop the list runs in three columns, read row by row.",
           "required": false,
-          "options": [
-            "A facilitator guides you and offers options throughout. You choose what to take or leave.",
-            "Cameras on helps us see what's landing and respond to you, but if you'd rather keep yours off, that's fine too.",
-            "Live sessions of 75-90 minutes on Zoom, on Tuesday evenings. Your first one is free.",
-            "There's no performing and nothing to be good at. When there's space to share, you can always just listen.",
-            "You book, we send you a Zoom link and a playlist, and you turn up as you are, in whatever you’re wearing.",
-            "You’re always welcome to rest, leave, come back, change your mind, and experiment."
-          ],
-          "allowCustom": true,
-          "color": "blue"
+          "itemLabel": "{text}",
+          "fields": [
+            {
+              "name": "text",
+              "type": "text",
+              "label": "Text",
+              "required": true
+            }
+          ]
         },
         {
           "name": "needTitle",
           "type": "text",
-          "label": "Need Title",
-          "required": false
+          "label": "What you'll need: heading",
+          "required": true
         },
         {
           "name": "need",
           "type": "richtext",
-          "label": "Need",
-          "required": false
+          "label": "What you'll need: text",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "warningTitle",
           "type": "text",
-          "label": "Warning Title",
-          "required": false
+          "label": "A fair warning: heading",
+          "required": true
         },
         {
           "name": "warning",
           "type": "richtext",
-          "label": "Warning",
-          "required": false
+          "label": "A fair warning: text",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "accessCard",
           "type": "object",
-          "label": "Access Card",
+          "label": "Access card",
           "required": false,
           "fields": [
             {
               "name": "title",
               "type": "title",
-              "label": "Title",
-              "required": false
+              "label": "Wording",
+              "required": true
             },
             {
               "name": "href",
               "type": "text",
-              "label": "Href",
+              "label": "Link",
+              "description": "A page of this site, such as /access/, or a full web address.",
               "required": false
             }
           ]
@@ -215,19 +453,20 @@
         {
           "name": "bookCard",
           "type": "object",
-          "label": "Book Card",
+          "label": "Booking card",
           "required": false,
           "fields": [
             {
               "name": "title",
               "type": "title",
-              "label": "Title",
-              "required": false
+              "label": "Wording",
+              "required": true
             },
             {
               "name": "href",
               "type": "url",
-              "label": "Href",
+              "label": "Link",
+              "description": "A full web address.",
               "required": false
             }
           ]
@@ -235,43 +474,46 @@
         {
           "name": "pricingTitle",
           "type": "text",
-          "label": "Pricing Title",
-          "required": false
+          "label": "Pricing: heading",
+          "required": true
         },
         {
           "name": "dropInLabel",
           "type": "text",
-          "label": "Drop In Label",
-          "required": false
+          "label": "Drop-in: heading",
+          "required": true
         },
         {
           "name": "dropIn",
           "type": "object",
-          "label": "Drop In",
+          "label": "Drop-in",
           "required": false,
           "fields": [
             {
               "name": "price",
               "type": "text",
               "label": "Price",
-              "required": false
+              "description": "For example: £10.",
+              "required": true
             },
             {
               "name": "unit",
               "type": "text",
-              "label": "Unit",
-              "required": false
+              "label": "Per",
+              "description": "For example: / session",
+              "required": true
             },
             {
               "name": "button",
               "type": "text",
-              "label": "Button",
-              "required": false
+              "label": "Button wording",
+              "required": true
             },
             {
               "name": "href",
               "type": "text",
-              "label": "Href",
+              "label": "Link",
+              "description": "Where the button goes. #whats-on goes to What's on at the top of the homepage.",
               "required": false
             }
           ]
@@ -279,40 +521,42 @@
         {
           "name": "dropInNote",
           "type": "text",
-          "label": "Drop In Note",
-          "required": false
+          "label": "Drop-in: promo line",
+          "description": "Shown under Drop-in, followed by the promo code, while the promo is switched on.",
+          "required": true
         },
         {
           "name": "membershipLabel",
           "type": "text",
-          "label": "Membership Label",
-          "required": false
+          "label": "Membership: heading",
+          "required": true
         },
         {
           "name": "includesLabel",
           "type": "text",
-          "label": "Includes Label",
-          "required": false
+          "label": "Membership: list heading",
+          "required": true
         },
         {
           "name": "includes",
-          "type": "multiselect",
-          "label": "Includes",
+          "type": "list",
+          "label": "Membership: what's included",
           "required": false,
-          "options": [
-            "Access to our community space on Discord",
-            "Community Circle, monthly",
-            "Recordings of movement and rest sessions if you can’t make it live",
-            "Rest Session, monthly",
-            "Shake the Dust, fortnightly"
-          ],
-          "allowCustom": true,
-          "color": "blue"
+          "itemLabel": "{text}",
+          "fields": [
+            {
+              "name": "text",
+              "type": "text",
+              "label": "Text",
+              "required": true
+            }
+          ]
         },
         {
           "name": "tiers",
           "type": "list",
-          "label": "Tiers",
+          "label": "Membership tiers",
+          "description": "In order: Reduced, Standard, Supporter.",
           "required": false,
           "itemLabel": "{name}",
           "fields": [
@@ -320,36 +564,39 @@
               "name": "name",
               "type": "title",
               "label": "Name",
-              "required": false
+              "required": true
             },
             {
               "name": "price",
               "type": "text",
               "label": "Price",
-              "required": false
+              "description": "For example: £15.",
+              "required": true
             },
             {
               "name": "unit",
               "type": "text",
-              "label": "Unit",
-              "required": false
-            },
-            {
-              "name": "description",
-              "type": "richtext",
-              "label": "Description",
-              "required": false
+              "label": "Per",
+              "description": "For example: / mo",
+              "required": true
             },
             {
               "name": "button",
               "type": "text",
-              "label": "Button",
-              "required": false
+              "label": "Button wording",
+              "required": true
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "Who it's for",
+              "required": true
             },
             {
               "name": "href",
               "type": "url",
-              "label": "Href",
+              "label": "Booking link",
+              "description": "The full web address of this membership on Junocal.",
               "required": false
             }
           ]
@@ -357,80 +604,89 @@
         {
           "name": "pricingNotes",
           "type": "richtext",
-          "label": "Pricing Notes",
-          "required": false
+          "label": "Pricing: notes",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "newsletterTitle",
           "type": "text",
-          "label": "Newsletter Title",
-          "required": false
+          "label": "Moon mail banner: heading",
+          "required": true
         },
         {
           "name": "newsletterButton",
           "type": "text",
-          "label": "Newsletter Button",
-          "required": false
+          "label": "Moon mail banner: button",
+          "description": "Opens the sign-up form.",
+          "required": true
         },
         {
           "name": "moonMail",
           "type": "object",
-          "label": "Moon Mail",
+          "label": "Moon mail sign-up form",
+          "description": "The form that opens from the Moon mail banner.",
           "required": false,
           "fields": [
             {
               "name": "title",
               "type": "title",
-              "label": "Title",
-              "required": false
+              "label": "Heading",
+              "required": true
             },
             {
               "name": "intro",
               "type": "richtext",
-              "label": "Intro",
-              "required": false
+              "label": "Introduction",
+              "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+              "required": true
             },
             {
               "name": "noSpam",
               "type": "text",
-              "label": "No Spam",
-              "required": false
+              "label": "Promise",
+              "description": "Shown under the introduction.",
+              "required": true
             },
             {
               "name": "label",
               "type": "text",
-              "label": "Label",
-              "required": false
+              "label": "Email field label",
+              "required": true
             },
             {
               "name": "placeholder",
-              "type": "email",
-              "label": "Placeholder",
-              "required": false
+              "type": "text",
+              "label": "Email field example",
+              "description": "The faint example shown in the empty field.",
+              "required": true
             },
             {
               "name": "button",
               "type": "text",
-              "label": "Button",
-              "required": false
+              "label": "Button wording",
+              "required": true
             },
             {
               "name": "error",
               "type": "text",
-              "label": "Error",
-              "required": false
+              "label": "Message: address missing",
+              "description": "Shown when the address is missing or isn't an email address.",
+              "required": true
             },
             {
               "name": "success",
               "type": "text",
-              "label": "Success",
-              "required": false
+              "label": "Message: signed up",
+              "description": "Shown once the address is accepted.",
+              "required": true
             },
             {
               "name": "failed",
               "type": "text",
-              "label": "Failed",
-              "required": false
+              "label": "Message: didn't go through",
+              "description": "Shown when the sign-up fails or can't be sent.",
+              "required": true
             }
           ]
         }

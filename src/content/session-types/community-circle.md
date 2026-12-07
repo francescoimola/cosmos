@@ -1,12 +1,12 @@
 ---
-# Must match the session's name on Junocal exactly, ® included.
 name: "Community Circle"
-# Shown in the Schedule's Type column.
 type: "Conversation"
 order: 2
 frequency: "Once a month"
 time: "Tuesday, 7 to 8.30pm"
-image: "../../assets/images/community-circle-group.png"
+photo:
+  image: "../../assets/images/community-circle-group.png"
+  alt: "A blurred group of people lying close together on the grass, laughing."
 ---
 
 Once a month we gather around a shared creative practice, guided by the season we're in.

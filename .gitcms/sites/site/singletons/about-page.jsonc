@@ -5,38 +5,57 @@
     {
       "name": "about",
       "type": "object",
-      "label": "About",
+      "label": "About page",
       "required": false,
       "fields": [
         {
-          "name": "metaTitle",
-          "type": "text",
-          "label": "Meta Title",
-          "required": false
-        },
-        {
-          "name": "description",
-          "type": "richtext",
-          "label": "Description",
-          "required": false
+          "name": "search",
+          "type": "object",
+          "label": "Search and sharing",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "text",
+              "label": "Search title",
+              "description": "Optional. The page's name in search results, browser tabs and link previews, used exactly as written. Left empty, the default search title in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "Search description",
+              "description": "Optional. A sentence or two about the page, shown under its name in search results and link previews. Left empty, the default in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "image",
+              "type": "image",
+              "label": "Share image",
+              "description": "Optional. The picture shown when someone shares a link to this page. Left empty, the default share image in Site settings is used.",
+              "required": false
+            }
+          ]
         },
         {
           "name": "lead",
-          "type": "richtext",
-          "label": "Lead",
-          "required": false
+          "type": "text",
+          "label": "Opening statement",
+          "description": "The large text at the top of the page, which is also its main heading.",
+          "required": true
         },
         {
           "name": "peopleTitle",
           "type": "text",
-          "label": "People Title",
-          "required": false
+          "label": "Who's behind cosmos: heading",
+          "required": true
         },
         {
           "name": "peopleIntro",
           "type": "richtext",
-          "label": "People Intro",
-          "required": false
+          "label": "Who's behind cosmos: introduction",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "people",
@@ -49,83 +68,237 @@
               "name": "name",
               "type": "title",
               "label": "Name",
-              "required": false
+              "required": true
             },
             {
               "name": "portrait",
-              "type": "image",
+              "type": "object",
               "label": "Portrait",
-              "required": false
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "description": "Optional. Until a photo is chosen, an empty box shows in its place.",
+                  "required": false
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": false
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
             },
             {
               "name": "bio",
               "type": "richtext",
-              "label": "Bio",
-              "required": false
+              "label": "About them",
+              "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+              "required": true
             }
           ]
         },
         {
           "name": "workTitle",
           "type": "text",
-          "label": "Work Title",
-          "required": false
+          "label": "Our work: heading",
+          "required": true
         },
         {
           "name": "work",
           "type": "richtext",
-          "label": "Work",
-          "required": false
+          "label": "Our work: text",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "workUpdated",
           "type": "text",
-          "label": "Work Updated",
-          "required": false
+          "label": "Our work: last updated",
+          "description": "For example: Last updated: November 2026.",
+          "required": true
         },
         {
           "name": "workButtons",
           "type": "list",
-          "label": "Work Buttons",
+          "label": "Our work: buttons",
+          "description": "The first is the filled button.",
           "required": false,
           "itemLabel": "{label}",
           "fields": [
             {
               "name": "label",
               "type": "text",
-              "label": "Label",
-              "required": false
+              "label": "Wording",
+              "required": true
             },
             {
               "name": "href",
               "type": "text",
-              "label": "Href",
+              "label": "Link",
+              "description": "A full web address, a page of this site such as /access/, or support-resources for the support resources page set in Site settings.",
               "required": false
+            }
+          ]
+        },
+        {
+          "name": "workPhotos",
+          "type": "object",
+          "label": "Our work: photos",
+          "description": "On desktop the three photos sit in a row inside Our work. On phones each one stands on its own between sections.",
+          "required": false,
+          "fields": [
+            {
+              "name": "wide",
+              "type": "object",
+              "label": "Wide photo",
+              "description": "Desktop: the wide one on the left. Phones: after Our work.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "middle",
+              "type": "object",
+              "label": "Middle photo",
+              "description": "Desktop: the middle one. Phones: after Our roots.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "right",
+              "type": "object",
+              "label": "Right photo",
+              "description": "Desktop: the one on the right. Phones: before Our work.",
+              "required": false,
+              "fields": [
+                {
+                  "name": "image",
+                  "type": "image",
+                  "label": "Photo",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "type": "text",
+                  "label": "Description (alt text)",
+                  "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+                  "required": true
+                },
+                {
+                  "name": "focus",
+                  "type": "text",
+                  "label": "Focus point",
+                  "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+                  "required": false
+                },
+                {
+                  "name": "mobileFocus",
+                  "type": "text",
+                  "label": "Focus point on phones",
+                  "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+                  "required": false
+                }
+              ]
             }
           ]
         },
         {
           "name": "rootsTitle",
           "type": "text",
-          "label": "Roots Title",
-          "required": false
+          "label": "Our roots: heading",
+          "required": true
         },
         {
           "name": "roots",
           "type": "richtext",
-          "label": "Roots",
-          "required": false
+          "label": "Our roots: text",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "lineageLabel",
           "type": "text",
-          "label": "Lineage Label",
-          "required": false
+          "label": "Lineage: heading",
+          "required": true
         },
         {
           "name": "lineage",
           "type": "list",
           "label": "Lineage",
+          "description": "Keep to 6. If you need more, go to 9. The desktop layout is rows of 3, and on phones the 9th sits alone.",
           "required": false,
           "itemLabel": "{name}",
           "fields": [
@@ -133,44 +306,46 @@
               "name": "name",
               "type": "title",
               "label": "Name",
-              "required": false
+              "required": true
             },
             {
               "name": "note",
               "type": "text",
-              "label": "Note",
-              "required": false
+              "label": "How",
+              "description": "For example: Through practice.",
+              "required": true
             }
           ]
         },
         {
           "name": "inspirationsLabel",
           "type": "text",
-          "label": "Inspirations Label",
-          "required": false
+          "label": "Other people who have inspired our work: heading",
+          "required": true
         },
         {
           "name": "inspirations",
-          "type": "richtext",
-          "label": "Inspirations",
-          "required": false
+          "type": "text",
+          "label": "Other people who have inspired our work: text",
+          "required": true
         },
         {
           "name": "deeperTitle",
           "type": "text",
-          "label": "Deeper Title",
-          "required": false
+          "label": "Go deeper: heading",
+          "required": true
         },
         {
           "name": "deeperIntro",
           "type": "richtext",
-          "label": "Deeper Intro",
-          "required": false
+          "label": "Go deeper: introduction",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "deeper",
           "type": "list",
-          "label": "Deeper",
+          "label": "Go deeper: questions",
           "required": false,
           "itemLabel": "{question}",
           "fields": [
@@ -178,13 +353,14 @@
               "name": "question",
               "type": "text",
               "label": "Question",
-              "required": false
+              "required": true
             },
             {
               "name": "answer",
               "type": "richtext",
               "label": "Answer",
-              "required": false
+              "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+              "required": true
             }
           ]
         }

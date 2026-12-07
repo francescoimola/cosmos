@@ -1,12 +1,12 @@
 ---
-# Must match the session's name on Junocal exactly, ® included.
 name: "Rest Session"
-# Shown in the Schedule's Type column.
 type: "Rest"
 order: 3
 frequency: "Once a month"
 time: "Tuesday, 7 to 8.15pm"
-image: "../../assets/images/rest-session-lying-on-grass.png"
+photo:
+  image: "../../assets/images/rest-session-lying-on-grass.png"
+  alt: "A person lying on the grass in warm evening light, arms open, at rest."
 ---
 
 A space to stop doing and let yourself be held.

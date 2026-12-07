@@ -1,9 +1,10 @@
-# Access page copy, edited in GitCMS (ADR 10). The Good to knows questions live in src/content/access/.
-# Text fields: leave a blank line between paragraphs; email addresses become links.
+# Access page copy. Edited in GitCMS (ADR 10): labels and help text are in .gitcms/sites/site/singletons/access-page.jsonc.
+# The Good to knows questions live in src/content/access/.
 access:
-  metaTitle: "Access Information | cosmos"
+  search:
+    title: "Access Information | cosmos"
+    description: "How cosmos sessions work for different bodies and needs, what we can’t do yet, and how to ask for an adjustment."
   title: "Access"
-  description: "How cosmos sessions work for different bodies and needs, what we can’t do yet, and how to ask for an adjustment."
   limitationsTitle: "What we can’t do yet"
   limitations:
     - title: "Deaf and hard of hearing access"

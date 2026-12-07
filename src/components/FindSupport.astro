@@ -3,6 +3,7 @@
  * Find support banner (Figma "Find support banner/link", 463:7853): a full-width Azure 800 section that is one
  * link to the support resources page. Its title is the only h2 at both widths. Used on the FAQ and the homepage.
  */
+import AnswerText from "./AnswerText.astro";
 import MdiArrowTopRight from "./MdiArrowTopRight.astro";
 import site from "../data/site.json";
 import { todoLink } from "../lib/todo-link";
@@ -11,12 +12,12 @@ import { todoLink } from "../lib/todo-link";
 <section class="find-support" aria-labelledby="find-support-title">
 	<a class="find-support__link" {...todoLink(site.supportResourcesUrl)}>
 		<div class="find-support__head">
-			<h2 class="find-support__title" id="find-support-title">Find support beyond cosmos</h2>
+			<h2 class="find-support__title" id="find-support-title">{site.findSupport.title}</h2>
 			<MdiArrowTopRight class="find-support__arrow find-support__arrow--small" aria-hidden="true" />
 		</div>
 		<div class="find-support__body flow">
-			<p>We can’t be everything to everyone, unfortunately, so at this link you will find people and places we trust to offer what we don’t.</p>
-			<p>From therapy and crisis support to Deaf-led and disabled-led movement spaces, and teachers rooted in the traditions we draw from.</p>
+			{/* The whole banner is one link, so links in the text show as plain text. */}
+			<AnswerText text={site.findSupport.text} noLinks />
 		</div>
 		<MdiArrowTopRight class="find-support__arrow find-support__arrow--large" aria-hidden="true" />
 	</a>
@@ -69,7 +70,8 @@ import { todoLink } from "../lib/todo-link";
 			display: block;
 		}
 
-		.find-support__body > p {
+		/* :global because the paragraphs come from AnswerText, outside this component's scope. */
+		.find-support__body > :global(p) {
 			max-inline-size: none;
 		}
 

@@ -5,83 +5,105 @@
     {
       "name": "access",
       "type": "object",
-      "label": "Access",
+      "label": "Access page",
       "required": false,
       "fields": [
         {
+          "name": "search",
+          "type": "object",
+          "label": "Search and sharing",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "text",
+              "label": "Search title",
+              "description": "Optional. The page's name in search results, browser tabs and link previews, used exactly as written. Left empty, the default search title in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "Search description",
+              "description": "Optional. A sentence or two about the page, shown under its name in search results and link previews. Left empty, the default in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "image",
+              "type": "image",
+              "label": "Share image",
+              "description": "Optional. The picture shown when someone shares a link to this page. Left empty, the default share image in Site settings is used.",
+              "required": false
+            }
+          ]
+        },
+        {
           "name": "title",
           "type": "title",
-          "label": "Title",
-          "required": false
-        },
-        {
-          "name": "metaTitle",
-          "type": "text",
-          "label": "Meta Title",
-          "required": false
-        },
-        {
-          "name": "description",
-          "type": "richtext",
-          "label": "Description",
-          "required": false
+          "label": "Page heading",
+          "required": true
         },
         {
           "name": "limitationsTitle",
           "type": "text",
-          "label": "Limitations Title",
-          "required": false
+          "label": "What we can't do yet: heading",
+          "required": true
         },
         {
           "name": "limitations",
           "type": "list",
-          "label": "Limitations",
+          "label": "What we can't do yet",
           "required": false,
           "itemLabel": "{title}",
           "fields": [
             {
               "name": "title",
               "type": "title",
-              "label": "Title",
-              "required": false
+              "label": "Heading",
+              "required": true
             },
             {
               "name": "text",
               "type": "richtext",
               "label": "Text",
-              "required": false
+              "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+              "required": true
             }
           ]
         },
         {
           "name": "limitationsClosing",
           "type": "richtext",
-          "label": "Limitations Closing",
-          "required": false
+          "label": "What we can't do yet: closing text",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         },
         {
           "name": "resourcesButton",
           "type": "text",
-          "label": "Resources Button",
-          "required": false
+          "label": "Resources button",
+          "description": "Goes to the support resources page set in Site settings.",
+          "required": true
         },
         {
           "name": "workButton",
           "type": "text",
-          "label": "Work Button",
-          "required": false
+          "label": "Our work button",
+          "description": "Goes to \"Our work isn't perfect\" on the About page.",
+          "required": true
         },
         {
           "name": "adjustmentTitle",
           "type": "text",
-          "label": "Adjustment Title",
-          "required": false
+          "label": "Asking for an adjustment: heading",
+          "required": true
         },
         {
           "name": "adjustment",
           "type": "richtext",
-          "label": "Adjustment",
-          "required": false
+          "label": "Asking for an adjustment: text",
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         }
       ]
     }
