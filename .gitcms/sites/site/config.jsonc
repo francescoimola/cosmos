@@ -29,7 +29,8 @@
   "collections": [
     "faq",
     "session-types",
-    "access"
+    "access",
+    "music-player"
   ],
   "singletons": [
     "home-page",

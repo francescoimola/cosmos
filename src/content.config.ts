@@ -165,6 +165,36 @@ const siteSettings = defineCollection({
 });
 
 /**
+ * One track in the music player. Editors paste Bandcamp's embed code whole; the site only needs the track id in it
+ * (`track=1234567890`), which becomes `id`. A code without one, such as a whole album's, fails the build.
+ */
+const track = z
+	.object({ embedCode: z.string(), title: z.string(), artist: z.string() })
+	.transform(({ embedCode, title, artist }, ctx) => {
+		const id = /\btrack=(\d+)/.exec(embedCode)?.[1];
+		if (!id) {
+			ctx.addIssue({
+				code: "custom",
+				path: ["embedCode"],
+				message: `Music player, "${title}": there's no track in the "Bandcamp embed code". On Bandcamp, open the page for that one track (not the whole album), choose Share / Embed, and paste the whole embed code.`,
+			});
+			return z.NEVER;
+		}
+		return { id, title, artist };
+	});
+
+/**
+ * The music player, shown on every page: one entry (src/content/music-player/playlist.md) holding the tracks, with
+ * the note under the playlist as its body. An entry rather than site data, because GitCMS can only reorder lists in
+ * entries. Load it with getPlaylist() in src/lib/collections.ts, which checks there is exactly one.
+ * Six tracks at most is advice in the GitCMS help text, not a check (ADR 12).
+ */
+const musicPlayer = defineCollection({
+	loader: glob({ pattern: "*.md", base: "./src/content/music-player" }),
+	schema: z.object({ tracks: z.array(track) }),
+});
+
+/**
  * A group of questions and answers. One Markdown file per group, edited in GitCMS (ADR 10).
  * The body is the optional lead paragraph shown above the questions.
  * The groups are fixed (ADR 12): load them with getQuestionGroups() in src/lib/collections.ts, which checks the count.
@@ -366,4 +396,4 @@ const sessionTypes = defineCollection({
 		}),
 });
 
-export const collections = { siteSettings, faq, faqPage, access, accessPage, aboutPage, homePage, sessionTypes };
+export const collections = { siteSettings, musicPlayer, faq, faqPage, access, accessPage, aboutPage, homePage, sessionTypes };

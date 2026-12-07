@@ -1,0 +1,39 @@
+{
+  "label": "Music player",
+  "description": "The music player on every page. There is exactly 1 playlist: edit, add, remove and reorder the tracks inside it, but don't add or delete playlists. With any other number, the preview fails and the site won't update until it's put right. The text box below the fields is the note under the playlist: one short paragraph. To add a link, select the words and use the link button.",
+  "git_path": "/src/content/music-player/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "tracks",
+      "type": "list",
+      "label": "Tracks",
+      "description": "The playlist, in the order it appears in the player. Reorder the tracks here to change it. We recommend six tracks at most. The player can show more, but the phone layout is designed for six, and few people listen to them all.",
+      "required": false,
+      "itemLabel": "{title}",
+      "fields": [
+        {
+          "name": "embedCode",
+          "type": "text",
+          "label": "Bandcamp embed code",
+          "required": true,
+          "description": "On Bandcamp, open the page for the track, choose Share / Embed, then copy the whole embed code and paste it here. It has to be one track, not a whole album. If the code has no track in it, the preview fails and the site won't update until it's fixed."
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title",
+          "required": true
+        },
+        {
+          "name": "artist",
+          "type": "text",
+          "label": "Artist",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
