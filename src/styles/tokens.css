@@ -244,6 +244,8 @@
 	--stroke-width: 0.08em;
 	--stroke-color: var(--color-brand);
 	--radius: 0;
+	/* The one rounded thing: the tooltip on a One-off session's name (#52). Not in Figma. */
+	--radius-tooltip: var(--space-2xs);
 	--shadow: none;
 
 	/* Motion */
