@@ -19,6 +19,10 @@ _Avoid_: Timetable, calendar
 **Junocal**:
 The booking platform. All booking happens there; the site links out to it.
 
+**One-off session**:
+A session in the Schedule whose name matches none of the session types. It still shows and can be booked, but has no Session type panel.
+_Avoid_: Unknown type, special session
+
 **Session type panel**:
 The Side panel that opens from "About" on a session type in What's on, describing that session type.
 _Avoid_: Sidebar
@@ -78,6 +82,16 @@ The space above a page's first content that keeps it clear of the floating heade
 
 **Mobile reading order**:
 The order content appears in on a phone. The source order of every page.
+
+**Question group**:
+A headed set of questions and answers on the FAQ or Access page, such as "Good to knows". The groups are fixed; Lauren and Ami add and remove questions within them.
+_Avoid_: FAQ category, section (a Section is a page band)
+
+## Footer
+
+**Social links**:
+The footer's links to cosmos's profiles elsewhere, such as Instagram. Lauren and Ami add and remove them.
+_Avoid_: Footer links (the footer also lists the pages)
 
 ## Header
 
