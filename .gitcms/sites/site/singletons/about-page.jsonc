@@ -347,7 +347,7 @@
           "name": "deeper",
           "type": "list",
           "label": "Go deeper: questions",
-          "description": "At most 5 questions: the layout was designed for up to five. Edit or remove them, but don't add more. If there are more, the preview fails and the site won't update until the extra is removed.",
+          "description": "At most 5 questions: the layout was designed for up to five. Edit or remove them, but don't add more. If there are more, the preview fails and the site won't update until the extra ones are removed.",
           "required": false,
           "itemLabel": "{question}",
           "fields": [

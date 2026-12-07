@@ -10,7 +10,7 @@ The alternative was fixed slots: each limited item as its own field in a page fi
 
 ## Consequences
 
-- The limits live in the content schema, next to the fields they apply to.
+- The limits live in the content schema, next to the fields they apply to. A collection's count can't be checked inside one entry's schema, so those counts (session types, question groups) are checked where the collection is loaded, in `src/lib/collections.ts` (#49).
 - Lifting a limit (a fourth session type, say) means a layout change and then raising the number in the schema: a developer job, by design.
 - Soft limits, where the layout copes but looks best at a number (Lineage, music player tracks), are help text only, not build checks.
 - No failure notifications are built. While a change is a draft, a failed build only means its preview fails, and the live site stays as it was.

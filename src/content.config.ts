@@ -98,8 +98,8 @@ const search = (image: ImageFn) =>
 		})
 		.default({});
 
-/** A list of plain lines, each one item. */
-const lines = z.object({ text: z.string() });
+/** One plain line in a list. */
+const line = z.object({ text: z.string() });
 
 /**
  * A list with a set number of items (ADR 12). GitCMS can't stop editors adding or removing list items, so a list
@@ -118,7 +118,7 @@ function limitedList<T extends z.ZodType>(item: T, label: string, limit: { exact
 		if ("atMost" in limit && n > limit.atMost) {
 			ctx.addIssue({
 				code: "custom",
-				message: `"${label}" can have at most ${limit.atMost} items, and it has ${n}. The layout was designed for up to ${limit.atMost}, so please remove ${n - limit.atMost === 1 ? "one" : n - limit.atMost}.`,
+				message: `"${label}" can have at most ${limit.atMost} items, and it has ${n}. The layout was designed for up to ${limit.atMost}, so please remove ${n - limit.atMost === 1 ? "the extra one" : `the extra ${n - limit.atMost}`}.`,
 			});
 		}
 	});
@@ -270,7 +270,7 @@ const homePage = defineCollection({
 			/** The promo card (#10). One switch and one code, shared with the Pricing note. */
 			promo: z.object({ show: z.boolean(), label: z.string(), code: z.string(), photo: photo(image) }),
 			isThisYouTitle: z.string(),
-			isThisYou: limitedList(lines, "Is this you: lines", { atMost: 5 }),
+			isThisYou: limitedList(line, "Is this you: lines", { atMost: 5 }),
 			isThisYouClosing: z.string(),
 			/**
 			 * The row of three photos after Is this you. Desktop shows all three there; phones show `left` there and
@@ -291,7 +291,7 @@ const homePage = defineCollection({
 			mainPhoto: photo(image),
 			expectTitle: z.string(),
 			/** Shown as a list: three columns on desktop, read row by row. */
-			expect: limitedList(lines, "What to expect: list", { exactly: 6 }),
+			expect: limitedList(line, "What to expect: list", { exactly: 6 }),
 			needTitle: z.string(),
 			need: z.string(),
 			warningTitle: z.string(),
@@ -305,7 +305,7 @@ const homePage = defineCollection({
 			dropInNote: z.string(),
 			membershipLabel: z.string(),
 			includesLabel: z.string(),
-			includes: z.array(lines),
+			includes: z.array(line),
 			/** In order: Reduced, Standard, Supporter. */
 			tiers: limitedList(offer.extend({ name: z.string(), description: z.string() }), "Membership tiers", { exactly: 3 }),
 			pricingNotes: z.string(),

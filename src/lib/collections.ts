@@ -6,7 +6,7 @@ import { getCollection } from "astro:content";
  * with a plain message when the count is wrong. The GitCMS help text for each collection gives the same rule.
  */
 
-/** Session types, in their What's on order. At most three: the Sessions view is laid out for three. */
+/** Session types, in their What's on order. At most three: What's on is laid out for three. */
 export async function getSessionTypes() {
 	const types = await getCollection("sessionTypes");
 	if (types.length > 3) {
