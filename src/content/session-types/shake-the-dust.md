@@ -1,12 +1,12 @@
 ---
-# Must match the session's name on Junocal exactly, ® included.
 name: "Shake the Dust®"
-# Shown in the Schedule's Type column.
 type: "Movement"
 order: 1
 frequency: "Twice a month"
 time: "Tuesday, 7 to 8.15pm"
-image: "../../assets/images/shake-the-dust-movement.png"
+photo:
+  image: "../../assets/images/shake-the-dust-movement.png"
+  alt: "A motion-blurred face framed by flowing orange hair, shaking in warm light."
 ---
 
 A journey of continuous movement, set to a new soundscape every class. We shake, dance, build heat and meet intensity, then we soften all the way down into rest.

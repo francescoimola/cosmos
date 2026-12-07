@@ -1,4 +1,10 @@
-# FAQ page copy, edited in GitCMS (ADR 10). The questions live in src/content/faq/.
+# FAQ page copy. Edited in GitCMS (ADR 10): labels and help text are in .gitcms/sites/site/singletons/faq-page.jsonc.
+# The questions live in src/content/faq/.
 faq:
-  metaTitle: "FAQ | cosmos"
-  description: "Answers to common questions about cosmos: what happens in a session, who it’s for, drop-ins, memberships and booking."
+  search:
+    title: "FAQ | cosmos"
+    description: "Answers to common questions about cosmos: what happens in a session, who it’s for, drop-ins, memberships and booking."
+  title: "Frequently asked questions"
+  more: "Do you have a question we haven’t answered yet? Email us at hello@wearecosmos.co.uk."
+  resourcesButton: "Have a browse of our resources"
+  accessButton: "Access information"

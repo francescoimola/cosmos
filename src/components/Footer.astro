@@ -61,12 +61,9 @@ const current = Astro.url.pathname;
         </li>
       </ul>
       <p class="site-footer__pitch">
-        <span class="site-footer__small">
-          Bringing people together? We also run bespoke cosmos sessions for
-          workplaces, charities, festivals and community groups.
-        </span>{" "}
+        <span class="site-footer__small">{site.footerPitch.text}</span>{" "}
         <a class="site-footer__small" href={`mailto:${site.email}`}>
-          Say hello
+          {site.footerPitch.link}
         </a>
       </p>
     </div>

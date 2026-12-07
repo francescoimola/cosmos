@@ -1,5 +1,6 @@
 {
   "label": "Session types",
+  "description": "The kinds of session in What's on on the homepage. The text box below the fields is the description that opens from About.",
   "git_path": "/src/content/session-types/",
   "file_extension": ".md",
   "filename_pattern": "",
@@ -9,37 +10,74 @@
       "name": "name",
       "type": "title",
       "label": "Name",
+      "description": "Must match the session's name on Junocal exactly, ® included. This is how the schedule finds the session type.",
       "required": true
     },
     {
       "name": "type",
       "type": "text",
       "label": "Type",
+      "description": "Shown in the Schedule's Type column, for example Movement.",
       "required": true
     },
     {
       "name": "order",
       "type": "number",
-      "label": "Order",
-      "required": true
+      "label": "Position",
+      "description": "The order in What's on: 1 comes first.",
+      "required": true,
+      "integerOnly": true
     },
     {
       "name": "frequency",
       "type": "text",
-      "label": "Frequency",
+      "label": "How often",
+      "description": "For example: Twice a month.",
       "required": true
     },
     {
       "name": "time",
       "type": "text",
-      "label": "Time",
+      "label": "Day and time",
+      "description": "For example: Tuesday, 7 to 8.15pm.",
       "required": true
     },
     {
-      "name": "image",
-      "type": "image",
-      "label": "Image",
-      "required": true
+      "name": "photo",
+      "type": "object",
+      "label": "Photo",
+      "description": "Shown in What's on and beside each session of this type in the Schedule.",
+      "required": false,
+      "fields": [
+        {
+          "name": "image",
+          "type": "image",
+          "label": "Photo",
+          "description": "Optional. Until a photo is chosen, an empty box shows in its place.",
+          "required": false
+        },
+        {
+          "name": "alt",
+          "type": "text",
+          "label": "Description (alt text)",
+          "description": "Required. One short sentence saying what the photo shows, read aloud to people who can't see it. Say \"a person\" or \"people\": no names, and no words that give a gender.",
+          "required": false
+        },
+        {
+          "name": "focus",
+          "type": "text",
+          "label": "Focus point",
+          "description": "Optional. The part of the photo to keep in view when it's cropped. Find it at https://focalpointgenerator.dev/ and paste the whole line it gives you, or write two percentages, across then down, such as 50% 30%. Left empty, the photo stays centred.",
+          "required": false
+        },
+        {
+          "name": "mobileFocus",
+          "type": "text",
+          "label": "Focus point on phones",
+          "description": "Optional. A different focus point for phones, if the crop there needs one. Same format as above. Left empty, phones use the focus point above.",
+          "required": false
+        }
+      ]
     }
   ]
 }

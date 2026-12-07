@@ -1,8 +1,5 @@
 ---
 import { getEntry } from "astro:content";
-import workWide from "../assets/images/calm-sea-haze.jpg";
-import workTall from "../assets/images/string-lights-dark-room.jpg";
-import workTallRight from "../assets/images/arms-raised-to-sun.jpg";
 import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
@@ -15,22 +12,25 @@ import "../styles/fonts-title.css";
 const page = await getEntry("aboutPage", "about");
 if (!page) throw new Error("Missing src/content/pages/about.yaml");
 const copy = page.data;
+const { wide, middle, right } = copy.workPhotos;
 ---
 
-<Base title={copy.metaTitle} description={copy.description} theme="apricot">
+<Base title={copy.search.title} description={copy.search.description} image={copy.search.image} theme="apricot">
 	<section class="section intro" aria-labelledby="people-title">
 		<h1 class="intro__lead">{copy.lead}</h1>
 
 		<div class="intro__people-heading">
 			<h2 id="people-title">{copy.peopleTitle}</h2>
-			<p>{copy.peopleIntro}</p>
+			<div class="flow">
+				<AnswerText text={copy.peopleIntro} />
+			</div>
 		</div>
 
 		{
 			copy.people.map((person) => (
 				<article class="person" aria-labelledby={`person-${slugify(person.name)}`}>
 					<h3 id={`person-${slugify(person.name)}`}>{person.name}</h3>
-					<ImageSlot image={person.portrait} focus={person.portraitFocus} mobileFocus={person.portraitMobileFocus} class="person__portrait" ratio="3 / 2" sizes="(width >= 59.1875em) 50vw, 100vw" />
+					<ImageSlot photo={person.portrait} class="person__portrait" ratio="3 / 2" sizes="(width >= 59.1875em) 50vw, 100vw" />
 					<div class="person__bio flow">
 						<AnswerText text={person.bio} />
 					</div>
@@ -39,7 +39,7 @@ const copy = page.data;
 		}
 	</section>
 
-	<ImageSlot image={workTallRight} ratio="1 / 1" only="mobile" focus="50% 55%" />
+	<ImageSlot photo={right} ratio="1 / 1" only="mobile" />
 
 	<section class="section block work" id="our-work" aria-labelledby="work-title">
 		<h2 id="work-title">{copy.workTitle}</h2>
@@ -48,16 +48,16 @@ const copy = page.data;
 			<p class="work__updated">{copy.workUpdated}</p>
 		</div>
 		<div class="work__images">
-			<ImageSlot image={workWide} ratio="3 / 2" only="desktop" sizes="50vw" />
-			<ImageSlot image={workTall} ratio="3 / 4" only="desktop" sizes="25vw" />
-			<ImageSlot image={workTallRight} ratio="3 / 4" only="desktop" sizes="25vw" />
+			<ImageSlot photo={wide} ratio="3 / 2" only="desktop" sizes="50vw" />
+			<ImageSlot photo={middle} ratio="3 / 4" only="desktop" sizes="25vw" />
+			<ImageSlot photo={right} ratio="3 / 4" only="desktop" sizes="25vw" />
 		</div>
 		<div class="work__buttons">
 			{copy.workButtons.map((b, i) => <Button href={linkUrl(b.href) ?? ""} variant={i === 0 ? "primary" : "secondary"}>{b.label}</Button>)}
 		</div>
 	</section>
 
-	<ImageSlot image={workWide} ratio="1 / 1" only="mobile" />
+	<ImageSlot photo={wide} ratio="1 / 1" only="mobile" />
 
 	<section class="section block roots surface-dark" id="our-roots" aria-labelledby="roots-title">
 		<h2 id="roots-title">{copy.rootsTitle}</h2>
@@ -81,12 +81,14 @@ const copy = page.data;
 		<p class="roots__inspirations">{copy.inspirations}</p>
 	</section>
 
-	<ImageSlot image={workTall} ratio="1 / 1" only="mobile" />
+	<ImageSlot photo={middle} ratio="1 / 1" only="mobile" />
 
 	<section class="section block deeper surface-dark" id="go-deeper" aria-labelledby="deeper-title">
 		<h2 id="deeper-title">{copy.deeperTitle}</h2>
 		<div class="section__body block__body deeper__body">
-			<p>{copy.deeperIntro}</p>
+			<div class="deeper__intro flow">
+				<AnswerText text={copy.deeperIntro} />
+			</div>
 			{
 				copy.deeper.map((item) => (
 					<Accordion id={slugify(item.question)} label={item.question}>
@@ -210,7 +212,7 @@ const copy = page.data;
 		}
 
 		/* Mobile: a little more room between the intro and the accordions. */
-		.deeper__body > p {
+		.deeper__intro {
 			margin-block-end: var(--space-3xs);
 		}
 
@@ -300,7 +302,7 @@ const copy = page.data;
 				gap: var(--space-para);
 			}
 
-			.deeper__body > p {
+			.deeper__intro {
 				margin-block-end: 0;
 			}
 		}

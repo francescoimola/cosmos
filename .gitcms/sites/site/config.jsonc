@@ -32,10 +32,10 @@
     "access"
   ],
   "singletons": [
-    "site",
+    "home-page",
     "about-page",
-    "access-page",
     "faq-page",
-    "home-page"
+    "access-page",
+    "site"
   ]
 }

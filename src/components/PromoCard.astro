@@ -3,27 +3,33 @@
  * Promo card (#10): the label and the code as selectable text on a background photo.
  * The copy button (#19), or a click on the code, puts the code on the clipboard; the code then reads "It's copied"
  * and a status announces it. This needs JavaScript, so without it the button is hidden (the code stays selectable).
- * The photo is decorative and framed as in Figma (Promo card, 456:2289 and 456:2551).
+ * The photo comes from the content, with its description as alt text. Its focus points place it as Figma frames it
+ * (Promo card, 456:2289 and 456:2551): the point at x% y% of the photo sits at x% y% of the card, as
+ * object-position would. Figma's framing is "50% 72.5%" on desktop and "41% 72.5%" on phones.
  * On phones it is drawn 1232px wide, so 1848 and 2156 cover 1.5x and 1.75x screens (2560 covers 2x and up).
  */
 import { Picture } from "astro:assets";
-import cliff from "../assets/images/rocky-headland-golden-light.png";
 import CopyIcon from "../assets/svg/copy.svg";
+import type { Photo } from "../content.config";
 
 interface Props {
 	label: string;
 	code: string;
+	photo: Photo;
 	class?: string;
 }
 
-const { label, code, class: className } = Astro.props;
+const { label, code, photo, class: className } = Astro.props;
+const [x = "50%", y = "50%"] = (photo.focus ?? "").split(" ").filter(Boolean);
+const [mx = x, my = y] = (photo.mobileFocus ?? "").split(" ").filter(Boolean);
+const style = `--focus-x: ${x}; --focus-y: ${y}; --focus-x-mobile: ${mx}; --focus-y-mobile: ${my}`;
 ---
 
-<div class:list={["promo", className]}>
+<div class:list={["promo", className]} style={style}>
 	<Picture
 		class="promo__photo"
-		src={cliff}
-		alt=""
+		src={photo.src}
+		alt={photo.alt}
 		formats={["avif"]}
 		fallbackFormat="webp"
 		widths={[800, 1232, 1700, 1848, 2156, 2560]}
@@ -95,16 +101,16 @@ const { label, code, class: className } = Astro.props;
 			text-align: center;
 		}
 
-		/* Behind the text. Figma's framing: on phones the photo is drawn 1232 × 616, 41% across and 72.5% down. */
+		/* Behind the text. On phones the photo is drawn 1232 × 616 (Figma), placed by its focus point. */
 		.promo__photo {
 			position: absolute;
 			z-index: -1;
-			inset-block-start: 72.5%;
-			inset-inline-start: 41%;
+			inset-block-start: var(--focus-y-mobile);
+			inset-inline-start: var(--focus-x-mobile);
 			inline-size: max(100%, calc(var(--size-promo) * 4.8125));
 			max-inline-size: none;
 			block-size: auto;
-			translate: -41% -72.5%;
+			translate: calc(var(--focus-x-mobile) * -1) calc(var(--focus-y-mobile) * -1);
 		}
 
 		/* The <picture> is display: contents, so its <source> would otherwise count as a flex item. */
@@ -186,11 +192,12 @@ const { label, code, class: className } = Astro.props;
 
 		/* Desktop: label at the top left, code at the bottom left. */
 		@media (width >= 59.1875em) {
-			/* Desktop: as wide as the card, 72.5% down. */
+			/* Desktop: as wide as the card, placed by its focus point. */
 			.promo__photo {
-				inset-inline-start: 50%;
+				inset-block-start: var(--focus-y);
+				inset-inline-start: var(--focus-x);
 				inline-size: 100%;
-				translate: -50% -72.5%;
+				translate: calc(var(--focus-x) * -1) calc(var(--focus-y) * -1);
 			}
 
 			.promo {

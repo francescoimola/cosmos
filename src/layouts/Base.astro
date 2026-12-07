@@ -1,28 +1,33 @@
 ---
 /**
  * Every page: metadata with site-wide defaults, fonts, skip link, header, main and footer.
+ * Each page passes its Search and sharing fields; an empty one falls back to the default in site settings.
  */
+import { getEntry } from "astro:content";
 import "../styles/global.css";
-import shareImage from "../assets/og/cosmos_open_graph_image_edited.png";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import MusicPlayer from "../components/MusicPlayer.astro";
-import site from "../data/site.json";
 
 interface Props {
-  /** Full page title, used as written (e.g. "FAQ | cosmos"). Leave empty on the homepage to use the site default. */
+  /** Full page title, used as written (e.g. "FAQ | cosmos"). Without one, the site's default title is used. */
   title?: string;
   description?: string;
-  /** Absolute or root-relative URL of a share image. Without one, the site-wide Open Graph image is used. */
-  image?: string;
+  /** The picture link previews show. Without one, the site's default share image is used. */
+  image?: ImageMetadata;
   /** Colour theme: the header, buttons and post-footer follow it. A "tagline" slot (homepage h1) gives the Expanded header. */
   theme?: "lime" | "apricot" | "azure" | "flamingo";
 }
 
-const { title, description = site.defaultDescription, image = shareImage.src, theme = "lime" } = Astro.props;
-const fullTitle = title || site.defaultTitle;
+const settings = await getEntry("siteSettings", "site");
+if (!settings) throw new Error("Missing src/data/site.json");
+const defaults = settings.data;
+const { title, description, image, theme = "lime" } = Astro.props;
+const fullTitle = title || defaults.defaultTitle;
+const fullDescription = description || defaults.defaultDescription;
+const shareImage = image ?? defaults.defaultShareImage;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefined;
+const imageUrl = Astro.site ? new URL(shareImage.src, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -31,12 +36,12 @@ const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefin
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={fullDescription} />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={defaults.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={fullDescription} />
     {canonical && <meta property="og:url" content={canonical} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />

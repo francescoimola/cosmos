@@ -1,16 +1,31 @@
 ---
-/** Renders an answer from the content collections: paragraphs, links and email addresses. */
+/**
+ * Renders rich text from the content files: paragraphs, links, email addresses and emphasis (src/lib/answer-text.ts).
+ * `noLinks` keeps links as plain text, for text that sits inside a link already.
+ */
 import { paragraphs, segments } from "../lib/answer-text";
 import { newTab } from "../lib/todo-link";
 
 interface Props {
 	text: string;
+	noLinks?: boolean;
 }
-const { text } = Astro.props;
+const { text, noLinks = false } = Astro.props;
 ---
 
 {
 	paragraphs(text).map((p) => (
-		<p>{segments(p).map((s) => (s.href ? <a href={s.href} {...newTab(s.href)}>{s.text}</a> : s.text))}</p>
+		<p>
+			{segments(p).map((s) => {
+				const inner = s.strong ? <strong>{s.text}</strong> : s.em ? <em>{s.text}</em> : s.text;
+				return s.href && !noLinks ? (
+					<a href={s.href} {...newTab(s.href)}>
+						{inner}
+					</a>
+				) : (
+					inner
+				);
+			})}
+		</p>
 	))
 }

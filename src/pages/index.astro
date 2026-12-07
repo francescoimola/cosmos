@@ -6,10 +6,6 @@
  */
 import { getEntry } from "astro:content";
 import "../styles/fonts-title.css";
-import seaStack from "../assets/images/sea-stack-open-water.jpg";
-import rowLeft from "../assets/images/ami-moving-wet-sand.jpg";
-import rowMiddle from "../assets/images/treetop-blue-sky.jpg";
-import rowRight from "../assets/images/granite-boulders-moorland.jpg";
 import inkwash from "../assets/textures/inkwash.png";
 import AnswerText from "../components/AnswerText.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
@@ -33,9 +29,10 @@ const promo = activePromo(copy.promo);
 // "cosmos" (the tagline's first word) becomes the wordmark as the header compresses (#17); the rest fades out (#28).
 const [taglineFirst, ...taglineWords] = copy.tagline.split(" ");
 const taglineRest = taglineWords.join(" ");
+const { left, middle, right } = copy.photoRow;
 ---
 
-<Base theme="azure" description={copy.description}>
+<Base theme="azure" description={copy.search.description} title={copy.search.title} image={copy.search.image}>
 	<link slot="head" rel="preload" href="/fonts/alte-haas-grotesk-bold.woff2" as="font" type="font/woff2" crossorigin />
 	<h1 slot="tagline">
 		<span class="tagline__cosmos">{taglineFirst}</span>{" "}
@@ -49,7 +46,7 @@ const taglineRest = taglineWords.join(" ");
 			aria-labelledby="whats-on-title"
 		>
 			<h2 id="whats-on-title">{copy.whatsOnTitle}</h2>
-			<WhatsOn class="whats-on__body" />
+			<WhatsOn class="whats-on__body" scheduleFallback={copy.scheduleFallback} />
 		</section>
 
 		{promo && (
@@ -62,6 +59,7 @@ const taglineRest = taglineWords.join(" ");
 					class="first-session__card"
 					label={promo.label}
 					code={promo.code}
+					photo={copy.promo.photo}
 				/>
 			</section>
 		)}
@@ -79,7 +77,7 @@ const taglineRest = taglineWords.join(" ");
 					{copy.isThisYouTitle}
 				</h2>
 				{copy.isThisYou.map((line) => (
-					<p>{line}</p>
+					<p>{line.text}</p>
 				))}
 				<p class="is-this-you__closing">{copy.isThisYouClosing}</p>
 			</div>
@@ -87,22 +85,17 @@ const taglineRest = taglineWords.join(" ");
 	</div>
 
 	<div class="image-row">
+		<ImageSlot photo={left} ratio="4 / 3" only="mobile" />
+		<ImageSlot photo={left} ratio="3 / 4" only="desktop" sizes="25vw" />
 		<ImageSlot
-			image={rowLeft}
-			ratio="4 / 3"
-			only="mobile"
-			focus="50% 55%"
-		/>
-		<ImageSlot image={rowLeft} ratio="3 / 4" only="desktop" sizes="25vw" />
-		<ImageSlot
-			image={rowMiddle}
+			photo={middle}
 			ratio="3 / 4"
 			only="desktop"
 			sizes="25vw"
 		/>
 		<ImageSlot
 			class="image-row__wide"
-			image={rowRight}
+			photo={right}
 			ratio="3 / 2"
 			only="desktop"
 			sizes="50vw"
@@ -114,7 +107,11 @@ const taglineRest = taglineWords.join(" ");
 		aria-labelledby="comparison-title"
 	>
 		<h2 id="comparison-title">{copy.comparisonTitle}</h2>
-		<ComparisonTable labelledby="comparison-title" rows={copy.comparison} />
+		<ComparisonTable
+			labelledby="comparison-title"
+			usual={copy.comparisonUsual}
+			rows={copy.comparison}
+		/>
 	</section>
 
 	<section
@@ -127,7 +124,7 @@ const taglineRest = taglineWords.join(" ");
 		<RunOn class="testimonials__run-on" testimonials={copy.testimonials} />
 	</section>
 
-	<ImageSlot image={seaStack} ratio="2 / 1" mobileRatio="4 / 3" focus="50% 82%" />
+	<ImageSlot photo={copy.mainPhoto} ratio="2 / 1" mobileRatio="4 / 3" />
 
 	<section
 		class="section home-section expect"
@@ -140,30 +137,33 @@ const taglineRest = taglineWords.join(" ");
 			</h2>
 			<ul class="expect__list" role="list">
 				{copy.expect.map((item) => (
-					<li>{item}</li>
+					<li>{item.text}</li>
 				))}
 			</ul>
 		</div>
 		<ImageSlot
 			class="expect__image"
-			image={rowMiddle}
+			photo={middle}
 			ratio="4 / 3"
 			only="mobile"
-			focus="50% 40%"
 		/>
 		<div class="expect__group expect__group--need">
 			<h3 class="expect__title">{copy.needTitle}</h3>
-			<p class="expect__details">{copy.need}</p>
+			<div class="expect__details flow">
+				<AnswerText text={copy.need} />
+			</div>
 		</div>
 		<ImageSlot
 			class="expect__image"
-			image={rowRight}
+			photo={right}
 			ratio="4 / 3"
 			only="mobile"
 		/>
 		<div class="expect__group expect__group--warning">
 			<h3 class="expect__title">{copy.warningTitle}</h3>
-			<p class="expect__details">{copy.warning}</p>
+			<div class="expect__details flow">
+				<AnswerText text={copy.warning} />
+			</div>
 		</div>
 		<LinkCard
 			class="expect__card expect__card--access"
@@ -208,7 +208,7 @@ const taglineRest = taglineWords.join(" ");
 					<p class="pricing__includes-label">{copy.includesLabel}</p>
 					<ul class="pricing__includes-list" role="list">
 						{copy.includes.map((item) => (
-							<li>{item}</li>
+							<li>{item.text}</li>
 						))}
 					</ul>
 				</div>

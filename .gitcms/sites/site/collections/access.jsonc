@@ -1,5 +1,6 @@
 {
   "label": "Access",
+  "description": "The question groups on the Access page. The groups are fixed: edit, add and remove questions inside them, but don't add or delete groups.",
   "git_path": "/src/content/access/",
   "file_extension": ".md",
   "filename_pattern": "",
@@ -8,19 +9,22 @@
     {
       "name": "title",
       "type": "title",
-      "label": "Title",
-      "required": false
+      "label": "Group heading",
+      "required": true
     },
     {
       "name": "order",
       "type": "number",
-      "label": "Order",
-      "required": false
+      "label": "Position",
+      "description": "We'd advise against reordering. The order was set when the information architecture was planned, around how people take in the information.",
+      "required": true,
+      "integerOnly": true
     },
     {
       "name": "questions",
       "type": "list",
       "label": "Questions",
+      "description": "Add, edit and remove questions here. Each question opens to show its answer.",
       "required": false,
       "itemLabel": "{question}",
       "fields": [
@@ -28,13 +32,14 @@
           "name": "question",
           "type": "text",
           "label": "Question",
-          "required": false
+          "required": true
         },
         {
           "name": "answer",
           "type": "richtext",
           "label": "Answer",
-          "required": false
+          "description": "To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
         }
       ]
     }

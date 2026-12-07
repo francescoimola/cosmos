@@ -10,6 +10,7 @@ import { slugify } from "../lib/slugify";
 
 const page = await getEntry("faqPage", "faq");
 if (!page) throw new Error("Missing src/content/pages/faq.yaml");
+const copy = page.data;
 
 const groups = (await getCollection("faq")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -29,9 +30,9 @@ const sections = await Promise.all(
 const last = sections.length - 1;
 ---
 
-<Base title={page.data.metaTitle} description={page.data.description}>
+<Base title={copy.search.title} description={copy.search.description} image={copy.search.image}>
   <div class="page-title page-grid">
-    <h1>Frequently asked questions</h1>
+    <h1>{copy.title}</h1>
   </div>
 
   {sections.map((section, index) => (
@@ -51,17 +52,15 @@ const last = sections.length - 1;
       </div>
       {index === last && (
         <>
-          <p class="faq-more">
-            Do you have a question we haven’t answered yet? Email us at{" "}
-            <a href="mailto:hello@wearecosmos.co.uk">hello@wearecosmos.co.uk</a>
-            .
-          </p>
+          <div class="faq-more flow">
+            <AnswerText text={copy.more} />
+          </div>
           <div class="faq-links">
             <Button href={site.supportResourcesUrl} class="faq-links__about">
-              Have a browse of our resources
+              {copy.resourcesButton}
             </Button>
             <Button href="/access/" variant="primary" class="faq-links__access">
-              Access information
+              {copy.accessButton}
             </Button>
           </div>
         </>

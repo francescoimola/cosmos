@@ -1,15 +1,136 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+/*
+ * The content schema. Lauren and Ami edit these files in GitCMS (ADR 10); the GitCMS config in
+ * .gitcms/sites/site/ gives each field its label and help text, so keep the two in step.
+ * GitCMS can save an emptied field as "", so optional fields read an empty string as unset.
+ */
+
+type ImageFn = SchemaContext["image"];
+
+/** An empty string from the editor counts as unset. */
+const blank = (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value);
+
+const optionalText = z.preprocess(blank, z.string().optional());
+
 /**
  * A photo's focus point: the part that stays in view when the photo is cropped. Two percentages, across from the left
- * then down from the top, for example "50% 30%". Left empty, the photo stays centred.
+ * then down from the top, for example "50% 30%". The whole line from focalpointgenerator.dev,
+ * "object-position: 50% 30%;", works too: the rest is stripped. Left empty, the photo stays centred.
  */
-const focus = z
-	.string()
-	.regex(/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/, 'Write two percentages, for example "50% 30%".')
-	.optional();
+const focus = z.preprocess(
+	(value) =>
+		typeof value === "string"
+			? blank(
+					value
+						.replace(/^\s*object-position\s*:/i, "")
+						.replace(/;\s*$/, "")
+						.replace(/\s+/g, " ")
+						.trim(),
+				)
+			: value,
+	z
+		.string()
+		.regex(
+			/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/,
+			'Write two percentages, for example "50% 30%", or paste the whole line from focalpointgenerator.dev.',
+		)
+		.optional(),
+);
+
+/** A photo ready to show: the image, its description (alt text) and its focus points. */
+export interface Photo {
+	src: ImageMetadata;
+	alt: string;
+	/** The focus point (see `focus`), used on desktop, and on phones too unless `mobileFocus` is set. */
+	focus?: string;
+	mobileFocus?: string;
+}
+
+/**
+ * Every photo field: the image with its required description (ADR 5, amended 7 December 2026) and focus points.
+ * Build photo fields with this helper only, so a photo can't be added without a description.
+ * `optional`: the photo may be left out, and a placeholder box shows until one is set. A description is still
+ * required once an image is chosen.
+ */
+function photo(image: ImageFn): z.ZodType<Photo>;
+function photo(image: ImageFn, options: { optional: true }): z.ZodType<Photo | undefined>;
+function photo(image: ImageFn, { optional = false } = {}): z.ZodType<Photo | undefined> {
+	const fields = z
+		.object({
+			image: z.preprocess(blank, image().optional()),
+			alt: optionalText,
+			focus,
+			mobileFocus: focus,
+		})
+		.transform((p, ctx): Photo | undefined => {
+			if (!p.image) {
+				if (optional) return undefined;
+				ctx.addIssue({ code: "custom", path: ["image"], message: "Choose a photo for this place." });
+				return z.NEVER;
+			}
+			if (!p.alt) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["alt"],
+					message: "Every photo needs a description (alt text): one short sentence saying what it shows.",
+				});
+				return z.NEVER;
+			}
+			return { src: p.image, alt: p.alt.trim(), focus: p.focus, mobileFocus: p.mobileFocus };
+		});
+	return optional ? fields.optional() : fields;
+}
+
+/**
+ * Search and sharing, per page: the title and description that search results, browser tabs and link previews
+ * show, and the picture a link preview shows. An empty field falls back to the site's defaults. The title is
+ * used as written, with no site name added.
+ */
+const search = (image: ImageFn) =>
+	z
+		.object({
+			title: optionalText,
+			description: optionalText,
+			image: z.preprocess(blank, image().optional()),
+		})
+		.default({});
+
+/** A list of plain lines, each one item. */
+const lines = z.array(z.object({ text: z.string() }));
+
+/** A link card or button: leave href empty while the address is unknown (it renders as a placeholder link). */
+const link = z.object({ title: z.string(), href: z.string() });
+const offer = z.object({ price: z.string(), unit: z.string(), button: z.string(), href: z.string() });
+
+/**
+ * Site settings (src/data/site.json). Other modules import the JSON directly for plain values; this collection
+ * checks it and turns the default share image into an image. `name`, the navigation lists and `designerUrl` are
+ * locked (not in GitCMS).
+ */
+const siteSettings = defineCollection({
+	loader: file("./src/data/site.json", { parser: (text) => ({ site: JSON.parse(text) }) }),
+	schema: ({ image }) =>
+		z.object({
+			name: z.string(),
+			defaultTitle: z.string(),
+			defaultDescription: z.string(),
+			defaultShareImage: image(),
+			email: z.email(),
+			instagramUrl: z.string(),
+			termsUrl: z.string(),
+			designerUrl: z.string(),
+			supportResourcesUrl: z.string(),
+			/** The Find support banner on the homepage and the FAQ. The whole banner is one link, so its text has none. */
+			findSupport: z.object({ title: z.string(), text: z.string() }),
+			/** The footer's invitation, and the link after it that opens an email to `email`. */
+			footerPitch: z.object({ text: z.string(), link: z.string() }),
+			footerNavigation: z.array(z.object({ label: z.string(), href: z.string() })),
+			navigation: z.array(z.object({ label: z.string(), href: z.string() })),
+		}),
+});
 
 /**
  * A group of questions and answers. One Markdown file per group, edited in GitCMS (ADR 10).
@@ -21,13 +142,10 @@ const questionGroup = z.object({
 	questions: z.array(
 		z.object({
 			question: z.string(),
-			/**
-			 * Plain text. Leave a blank line between paragraphs. Email addresses become links.
-			 * Links: [text](https://…). [text](support-resources) links to the support resources page set in site settings.
-			 */
+			/** Rich text (Markdown): paragraphs, links and bold. Email addresses become links. See src/lib/answer-text.ts. */
 			answer: z.string(),
-			/** Optional link name for this question (the part after #). Made from the question if left empty. Changing it breaks old links. */
-			linkName: z.string().optional(),
+			/** Optional link name for this question (the part after #). Made from the question if left empty. Locked: not in GitCMS. */
+			linkName: optionalText,
 		}),
 	),
 });
@@ -44,132 +162,141 @@ const access = defineCollection({
 	schema: questionGroup,
 });
 
-/**
- * Copy for single pages, one entry per page (src/content/pages/<page>.yaml).
- * `metaTitle` and `description` are what search results, browser tabs and link previews show. `metaTitle` is used as
- * written, with no site name added.
- */
+/* Copy for single pages, one entry per page (src/content/pages/<page>.yaml). Fields named as paragraphs are rich text. */
+
 const faqPage = defineCollection({
 	loader: file("./src/content/pages/faq.yaml"),
-	schema: z.object({
-		metaTitle: z.string(),
-		description: z.string(),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			search: search(image),
+			title: z.string(),
+			/** After the last group: the invitation to email a question. */
+			more: z.string(),
+			resourcesButton: z.string(),
+			accessButton: z.string(),
+		}),
 });
 
 const accessPage = defineCollection({
 	loader: file("./src/content/pages/access.yaml"),
-	schema: z.object({
-		metaTitle: z.string(),
-		title: z.string(),
-		description: z.string(),
-		limitationsTitle: z.string(),
-		limitations: z.array(z.object({ title: z.string(), text: z.string() })),
-		limitationsClosing: z.string(),
-		resourcesButton: z.string(),
-		workButton: z.string(),
-		adjustmentTitle: z.string(),
-		adjustment: z.string(),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			search: search(image),
+			title: z.string(),
+			limitationsTitle: z.string(),
+			limitations: z.array(z.object({ title: z.string(), text: z.string() })),
+			limitationsClosing: z.string(),
+			resourcesButton: z.string(),
+			workButton: z.string(),
+			adjustmentTitle: z.string(),
+			adjustment: z.string(),
+		}),
 });
 
 const aboutPage = defineCollection({
 	loader: file("./src/content/pages/about.yaml"),
-	schema: ({ image }) => z.object({
-		metaTitle: z.string(),
-		description: z.string(),
-		lead: z.string(),
-		peopleTitle: z.string(),
-		peopleIntro: z.string(),
-		/**
-		 * `portrait` is optional: until one is set, a placeholder box shows. `portraitFocus` is its focus point, and
-		 * `portraitMobileFocus` the one on phones, if the crop there needs a different one (see `focus` above).
-		 */
-		people: z.array(
-			z.object({
-				name: z.string(),
-				bio: z.string(),
-				portrait: image().optional(),
-				portraitFocus: focus,
-				portraitMobileFocus: focus,
-			}),
-		),
-		workTitle: z.string(),
-		work: z.string(),
-		workUpdated: z.string(),
-		/** Leave href empty while the address is unknown: the button links to "#" until then. */
-		workButtons: z.array(z.object({ label: z.string(), href: z.string() })),
-		rootsTitle: z.string(),
-		roots: z.string(),
-		lineageLabel: z.string(),
-		lineage: z.array(z.object({ name: z.string(), note: z.string() })),
-		inspirationsLabel: z.string(),
-		inspirations: z.string(),
-		deeperTitle: z.string(),
-		deeperIntro: z.string(),
-		deeper: z.array(z.object({ question: z.string(), answer: z.string() })),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			search: search(image),
+			lead: z.string(),
+			peopleTitle: z.string(),
+			peopleIntro: z.string(),
+			people: z.array(
+				z.object({
+					name: z.string(),
+					bio: z.string(),
+					portrait: photo(image, { optional: true }),
+				}),
+			),
+			workTitle: z.string(),
+			work: z.string(),
+			workUpdated: z.string(),
+			/** href: a web address, a page such as /access/, or support-resources. Empty while unknown: the button links to "#". */
+			workButtons: z.array(z.object({ label: z.string(), href: z.string() })),
+			/**
+			 * The three photos by Our work. Desktop shows them in a row inside the section (wide, middle, right); phones
+			 * show each on its own between sections: `right` before Our work, `wide` after it, `middle` after Our roots.
+			 */
+			workPhotos: z.object({ wide: photo(image), middle: photo(image), right: photo(image) }),
+			rootsTitle: z.string(),
+			roots: z.string(),
+			lineageLabel: z.string(),
+			lineage: z.array(z.object({ name: z.string(), note: z.string() })),
+			inspirationsLabel: z.string(),
+			inspirations: z.string(),
+			deeperTitle: z.string(),
+			deeperIntro: z.string(),
+			deeper: z.array(z.object({ question: z.string(), answer: z.string() })),
+		}),
 });
-
-/** A link card or button: leave href empty while the address is unknown (it renders as a placeholder link). */
-const link = z.object({ title: z.string(), href: z.string() });
-const offer = z.object({ price: z.string(), unit: z.string(), button: z.string(), href: z.string() });
 
 /** Homepage copy (ticket #7). Pricing tiers and their booking links live here too. */
 const homePage = defineCollection({
 	loader: file("./src/content/pages/home.yaml"),
-	schema: z.object({
-		description: z.string(),
-		tagline: z.string(),
-		whatsOnTitle: z.string(),
-		firstSessionTitle: z.string(),
-		/** The promo card (#10). One switch and one code, shared with the Pricing note. */
-		promo: z.object({ show: z.boolean(), label: z.string(), code: z.string() }),
-		isThisYouTitle: z.string(),
-		isThisYou: z.array(z.string()),
-		isThisYouClosing: z.string(),
-		comparisonTitle: z.string(),
-		/** One row per topic: cosmos first, then wellness as usual. */
-		comparison: z.array(z.object({ label: z.string(), cosmos: z.string(), usual: z.string() })),
-		testimonialsTitle: z.string(),
-		/** In the order shown. Plain text without quote marks; the initial follows each quote. */
-		testimonials: z.array(z.object({ quote: z.string(), initial: z.string() })),
-		expectTitle: z.string(),
-		/** Shown as a list: three columns on desktop, read row by row. */
-		expect: z.array(z.string()),
-		needTitle: z.string(),
-		need: z.string(),
-		warningTitle: z.string(),
-		warning: z.string(),
-		accessCard: link,
-		bookCard: link,
-		pricingTitle: z.string(),
-		dropInLabel: z.string(),
-		dropIn: offer,
-		/** Shown before the promo code under Drop-in; left out when the promo is off. */
-		dropInNote: z.string(),
-		membershipLabel: z.string(),
-		includesLabel: z.string(),
-		includes: z.array(z.string()),
-		/** In order: Reduced, Standard, Supporter. */
-		tiers: z.array(offer.extend({ name: z.string(), description: z.string() })),
-		pricingNotes: z.string(),
-		newsletterTitle: z.string(),
-		newsletterButton: z.string(),
-		/** The Moon mail form (#13, #22). `error` shows when the address is missing or not valid; `success` once Kit
-		 * accepts it; `failed` when Kit refuses it or can't be reached. */
-		moonMail: z.object({
-			title: z.string(),
-			intro: z.string(),
-			noSpam: z.string(),
-			label: z.string(),
-			placeholder: z.string(),
-			button: z.string(),
-			error: z.string(),
-			success: z.string(),
-			failed: z.string(),
+	schema: ({ image }) =>
+		z.object({
+			search: search(image),
+			tagline: z.string(),
+			whatsOnTitle: z.string(),
+			/** The link shown in the Schedule view until the schedule loads, or if it can't. */
+			scheduleFallback: z.string(),
+			firstSessionTitle: z.string(),
+			/** The promo card (#10). One switch and one code, shared with the Pricing note. */
+			promo: z.object({ show: z.boolean(), label: z.string(), code: z.string(), photo: photo(image) }),
+			isThisYouTitle: z.string(),
+			isThisYou: lines,
+			isThisYouClosing: z.string(),
+			/**
+			 * The row of three photos after Is this you. Desktop shows all three there; phones show `left` there and
+			 * `middle` and `right` inside What to expect.
+			 */
+			photoRow: z.object({ left: photo(image), middle: photo(image), right: photo(image) }),
+			comparisonTitle: z.string(),
+			/** The second column's heading. The first is the cosmos logo. */
+			comparisonUsual: z.string(),
+			/** One row per topic: cosmos first, then wellness as usual. */
+			comparison: z.array(z.object({ label: z.string(), cosmos: z.string(), usual: z.string() })),
+			testimonialsTitle: z.string(),
+			/** In the order shown. Plain text without quote marks; the initial follows each quote. */
+			testimonials: z.array(z.object({ quote: z.string(), initial: z.string() })),
+			/** The full-width photo between Testimonials and What to expect. */
+			mainPhoto: photo(image),
+			expectTitle: z.string(),
+			/** Shown as a list: three columns on desktop, read row by row. */
+			expect: lines,
+			needTitle: z.string(),
+			need: z.string(),
+			warningTitle: z.string(),
+			warning: z.string(),
+			accessCard: link,
+			bookCard: link,
+			pricingTitle: z.string(),
+			dropInLabel: z.string(),
+			dropIn: offer,
+			/** Shown before the promo code under Drop-in; left out when the promo is off. */
+			dropInNote: z.string(),
+			membershipLabel: z.string(),
+			includesLabel: z.string(),
+			includes: lines,
+			/** In order: Reduced, Standard, Supporter. */
+			tiers: z.array(offer.extend({ name: z.string(), description: z.string() })),
+			pricingNotes: z.string(),
+			newsletterTitle: z.string(),
+			newsletterButton: z.string(),
+			/** The Moon mail form (#13, #22). `error` shows when the address is missing or not valid; `success` once Kit
+			 * accepts it; `failed` when Kit refuses it or can't be reached. */
+			moonMail: z.object({
+				title: z.string(),
+				intro: z.string(),
+				noSpam: z.string(),
+				label: z.string(),
+				placeholder: z.string(),
+				button: z.string(),
+				error: z.string(),
+				success: z.string(),
+				failed: z.string(),
+			}),
 		}),
-	}),
 });
 
 /**
@@ -186,12 +313,9 @@ const sessionTypes = defineCollection({
 			order: z.number(),
 			frequency: z.string(),
 			time: z.string(),
-			/** Optional photo. Until one is set, a placeholder box shows. */
-			image: image().optional(),
-			/** The photo's focus point; `imageMobileFocus` on phones, if the crop there needs a different one. See `focus` above. */
-			imageFocus: focus,
-			imageMobileFocus: focus,
+			/** Optional: until one is set, a placeholder box shows. */
+			photo: photo(image, { optional: true }),
 		}),
 });
 
-export const collections = { faq, faqPage, access, accessPage, aboutPage, homePage, sessionTypes };
+export const collections = { siteSettings, faq, faqPage, access, accessPage, aboutPage, homePage, sessionTypes };

@@ -5,20 +5,64 @@
     {
       "name": "faq",
       "type": "object",
-      "label": "Faq",
+      "label": "FAQ page",
       "required": false,
       "fields": [
         {
-          "name": "metaTitle",
-          "type": "text",
-          "label": "Meta Title",
-          "required": false
+          "name": "search",
+          "type": "object",
+          "label": "Search and sharing",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "text",
+              "label": "Search title",
+              "description": "Optional. The page's name in search results, browser tabs and link previews, used exactly as written. Left empty, the default search title in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "label": "Search description",
+              "description": "Optional. A sentence or two about the page, shown under its name in search results and link previews. Left empty, the default in Site settings is used.",
+              "required": false
+            },
+            {
+              "name": "image",
+              "type": "image",
+              "label": "Share image",
+              "description": "Optional. The picture shown when someone shares a link to this page. Left empty, the default share image in Site settings is used.",
+              "required": false
+            }
+          ]
         },
         {
-          "name": "description",
+          "name": "title",
+          "type": "title",
+          "label": "Page heading",
+          "required": true
+        },
+        {
+          "name": "more",
           "type": "richtext",
-          "label": "Description",
-          "required": false
+          "label": "Closing text",
+          "description": "Shown after the last group of questions. To add a link, select the words and use the link button. Email addresses become links on their own. Leave a blank line between paragraphs.",
+          "required": true
+        },
+        {
+          "name": "resourcesButton",
+          "type": "text",
+          "label": "Resources button",
+          "description": "Goes to the support resources page set in Site settings.",
+          "required": true
+        },
+        {
+          "name": "accessButton",
+          "type": "text",
+          "label": "Access button",
+          "description": "Goes to the Access page.",
+          "required": true
         }
       ]
     }

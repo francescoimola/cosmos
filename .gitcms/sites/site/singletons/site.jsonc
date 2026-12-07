@@ -1,94 +1,97 @@
 {
-  "label": "Site",
+  "label": "Site settings",
   "file": "src/data/site.json",
   "fields": [
     {
-      "name": "name",
-      "type": "title",
-      "label": "Name",
-      "required": false
-    },
-    {
-      "name": "defaultTitle",
-      "type": "text",
-      "label": "Default Title",
-      "required": false
-    },
-    {
-      "name": "defaultDescription",
-      "type": "richtext",
-      "label": "Default Description",
-      "required": false
-    },
-    {
       "name": "email",
       "type": "email",
-      "label": "Email",
+      "label": "Contact email",
+      "required": true,
+      "description": "Shown in the footer, and where \"Say hello\" sends emails."
+    },
+    {
+      "name": "termsUrl",
+      "type": "url",
+      "label": "Terms and conditions link",
+      "description": "The full web address of the terms and conditions.",
+      "required": false
+    },
+    {
+      "name": "supportResourcesUrl",
+      "type": "url",
+      "label": "Support resources link",
+      "description": "The full web address of the support resources page. The Find support banner and the resources buttons go here, and so does any link in a text whose address is support-resources.",
       "required": false
     },
     {
       "name": "instagramUrl",
       "type": "url",
-      "label": "Instagram Url",
+      "label": "Instagram link",
+      "description": "The full web address of the Instagram profile, shown in the footer.",
       "required": false
     },
     {
-      "name": "termsUrl",
+      "name": "defaultTitle",
       "type": "text",
-      "label": "Terms Url",
-      "required": false
+      "label": "Default search title",
+      "description": "The name search results, browser tabs and link previews show for any page without its own search title.",
+      "required": true
     },
     {
-      "name": "designerUrl",
-      "type": "url",
-      "label": "Designer Url",
-      "required": false
+      "name": "defaultDescription",
+      "type": "text",
+      "label": "Default search description",
+      "description": "Shown under the name in search results and link previews, for any page without its own search description.",
+      "required": true
     },
     {
-      "name": "supportResourcesUrl",
-      "type": "richtext",
-      "label": "Support Resources Url",
-      "required": false
+      "name": "defaultShareImage",
+      "type": "image",
+      "label": "Default share image",
+      "description": "The picture shown when someone shares a link to a page without its own share image. Best at 1200 by 630 pixels.",
+      "required": true
     },
     {
-      "name": "footerNavigation",
-      "type": "list",
-      "label": "Footer Navigation",
+      "name": "findSupport",
+      "type": "object",
+      "label": "Find support banner",
+      "description": "The banner on the homepage and the FAQ page that links to the support resources page.",
       "required": false,
-      "itemLabel": "{label}",
       "fields": [
         {
-          "name": "label",
+          "name": "title",
           "type": "text",
-          "label": "Label",
-          "required": false
+          "label": "Heading",
+          "required": true
         },
         {
-          "name": "href",
-          "type": "text",
-          "label": "Href",
-          "required": false
+          "name": "text",
+          "type": "richtext",
+          "label": "Text",
+          "description": "Leave a blank line between paragraphs. Links can't be added here: the whole banner is already a link to the support resources page.",
+          "required": true
         }
       ]
     },
     {
-      "name": "navigation",
-      "type": "list",
-      "label": "Navigation",
+      "name": "footerPitch",
+      "type": "object",
+      "label": "Footer invitation",
+      "description": "The line in the footer about bespoke sessions.",
       "required": false,
-      "itemLabel": "{label}",
       "fields": [
         {
-          "name": "label",
+          "name": "text",
           "type": "text",
-          "label": "Label",
-          "required": false
+          "label": "Text",
+          "required": true
         },
         {
-          "name": "href",
+          "name": "link",
           "type": "text",
-          "label": "Href",
-          "required": false
+          "label": "Email link wording",
+          "description": "The words after the text that open an email to the contact address.",
+          "required": true
         }
       ]
     }

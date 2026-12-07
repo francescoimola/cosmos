@@ -8,6 +8,7 @@
  * messages: on success the form gives way to `success`, which takes focus; on failure `failed` shows as an alert
  * and the address stays for another try.
  */
+import AnswerText from "./AnswerText.astro";
 import MdiArrowRight from "./MdiArrowRight.astro";
 import SidePanel from "./SidePanel.astro";
 
@@ -31,7 +32,7 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 <SidePanel class="moon-mail" id="moon-mail" labelledby="moon-mail-title">
 	<h2 class="moon-mail__title" id="moon-mail-title" slot="head">{title}</h2>
 	<div class="moon-mail__intro">
-		<p>{intro}</p>
+		<AnswerText text={intro} />
 		<p>{noSpam}</p>
 	</div>
 	<form class="moon-mail__form" action={KIT_FORM} method="post">
@@ -157,7 +158,8 @@ const { title, intro, noSpam, label, placeholder, button, error, success, failed
 			line-height: var(--line-height-base);
 		}
 
-		.moon-mail__intro p {
+		/* :global because the intro's paragraphs come from AnswerText, outside this component's scope. */
+		.moon-mail__intro :global(p) {
 			text-wrap: pretty;
 		}
 

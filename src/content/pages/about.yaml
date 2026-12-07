@@ -1,14 +1,16 @@
-# About page copy, edited in GitCMS (ADR 10).
-# Text fields: leave a blank line between paragraphs; email addresses become links.
+# About page copy. Edited in GitCMS (ADR 10): labels and help text are in .gitcms/sites/site/singletons/about-page.jsonc.
 about:
-  metaTitle: "About cosmos"
-  description: "cosmos is a live online practice space for moving, resting and gathering. Meet the people behind it and learn about its roots."
+  search:
+    title: "About cosmos"
+    description: "cosmos is a live online practice space for moving, resting and gathering. Meet the people behind it and learn about its roots."
   lead: "cosmos is a live practice space for moving, resting and gathering, held online by Lauren and Ami. There are four regular sessions and a monthly membership, and your first time is free."
   peopleTitle: "Who’s behind cosmos"
   peopleIntro: "Your facilitators are two people with years of practising, teaching and living this stuff, and still just as bewildered by it all as you are."
   people:
     - name: "Ami Robertson"
-      portrait: "../../assets/images/ami-crouching-portrait-rocks.jpg"
+      portrait:
+        image: "../../assets/images/ami-crouching-portrait-rocks.jpg"
+        alt: "A person in a checked shirt crouching on a rock by the sea, looking at the camera."
       bio: |
         Ami (they/them) is a human, somatic therapist, movement guide and photographer who is head over heels in love with being alive. They are deeply devoted to cultivating more and more capacity to fully experience this brief moment of being themselves in this mystery we call life (however that shows up).
 
@@ -18,7 +20,9 @@ about:
 
         Beyond teaching, practicing and sitting with people, you will find Ami either in the sea, a river, a forest, climbing a hill, reading a book or drinking coffee.
     - name: "Lauren O’Hara"
-      portrait: "../../assets/images/lauren-crouching-portrait-rocks.jpg"
+      portrait:
+        image: "../../assets/images/lauren-crouching-portrait-rocks.jpg"
+        alt: "A person in a dark scarf crouching on a boulder on the shore, looking calmly at the camera."
       bio: |
         Lauren (she/they) is a somatic practitioner, movement facilitator and student of Trika, the nondual Śaiva tradition of Kashmir.
 
@@ -46,6 +50,17 @@ about:
       href: "support-resources"
     - label: "Access Information"
       href: "/access/"
+  workPhotos:
+    wide:
+      image: "../../assets/images/calm-sea-haze.jpg"
+      alt: "Gentle ripples on a deep blue sea, fading into soft haze at the horizon."
+    middle:
+      image: "../../assets/images/string-lights-dark-room.jpg"
+      alt: "Warm string lights glowing in a dark room, with a soft red haze to one side."
+    right:
+      image: "../../assets/images/arms-raised-to-sun.jpg"
+      alt: "A person on wet sand, silhouetted against the low sun, with both arms raised."
+      mobileFocus: "50% 55%"
   rootsTitle: "Our roots"
   roots: |
     cosmos is rooted in Trika, the nondual Śaiva tradition of Kashmir, which points to the body not as something to rise above on the way to enlightenment, but as consciousness itself, feeling its way through being you.
