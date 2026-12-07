@@ -20,6 +20,8 @@ Lauren and Ami edit content in GitCMS (ADR 10). The config lives in `.gitcms/`; 
 - The site renders rich text with `src/lib/answer-text.ts` (through `AnswerText.astro`): paragraphs, links, bare email addresses and emphasis. An escaped character shows as written, headings, bullets and quotes are flattened to their text, and images are dropped.
 - Which fields are rich text: free-standing paragraphs. Headings, button wording, short lines and texts inside a designed slot (testimonial quotes, comparison cells, tier descriptions, list items, Lineage) are `text`, decided with Francesco on 7 December 2026.
 - Submitting a task opens a pull request from a `gitcms-draft-<task>` branch, by the GitCMS app (seen in #47). Netlify builds a deploy preview for it.
+- A draft that breaks a limit (ADR 12) fails its deploy preview: the `netlify/wearecosmos/deploy-preview` status reports failure, and the deploy log shows the limit message where the build stops, about three quarters of the way down (tested in #54).
+- The GitCMS app also commits straight to `main`, outside any task: editorial rules (`CONTENT.md`) are saved this way. No status check was seen on commits to `main` (7 December 2026), so a rule that requires one would probably refuse those saves.
 
 ## Not documented: confirm before relying on it
 
