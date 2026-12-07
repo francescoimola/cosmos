@@ -1,0 +1,45 @@
+{
+  "label": "Session types",
+  "git_path": "/src/content/session-types/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "name",
+      "type": "title",
+      "label": "Name",
+      "required": true
+    },
+    {
+      "name": "type",
+      "type": "text",
+      "label": "Type",
+      "required": true
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "label": "Order",
+      "required": true
+    },
+    {
+      "name": "frequency",
+      "type": "text",
+      "label": "Frequency",
+      "required": true
+    },
+    {
+      "name": "time",
+      "type": "text",
+      "label": "Time",
+      "required": true
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "label": "Image",
+      "required": true
+    }
+  ]
+}

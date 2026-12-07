@@ -1,0 +1,194 @@
+{
+  "label": "About page",
+  "file": "src/content/pages/about.yaml",
+  "fields": [
+    {
+      "name": "about",
+      "type": "object",
+      "label": "About",
+      "required": false,
+      "fields": [
+        {
+          "name": "metaTitle",
+          "type": "text",
+          "label": "Meta Title",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "richtext",
+          "label": "Description",
+          "required": false
+        },
+        {
+          "name": "lead",
+          "type": "richtext",
+          "label": "Lead",
+          "required": false
+        },
+        {
+          "name": "peopleTitle",
+          "type": "text",
+          "label": "People Title",
+          "required": false
+        },
+        {
+          "name": "peopleIntro",
+          "type": "richtext",
+          "label": "People Intro",
+          "required": false
+        },
+        {
+          "name": "people",
+          "type": "list",
+          "label": "People",
+          "required": false,
+          "itemLabel": "{name}",
+          "fields": [
+            {
+              "name": "name",
+              "type": "title",
+              "label": "Name",
+              "required": false
+            },
+            {
+              "name": "portrait",
+              "type": "image",
+              "label": "Portrait",
+              "required": false
+            },
+            {
+              "name": "bio",
+              "type": "richtext",
+              "label": "Bio",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "workTitle",
+          "type": "text",
+          "label": "Work Title",
+          "required": false
+        },
+        {
+          "name": "work",
+          "type": "richtext",
+          "label": "Work",
+          "required": false
+        },
+        {
+          "name": "workUpdated",
+          "type": "text",
+          "label": "Work Updated",
+          "required": false
+        },
+        {
+          "name": "workButtons",
+          "type": "list",
+          "label": "Work Buttons",
+          "required": false,
+          "itemLabel": "{label}",
+          "fields": [
+            {
+              "name": "label",
+              "type": "text",
+              "label": "Label",
+              "required": false
+            },
+            {
+              "name": "href",
+              "type": "text",
+              "label": "Href",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "rootsTitle",
+          "type": "text",
+          "label": "Roots Title",
+          "required": false
+        },
+        {
+          "name": "roots",
+          "type": "richtext",
+          "label": "Roots",
+          "required": false
+        },
+        {
+          "name": "lineageLabel",
+          "type": "text",
+          "label": "Lineage Label",
+          "required": false
+        },
+        {
+          "name": "lineage",
+          "type": "list",
+          "label": "Lineage",
+          "required": false,
+          "itemLabel": "{name}",
+          "fields": [
+            {
+              "name": "name",
+              "type": "title",
+              "label": "Name",
+              "required": false
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "inspirationsLabel",
+          "type": "text",
+          "label": "Inspirations Label",
+          "required": false
+        },
+        {
+          "name": "inspirations",
+          "type": "richtext",
+          "label": "Inspirations",
+          "required": false
+        },
+        {
+          "name": "deeperTitle",
+          "type": "text",
+          "label": "Deeper Title",
+          "required": false
+        },
+        {
+          "name": "deeperIntro",
+          "type": "richtext",
+          "label": "Deeper Intro",
+          "required": false
+        },
+        {
+          "name": "deeper",
+          "type": "list",
+          "label": "Deeper",
+          "required": false,
+          "itemLabel": "{question}",
+          "fields": [
+            {
+              "name": "question",
+              "type": "text",
+              "label": "Question",
+              "required": false
+            },
+            {
+              "name": "answer",
+              "type": "richtext",
+              "label": "Answer",
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

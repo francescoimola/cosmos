@@ -1,0 +1,96 @@
+{
+  "label": "Site",
+  "file": "src/data/site.json",
+  "fields": [
+    {
+      "name": "name",
+      "type": "title",
+      "label": "Name",
+      "required": false
+    },
+    {
+      "name": "defaultTitle",
+      "type": "text",
+      "label": "Default Title",
+      "required": false
+    },
+    {
+      "name": "defaultDescription",
+      "type": "richtext",
+      "label": "Default Description",
+      "required": false
+    },
+    {
+      "name": "email",
+      "type": "email",
+      "label": "Email",
+      "required": false
+    },
+    {
+      "name": "instagramUrl",
+      "type": "url",
+      "label": "Instagram Url",
+      "required": false
+    },
+    {
+      "name": "termsUrl",
+      "type": "text",
+      "label": "Terms Url",
+      "required": false
+    },
+    {
+      "name": "designerUrl",
+      "type": "url",
+      "label": "Designer Url",
+      "required": false
+    },
+    {
+      "name": "supportResourcesUrl",
+      "type": "richtext",
+      "label": "Support Resources Url",
+      "required": false
+    },
+    {
+      "name": "footerNavigation",
+      "type": "list",
+      "label": "Footer Navigation",
+      "required": false,
+      "itemLabel": "{label}",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Href",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "navigation",
+      "type": "list",
+      "label": "Navigation",
+      "required": false,
+      "itemLabel": "{label}",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Href",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

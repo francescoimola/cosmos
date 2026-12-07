@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "key": "site",
+      "display_name": "wearecosmos.co.uk",
+      "website_url": "https://www.wearecosmos.co.uk",
+      "root_path": ""
+    }
+  ]
+}

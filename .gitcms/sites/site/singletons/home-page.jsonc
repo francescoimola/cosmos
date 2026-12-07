@@ -1,0 +1,440 @@
+{
+  "label": "Home page",
+  "file": "src/content/pages/home.yaml",
+  "fields": [
+    {
+      "name": "home",
+      "type": "object",
+      "label": "Home",
+      "required": false,
+      "fields": [
+        {
+          "name": "description",
+          "type": "richtext",
+          "label": "Description",
+          "required": false
+        },
+        {
+          "name": "tagline",
+          "type": "richtext",
+          "label": "Tagline",
+          "required": false
+        },
+        {
+          "name": "whatsOnTitle",
+          "type": "text",
+          "label": "Whats On Title",
+          "required": false
+        },
+        {
+          "name": "firstSessionTitle",
+          "type": "text",
+          "label": "First Session Title",
+          "required": false
+        },
+        {
+          "name": "promo",
+          "type": "object",
+          "label": "Promo",
+          "required": false,
+          "fields": [
+            {
+              "name": "show",
+              "type": "boolean",
+              "label": "Show",
+              "required": false,
+              "default": true
+            },
+            {
+              "name": "label",
+              "type": "text",
+              "label": "Label",
+              "required": false
+            },
+            {
+              "name": "code",
+              "type": "text",
+              "label": "Code",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "isThisYouTitle",
+          "type": "text",
+          "label": "Is This You Title",
+          "required": false
+        },
+        {
+          "name": "isThisYou",
+          "type": "multiselect",
+          "label": "Is This You",
+          "required": false,
+          "options": [
+            "You want to move, dance, or rest at your own pace, and without anyone judging what you should look like.",
+            "You'd rather get better at feeling than feel better.",
+            "You're curious but new to all of this. Come as you are, and we'll figure it out together.",
+            "You've finished training, left a community or outgrown a studio and miss practising with others.",
+            "You've often felt out of place because of your body, your identity, your health or how your brain works, and you want a space that’s trying to do better."
+          ],
+          "allowCustom": true,
+          "color": "blue"
+        },
+        {
+          "name": "isThisYouClosing",
+          "type": "richtext",
+          "label": "Is This You Closing",
+          "required": false
+        },
+        {
+          "name": "comparisonTitle",
+          "type": "text",
+          "label": "Comparison Title",
+          "required": false
+        },
+        {
+          "name": "comparison",
+          "type": "list",
+          "label": "Comparison",
+          "required": false,
+          "itemLabel": "{label}",
+          "fields": [
+            {
+              "name": "label",
+              "type": "text",
+              "label": "Label",
+              "required": false
+            },
+            {
+              "name": "cosmos",
+              "type": "richtext",
+              "label": "Cosmos",
+              "required": false
+            },
+            {
+              "name": "usual",
+              "type": "text",
+              "label": "Usual",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "testimonialsTitle",
+          "type": "text",
+          "label": "Testimonials Title",
+          "required": false
+        },
+        {
+          "name": "testimonials",
+          "type": "list",
+          "label": "Testimonials",
+          "required": false,
+          "itemLabel": "{initial}",
+          "fields": [
+            {
+              "name": "quote",
+              "type": "richtext",
+              "label": "Quote",
+              "required": false
+            },
+            {
+              "name": "initial",
+              "type": "text",
+              "label": "Initial",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "expectTitle",
+          "type": "text",
+          "label": "Expect Title",
+          "required": false
+        },
+        {
+          "name": "expect",
+          "type": "multiselect",
+          "label": "Expect",
+          "required": false,
+          "options": [
+            "A facilitator guides you and offers options throughout. You choose what to take or leave.",
+            "Cameras on helps us see what's landing and respond to you, but if you'd rather keep yours off, that's fine too.",
+            "Live sessions of 75-90 minutes on Zoom, on Tuesday evenings. Your first one is free.",
+            "There's no performing and nothing to be good at. When there's space to share, you can always just listen.",
+            "You book, we send you a Zoom link and a playlist, and you turn up as you are, in whatever you’re wearing.",
+            "You’re always welcome to rest, leave, come back, change your mind, and experiment."
+          ],
+          "allowCustom": true,
+          "color": "blue"
+        },
+        {
+          "name": "needTitle",
+          "type": "text",
+          "label": "Need Title",
+          "required": false
+        },
+        {
+          "name": "need",
+          "type": "richtext",
+          "label": "Need",
+          "required": false
+        },
+        {
+          "name": "warningTitle",
+          "type": "text",
+          "label": "Warning Title",
+          "required": false
+        },
+        {
+          "name": "warning",
+          "type": "richtext",
+          "label": "Warning",
+          "required": false
+        },
+        {
+          "name": "accessCard",
+          "type": "object",
+          "label": "Access Card",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "title",
+              "label": "Title",
+              "required": false
+            },
+            {
+              "name": "href",
+              "type": "text",
+              "label": "Href",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "bookCard",
+          "type": "object",
+          "label": "Book Card",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "title",
+              "label": "Title",
+              "required": false
+            },
+            {
+              "name": "href",
+              "type": "url",
+              "label": "Href",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "pricingTitle",
+          "type": "text",
+          "label": "Pricing Title",
+          "required": false
+        },
+        {
+          "name": "dropInLabel",
+          "type": "text",
+          "label": "Drop In Label",
+          "required": false
+        },
+        {
+          "name": "dropIn",
+          "type": "object",
+          "label": "Drop In",
+          "required": false,
+          "fields": [
+            {
+              "name": "price",
+              "type": "text",
+              "label": "Price",
+              "required": false
+            },
+            {
+              "name": "unit",
+              "type": "text",
+              "label": "Unit",
+              "required": false
+            },
+            {
+              "name": "button",
+              "type": "text",
+              "label": "Button",
+              "required": false
+            },
+            {
+              "name": "href",
+              "type": "text",
+              "label": "Href",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "dropInNote",
+          "type": "text",
+          "label": "Drop In Note",
+          "required": false
+        },
+        {
+          "name": "membershipLabel",
+          "type": "text",
+          "label": "Membership Label",
+          "required": false
+        },
+        {
+          "name": "includesLabel",
+          "type": "text",
+          "label": "Includes Label",
+          "required": false
+        },
+        {
+          "name": "includes",
+          "type": "multiselect",
+          "label": "Includes",
+          "required": false,
+          "options": [
+            "Access to our community space on Discord",
+            "Community Circle, monthly",
+            "Recordings of movement and rest sessions if you can’t make it live",
+            "Rest Session, monthly",
+            "Shake the Dust, fortnightly"
+          ],
+          "allowCustom": true,
+          "color": "blue"
+        },
+        {
+          "name": "tiers",
+          "type": "list",
+          "label": "Tiers",
+          "required": false,
+          "itemLabel": "{name}",
+          "fields": [
+            {
+              "name": "name",
+              "type": "title",
+              "label": "Name",
+              "required": false
+            },
+            {
+              "name": "price",
+              "type": "text",
+              "label": "Price",
+              "required": false
+            },
+            {
+              "name": "unit",
+              "type": "text",
+              "label": "Unit",
+              "required": false
+            },
+            {
+              "name": "description",
+              "type": "richtext",
+              "label": "Description",
+              "required": false
+            },
+            {
+              "name": "button",
+              "type": "text",
+              "label": "Button",
+              "required": false
+            },
+            {
+              "name": "href",
+              "type": "url",
+              "label": "Href",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "pricingNotes",
+          "type": "richtext",
+          "label": "Pricing Notes",
+          "required": false
+        },
+        {
+          "name": "newsletterTitle",
+          "type": "text",
+          "label": "Newsletter Title",
+          "required": false
+        },
+        {
+          "name": "newsletterButton",
+          "type": "text",
+          "label": "Newsletter Button",
+          "required": false
+        },
+        {
+          "name": "moonMail",
+          "type": "object",
+          "label": "Moon Mail",
+          "required": false,
+          "fields": [
+            {
+              "name": "title",
+              "type": "title",
+              "label": "Title",
+              "required": false
+            },
+            {
+              "name": "intro",
+              "type": "richtext",
+              "label": "Intro",
+              "required": false
+            },
+            {
+              "name": "noSpam",
+              "type": "text",
+              "label": "No Spam",
+              "required": false
+            },
+            {
+              "name": "label",
+              "type": "text",
+              "label": "Label",
+              "required": false
+            },
+            {
+              "name": "placeholder",
+              "type": "email",
+              "label": "Placeholder",
+              "required": false
+            },
+            {
+              "name": "button",
+              "type": "text",
+              "label": "Button",
+              "required": false
+            },
+            {
+              "name": "error",
+              "type": "text",
+              "label": "Error",
+              "required": false
+            },
+            {
+              "name": "success",
+              "type": "text",
+              "label": "Success",
+              "required": false
+            },
+            {
+              "name": "failed",
+              "type": "text",
+              "label": "Failed",
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

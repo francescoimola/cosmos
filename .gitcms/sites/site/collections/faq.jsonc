@@ -1,0 +1,42 @@
+{
+  "label": "FAQ",
+  "git_path": "/src/content/faq/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "label": "Order",
+      "required": true
+    },
+    {
+      "name": "questions",
+      "type": "list",
+      "label": "Questions",
+      "required": true,
+      "itemLabel": "{question}",
+      "fields": [
+        {
+          "name": "question",
+          "type": "text",
+          "label": "Question",
+          "required": false
+        },
+        {
+          "name": "answer",
+          "type": "richtext",
+          "label": "Answer",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

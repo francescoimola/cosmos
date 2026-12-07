@@ -1,0 +1,26 @@
+{
+  "label": "FAQ page",
+  "file": "src/content/pages/faq.yaml",
+  "fields": [
+    {
+      "name": "faq",
+      "type": "object",
+      "label": "Faq",
+      "required": false,
+      "fields": [
+        {
+          "name": "metaTitle",
+          "type": "text",
+          "label": "Meta Title",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "richtext",
+          "label": "Description",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "label": "Access",
+  "git_path": "/src/content/access/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title",
+      "required": false
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "label": "Order",
+      "required": false
+    },
+    {
+      "name": "questions",
+      "type": "list",
+      "label": "Questions",
+      "required": false,
+      "itemLabel": "{question}",
+      "fields": [
+        {
+          "name": "question",
+          "type": "text",
+          "label": "Question",
+          "required": false
+        },
+        {
+          "name": "answer",
+          "type": "richtext",
+          "label": "Answer",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
