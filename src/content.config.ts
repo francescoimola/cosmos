@@ -11,8 +11,7 @@ import { z } from "astro/zod";
 type ImageFn = SchemaContext["image"];
 
 /** An empty string from the editor counts as unset. */
-const blank = (value: unknown) =>
-	typeof value === "string" && value.trim() === "" ? undefined : value;
+const blank = (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value);
 
 const optionalText = z.preprocess(blank, z.string().optional());
 
@@ -57,14 +56,8 @@ export interface Photo {
  * required once an image is chosen.
  */
 function photo(image: ImageFn): z.ZodType<Photo>;
-function photo(
-	image: ImageFn,
-	options: { optional: true },
-): z.ZodType<Photo | undefined>;
-function photo(
-	image: ImageFn,
-	{ optional = false } = {},
-): z.ZodType<Photo | undefined> {
+function photo(image: ImageFn, options: { optional: true }): z.ZodType<Photo | undefined>;
+function photo(image: ImageFn, { optional = false } = {}): z.ZodType<Photo | undefined> {
 	const fields = z
 		.object({
 			image: z.preprocess(blank, image().optional()),
@@ -75,28 +68,18 @@ function photo(
 		.transform((p, ctx): Photo | undefined => {
 			if (!p.image) {
 				if (optional) return undefined;
-				ctx.addIssue({
-					code: "custom",
-					path: ["image"],
-					message: "Choose a photo for this place.",
-				});
+				ctx.addIssue({ code: "custom", path: ["image"], message: "Choose a photo for this place." });
 				return z.NEVER;
 			}
 			if (!p.alt) {
 				ctx.addIssue({
 					code: "custom",
 					path: ["alt"],
-					message:
-						"Every photo needs a description (alt text): one short sentence saying what it shows.",
+					message: "Every photo needs a description (alt text): one short sentence saying what it shows.",
 				});
 				return z.NEVER;
 			}
-			return {
-				src: p.image,
-				alt: p.alt.trim(),
-				focus: p.focus,
-				mobileFocus: p.mobileFocus,
-			};
+			return { src: p.image, alt: p.alt.trim(), focus: p.focus, mobileFocus: p.mobileFocus };
 		});
 	return optional ? fields.optional() : fields;
 }
@@ -123,11 +106,7 @@ const lines = z.object({ text: z.string() });
  * the layout was designed around fails the build with a plain message naming the field as GitCMS labels it.
  * `exactly`: edit only. `atMost`: edit and remove, but not add. The field's GitCMS help text gives the same rule.
  */
-function limitedList<T extends z.ZodType>(
-	item: T,
-	label: string,
-	limit: { exactly: number } | { atMost: number },
-) {
+function limitedList<T extends z.ZodType>(item: T, label: string, limit: { exactly: number } | { atMost: number }) {
 	return z.array(item).superRefine((items, ctx) => {
 		const n = items.length;
 		if ("exactly" in limit && n !== limit.exactly) {
@@ -147,12 +126,7 @@ function limitedList<T extends z.ZodType>(
 
 /** A link card or button: leave href empty while the address is unknown (it renders as a placeholder link). */
 const link = z.object({ title: z.string(), href: z.string() });
-const offer = z.object({
-	price: z.string(),
-	unit: z.string(),
-	button: z.string(),
-	href: z.string(),
-});
+const offer = z.object({ price: z.string(), unit: z.string(), button: z.string(), href: z.string() });
 
 /**
  * Site settings (src/data/site.json). Other modules import the JSON directly for plain values; this collection
@@ -160,9 +134,7 @@ const offer = z.object({
  * locked (not in GitCMS).
  */
 const siteSettings = defineCollection({
-	loader: file("./src/data/site.json", {
-		parser: (text) => ({ site: JSON.parse(text) }),
-	}),
+	loader: file("./src/data/site.json", { parser: (text) => ({ site: JSON.parse(text) }) }),
 	schema: ({ image }) =>
 		z.object({
 			name: z.string(),
@@ -178,9 +150,7 @@ const siteSettings = defineCollection({
 			findSupport: z.object({ title: z.string(), text: z.string() }),
 			/** The footer's invitation, and the link after it that opens an email to `email`. */
 			footerPitch: z.object({ text: z.string(), link: z.string() }),
-			footerNavigation: z.array(
-				z.object({ label: z.string(), href: z.string() }),
-			),
+			footerNavigation: z.array(z.object({ label: z.string(), href: z.string() })),
 			navigation: z.array(z.object({ label: z.string(), href: z.string() })),
 		}),
 });
@@ -268,20 +238,12 @@ const aboutPage = defineCollection({
 			work: z.string(),
 			workUpdated: z.string(),
 			/** href: a full web address, or a page such as /access/. Empty while unknown: the button links to "#". */
-			workButtons: limitedList(
-				z.object({ label: z.string(), href: z.string() }),
-				"Our work: buttons",
-				{ exactly: 2 },
-			),
+			workButtons: limitedList(z.object({ label: z.string(), href: z.string() }), "Our work: buttons", { exactly: 2 }),
 			/**
 			 * The three photos by Our work. Desktop shows them in a row inside the section (wide, middle, right); phones
 			 * show each on its own between sections: `right` before Our work, `wide` after it, `middle` after Our roots.
 			 */
-			workPhotos: z.object({
-				wide: photo(image),
-				middle: photo(image),
-				right: photo(image),
-			}),
+			workPhotos: z.object({ wide: photo(image), middle: photo(image), right: photo(image) }),
 			rootsTitle: z.string(),
 			roots: z.string(),
 			lineageLabel: z.string(),
@@ -290,11 +252,7 @@ const aboutPage = defineCollection({
 			inspirations: z.string(),
 			deeperTitle: z.string(),
 			deeperIntro: z.string(),
-			deeper: limitedList(
-				z.object({ question: z.string(), answer: z.string() }),
-				"Go deeper: questions",
-				{ atMost: 5 },
-			),
+			deeper: limitedList(z.object({ question: z.string(), answer: z.string() }), "Go deeper: questions", { atMost: 5 }),
 		}),
 });
 
@@ -310,12 +268,7 @@ const homePage = defineCollection({
 			scheduleFallback: z.string(),
 			firstSessionTitle: z.string(),
 			/** The promo card (#10). One switch and one code, shared with the Pricing note. */
-			promo: z.object({
-				show: z.boolean(),
-				label: z.string(),
-				code: z.string(),
-				photo: photo(image),
-			}),
+			promo: z.object({ show: z.boolean(), label: z.string(), code: z.string(), photo: photo(image) }),
 			isThisYouTitle: z.string(),
 			isThisYou: limitedList(lines, "Is this you: lines", { atMost: 5 }),
 			isThisYouClosing: z.string(),
@@ -323,27 +276,17 @@ const homePage = defineCollection({
 			 * The row of three photos after Is this you. Desktop shows all three there; phones show `left` there and
 			 * `middle` and `right` inside What to expect.
 			 */
-			photoRow: z.object({
-				left: photo(image),
-				middle: photo(image),
-				right: photo(image),
-			}),
+			photoRow: z.object({ left: photo(image), middle: photo(image), right: photo(image) }),
 			comparisonTitle: z.string(),
 			/** The second column's heading. The first is the cosmos logo. */
 			comparisonUsual: z.string(),
 			/** One row per topic: cosmos first, then wellness as usual. */
-			comparison: limitedList(
-				z.object({ label: z.string(), cosmos: z.string(), usual: z.string() }),
-				"Comparison: rows",
-				{
-					exactly: 5,
-				},
-			),
+			comparison: limitedList(z.object({ label: z.string(), cosmos: z.string(), usual: z.string() }), "Comparison: rows", {
+				exactly: 5,
+			}),
 			testimonialsTitle: z.string(),
 			/** In the order shown. Plain text without quote marks; the initial follows each quote. */
-			testimonials: z.array(
-				z.object({ quote: z.string(), initial: z.string() }),
-			),
+			testimonials: z.array(z.object({ quote: z.string(), initial: z.string() })),
 			/** The full-width photo between Testimonials and What to expect. */
 			mainPhoto: photo(image),
 			expectTitle: z.string(),
@@ -364,11 +307,7 @@ const homePage = defineCollection({
 			includesLabel: z.string(),
 			includes: z.array(lines),
 			/** In order: Reduced, Standard, Supporter. */
-			tiers: limitedList(
-				offer.extend({ name: z.string(), description: z.string() }),
-				"Membership tiers",
-				{ exactly: 3 },
-			),
+			tiers: limitedList(offer.extend({ name: z.string(), description: z.string() }), "Membership tiers", { exactly: 3 }),
 			pricingNotes: z.string(),
 			newsletterTitle: z.string(),
 			newsletterButton: z.string(),
@@ -408,13 +347,4 @@ const sessionTypes = defineCollection({
 		}),
 });
 
-export const collections = {
-	siteSettings,
-	faq,
-	faqPage,
-	access,
-	accessPage,
-	aboutPage,
-	homePage,
-	sessionTypes,
-};
+export const collections = { siteSettings, faq, faqPage, access, accessPage, aboutPage, homePage, sessionTypes };
