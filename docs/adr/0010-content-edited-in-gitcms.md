@@ -8,3 +8,9 @@ Lauren and Ami edit the site's content themselves, through GitCMS, which commits
 
 - Content collections are modelled with editors in mind: clear field names, no fields that only make sense to a developer.
 - Setup is one command (`npx create-gitcms@latest --yes`); the platform's agent prompt is in `archive/git-cms-agent-promt.md`. **Don't run it** until the content collections exist and Francesco says so.
+
+## Amendment, 7 December 2026: set up, with a wider scope
+
+- GitCMS setup has been run, so the "Don't run it" line above no longer applies. Change `.gitcms/` by hand or in the GitCMS app.
+- What Lauren and Ami can edit, and what is locked, is now listed in issue #45. It goes further than the list above (photos with alt text, social links, the music player, booking links).
+- Limits on how much they can add are in ADR 12.

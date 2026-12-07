@@ -1,0 +1,4 @@
+# Checks run before the build, so a failing one fails the deploy and the live site stays as it was.
+[build]
+  command = "pnpm run check"
+  publish = "dist"

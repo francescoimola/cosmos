@@ -20,7 +20,7 @@ Netlify's labels may differ slightly from the ones below.
    - Project name: for example `wearecosmos` (this sets the `….netlify.app` address)
    - Branch to deploy: `main`
    - Base directory: leave empty
-   - Build command: `pnpm run build`
+   - Build command: `pnpm run check` (set in `netlify.toml`, which overrides this field)
    - Publish directory: `dist`
    - Environment variables: key `NODE_VERSION`, value `22`
 4. Deploy and wait for it to finish.
