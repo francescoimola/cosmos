@@ -21,7 +21,7 @@ const skySizes = "(width >= 59.1875em) 100vw, 265vw";
 const rocksSizes = "(width >= 59.1875em) 100vw, 367vw";
 const year = new Date().getFullYear();
 const current = Astro.url.pathname;
-// Through the collection, not the plain import: the list may be empty.
+// Through the collection, not the plain import: an empty list would have no type there, or be "" or missing.
 const settings = await getEntry("siteSettings", "site");
 if (!settings) throw new Error("Missing src/data/site.json");
 const { socialLinks } = settings.data;

@@ -159,7 +159,7 @@ const siteSettings = defineCollection({
 			defaultDescription: z.string(),
 			defaultShareImage: image(),
 			email: z.email(),
-			socialLinks: z.array(socialLink).default([]),
+			socialLinks: z.preprocess(blank, z.array(socialLink).default([])),
 			termsUrl: z.string(),
 			designerUrl: z.string(),
 			supportResourcesUrl: z.string(),
