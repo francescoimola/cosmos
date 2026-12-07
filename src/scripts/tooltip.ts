@@ -10,8 +10,11 @@ const onKeydown = (event: KeyboardEvent) => {
 	if (event.key === "Escape") hide();
 };
 
-/** iOS Safari doesn't focus a tapped button, so a tap elsewhere is caught here rather than by blur. */
-const onPointerdown = (event: PointerEvent) => {
+/**
+ * A tap elsewhere. iOS Safari doesn't focus a tapped button, so blur can't be relied on. On release, not on press:
+ * a touch that turns into a scroll is cancelled and never releases, so scrolling leaves the tooltip up.
+ */
+const onPointerup = (event: PointerEvent) => {
 	if (!shown?.contains(event.target as Node)) hide();
 };
 
@@ -19,7 +22,7 @@ const hide = () => {
 	shown?.removeAttribute("data-open");
 	shown = null;
 	document.removeEventListener("keydown", onKeydown);
-	document.removeEventListener("pointerdown", onPointerdown);
+	document.removeEventListener("pointerup", onPointerup);
 };
 
 const show = (wrapper: HTMLElement) => {
@@ -27,11 +30,11 @@ const show = (wrapper: HTMLElement) => {
 	shown = wrapper;
 	wrapper.setAttribute("data-open", "");
 	document.addEventListener("keydown", onKeydown);
-	document.addEventListener("pointerdown", onPointerdown);
+	document.addEventListener("pointerup", onPointerup);
 };
 
 /** Hides this tooltip only, leaving another one alone. */
-const dismiss = (wrapper: HTMLElement) => {
+const hideIfShown = (wrapper: HTMLElement) => {
 	if (shown === wrapper) hide();
 };
 
@@ -41,25 +44,25 @@ export const tooltip = (trigger: HTMLButtonElement, tip: HTMLElement) => {
 	wrapper.className = "tooltip";
 	wrapper.append(trigger, tip);
 
-	let pointer = "";
+	let pressedWith = "";
 	wrapper.addEventListener("pointerenter", (event) => {
 		if (event.pointerType === "mouse") show(wrapper);
 	});
 	wrapper.addEventListener("pointerleave", (event) => {
-		if (event.pointerType === "mouse" && document.activeElement !== trigger) dismiss(wrapper);
+		if (event.pointerType === "mouse" && document.activeElement !== trigger) hideIfShown(wrapper);
 	});
 	trigger.addEventListener("pointerdown", (event) => {
-		pointer = event.pointerType;
+		pressedWith = event.pointerType;
 	});
 	// Keyboard focus only: a tap also focuses in some browsers, and its click would then hide the tooltip again.
 	trigger.addEventListener("focus", () => {
 		if (trigger.matches(":focus-visible")) show(wrapper);
 	});
-	trigger.addEventListener("blur", () => dismiss(wrapper));
+	trigger.addEventListener("blur", () => hideIfShown(wrapper));
 	// A tap or a key press toggles. A mouse click doesn't, as hovering has already shown it.
 	trigger.addEventListener("click", (event) => {
-		const mouse = event.detail > 0 && pointer === "mouse";
-		pointer = "";
+		const mouse = event.detail > 0 && pressedWith === "mouse";
+		pressedWith = "";
 		if (!mouse && shown === wrapper) hide();
 		else show(wrapper);
 	});
