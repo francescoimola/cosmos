@@ -252,7 +252,9 @@ const aboutPage = defineCollection({
 			inspirations: z.string(),
 			deeperTitle: z.string(),
 			deeperIntro: z.string(),
-			deeper: limitedList(z.object({ question: z.string(), answer: z.string() }), "Go deeper: questions", { atMost: 5 }),
+			deeper: limitedList(z.object({ question: z.string(), answer: z.string() }), "Go deeper: questions", {
+				atMost: 5,
+			}),
 		}),
 });
 
@@ -281,9 +283,13 @@ const homePage = defineCollection({
 			/** The second column's heading. The first is the cosmos logo. */
 			comparisonUsual: z.string(),
 			/** One row per topic: cosmos first, then wellness as usual. */
-			comparison: limitedList(z.object({ label: z.string(), cosmos: z.string(), usual: z.string() }), "Comparison: rows", {
-				exactly: 5,
-			}),
+			comparison: limitedList(
+				z.object({ label: z.string(), cosmos: z.string(), usual: z.string() }),
+				"Comparison: rows",
+				{
+					exactly: 5,
+				},
+			),
 			testimonialsTitle: z.string(),
 			/** In the order shown. Plain text without quote marks; the initial follows each quote. */
 			testimonials: z.array(z.object({ quote: z.string(), initial: z.string() })),
@@ -307,7 +313,9 @@ const homePage = defineCollection({
 			includesLabel: z.string(),
 			includes: z.array(line),
 			/** In order: Reduced, Standard, Supporter. */
-			tiers: limitedList(offer.extend({ name: z.string(), description: z.string() }), "Membership tiers", { exactly: 3 }),
+			tiers: limitedList(offer.extend({ name: z.string(), description: z.string() }), "Membership tiers", {
+				exactly: 3,
+			}),
 			pricingNotes: z.string(),
 			newsletterTitle: z.string(),
 			newsletterButton: z.string(),
