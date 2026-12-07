@@ -99,6 +99,43 @@ Every push to `main` is a production deploy. That includes GitCMS edits (ADR 10)
 
 The docs don't say how many commits publishing a task adds to `main`. Test one edit and count the deploys before Lauren and Ami start editing. The repo is public, so anyone can read draft branches.
 
+## Moving the site later
+
+Decided 7 December 2026: the site stays on its current Netlify Free team for now. That team's credits are shared with other projects, so a move into an account Lauren and Ami own is expected at some point, either when the shared allowance becomes a problem or in a month they book. Allow about two days. Facts below were read on 7 December 2026, so check them again before starting.
+
+### Where it could go
+
+| Destination | Domain settings (DNS) | Who can log in |
+|---|---|---|
+| Their own Cloudflare, free (preferred) | Move to Cloudflare | Each person invited, with their own login |
+| Their own Netlify Free | Stay at Squarespace | One person only |
+| Their own Netlify Personal, $9 a month | Stay at Squarespace | One person only |
+| Their own Netlify Pro, $20 a month | Stay at Squarespace | Unlimited members |
+
+- **Cloudflare Pages** allows [500 builds a month](https://developers.cloudflare.com/pages/platform/limits/) on its free plan. A bare domain such as `wearecosmos.co.uk` [needs its nameservers at Cloudflare](https://developers.cloudflare.com/pages/configuration/custom-domains/). Members are [invited by email](https://developers.cloudflare.com/fundamentals/manage-members/manage/); the page mentions no plan restriction. Check at the time whether to use Pages or Workers.
+- **Netlify:** only [Pro adds members](https://www.netlify.com/pricing/). A project [transfers](https://docs.netlify.com/manage/projects/transfer-project/) directly only if the person moving it is also an Owner or Developer on the new team. Otherwise ask Netlify support, or create a new project and move the domain to it.
+- **Code:** Cloudflare [doesn't list another person's GitHub account](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/), even for a repo shared with you, and two Netlify users [can't log in with the same GitHub account](https://docs.netlify.com/manage/accounts-and-billing/user-settings/). Plan to move the repo into a cosmos GitHub organisation, then reconnect GitCMS.
+- **Not tested:** whether GitCMS Checks shows Cloudflare previews. The publishing safeguard (ADR 12) depends on it.
+
+### Untangling Squarespace, Google Workspace and the domain
+
+Optional, and worth doing at the same visit. Keep this order.
+
+1. **Google Workspace billing.** If it's billed through Squarespace, [cancelling it there](https://support.squarespace.com/hc/en-us/articles/206542007-Cancel-your-Google-Workspace-subscription) hands the account to Google. Add billing in the Google Admin console within 7 days, or email is suspended. It can't be moved back. Check the account sign-in works before cancelling.
+2. **DNS** to Cloudflare, if the site is going there.
+3. **Domain registration** to another provider, if wanted. A `.co.uk` moves by changing its IPS tag: follow [Squarespace's `.uk` steps](https://support.squarespace.com/hc/en-us/articles/115013899008--uk-co-uk-and-org-uk-domains).
+
+### Checklist
+
+- [ ] Lauren and Ami agree to the destination, including any DNS move.
+- [ ] On a copy, check hosting builds with `pnpm run check`, publishes `dist`, and GitCMS Checks shows the preview and a failed build.
+- [ ] Choose a quiet time (a weekend, or fewer sessions) and let members know there may be a short break.
+- [ ] Move the repo, then reconnect GitCMS.
+- [ ] Set up the new hosting.
+- [ ] Before changing nameservers: copy every DNS record, including the email ones, and [turn DNSSEC off](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/).
+- [ ] Point the domain at the new hosting, then check the site, HTTPS and that email still arrives.
+- [ ] Update this guide, `docs/guides/gitcms.md` (check names), `AGENTS.md` (hosting and DNS) and the hosting paragraph in `docs/handover-guide.md`.
+
 ## Site address
 
 `astro.config.mjs` sets `site` to `https://www.wearecosmos.co.uk`. GitCMS needs it, and so do the share links.
