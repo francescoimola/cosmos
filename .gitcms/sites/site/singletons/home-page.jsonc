@@ -141,6 +141,7 @@
           "name": "isThisYou",
           "type": "list",
           "label": "Is this you: lines",
+          "description": "At most 5 lines: the layout was designed for up to five. Edit or remove them, but don't add more. If there are more, the preview fails and the site won't update until the extra ones are removed.",
           "required": false,
           "itemLabel": "{text}",
           "fields": [
@@ -292,6 +293,7 @@
           "name": "comparison",
           "type": "list",
           "label": "Comparison: rows",
+          "description": "Exactly 5 rows: the layout was designed for five. Edit them, but don't add or remove any. With any other number, the preview fails and the site won't update until it's put right.",
           "required": false,
           "itemLabel": "{label}",
           "fields": [
@@ -391,7 +393,7 @@
           "name": "expect",
           "type": "list",
           "label": "What to expect: list",
-          "description": "On desktop the list runs in three columns, read row by row.",
+          "description": "Exactly 6 items: the layout was designed for six. Edit them, but don't add or remove any. With any other number, the preview fails and the site won't update until it's put right. On desktop the list runs in three columns, read row by row.",
           "required": false,
           "itemLabel": "{text}",
           "fields": [
@@ -556,7 +558,7 @@
           "name": "tiers",
           "type": "list",
           "label": "Membership tiers",
-          "description": "In order: Reduced, Standard, Supporter.",
+          "description": "In order: Reduced, Standard, Supporter. Exactly 3 tiers: the layout was designed for three. Edit them, but don't add or remove any. With any other number, the preview fails and the site won't update until it's put right.",
           "required": false,
           "itemLabel": "{name}",
           "fields": [

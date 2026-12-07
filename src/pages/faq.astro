@@ -1,20 +1,19 @@
 ---
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
 import FindSupport from "../components/FindSupport.astro";
 import site from "../data/site.json";
 import Base from "../layouts/Base.astro";
+import { getQuestionGroups } from "../lib/collections";
 import { slugify } from "../lib/slugify";
 
 const page = await getEntry("faqPage", "faq");
 if (!page) throw new Error("Missing src/content/pages/faq.yaml");
 const copy = page.data;
 
-const groups = (await getCollection("faq")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const groups = await getQuestionGroups("faq");
 
 const sections = await Promise.all(
   groups.map(async (group) => ({

@@ -3,6 +3,9 @@
 	"files": {
 		"includes": ["**", "!**/src/styles/vendor"]
 	},
+	"formatter": {
+		"lineWidth": 120
+	},
 	"html": {
 		"experimentalFullSupportEnabled": true
 	},

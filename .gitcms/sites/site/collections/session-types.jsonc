@@ -1,6 +1,6 @@
 {
   "label": "Session types",
-  "description": "The kinds of session in What's on on the homepage. The text box below the fields is the description that opens from About.",
+  "description": "The kinds of session in What's on on the homepage. The text box below the fields is the description that opens from About. The site shows at most three session types, as it was designed for the sessions cosmos launched with. Adding a fourth or more is possible, but it needs layout changes. Please ask Francesco. With more than three, the preview fails and the site won't update until the extra ones are removed.",
   "git_path": "/src/content/session-types/",
   "file_extension": ".md",
   "filename_pattern": "",

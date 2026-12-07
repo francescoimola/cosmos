@@ -1,16 +1,17 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import { getEntry } from "astro:content";
 import Accordion from "../components/Accordion.astro";
 import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
 import site from "../data/site.json";
 import Base from "../layouts/Base.astro";
+import { getQuestionGroups } from "../lib/collections";
 import { slugify } from "../lib/slugify";
 
 const page = await getEntry("accessPage", "access");
 if (!page) throw new Error("Missing src/content/pages/access.yaml");
 const copy = page.data;
-const groups = (await getCollection("access")).sort((a, b) => a.data.order - b.data.order);
+const groups = await getQuestionGroups("access");
 ---
 
 <Base search={copy.search} theme="flamingo">

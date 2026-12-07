@@ -1,6 +1,6 @@
 {
   "label": "FAQ",
-  "description": "The question groups on the FAQ page. The groups are fixed: edit, add and remove questions inside them, but don't add or delete groups. The text box below the fields is an optional introduction shown above the group's questions.",
+  "description": "The question groups on the FAQ page. The groups are fixed: there are exactly 4. Edit, add and remove questions inside them, but don't add or delete groups. With any other number of groups, the preview fails and the site won't update until it's put right. The text box below the fields is an optional introduction shown above the group's questions.",
   "git_path": "/src/content/faq/",
   "file_extension": ".md",
   "filename_pattern": "",

@@ -1,6 +1,6 @@
 {
   "label": "Access",
-  "description": "The question groups on the Access page. The groups are fixed: edit, add and remove questions inside them, but don't add or delete groups.",
+  "description": "The question groups on the Access page. The groups are fixed: there is exactly 1. Edit, add and remove questions inside it, but don't add or delete groups. With any other number of groups, the preview fails and the site won't update until it's put right.",
   "git_path": "/src/content/access/",
   "file_extension": ".md",
   "filename_pattern": "",
