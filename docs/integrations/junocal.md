@@ -10,7 +10,7 @@ Feed verified 25 November 2026. Re-check its shape (see Reference) before buildi
 
 - **Junocal owns when:** session names, dates, times and booking links. Fetched live from `https://junocal.com/api/feeds/cosmos/schedule`.
 - **The CMS owns what:** one entry per session type (description, images, price copy), edited in GitCMS ([ADR 10](../adr/0010-content-edited-in-gitcms.md)). The same entry fills the What's on row and the Session type panel. Joined to the feed by name, which must match exactly, `®` included.
-- **Booking always happens on Junocal.** The site links to each session's `bookingUrl`, in the same tab.
+- **Booking always happens on Junocal.** The site links to each session's `bookingUrl`, in a new tab.
 - **Times show in the feed's `timezone`** (`Europe/London`).
 
 ## Parts
