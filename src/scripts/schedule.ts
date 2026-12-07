@@ -200,13 +200,7 @@ const row = (s: Session, timezone: string, types: Record<string, SessionTypeInfo
  * changes the cells' display. A known session type's name opens its Session type panel (#18); a session with no
  * CMS entry shows its feed name without a link.
  */
-const render = (
-	sessions: Session[],
-	timezone: string,
-	types: Record<string, SessionTypeInfo>,
-	arrow: string,
-	fullSchedule: string,
-) => {
+const render = (sessions: Session[], timezone: string, { types, arrow, fullSchedule }: ReturnType<typeof prepared>) => {
 	const table = el("table", { class: "schedule__table", role: "table", "aria-label": "Upcoming sessions" });
 	const thead = el("thead", { role: "rowgroup" });
 	thead.append(head());
@@ -229,7 +223,7 @@ const arrowMarkup = (container: HTMLElement) => container.querySelector("templat
  * the full schedule's address.
  */
 const prepared = (container: HTMLElement) => ({
-	types: JSON.parse(typesJson(container)),
+	types: JSON.parse(typesJson(container)) as Record<string, SessionTypeInfo>,
 	arrow: arrowMarkup(container),
 	fullSchedule: container.dataset.fullSchedule ?? "",
 });
@@ -245,11 +239,11 @@ const swapIn = (container: HTMLElement, nodes: Node[]) => {
 // fallow-ignore-next-line unused-export
 export const mount = async (container: HTMLElement) => {
 	try {
-		const { types, arrow, fullSchedule } = prepared(container);
+		const page = prepared(container);
 		const { timezone, sessions } = await load(container.dataset.feed || FEED);
 		const list = upcoming(sessions, new Date());
 		if (!list.length) throw new Error("No upcoming sessions");
-		swapIn(container, render(list, timezone, types, arrow, fullSchedule));
+		swapIn(container, render(list, timezone, page));
 	} catch (err) {
 		container.dataset.state = "fallback";
 		console.warn("Junocal schedule unavailable, showing the fallback link:", err);

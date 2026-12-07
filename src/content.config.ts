@@ -17,7 +17,7 @@ const optionalText = z.preprocess(blank, z.string().optional());
 
 /** A full web address, such as a booking page. Anything else fails the build with a plain message. */
 const webAddress = z.url({
-	protocol: /^https?$/,
+	protocol: /^https$/,
 	error: "Write the full web address, starting https://, for example https://junocal.com/cosmos.",
 });
 const optionalWebAddress = z.preprocess(blank, webAddress.optional());
