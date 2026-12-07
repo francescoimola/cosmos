@@ -7,12 +7,13 @@
  * AVIF with WebP as the fallback (ADR 5).
  */
 import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
 import rocks from "../assets/footer/rocks.png";
 import sky from "../assets/footer/sky.png";
 import LogoIcon from "../assets/svg/logo-icon.svg";
 import Wordmark from "../assets/svg/wordmark-footer.svg";
 import site from "../data/site.json";
-import { todoLink } from "../lib/todo-link";
+import { newTab, todoLink } from "../lib/todo-link";
 
 // Desktop: the image is as wide as the page. Mobile: as wide as the enlargement below (sky 265%, rocks 367%).
 const widths = [480, 800, 1200, 1700, 2560, 3400];
@@ -20,6 +21,10 @@ const skySizes = "(width >= 59.1875em) 100vw, 265vw";
 const rocksSizes = "(width >= 59.1875em) 100vw, 367vw";
 const year = new Date().getFullYear();
 const current = Astro.url.pathname;
+// Through the collection, not the plain import: the list may be empty.
+const settings = await getEntry("siteSettings", "site");
+if (!settings) throw new Error("Missing src/data/site.json");
+const { socialLinks } = settings.data;
 ---
 
 <footer class="site-footer">
@@ -53,9 +58,15 @@ const current = Astro.url.pathname;
     <div class="site-footer__details">
       <LogoIcon class="site-footer__icon" aria-hidden="true" />
       <ul class="site-footer__contact">
-        <li>
-          <a {...todoLink(site.instagramUrl)}>Instagram</a>
-        </li>
+        {
+          socialLinks.map(({ label, url }) => (
+            <li>
+              <a href={url} {...newTab(url)}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
         <li>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </li>

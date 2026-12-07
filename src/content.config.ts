@@ -15,11 +15,11 @@ const blank = (value: unknown) => (typeof value === "string" && value.trim() ===
 
 const optionalText = z.preprocess(blank, z.string().optional());
 
-/** A full web address, such as a booking page. Anything else fails the build with a plain message. */
-const webAddress = z.url({
-	protocol: /^https$/,
-	error: "Write the full web address, starting https://, for example https://junocal.com/cosmos.",
-});
+/** A full web address. Anything else fails the build with `error`, a plain message. */
+const httpsAddress = (error: string) => z.url({ protocol: /^https$/, error });
+
+/** A booking page or the schedule on Junocal. */
+const webAddress = httpsAddress("Write the full web address, starting https://, for example https://junocal.com/cosmos.");
 const optionalWebAddress = z.preprocess(blank, webAddress.optional());
 
 /**
@@ -136,6 +136,16 @@ const link = z.object({ title: z.string(), href: z.string() });
 const offer = z.object({ price: z.string(), unit: z.string(), button: z.string(), href: z.string() });
 
 /**
+ * One of the footer's Social links. How many there are is advice in the GitCMS help text, not a check (ADR 12).
+ */
+const socialLink = z.object({
+	label: z.string().trim().min(1, 'Social links: give every link a "Name", for example Instagram.'),
+	url: httpsAddress(
+		'Social links: write the full "Web address", starting https://, for example https://www.instagram.com/we__are__cosmos.',
+	),
+});
+
+/**
  * Site settings (src/data/site.json). Other modules import the JSON directly for plain values; this collection
  * checks it and turns the default share image into an image. `name`, the navigation lists and `designerUrl` are
  * locked (not in GitCMS).
@@ -149,7 +159,7 @@ const siteSettings = defineCollection({
 			defaultDescription: z.string(),
 			defaultShareImage: image(),
 			email: z.email(),
-			instagramUrl: z.string(),
+			socialLinks: z.array(socialLink).default([]),
 			termsUrl: z.string(),
 			designerUrl: z.string(),
 			supportResourcesUrl: z.string(),
