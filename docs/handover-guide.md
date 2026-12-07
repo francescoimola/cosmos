@@ -35,7 +35,7 @@ If a broken change does get published, the website stays as it was, but that cha
 
 Put related changes in one task and publish once, rather than after each small fix. **Aim for no more than two publishes a week.**
 
-Each publish rebuilds the whole website and uses some of a monthly allowance on the free hosting plan. Francesco is emailed as it runs low. If it runs out, the website goes offline until the allowance renews the following month, or the plan is paid for. Saving and previewing don't use it up.
+Each publish rebuilds the whole website and uses some of a monthly allowance on the free hosting plan. Francesco is emailed as it runs low. If it runs out, the website goes offline until the allowance renews (once a month), or the plan is paid for. Saving and previewing don't use it up.
 
 ## Links in text
 
@@ -49,7 +49,7 @@ If the support resources page moves, change its address in three places: **Site 
 
 ## Photos
 
-To swap a photo, find it on its page, choose or upload the new one (10 MB at most), then update the two things below.
+To swap a photo, find it on its page, choose or upload the new one (10 MB at most), then update the two things below. Share images, the pictures shown when someone shares a link, need neither.
 
 **Description (alt text).** Read aloud to people who can't see the photo, so it's needed on every photo.
 
@@ -76,17 +76,17 @@ We suggest changing the playlist each season. Six tracks is the most we recommen
 3. Copy the whole embed code.
 4. In **Music player**, open the playlist, add a track and paste the code into **Bandcamp embed code**. Fill in the title and artist.
 
-You can remove and reorder tracks. The writing area below the fields is the note under the playlist. Don't add or delete playlists.
+You can remove and reorder tracks. The text box below the fields is the note under the playlist. Don't add or delete playlists.
 
 ## Sessions and social links
 
 - **Session types:** the **Name** must match the name on Junocal exactly, ® included. If it doesn't, that session shows as "One-off" in the Schedule.
-- **Booking link** (on each session type) is where the Book button goes in the panel that opens from About. Left empty, it goes to the **Full schedule link** in Site settings. The Booking card on the homepage has its own link.
-- **Social links** (Site settings): add or remove them, five or fewer, each a full address starting https://. They can't be reordered: new ones go to the end.
+- **Booking link** (on each session type) is where the Book button goes in the panel that opens from About on a session type in What's on. Left empty, it goes to the **Full schedule link** in Site settings. The Booking card on the homepage has its own link.
+- **Social links** (Site settings): add or remove them, each a full address starting https://. Five or fewer looks best. They can't be reordered: new ones go to the end.
 
 ## Limits, and why
 
-The layout was designed around these numbers. Going past any of them makes the preview fail, except Lineage.
+The layout was designed around these numbers. Breaking any of them makes the preview fail, except Lineage.
 
 | What | Limit |
 |---|---|
@@ -96,11 +96,11 @@ The layout was designed around these numbers. Going past any of them makes the p
 | Music playlists | Must stay at one |
 | Is this you: lines (Homepage) | Edit or remove, five at most |
 | Go deeper: questions (About) | Edit or remove, five at most |
-| Comparison: rows (Homepage) | Edit only: five |
-| What to expect: list (Homepage) | Edit only: six |
-| Membership tiers (Homepage) | Edit only: three |
-| People (About) | Edit only: two |
-| Our work: buttons (About) | Edit only: two |
+| Comparison: rows (Homepage) | Exactly five: edit only |
+| What to expect: list (Homepage) | Exactly six: edit only |
+| Membership tiers (Homepage) | Exactly three: edit only |
+| People (About) | Exactly two: edit only |
+| Our work: buttons (About) | Exactly two: edit only |
 | Lineage (About) | Six looks best, or nine if you need more |
 
 **Question groups:** add, edit and remove the questions inside them, but don't add or delete groups. Please don't change a group's **Position** either: the order was planned around how people take in information.
