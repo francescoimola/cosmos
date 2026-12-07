@@ -4,7 +4,7 @@ Status: accepted, 7 December 2026
 
 GitCMS can't cap a collection's entries, stop editors creating or deleting entries, or stop them adding or removing list items; it has no read-only fields either. Some of the layout only works with a set number of items: three session types (the Sessions view), the FAQ and Access question groups (fixed by the information architecture), and several homepage and About lists.
 
-We keep collections and lists as GitCMS models them, and the build checks the limits. A draft that breaks one fails its build with a plain message that names the field and the limit, so it can't be published and the live site stays as it was. (Publishing isn't blocked: see the amendment below.) Each limited field also carries help text in GitCMS saying what the limit is and why, so the build check is the backstop, not the first warning.
+We keep collections and lists as GitCMS models them, and the build checks the limits. A draft that breaks one fails its build with a plain message that names the field and the limit, so it can't be published and the live site stays as it was. (Publishing isn't known to be blocked: see the amendment below.) Each limited field also carries help text in GitCMS saying what the limit is and why, so the build check is the backstop, not the first warning.
 
 The alternative was fixed slots: each limited item as its own field in a page file, so editors can't add or delete. It was rejected because lists in GitCMS page files can't be reordered, and because it bends the content model around one editor's limits.
 
@@ -22,5 +22,5 @@ The alternative was fixed slots: each limited item as its own field in a page fi
 This reopens the ruleset above. After the first part of the broken-draft test (#54), Francesco decided not to add it. No repository settings were changed.
 
 - A draft that breaks a limit fails its deploy preview, and the live site stays as it was while it is a draft. GitCMS shows "Preview failed" under Checks, but not the build message.
-- GitCMS's Publish button still looked enabled on that draft, seen as the site owner. It was not pressed, and no Editor tried, so assume a broken draft can be published.
-- The safeguard is the process fallback above. Lauren and Ami don't publish when the preview has failed, and message Francesco. Francesco checks Netlify's deploys after their first edits: no status check was seen on commits to `main`, so GitHub may show nothing. The handover guide (#55) says what a failed preview and a stuck build look like.
+- GitCMS's Publish button still looked enabled on that draft, seen as the site owner. It was not pressed, and nobody with the Editor role tried, so assume a broken draft can be published.
+- The safeguard is the process fallback above, which now applies although tasks are pull requests, because there is no ruleset. Lauren and Ami don't publish when the preview has failed, and message Francesco. Francesco checks Netlify's deploys after their first edits: no status check was seen on commits to `main`, so GitHub may show nothing. The handover guide (#55) will say what a failed preview and a stuck build look like.
