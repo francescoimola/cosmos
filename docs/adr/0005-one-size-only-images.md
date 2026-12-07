@@ -31,3 +31,4 @@ This reopens "All of them are decorative", at Francesco's request, as part of ha
 
 - Where the same photo fills a mobile position and a desktop position, both use one description.
 - The duplication worry above doesn't hold: the hidden set is `display: none`, which removes it from the accessibility tree, so a screen reader meets only one copy at any width. The pattern stays.
+- How descriptions are written ("a person", no names, no gender) is in `CONTENT.md`, GitCMS's editorial rules.
