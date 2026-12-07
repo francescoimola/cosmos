@@ -211,7 +211,7 @@ const aboutPage = defineCollection({
 			workTitle: z.string(),
 			work: z.string(),
 			workUpdated: z.string(),
-			/** href: a web address, a page such as /access/, or support-resources. Empty while unknown: the button links to "#". */
+			/** href: a full web address, or a page such as /access/. Empty while unknown: the button links to "#". */
 			workButtons: z.array(z.object({ label: z.string(), href: z.string() })),
 			/**
 			 * The three photos by Our work. Desktop shows them in a row inside the section (wide, middle, right); phones

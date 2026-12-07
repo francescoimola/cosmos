@@ -5,7 +5,6 @@ import AnswerText from "../components/AnswerText.astro";
 import Button from "../components/Button.astro";
 import ImageSlot from "../components/ImageSlot.astro";
 import Base from "../layouts/Base.astro";
-import { linkUrl } from "../lib/answer-text";
 import { slugify } from "../lib/slugify";
 import "../styles/fonts-title.css";
 
@@ -53,7 +52,7 @@ const { wide, middle, right } = copy.workPhotos;
 			<ImageSlot photo={right} ratio="3 / 4" only="desktop" sizes="25vw" />
 		</div>
 		<div class="work__buttons">
-			{copy.workButtons.map((b, i) => <Button href={linkUrl(b.href) ?? ""} variant={i === 0 ? "primary" : "secondary"}>{b.label}</Button>)}
+			{copy.workButtons.map((b, i) => <Button href={b.href} variant={i === 0 ? "primary" : "secondary"}>{b.label}</Button>)}
 		</div>
 	</section>
 

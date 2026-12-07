@@ -47,7 +47,7 @@ about:
   workUpdated: "Last updated: November 2026."
   workButtons:
     - label: "Have a browse of our resources"
-      href: "support-resources"
+      href: "https://docs.google.com/document/d/e/2PACX-1vQ0v8bxZQsNsp8j3cHZRQ_GEXYaVNld7fSDyWCcyedV9w0nsd3_eravwMjXfL2m1n9nHCmMnpbI-3mx/pub"
     - label: "Access Information"
       href: "/access/"
   workPhotos:

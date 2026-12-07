@@ -33,7 +33,7 @@ questions:
       Yes. If you teach, are training, or are taking a break from teaching, come as a participant. Nobody will ask you to demonstrate or help out. And if you’ve left a training, studio or community that stopped feeling right, you’re welcome here too.
   - question: "Can cosmos replace therapy?"
     answer: |
-      No. This is practice, and while it can be therapeutic, it isn’t therapy. We don’t diagnose, treat or promise to fix anything, because we don’t think you need fixing. Plenty of people practise alongside therapy. If you need more support than we can offer, our [resources page](support-resources) lists people who can help.
+      No. This is practice, and while it can be therapeutic, it isn’t therapy. We don’t diagnose, treat or promise to fix anything, because we don’t think you need fixing. Plenty of people practise alongside therapy. If you need more support than we can offer, our [resources page](https://docs.google.com/document/d/e/2PACX-1vQ0v8bxZQsNsp8j3cHZRQ_GEXYaVNld7fSDyWCcyedV9w0nsd3_eravwMjXfL2m1n9nHCmMnpbI-3mx/pub) lists people who can help.
   - question: "What’s the Discord for?"
     answer: |
       The Discord is for members to connect between sessions. It’s young, and we’re letting it grow into whatever the community wants it to be, so come and help shape it.

@@ -16,8 +16,8 @@ Lauren and Ami edit content in GitCMS (ADR 10). The config lives in `.gitcms/`; 
 - Config changes (labels, help text, fields) reach the editor only once they are on `main`, the site's configured branch. A branch can't preview them.
 - Lists in site data (page files, site settings) can't be reordered in the editor. Lists in entry frontmatter can.
 - Site data files may lose YAML comments on save (the docs don't say). Put guidance in a field's `description`, which editors see as help text.
-- `richtext` saves Markdown (tested in #47). Paragraphs are separated by a blank line, a toolbar link saves as `[text](url)`, and bold saves as `**text**`. Markdown typed by hand is escaped: `[title](url)` saves as `\[title]\(url)`, so it isn't a link. Editors make links with the toolbar's link button. The toolbar may tidy the address (`https://example.com` saved as `https://example.com/`).
-- The site renders rich text with `src/lib/answer-text.ts` (through `AnswerText.astro`): paragraphs, links, bare email addresses and emphasis. An escaped character shows as written, headings, bullets and quotes are flattened to their text, and images are dropped. A named link such as `support-resources` is also recognised in the tidied form `https://support-resources/`, in case the link button changes it (see below).
+- `richtext` saves Markdown (tested in #47). Paragraphs are separated by a blank line, a toolbar link saves as `[text](url)`, and bold saves as `**text**`. Markdown typed by hand is escaped: `[title](url)` saves as `\[title]\(url)`, so it isn't a link. Editors make links with the toolbar's link button. The toolbar may tidy the address (`https://example.com` saved as `https://example.com/`), and it refuses anything that isn't a web address, such as a bare name like `support-resources` (Francesco, 7 December 2026). So links in rich text are full addresses: the site has no named links.
+- The site renders rich text with `src/lib/answer-text.ts` (through `AnswerText.astro`): paragraphs, links, bare email addresses and emphasis. An escaped character shows as written, headings, bullets and quotes are flattened to their text, and images are dropped.
 - Which fields are rich text: free-standing paragraphs. Headings, button wording, short lines and texts inside a designed slot (testimonial quotes, comparison cells, tier descriptions, list items, Lineage) are `text`, decided with Francesco on 7 December 2026.
 - Submitting a task opens a pull request from a `gitcms-draft-<task>` branch, by the GitCMS app (seen in #47). Netlify builds a deploy preview for it.
 
@@ -26,6 +26,5 @@ Lauren and Ami edit content in GitCMS (ADR 10). The config lives in `.gitcms/`; 
 | Question | Answered by |
 |---|---|
 | Does a failed check block publishing a task? | #54 |
-| Does the link button keep a target that isn't a web address, such as `support-resources`? | Francesco, in the editor once #48 is merged. The renderer accepts `support-resources` and `https://support-resources/`; if the button saves anything else, or refuses it, add that form to `linkUrl` in `src/lib/answer-text.ts`. |
 
 When a ticket answers one, move it to the list above.
