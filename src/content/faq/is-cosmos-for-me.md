@@ -21,6 +21,9 @@ questions:
       We can't promise a perfect room, or a perfect session each time, but we're actively trying to do better and to keep learning as we go.
 
       If you decide it isn't for you, that's fine too. If you're not sure, email us at hello@wearecosmos.co.uk and we'll happily answer any questions before you join.
+
+      \
+      [test edit here](/access/)
   - question: "How spiritual is it?"
     answer: |
       It’s spiritual, but not dogmatic. Our own lineage is rooted in nondual Tantra, and that’s woven into what we share. Sessions also take themes from the seasons, the moon and astrology.
