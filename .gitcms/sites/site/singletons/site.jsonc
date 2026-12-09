@@ -6,8 +6,8 @@
       "name": "email",
       "type": "email",
       "label": "Contact email",
-      "required": true,
-      "description": "Shown in the footer, and where \"Say hello\" sends emails."
+      "description": "Shown in the footer, and where \"Say hello\" sends emails.",
+      "required": true
     },
     {
       "name": "termsUrl",

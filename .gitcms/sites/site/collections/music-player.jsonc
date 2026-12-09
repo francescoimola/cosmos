@@ -18,8 +18,8 @@
           "name": "embedCode",
           "type": "text",
           "label": "Bandcamp embed code",
-          "required": true,
-          "description": "On Bandcamp, open the page for the track, choose Share / Embed, then copy the whole embed code and paste it here. It has to be one track, not a whole album. If the code has no track in it, the preview fails and the site won't update until it's fixed."
+          "description": "On Bandcamp, open the page for the track, choose Share / Embed, then copy the whole embed code and paste it here. It has to be one track, not a whole album. If the code has no track in it, the preview fails and the site won't update until it's fixed.",
+          "required": true
         },
         {
           "name": "title",
