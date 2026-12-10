@@ -5,12 +5,13 @@ about:
     description: "cosmos is a live online practice space for moving, resting and gathering. Meet the people behind it and learn about its roots."
   lead: "cosmos is a live practice space for moving, resting and gathering, held online by Lauren and Ami. There are four regular sessions and a monthly membership, and your first time is free."
   peopleTitle: "Who’s behind cosmos"
-  peopleIntro: "Your facilitators are two people with years of practising, teaching and living this stuff, and still just as bewildered by it all as you are."
+  peopleIntro: "Your facilitators are two people with years of practising, teaching and living this stuff, and still just as bewildered by it all as you are.\n"
   people:
     - name: "Ami Robertson"
       portrait:
-        image: "../../assets/images/ami-crouching-portrait-rocks.jpg"
+        image: "/src/assets/images/ami-standing-portrait-dusk.jpg"
         alt: "A person in a checked shirt crouching on a rock by the sea, looking at the camera."
+        focus: "object-position: 46.6% 25.7%;"
       bio: |
         Ami (they/them) is a human, somatic therapist, movement guide and photographer who is head over heels in love with being alive. They are deeply devoted to cultivating more and more capacity to fully experience this brief moment of being themselves in this mystery we call life (however that shows up).
 
