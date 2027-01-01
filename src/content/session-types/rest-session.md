@@ -11,8 +11,8 @@ photo:
 
 A space to stop doing and let yourself be held.
 
-The foundation of these rest sessions is embodied yin yoga and yoga nidra. We begin by moving slowly and following sensation, settling into long, supported shapes, where there may be movement or stillness. Yoga nidra then guides you into deep rest while you stay gently aware.
+The foundation of these rest sessions is embodied yin yoga and yoga nidra. We begin by moving slowly and following sensation, settling into long, supported shapes, where there may be movement or stillness. Yoga nidra then guides you into deep rest while you stay gently aware.&#x20;
 
-Each month is shaped by an element and a theme from the season we're in, so expect something a little different every time.
+We're carried through by a soundscape prepared just for the session. Each month is shaped by an element and a theme from the season we're in, so expect something a little different every time.
 
-No experience needed, just somewhere comfortable to lie down and perhaps a blanket or two. We are carried through by a soundscape prepared just for the session.
+No experience needed, just somewhere comfortable to lie down, perhaps a blanket or two, and your journal if you'd like to bring it.
