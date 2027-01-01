@@ -3,7 +3,7 @@ name: "Community Circle"
 type: "Conversation"
 order: 2
 frequency: "Once a month"
-time: "Tuesday, 7 to 8.30pm"
+time: "Tuesday, 6.30 to 8pm"
 photo:
   image: "../../assets/images/community-circle-group.png"
   alt: "A blurred group of people lying close together on the grass, laughing."
